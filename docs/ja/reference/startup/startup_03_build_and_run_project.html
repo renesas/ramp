@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>モータ制御FSPプロジェクトのビルドと実行 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RMWスタートアップガイド" href="startup_04_rmw.html" />
+    <link rel="prev" title="モータ制御プロジェクトのインポート" href="startup_02_import_project.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">モータ制御FSPプロジェクトのビルドと実行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">1. FSPプロジェクトのコンテンツを生成する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">2. プロジェクトをビルドしてデバッグする</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renesas-motor-workbench">3. Renesas Motor Workbenchの使用</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+      <li class="breadcrumb-item active">モータ制御FSPプロジェクトのビルドと実行</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="fsp">
+<h1>モータ制御FSPプロジェクトのビルドと実行<a class="headerlink" href="#fsp" title="Link to this heading"></a></h1>
+<p>プロジェクトをe² studioに正常にインポートした後、モータ制御サンプルプロジェクトをビルドしてデバッグできます。以下の手順では、次の条件を前提とします。</p>
+<ul class="simple">
+<li><p>モータ制御FSPプロジェクトが正しく設定されている</p></li>
+<li><p>ハードウェア環境とモータ制御キットボードが準備されている</p></li>
+<li><p>Renesas Motor Workbenchに必要なハードウェアインターフェースがセットアップされている</p></li>
+</ul>
+<p>詳細はモータ制御キットボードのユーザーマニュアルを参照してください。MCK-RA6T2については<a class="reference external" href="https://www.renesas.com/en/document/mat/mck-ra6t2-users-manual?r=1545186">MCK-RA6T2ユーザーズマニュアル</a>を参照してください。</p>
+<section id="id1">
+<h2>1. FSPプロジェクトのコンテンツを生成する<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>FSPモータ制御プロジェクトをインポートした場合、または新しいRA MCU向けFSPプロジェクトでFSPスタックの設定を完了した場合は、FSPコンテンツを一度生成する必要があります。</p>
+<ul class="simple">
+<li><p>FSP Stacks Configurationウィンドウで<strong>Generate Project Content</strong>をクリックします。</p></li>
+</ul>
+<p><img alt="Generate Project Contentを実行" src="../../../_images/Generate_FSP_Content.png" /></p>
+<p><em>Generate Project Content</em></p>
+<ul class="simple">
+<li><p>処理が完了し、Project Explorerのプロジェクトフォルダーに<code class="docutils literal notranslate"><span class="pre">ra</span></code>、<code class="docutils literal notranslate"><span class="pre">ra_cfg</span></code>、<code class="docutils literal notranslate"><span class="pre">ra_gen</span></code>などの生成フォルダーが表示されたことを確認します。</p></li>
+</ul>
+<p><img alt="生成されたRA FSPフォルダー" src="../../../_images/Generated_ra_folders.png" /></p>
+<p><em>生成されたRA FSPフォルダー</em></p>
+</section>
+<section id="id2">
+<h2>2. プロジェクトをビルドしてデバッグする<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>e² studioのProject Explorerでプロジェクトをクリックし、フォーカスを設定します。</p></li>
+<li><p>ビルドアイコンをクリックしてビルドを開始します。または、プロジェクトを右クリックして<strong>Build Project</strong>を選択します。</p></li>
+</ul>
+<p><img alt="プロジェクトのビルド" src="../../../_images/Build_project.png" /></p>
+<p><em>プロジェクトのビルド</em></p>
+<ul class="simple">
+<li><p>Consoleにビルド成功が表示されたことを確認します。エラーがある場合は解決してから次へ進みます。</p></li>
+<li><p><strong>Debug</strong>アイコンをクリックし、図のように<strong>Debug As &gt; Renesas GDB Hardware Debugging</strong>を選択します。デバッガー接続がすでに確立している場合は接続が開始されるため、プログラムの実行へ進みます。</p></li>
+</ul>
+<p><img alt="ハードウェアデバッグ" src="../../../_images/Debug_As.png" /></p>
+<p><em>ハードウェアデバッグ</em></p>
+<ul class="simple">
+<li><p>適切なハードウェアデバッガーを選択します。たとえばMCK-RA6T2にはオンボードJ-Linkデバッガーが搭載されているため、<strong>J-Link ARM</strong>を選択します。</p></li>
+</ul>
+<p><img alt="ハードウェアデバッガーの選択" src="../../../_images/Hardware_debugger_selection.png" /></p>
+<p><em>ハードウェアデバッガーの選択</em></p>
+<ul class="simple">
+<li><p>プロジェクトに一致する対象デバイスを選択します。</p></li>
+</ul>
+<p><img alt="対象デバイスの選択" src="../../../_images/Select_device.png" /></p>
+<p><em>対象デバイスの選択</em></p>
+<ul class="simple">
+<li><p>Consoleを確認し、デバッガー接続と対象デバイスへのプログラム書き込みがエラーなく完了したことを確認します。</p></li>
+</ul>
+<p><img alt="デバッガー接続と書き込みの成功" src="../../../_images/Target_connection_success.png" /></p>
+<p><em>デバッガー接続とプログラム書き込みの成功</em></p>
+<ul class="simple">
+<li><p><strong>Resume</strong>アイコンをクリックしてプログラムを実行します。<code class="docutils literal notranslate"><span class="pre">main.c</span></code>で停止した場合は、もう一度<strong>Resume</strong>をクリックする必要があります。</p></li>
+</ul>
+<p><img alt="プログラムを実行" src="../../../_images/Resume_run_program.png" /></p>
+<p><em>プログラムを実行</em></p>
+</section>
+<section id="renesas-motor-workbench">
+<h2>3. Renesas Motor Workbenchの使用<a class="headerlink" href="#renesas-motor-workbench" title="Link to this heading"></a></h2>
+<p>Renesas Motor Workbench (RMW) は、Renesasのモータ制御プログラムのデバッグ、解析、チューニングを支援する開発ツールです。PCからモータ制御プログラムを操作したり、プログラム内のデータを取得したりできます。</p>
+<p>最新版のインストーラーなどのリソースについては、<a class="reference external" href="https://www.renesas.com/en/software-tool/renesas-motor-workbench?srsltid=AfmBOoqp8ODftS6ofGi2ak-IuAdzF5Kn8la7fmU8MobqjiAalNqXlRtu#overview">Renesas Motor WorkbenchのWebサイト</a>を参照してください。</p>
+<p>以下の手順では、ハードウェア環境の準備が完了し、対象プログラムが実行中であることを前提とします。</p>
+<ul class="simple">
+<li><p>プロジェクトフォルダー内の同梱された<code class="docutils literal notranslate"><span class="pre">.rmt</span></code>ファイルを探します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.rmt</span></code>ファイルをダブルクリックしてRenesas Motor Workbenchを起動します。</p></li>
+<li><p>プロジェクトの<code class="docutils literal notranslate"><span class="pre">.map</span></code>ファイルを読み込みます。読み込み手順は<a class="reference external" href="https://www.renesas.com/en/document/qsg/motor-control-development-support-tool-renesas-motor-workbench-330-quick-start-guide?r=25432286">Renesas Motor Workbenchクイックスタートガイド</a>を参照してください。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.map</span></code>ファイル内のデータ構造に影響するプログラム変更を行って再ビルドした場合は、<code class="docutils literal notranslate"><span class="pre">.map</span></code>ファイルを再読み込みします。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.map</span></code>ファイルと接続が正しく設定されると、モータ制御プログラムの情報がRenesas Motor Workbenchの<strong>Configuration</strong>欄に表示されます。下図に例を示します。</p></li>
+</ul>
+<p><img alt="RMWの接続成功例" src="../../../_images/RMW_successful_connection.png" /></p>
+<p><em>Renesas Motor Workbenchの接続成功例</em></p>
+<p>ツールを効果的に使用してモータ制御プログラムの開発・評価を行う方法については、<a class="reference external" href="https://www.renesas.com/en/document/mat/motor-control-development-support-tool-renesas-motor-workbench-330-users-manual?r=25432286">Renesas Motor Workbenchユーザーズマニュアル</a>を参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="startup_02_import_project.html" class="btn btn-neutral float-left" title="モータ制御プロジェクトのインポート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="startup_04_rmw.html" class="btn btn-neutral float-right" title="RMWスタートアップガイド" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

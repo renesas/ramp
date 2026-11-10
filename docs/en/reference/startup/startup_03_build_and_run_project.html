@@ -1,0 +1,200 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build and Executing Motor Control FSP Project &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Build and Executing Motor Control FSP Project</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="build-and-executing-motor-control-fsp-project">
+<h1>Build and Executing Motor Control FSP Project<a class="headerlink" href="#build-and-executing-motor-control-fsp-project" title="Link to this heading"></a></h1>
+<p>User can build and debug the sample motor control project after successfully importing the project into e<sup>2</sup> studio. The following steps assume that</p>
+<ul class="simple">
+<li><p>the motor control FSP project was configured correctly</p></li>
+<li><p>the hardware environment, motor control kit board and</p></li>
+</ul>
+<p>the required hardware interface for Renesas Motor Workbench are already setup. Refer to the user manual of the motor control kit board for setup details. For MCK-RA6T2, refer to <a class="reference external" href="https://www.renesas.com/en/document/mat/mck-ra6t2-users-manual?r=1545186">MCK-RA6T2 User’s Manual</a>.</p>
+<section id="generate-fsp-project-content">
+<h2>1. Generate FSP Project Content<a class="headerlink" href="#generate-fsp-project-content" title="Link to this heading"></a></h2>
+<p>It is necessary to generate the FSP content once if you have imported the FSP motor control project or completed configuring FSP stacks for your new RA MCU FSP project.</p>
+<ul class="simple">
+<li><p>Click on “Generate Project Content” in the FSP Stacks Configuration window</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Generate_FSP_Content.png" Alt="Click Generate Project Content"><br>
+    <figurecaption> Generate Project Content </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>ensure that the process was completed and observe that generated folders like “ra”, “ra_cfg” and “ra_gen” are shown in the project folder in the “Project Explorer”</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Generated_ra_folders.png" Alt="Generated RA FSP folders"><br>
+    <figurecaption> Generated RA FSP folders </figurecaption>
+</div><br>  
+</section>
+<section id="build-and-debug-project">
+<h2>2. Build and debug project<a class="headerlink" href="#build-and-debug-project" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Click on the project in Project Explorer of e<sup>2</sup> studio to set focus</p></li>
+<li><p>Click on the build icon to start to build the project<br />
+or</p></li>
+<li><p>Right-click on the project in Project Explorer of e<sup>2</sup> studio and select Build Project</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Build_project.png" Alt="Build project" width="600"><br>
+    <figurecaption> Build project </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Ensure successful build is reported in the “Console”. Resolves errors, if any, before proceeding</p></li>
+<li><p>Click on “Debug” icon and select “Debug As” → “Renesas GDB Hardware Debugging” as shown in picture below (If debugger connection was already established, debugger connection will start. Proceed to run the program.)</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Debug_As.png" Alt="Debugging project" width="600"><br>
+    <figurecaption> Hardware Debugging </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Select the appropriate hardware debugger. For example, in the Renesas motor control kit, MCK-RA6T2, is equipped with on-board J-link debugger, as such select “J-link ARM”</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Hardware_debugger_selection.png" Alt="Select debugger" width="400"><br>
+    <figurecaption> Hardware debugger selection </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Select the matching target device of the project</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Select_device.png" Alt="Select target device" width="600"><br>
+    <figurecaption> Select target device </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Check the “Console” to ensure successful debugger connection and program was downloaded to the target device without error as shown in the figure below</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Target_connection_success.png" Alt="Successful debugger connection and download" width="400"><br>
+    <figurecaption> Successful debugger connection and program download </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Click “Resume” icon to run the program. It may be necessary to click “Resume” icon again if the program stopped at main.c</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Resume_run_program.png" Alt="Run program" width="600"><br>
+    <figurecaption> Run program </figurecaption>
+</div><br>
+</section>
+<section id="using-renesas-motor-workbench">
+<h2>3. Using Renesas Motor Workbench<a class="headerlink" href="#using-renesas-motor-workbench" title="Link to this heading"></a></h2>
+<p>Renesas Motor Workbench (RMW) is a development support tool for debugging, analyzing, and tuning Renesas motor control programs. It operates a motor control program from a PC or acquires the data in the program to strongly support motor control development.</p>
+<p>Refer to the <a class="reference external" href="https://www.renesas.com/en/software-tool/renesas-motor-workbench?srsltid=AfmBOoqp8ODftS6ofGi2ak-IuAdzF5Kn8la7fmU8MobqjiAalNqXlRtu#overview">Renesas Motor Workbench landing page</a> for more resources and for the link to download the latest version installer.</p>
+<p>The following steps assume that hardware environment was already established and the target program is running.</p>
+<ul class="simple">
+<li><p>Locate the bundled *.rmt file in the project folder</p></li>
+<li><p>Double-click this *.rmt file to launch Renesas Motor Workbench</p></li>
+<li><p>Load the *.map of the project (see <a class="reference external" href="https://www.renesas.com/en/document/qsg/motor-control-development-support-tool-renesas-motor-workbench-330-quick-start-guide?r=25432286">Renesas Motor Workbench Quick Start Guide</a> for the procedure to load the map file)</p></li>
+<li><p>If you have rebuild the program that affects the data structure in the map file, please reload the map file</p></li>
+<li><p>The information reflecting the motor control program will be displayed in the “Configuration” field of the Renesas Motor Workbench if the map file and connection are established correctly. The figure below shows an example of such information</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/RMW_successful_connection.png" Alt="RMW successfully launched" width="600"><br>
+    <figurecaption> Renesas Motor Workbench established successfully </figurecaption>
+</div><br>
+<p>Refer to the <a class="reference external" href="https://www.renesas.com/en/document/mat/motor-control-development-support-tool-renesas-motor-workbench-330-users-manual?r=25432286">Renesas Motor Workbench Users Manual</a> for details of using this tool effectively to assist motor control program development and evaluation.</p>
+<p><em>End of document</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set up the development environment &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Prepare Hardware" href="prepare_hardware.html" />
+    <link rel="prev" title="Get started" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Get started</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="index.html#before-you-begin">Before you begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#what-you-will-achieve">What you will achieve</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#workflow">Workflow</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Set up the development environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepare_hardware.html">Prepare Hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_download_import.html">Obtain a RAMP sample project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configure_build_program.html">Configure, build, and program the project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="verify_motor_operation.html">Verify motor operation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#documentation-boundaries">Documentation boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#next-steps">Next steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#advanced-users">Advanced users</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMP Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Get started</a></li>
+      <li class="breadcrumb-item active">Set up the development environment</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="set-up-the-development-environment">
+<h1>Set up the development environment<a class="headerlink" href="#set-up-the-development-environment" title="Link to this heading"></a></h1>
+<p>This page describes the development tools required to obtain, configure, build, program, and verify a RAMP sample project.</p>
+<section id="tools-required">
+<h2>Tools required<a class="headerlink" href="#tools-required" title="Link to this heading"></a></h2>
+<p>Install the following tools:</p>
+<ul class="simple">
+<li><p>e<sup>2</sup> studio</p></li>
+<li><p>Flexible Software Package (FSP)</p></li>
+<li><p>QE for Motor</p></li>
+<li><p>Motor Control Studio</p></li>
+</ul>
+<p>RAMP was initially introduced with FSP 6.4 and QE for Motor 1.6. For new projects, Renesas recommends using the latest released versions of FSP, QE for Motor, and Motor Control Studio to benefit from the latest features, improvements, and bug fixes.</p>
+</section>
+<section id="e2-studio">
+<h2>e<sup>2</sup> studio<a class="headerlink" href="#e2-studio" title="Link to this heading"></a></h2>
+<p>e<sup>2</sup> studio is the integrated development environment (IDE) used to import,
+configure, build, debug, and program RAMP applications.
+ 
+Install the latest available version of e<sup>2</sup> studio.
+ 
+For installation instructions and general IDE usage, see <a class="reference internal" href="../external/e2studio.html"><span class="std std-doc">e<sup>2</sup> studio</span></a>.</p>
+</section>
+<section id="flexible-software-package">
+<h2>Flexible Software Package<a class="headerlink" href="#flexible-software-package" title="Link to this heading"></a></h2>
+<p>RAMP is integrated with the Renesas Flexible Software Package (FSP).
+ 
+The selected FSP installation provides:</p>
+<ul class="simple">
+<li><p>the FSP Configuration editor;</p></li>
+<li><p>RAMP and supporting middleware modules;</p></li>
+<li><p>MCU peripheral drivers;</p></li>
+<li><p>configuration data and generated source files;</p></li>
+<li><p>build support for the selected RA device.
+ 
+RAMP support was introduced with FSP 6.4. For new projects, install the latest
+available FSP release to benefit from the latest features, improvements, and bug
+fixes.
+ 
+For FSP installation, module, property, and API documentation, see <a class="reference internal" href="../external/fsp.html"><span class="std std-doc">FSP</span></a>.</p></li>
+</ul>
+</section>
+<section id="qe-for-motor">
+<h2>QE for Motor<a class="headerlink" href="#qe-for-motor" title="Link to this heading"></a></h2>
+<p>QE for Motor is the recommended entry point for selecting a supported motor solution and obtaining the corresponding sample project.</p>
+<p>QE for Motor is used in the next step to:</p>
+<ul class="simple">
+<li><p>select the supported solution;</p></li>
+<li><p>download the applicable sample project;</p></li>
+<li><p>import the project into e² studio.</p></li>
+</ul>
+<p>For installation instructions and QE-specific functions, see <a class="reference internal" href="../external/qe.html"><span class="std std-doc">QE for Motor</span></a>.</p>
+</section>
+<section id="motor-control-studio">
+<h2>Motor Control Studio<a class="headerlink" href="#motor-control-studio" title="Link to this heading"></a></h2>
+<p>Motor Control Studio is used after the project has been programmed to the target.</p>
+<p>In the Get Started workflow, Motor Control Studio is used to:</p>
+<ul class="simple">
+<li><p>connect to the target system;</p></li>
+<li><p>monitor relevant variables;</p></li>
+<li><p>issue motor commands;</p></li>
+<li><p>verify motor operation.</p></li>
+</ul>
+<p>For installation instructions and tool-specific functions, see <a class="reference internal" href="../external/mcs.html"><span class="std std-doc">Motor Control Studio</span></a>.</p>
+</section>
+<section id="check-the-installation">
+<h2>Check the installation<a class="headerlink" href="#check-the-installation" title="Link to this heading"></a></h2>
+<p>Before continuing, confirm that:</p>
+<ul class="simple">
+<li><p>e<sup>2</sup> studio starts correctly;</p></li>
+<li><p>the required FSP version is available in e<sup>2</sup> studio;</p></li>
+<li><p>QE for Motor is installed and accessible;</p></li>
+<li><p>Motor Control Studio starts correctly;</p></li>
+<li><p>the required debug and communication drivers are installed;</p></li>
+<li><p>the target hardware is recognized by the development computer.</p></li>
+</ul>
+<div class="note admonition">
+<p class="admonition-title">Installation problems</p>
+<p>For installation and licensing problems related to an individual tool, use the support resources provided for that tool. RAMP documentation covers only the integration points required by the RAMP workflow.</p>
+</div>
+</section>
+<section id="next-step">
+<h2>Next step<a class="headerlink" href="#next-step" title="Link to this heading"></a></h2>
+<p>Continue to <a class="reference internal" href="prepare_hardware.html"><span class="std std-doc">Prepare the Hardware</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Get started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="prepare_hardware.html" class="btn btn-neutral float-right" title="Prepare Hardware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

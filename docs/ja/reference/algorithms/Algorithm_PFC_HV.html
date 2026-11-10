@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>力率改善 (PFC) 制御アルゴリズム &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="適応磁束オブザーバ（AFO）" href="Algorithm_PMSM_AFO.html" />
+    <link rel="prev" title="電圧誤差補償" href="Algorithm_Deadtime_Compensation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">力率改善 (PFC) 制御アルゴリズム</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pfc">
+<h1>力率改善 (PFC) 制御アルゴリズム<a class="headerlink" href="#pfc" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>PFC機能は入力電流の力率を改善し、母線電圧を昇圧します。MCI-HV-1にはインターリーブPFC用の回路があり、このサンプルプログラムは単相PFC機能とインターリーブPFC機能を提供します。</p>
+<p>サンプルプログラムは、AC電圧 <span class="math notranslate nohighlight">\(V_{ac}\)</span>、PFC制御電流 <span class="math notranslate nohighlight">\(I_{pfc}\)</span>、母線電圧 <span class="math notranslate nohighlight">\(V_{dc}\)</span> を入力として受け取り、力率を制御しながら母線電圧を指定値まで昇圧します。以降では、制御ブロック図と内部アルゴリズムを説明します。</p>
+</section>
+<section id="id2">
+<h2>PFC制御のブロック図<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>図1にPFC制御回路全体のブロック図を示します。外側ループは電圧制御系です。目標電圧指令値とPFC出力電圧の差を調節器に入力し、内側の電流制御系に与える電流指令値を計算します。</p>
+<p>内側の電流制御系はリアクトル (<span class="math notranslate nohighlight">\(L_f\)</span>) に流れる電流の瞬時値を検出し、電圧制御系が生成した電流指令値に追従するようPI制御します。また、AC入力電圧とDC出力電圧に比例するフィードフォワードデューティ補償値を求め、PFC回路のゲート駆動信号のデューティ比を生成します。これにより入力電圧と入力電流の位相を制御し、力率を改善します。</p>
+<p><img alt="PFC制御のブロック図" src="../../../_images/pfc_block_inner_outer.png" /></p>
+<p><em>図1 PFC制御のブロック図</em></p>
+</section>
+<section id="id3">
+<h2>電圧制御機能<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>PFC出力電圧の指令値と検出値との差を計算し、PI制御処理に入力します。PI制御処理では積分項の絶対値とPI出力に上下限を設けます。また、PI制御処理の外側にも出力リミッターがあり、最小出力値を0に制限します。</p>
+<p>ゲイン計算の説明として、図2に電圧PI制御の簡略ブロック図を示します。</p>
+<p><img alt="電圧PI制御のブロック図" src="../../../_images/pfc_voltage_PI_control.png" /></p>
+<p><em>図2 電圧PI制御のブロック図</em></p>
+<p>PI制御器の出力はPFC回路から出力する電力です。この値に電圧フィードフォワード補償値を乗じて、電流指令値を生成します。</p>
+<p>制御対象は次式で表せます。</p>
+<div class="math notranslate nohighlight">
+\[K_{g}\frac{R_{o}}{sR_{o}C_{o} + 1}\frac{V_{in}}{V_{o}}\]</div>
+<p><span class="math notranslate nohighlight">\(K_p/K_i=R_oC_o\)</span> とすると、極と零点を相殺でき、上記の制御対象は次の一次遅れ特性として表せます。</p>
+<p><img alt="電圧PI制御の開ループ特性" src="../../../_images/pfc_open_loop_voltage_PI_control.png" /></p>
+<p><em>図3 電圧PI制御の開ループ特性</em></p>
+<p>開ループ特性 <span class="math notranslate nohighlight">\(G_o(s)\)</span> を計算し、標準的な一次遅れ特性 <span class="math notranslate nohighlight">\(G_o(s)=\omega/s\)</span> の係数と比較すると、電圧制御の比例ゲイン <span class="math notranslate nohighlight">\(K_p\)</span> と積分ゲイン <span class="math notranslate nohighlight">\(K_i\)</span> は次式で表されます。</p>
+<div class="math notranslate nohighlight">
+\[K_{p} = \omega_{v} \frac{R_{o}{C_{o}}}{K_{g}R_{o}(V_{in}{/V_{o}})}\]</div>
+<div class="math notranslate nohighlight">
+\[K_{i} = \omega_{v} \frac{1}{K_{g}R_{o}(V_{in}{/V_{o}})}T_{s}\]</div>
+<p>ここで、<span class="math notranslate nohighlight">\(\omega_v\)</span> は電圧制御系の固有角周波数、<span class="math notranslate nohighlight">\(R_o\)</span> は出力抵抗、<span class="math notranslate nohighlight">\(C_o\)</span> は静電容量、<span class="math notranslate nohighlight">\(K_g\)</span> は定数、<span class="math notranslate nohighlight">\(V_{in}\)</span> は入力電圧、<span class="math notranslate nohighlight">\(V_o\)</span> は出力母線電圧、<span class="math notranslate nohighlight">\(T_s\)</span> は制御周期です。後退オイラー法で離散化する場合、積分項に <span class="math notranslate nohighlight">\(T_s\)</span> を乗じるため、上式の <span class="math notranslate nohighlight">\(K_i\)</span> にも <span class="math notranslate nohighlight">\(T_s\)</span> が含まれます。</p>
+</section>
+<section id="id4">
+<h2>電力制限<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>PFC出力電力の最大値と最小値は、入力電圧の実効値に傾き係数を乗じて計算します。また、電圧PI制御モジュールの積分項とPI出力の制限値を更新します。</p>
+<p>入力電圧が200 Vrms以上の場合、最大出力電力を <span class="math notranslate nohighlight">\(P_{max}\)</span> Wに制限します。入力電圧が100～200 Vrmsの場合、電力を線形に増加させます。入力電圧が100 Vrms未満の場合は、最小電力を <span class="math notranslate nohighlight">\(P_{min}\)</span> Wに制限します。PFC回路またはインバータ回路の損失を考慮し、電力を1.0～1.4倍の範囲で制御できるようマージン係数を設けています。</p>
+<p>単相PFCの初期値は <span class="math notranslate nohighlight">\(P_{max}=1000\)</span> W、<span class="math notranslate nohighlight">\(P_{min}=500\)</span> Wです。インターリーブPFCでは、それぞれ2000 W、1000 Wです。最大電力 <span class="math notranslate nohighlight">\(P_{max}\)</span>、最小電力 <span class="math notranslate nohighlight">\(P_{min}\)</span>、傾き係数は次式で求めます。</p>
+<div class="math notranslate nohighlight">
+\[\text{中間 } P_{max} \text{ 値} = \text{初期 } P_{max} \text{ 値} \times \text{マージン係数}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{中間 } P_{min} \text{ 値} = \text{初期 } P_{min} \text{ 値} \times \text{マージン係数}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{傾き係数} = \frac{P_{max} \text{ 値} - P_{min} \text{ 値}}{200 - 100}\]</div>
+<div class="math notranslate nohighlight">
+\[P_{max} = 200 \times \text{傾き係数}\]</div>
+<div class="math notranslate nohighlight">
+\[P_{min} = 100 \times \text{傾き係数}\]</div>
+<p><img alt="電力制限" src="../../../_images/pfc_power_volt_relation.png" /></p>
+<p><em>図4 電力制限</em></p>
+</section>
+<section id="id5">
+<h2>電圧アンチワインドアップ制御<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>電圧PI制御器の出力がリミッターで制限され、PFC出力電圧が指令値に追従しない場合、積分項が過剰に蓄積することがあります。電圧アンチワインドアップ制御はこの積分飽和を防ぎます。</p>
+<p>この機能はPI制御器の比例項を優先します。PI出力が飽和した場合、積分器をPI出力リミッター値と比例項との差に強制的に設定し、PFC出力電圧が指令値に追従するようPI出力を制御します。</p>
+</section>
+<section id="id6">
+<h2>電圧フィードフォワード補償<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>電圧PI制御器の出力はPFC出力電力として使用します。以下の電圧フィードフォワード補償係数を計算し、電力 (W) をAC電流指令値 (A) に変換します。</p>
+<div class="math notranslate nohighlight">
+\[\text{電圧フィードフォワード補償係数} = \frac{\text{入力電圧の瞬時値}}{\text{入力電圧の実効値} \times \text{入力電圧の実効値}}\]</div>
+<p><img alt="電圧フィードフォワード補償のブロック図" src="../../../_images/pfc_feedforward_compensation.png" /></p>
+<p><em>図5 電圧フィードフォワード補償のブロック図</em></p>
+</section>
+<section id="id7">
+<h2>電流制御機能<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>電流制御機能の電流PI制御では、電圧PI制御系が生成した電流指令値に入力電流（リアクトル電流）を追従させ、AC入力電圧とAC入力電流の力率を調整します。図6に電流制御系のブロック図を示します。</p>
+<p><img alt="電流PI制御のブロック図" src="../../../_images/pfc_current_PI_control.png" /></p>
+<p><em>図6 電流PI制御のブロック図</em></p>
+</section>
+<section id="id8">
+<h2>電流アンチワインドアップ制御<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>電流制御系のPI制御器出力がリミッターで制限され、入力電流（リアクトル電流）が指令値に追従しない場合、積分項が過剰に蓄積することがあります。電流アンチワインドアップ制御はこの積分飽和を防ぎます。</p>
+<p>この機能はPI制御器の比例項を優先します。PI出力が飽和した場合、積分器をPI出力リミッター値と比例項との差（デューティ差）に強制的に設定し、入力電流が指令値に追従するようPI出力を制御します。</p>
+</section>
+<section id="id9">
+<h2>デューティフィードフォワード補償<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>定常状態における入力電圧に対する出力電圧のデューティ比は、次の関係を満たします。</p>
+<div class="math notranslate nohighlight">
+\[\text{デューティ比} = 1.0 - \frac{\text{入力電圧}}{\text{出力電圧}}\]</div>
+<p>入力電圧または出力電圧の変化に対する過渡応答を改善するため、上式を使ってデューティ比をフィードフォワード補償します。また、この補償機能の起動時に電流が過渡的に変化するのを抑えるため、指定したソフトスタート時間内に補償値を0.0から1.0まで上げるソフトスタート機能を使用します。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_Deadtime_Compensation.html" class="btn btn-neutral float-left" title="電圧誤差補償" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_AFO.html" class="btn btn-neutral float-right" title="適応磁束オブザーバ（AFO）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

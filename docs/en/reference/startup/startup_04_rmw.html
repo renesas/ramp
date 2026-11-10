@@ -1,0 +1,775 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMW startup guide &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RMW startup guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rmw-startup-guide">
+<h1>RMW startup guide<a class="headerlink" href="#rmw-startup-guide" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Use the Renesas Motor Workbench (RMW), a motor control development support tool, as a user interface for issuing the rotation start or stop command, rotation speed command, and other commands. The RMW can be downloaded from our website.</p>
+</section>
+<section id="install-rmw">
+<h2>Install RMW<a class="headerlink" href="#install-rmw" title="Link to this heading"></a></h2>
+<p>User can download RMW as the following URL.</p>
+<p>Renesas Motor Workbench website:
+<a class="reference external" href="https://www.renesas.com/en/software-tool/renesas-motor-workbench">https://www.renesas.com/en/software-tool/renesas-motor-workbench</a></p>
+</section>
+<section id="updating-registration-of-the-map-file">
+<h2>Updating Registration of the Map File<a class="headerlink" href="#updating-registration-of-the-map-file" title="Link to this heading"></a></h2>
+<p>If a part of the sample program has been modified and the sample program has then been rebuilt by the user, information such as the addresses of variables may have changed. Registration of the Map file to include the changed information requires updating. If the sample program has not been modified, registration of the Map file does not require updating.</p>
+</section>
+<section id="settings-of-communications-in-the-rmw">
+<h2>Settings of Communications in the RMW<a class="headerlink" href="#settings-of-communications-in-the-rmw" title="Link to this heading"></a></h2>
+<p>This sample program sets up the RMW communications as shown in following table.
+Even when the settings are correct, communications may not proceed as expected. This depends on the state of activation of the CPU board. In such cases, turning the power for controlling the CPU board or inverter off and then on may improve the state of communications.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Setting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Transfer rate</p></td>
+<td><p>921,600 bps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Clock setting</p></td>
+<td><p>8,000,000 Hz</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variables-used-for-operating-the-rmw">
+<h2>Variables Used for Operating the RMW<a class="headerlink" href="#variables-used-for-operating-the-rmw" title="Link to this heading"></a></h2>
+<p>The RMW is used to control the motor in this sample program. This section lists the input variables that are used when the RMW UI is in use. Input values can only be reflected in the corresponding variables in the motor module for use in controlling the motor when the values are written with the com_u1_enable_write value being toggled between 0 and 1 each time. Note, however, that the variables marked with an asterisk (*) in the table are written regardless of the state of toggling of the com_u1_enable_write variable.
+For the other parameters for controlling the motor, see Table 6 5.
+Note that the variable name prefix (for example, u1 and f4) is an abbreviation of the variable type. The RMW automatically recognizes the variable name prefix, automatically selects the type, and displays the numeric value of the variable in the Control Window.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>com_u1_system_mode (*)</p></td>
+<td><p>uint8_t</p></td>
+<td><p>Manages the inverter state. 0: Motor stop mode, 1: Motor driving mode, 3: Error reset</p></td>
+</tr>
+<tr class="row-odd"><td><p>com_f4_ref_speed_rpm (*)</p></td>
+<td><p>float</p></td>
+<td><p>Speed command value (mechanical angle) [rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p>com_u1_enable_write</p></td>
+<td><p>uint8_t</p></td>
+<td><p>Enables rewriting of user input variables. Input data is reflected only when toggled and matches g_u1_enable_write.</p></td>
+</tr>
+<tr class="row-odd"><td><p>g_u1_update_param_flag</p></td>
+<td><p>uint8_t</p></td>
+<td><p>Buffer transfer completion flag</p></td>
+</tr>
+<tr class="row-even"><td><p>g_u1_system_mode</p></td>
+<td><p>uint8_t</p></td>
+<td><p>System mode: 0: Motor stop, 1: Motor driving, 2: Error</p></td>
+</tr>
+<tr class="row-odd"><td><p>g_u1_enable_write</p></td>
+<td><p>uint8_t</p></td>
+<td><p>Enables rewriting of variables</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rapidly-adaptable-motor-control-platform-common">
+<h2>Rapidly Adaptable Motor control Platform common<a class="headerlink" href="#rapidly-adaptable-motor-control-platform-common" title="Link to this heading"></a></h2>
+<p>This section lists the common monitor variables and com variables used in the Rapidly Adaptable Motor control Platform.</p>
+<section id="monitor-variables-rapidly-adaptable-motor-control-platform-common">
+<h3>Monitor variables (Rapidly Adaptable Motor control Platform common)<a class="headerlink" href="#monitor-variables-rapidly-adaptable-motor-control-platform-common" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Initial value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_id_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The reference d-axis current value [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_id_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>The d-axis current value [A]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_iq_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The reference q-axis current value [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_iq_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>The q-axis current value [A]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_iu_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>U-phase current value [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_iv_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>V-phase current value [A]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_iw_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>W-phase current value [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_vdc_ad_monitor</p></td>
+<td><p></p></td>
+<td><p>Main Line Voltage[V]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_vd_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The reference d-axis voltage value [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_vq_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The reference q-axis voltage value [V]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_refu_monitor</p></td>
+<td><p></p></td>
+<td><p>U-phase reference voltage value [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_refv_monitor</p></td>
+<td><p></p></td>
+<td><p>V-phase reference voltage value [V]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_refw_monitor</p></td>
+<td><p></p></td>
+<td><p>W-phase reference voltage value [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_phase_err_monitor</p></td>
+<td><p></p></td>
+<td><p>Estimated phase error[rad] from actual rotor electrical angle</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_angle_rad_monitor</p></td>
+<td><p></p></td>
+<td><p>Angle of rotor [rad]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_speed_est_monitor</p></td>
+<td><p></p></td>
+<td><p>speed value [rad/s]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_speed_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>command speed value for speed PI control[rad/s]</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>g_u1_state_id_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The d-axis current command status</p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>g_u1_state_iq_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The q-axis current command status</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>g_u1_state_speed_ref_monitor</p></td>
+<td><p></p></td>
+<td><p>The speed command status</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_speed_kp_monitor</p></td>
+<td><p></p></td>
+<td><p>Kp for speed loop</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_speed_ki_monitor</p></td>
+<td><p></p></td>
+<td><p>Ki for speed loop</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_current_kp_d_monitor</p></td>
+<td><p></p></td>
+<td><p>Kp for d-axis current loop</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_current_ki_d_monitor</p></td>
+<td><p></p></td>
+<td><p>Ki for d-axis current loop</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_current_kp_q_monitor</p></td>
+<td><p></p></td>
+<td><p>Kp for q-axis current loop</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_current_ki_q_monitor</p></td>
+<td><p></p></td>
+<td><p>Ki for q-axis current loop</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_speed_rpm_monitor</p></td>
+<td><p></p></td>
+<td><p>Motor actual speed [rpm] (mechanical)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="com-variables-rapidly-adaptable-motor-control-platform-common">
+<h2>Com variables (Rapidly Adaptable Motor control Platform common)<a class="headerlink" href="#com-variables-rapidly-adaptable-motor-control-platform-common" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Initial value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_ref_speed_rpm</p></td>
+<td><p>0</p></td>
+<td><p>Motor speed reference [rpm] (mechanical)</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint16_t</p></td>
+<td><p>com_u2_mtr_pp</p></td>
+<td><p></p></td>
+<td><p>Pole pairs</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_mtr_r</p></td>
+<td><p></p></td>
+<td><p>Resistance [ohm]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_mtr_ld</p></td>
+<td><p></p></td>
+<td><p>D-axis inductance [H]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_mtr_lq</p></td>
+<td><p></p></td>
+<td><p>Q-axis inductance [H]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_mtr_m</p></td>
+<td><p></p></td>
+<td><p>Permanent magnetic flux [Wb]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_mtr_j</p></td>
+<td><p></p></td>
+<td><p>Rotor inertia [kgm^2]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_current_omega</p></td>
+<td><p></p></td>
+<td><p>Natural frequency for current loop [Hz]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_current_zeta</p></td>
+<td><p></p></td>
+<td><p>Damping ratio for current loop</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_speed_omega</p></td>
+<td><p></p></td>
+<td><p>Natural frequency for speed loop [Hz]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_speed_zeta</p></td>
+<td><p></p></td>
+<td><p>Damping ratio for speed loop</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_max_speed_rpm</p></td>
+<td><p></p></td>
+<td><p>Maximum speed [rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_overspeed_limit_rpm</p></td>
+<td><p></p></td>
+<td><p>Over speed limit [rpm]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_overcurrent_limit</p></td>
+<td><p></p></td>
+<td><p>Over current limit[A]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_iq_limit</p></td>
+<td><p></p></td>
+<td><p>Q-axis current limit[A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_limit_speed_change</p></td>
+<td><p></p></td>
+<td><p>Limit of speed change</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sensor-bemf-specified">
+<h2>Sensor BEMF specified<a class="headerlink" href="#sensor-bemf-specified" title="Link to this heading"></a></h2>
+<p>The available COM variables when using the Sensor BEMF module are listed below.</p>
+<section id="monitor-variables-sensor-bemf">
+<h3>Monitor variables (Sensor BEMF)<a class="headerlink" href="#monitor-variables-sensor-bemf" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Initial value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_ed_monitor</p></td>
+<td><p></p></td>
+<td><p>Estimated d-axis component [V] of flux due to the permanent magnet</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_eq_monitor</p></td>
+<td><p></p></td>
+<td><p>Estimated q-axis component [V] of flux due to the permanent magnet</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_k_e_obs_1_d_monitor</p></td>
+<td><p></p></td>
+<td><p>BEMF observer gain 1 for d-axis</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_k_e_obs_2_d_monitor</p></td>
+<td><p></p></td>
+<td><p>BEMF observer gain 2 for d-axis</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_k_e_obs_1_q_monitor</p></td>
+<td><p></p></td>
+<td><p>BEMF observer gain 1 for q-axis</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_k_e_obs_2_q_monitor</p></td>
+<td><p></p></td>
+<td><p>BEMF observer gain 2 for q-axis</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>g_f4_kp_est_speed_monitor</p></td>
+<td><p></p></td>
+<td><p>The proportional gain for PLL</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>g_f4_ki_est_speed_monitor</p></td>
+<td><p></p></td>
+<td><p>The integral gain for PLL</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="com-variables-sensor-bemf">
+<h3>Com variables (Sensor BEMF)<a class="headerlink" href="#com-variables-sensor-bemf" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Initial value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_e_obs_omega</p></td>
+<td><p></p></td>
+<td><p>Natural frequency for BEMF observer [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_e_obs_zeta</p></td>
+<td><p></p></td>
+<td><p>Damping ratio for BEMF observer</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_pll_est_omega</p></td>
+<td><p></p></td>
+<td><p>Natural frequency for rotor position Phase-Locked Loop [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_pll_est_zeta</p></td>
+<td><p></p></td>
+<td><p>Damping ratio for rotor position Phase-Locked Loop</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_ref_id</p></td>
+<td><p></p></td>
+<td><p>Id reference when open loop [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_ol_id_up_step</p></td>
+<td><p></p></td>
+<td><p>The d-axis current reference ramping up rate</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_ol_id_down_step</p></td>
+<td><p></p></td>
+<td><p>The d-axis current reference ramping down rate</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>com_f4_id_down_speed_rpm</p></td>
+<td><p></p></td>
+<td><p>The speed threshold to ramp down the d-axis current [rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>com_f4_id_up_speed_rpm</p></td>
+<td><p></p></td>
+<td><p>The speed threshold to ramp up the d-axis current [rpm]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tuner-pm-specified">
+<h2>Tuner PM specified<a class="headerlink" href="#tuner-pm-specified" title="Link to this heading"></a></h2>
+<section id="com-variables">
+<h3>Com variables<a class="headerlink" href="#com-variables" title="Link to this heading"></a></h3>
+<p>The variables listed here are global variables used by the RMW when operating the tuner. Please note that they cannot be directly manipulated by the user.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Unit</p></th>
+<th class="head"><p>Variable name</p></th>
+<th class="head"><p>Initial value</p></th>
+<th class="head"><p>Remarks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_use_init_r</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_use_init_ld</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_use_init_lq</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_use_init_ke</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_use_init_j</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_only_clear_error</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_params_applied</p></td>
+<td><p>FALSE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint16_t</p></td>
+<td><p>gui_u2_tuner_status</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_init_r</p></td>
+<td><p></p></td>
+<td><p>Initial motor parameter R</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_init_ld</p></td>
+<td><p></p></td>
+<td><p>Initial motor parameter Ld</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_init_lq</p></td>
+<td><p></p></td>
+<td><p>Initial motor parameter Lq</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_init_ke</p></td>
+<td><p></p></td>
+<td><p>Initial motor parameter flux</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_init_j</p></td>
+<td><p></p></td>
+<td><p>Initial motor parameter Inertia</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_r</p></td>
+<td><p></p></td>
+<td><p>Estimated R</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_ld</p></td>
+<td><p></p></td>
+<td><p>Estimated Ld</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_lq</p></td>
+<td><p></p></td>
+<td><p>Estimated Lq</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_ke</p></td>
+<td><p></p></td>
+<td><p>Estimated flux</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_j</p></td>
+<td><p></p></td>
+<td><p>Estimated Inertia</p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_d</p></td>
+<td><p></p></td>
+<td><p>Estimated friction factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>motor_tuner_volterr_lut_t</p></td>
+<td><p>gui_st_volterr_lut</p></td>
+<td><p></p></td>
+<td><p>Voltage error table</p></td>
+</tr>
+<tr class="row-even"><td><p>float[5]</p></td>
+<td><p>gui_volterr_table_current</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>float[5]</p></td>
+<td><p>gui_volterr_table_volterr</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint16_t</p></td>
+<td><p>gui_u2_error_status</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_tune_mode</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint16_t</p></td>
+<td><p>gui_u2_measure_progress</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_flag_tune_result</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_flg_reset</p></td>
+<td><p>0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_para_setting</p></td>
+<td><p>0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_flag_tune_mode</p></td>
+<td><p>1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_slide_parameter</p></td>
+<td><p>50.0f</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>uint8_t</p></td>
+<td><p>gui_u1_active_gui</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_flg_1para_init</p></td>
+<td><p>0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>gui_f4_1para_speed_omega</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_tune_current_setting</p></td>
+<td><p></p></td>
+<td><p>The rated current</p></td>
+</tr>
+<tr class="row-even"><td><p>uint16_t</p></td>
+<td><p>gui_u2_tune_polepairs_setting</p></td>
+<td><p></p></td>
+<td><p>The number of pole pairs</p></td>
+</tr>
+<tr class="row-odd"><td><p>float</p></td>
+<td><p>gui_f4_tune_inertia_setting</p></td>
+<td><p></p></td>
+<td><p>The inertia identification range setting (0-1)</p></td>
+</tr>
+<tr class="row-even"><td><p>uint16_t</p></td>
+<td><p>gui_u2_tune_volterr_setting</p></td>
+<td><p></p></td>
+<td><p>The current step of voltage error identification</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint8_t</p></td>
+<td><p>gui_u1_volterr_is_enabled</p></td>
+<td><p></p></td>
+<td><p>Whether enable the voltage error identification</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="reflection-of-the-tuning-result">
+<h2>Reflection of the tuning result<a class="headerlink" href="#reflection-of-the-tuning-result" title="Link to this heading"></a></h2>
+<section id="qe-for-motor">
+<h3>QE for Motor<a class="headerlink" href="#qe-for-motor" title="Link to this heading"></a></h3>
+<p>By using QE for Motor, you can easily apply the RMW tuning results to the FSP properties.
+For more details, please refer to the QE for Motor user guide.</p>
+</section>
+<section id="manual-configuration">
+<h3>Manual configuration<a class="headerlink" href="#manual-configuration" title="Link to this heading"></a></h3>
+<p>This method explains how to manually apply motor parameters estimated by the RMW to the FSP properties.
+This approach is useful when comparing the parameters with results provided by the motor manufacturer, measurements obtained using an LCR meter, or when determining parameters while considering variations among multiple motor units.
+Motor parameters may vary due to manufacturing tolerances and other factors, and therefore may not always have a single definitive value.</p>
+</section>
+<section id="using-r-mtr-motor-parameter-h">
+<h3>Using r_mtr_motor_parameter.h<a class="headerlink" href="#using-r-mtr-motor-parameter-h" title="Link to this heading"></a></h3>
+<p>Here is an explanation of how to apply motor parameters to the sample program using only RMW. As it is, the motor parameters will not take effect because the default behavior is to use the motor parameters configured in the FSP properties.</p>
+<p>RMW can generate r_mtr_motor_parameter.h file which contains motor parameters from tuner result.
+Place it to src/application/main/ folder and overwrite.</p>
+<p>To enable the parameters obtained from the tuner, change the MTR_MOTOR_PARAMETER macro to 1. Once this is done, the values obtained from the tuner will be assigned to the com variables. By toggling Enable Write, the tuning results will be written and applied to the system parameters.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

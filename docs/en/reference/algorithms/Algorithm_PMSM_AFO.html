@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Flux Observer (AFO) &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="BEMF Observer" href="Algorithm_PMSM_BEMFObserver.html" />
+    <link rel="prev" title="Power Factor Correction (PFC) Control Algorithms" href="Algorithm_PFC_HV.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">Adaptive Flux Observer (AFO)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="adaptive-flux-observer-afo">
+<h1>Adaptive Flux Observer (AFO)<a class="headerlink" href="#adaptive-flux-observer-afo" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The Adaptive Flux Observer (AFO) estimates the rotor flux for magnetic-pole-position sensorless control of the PMSM. It consists of a flux observer, which estimates the rotor flux from the voltage equation, and an adaptive mechanism, which adjusts the speed contained in the observer model so that the correct estimated rotor flux is obtained.</p>
+<p><img alt="Overall control block diagram" src="../../../_images/AFO_block_overall.png" /></p>
+<p><em>Overall control block diagram</em></p>
+</section>
+<section id="flux-observer">
+<h2>Flux Observer<a class="headerlink" href="#flux-observer" title="Link to this heading"></a></h2>
+<p>The voltage equation of the PMSM on the stationary (<span class="math notranslate nohighlight">\(\alpha\beta\)</span>) axes expresses the induced voltage by the rotor flux. Taking the rotor flux <span class="math notranslate nohighlight">\(\lambda = [\lambda_\alpha, \lambda_\beta]^\top\)</span> as the state variable, the voltage <span class="math notranslate nohighlight">\(v = [v_\alpha, v_\beta]^\top\)</span> as the input, and the current <span class="math notranslate nohighlight">\(i = [i_\alpha, i_\beta]^\top\)</span> as the output, the state equation is:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\lambda}{dt} = A(\omega)\,\lambda + B\,v, \qquad i = C\,\lambda\]</div>
+<p>where the coefficient matrix <span class="math notranslate nohighlight">\(A(\omega)\)</span> contains the electrical angular velocity <span class="math notranslate nohighlight">\(\omega\)</span>. The observer reproduces this model and adds a feedback term proportional to the deviation between the detected current <span class="math notranslate nohighlight">\(i\)</span> and the estimated current <span class="math notranslate nohighlight">\(\hat{i}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\hat{\lambda}}{dt} = A(\hat{\omega})\,\hat{\lambda} + B\,v + K\left(i - \hat{i}\right), \qquad \hat{i} = C\,\hat{\lambda}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\hat{\lambda}\)</span> is the estimated rotor flux, <span class="math notranslate nohighlight">\(\hat{i}\)</span> is the estimated current, <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> is the estimated (adaptive) speed, and <span class="math notranslate nohighlight">\(K\)</span> is the observer gain. Because <span class="math notranslate nohighlight">\(A(\hat{\omega})\)</span> contains the estimated speed, <span class="math notranslate nohighlight">\(K\)</span> is made variable with <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> to stabilize the observer. The magnetic pole position is obtained from the estimated rotor flux vector:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta} = \operatorname{atan2}\!\left(\hat{\lambda}_\beta,\ \hat{\lambda}_\alpha\right)\]</div>
+<p><img alt="Flux observer" src="../../../_images/AFO_block_fluxobs_detail.png" /></p>
+<p><em>Flux observer</em></p>
+<p><img alt="Angle estimation and modeling error computation" src="../../../_images/AFO_block_fluxobs.png" /></p>
+<p><em>Angle estimation and modeling error (<span class="math notranslate nohighlight">\(\Delta m\)</span>) computation</em></p>
+</section>
+<section id="adaptive-mechanism">
+<h2>Adaptive Mechanism<a class="headerlink" href="#adaptive-mechanism" title="Link to this heading"></a></h2>
+<p>The speed contained in the observer model differs from the actual speed, which appears as a parameter error. This parameter error is computed as a modeling error <span class="math notranslate nohighlight">\(\varepsilon\)</span> from the current deviation and the estimated flux, using the skew-symmetric matrix <span class="math notranslate nohighlight">\(J\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[\varepsilon = \left(i - \hat{i}\right)^\top J\,\hat{\lambda} = \hat{\lambda}_\alpha\left(i_\beta - \hat{i}_\beta\right) - \hat{\lambda}_\beta\left(i_\alpha - \hat{i}_\alpha\right)\]</div>
+<p>The adaptive regulator outputs the adaptive speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> so that the modeling error <span class="math notranslate nohighlight">\(\varepsilon\)</span> decreases:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\omega} = K_p\,\varepsilon + K_i \int \varepsilon \, dt\]</div>
+<p>A PI regulator with an integrator is used. To suppress overshoot, an anti-reset windup method that prioritizes proportional control is applied. The adaptive speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> is fed back to the flux observer, so that the observer model is continuously adjusted to the actual speed.</p>
+<p><img alt="Adaptive mechanism" src="../../../_images/AFO_block_adaptive.png" /></p>
+<p><em>Adaptive mechanism</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PFC_HV.html" class="btn btn-neutral float-left" title="Power Factor Correction (PFC) Control Algorithms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_BEMFObserver.html" class="btn btn-neutral float-right" title="BEMF Observer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

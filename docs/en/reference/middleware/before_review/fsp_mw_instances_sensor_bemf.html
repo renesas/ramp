@@ -1,0 +1,668 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_sensor_bemf Modular Design Document &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rm_motor_sensor_bemf Modular Design Document</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-sensor-bemf-modular-design-document">
+<h1>rm_motor_sensor_bemf Modular Design Document<a class="headerlink" href="#rm-motor-sensor-bemf-modular-design-document" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>1.1 Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_bemf module is used to estimate the rotor position and rotational speed by observing the back electromotive force (BEMF) without the use of physical position sensors such as encoders or Hall sensors in the control of permanent magnet synchronous motors (PMSM). The module enables sensorless motor control, reducing system costs, improving reliability, and reducing sensor mounting space.</p>
+</section>
+<section id="scope">
+<h3>1.2 Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>This design document describes the internal structure, operating principle, configuration parameters, and API interface of the rm_motor_sensor_bemf module. This module is used as a component to realize sensorless vector control (FOC) in Rapidly Adaptable Motor control Platform.</p>
+</section>
+<section id="related-document">
+<h3>1.3 Related document<a class="headerlink" href="#related-document" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>MCK Software Req Standards v0.9.docx</p></li>
+<li><p>EBD7-YA-25-0217_FSP_MC_MW_Architecture_sensor</p></li>
+<li><p>EBD7-YA-25-0222_FSP_MC_MW_Architecture_common</p></li>
+</ul>
+</section>
+<section id="terminology-and-abbreviations">
+<h3>1.4 Terminology and Abbreviations<a class="headerlink" href="#terminology-and-abbreviations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>BEMF</strong>: Back Electromotive Force</p></li>
+<li><p><strong>FOC</strong>: Field Oriented Control</p></li>
+<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor</p></li>
+<li><p><strong>PLL</strong>: Phase Locked Loop</p></li>
+<li><p><strong>DQ axis</strong>: Cartesian coordinates in the rotation coordinate system (D-axis: Straight axis, Q-axis: Horizontal axis)</p></li>
+<li><p><strong>OL</strong>: Open Loop</p></li>
+<li><p><strong>CL</strong>: Closed Loop</p></li>
+<li><p><strong>API</strong>: Application Programming Interface</p></li>
+</ul>
+</section>
+</section>
+<section id="architecture">
+<h2>2. Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="module-configuration">
+<h3>2.1 Module Configuration<a class="headerlink" href="#module-configuration" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_bemf module consists of the following key components:</p>
+<ol class="arabic simple">
+<li><p><strong>BEMF Observer</strong>: Estimating the back EMF from the motor’s voltage and current</p></li>
+<li><p><strong>PLL Estimator</strong>: Calculating Rotor Angle and Velocity from Estimated BEMF</p></li>
+<li><p><strong>Open-Loop Control</strong>: Responsible for control in the low speed range</p></li>
+<li><p><strong>Closed-Loop Control</strong>: Responsible for control at high speeds</p></li>
+<li><p><strong>Mode Switching Control</strong>: Manage open-loop and closed-loop switching</p></li>
+</ol>
+<p>These components implement the Motor Sensor API and work in conjunction with the higher-level motor control modules.</p>
+</section>
+<section id="file-organization">
+<h3>2.2 File Organization<a class="headerlink" href="#file-organization" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_bemf module consists of the following files:</p>
+<p><strong>Core Files</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_bemf.c’: The main implementation of the module</p></li>
+<li><p>‘rm_motor_sensor_bemf.h’: Module header file (instance definition)</p></li>
+</ul>
+<p><strong>Dependent Library Files</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_bemfobserver.h’: The header file of the BEMF observer</p></li>
+<li><p>‘rm_motor_bemfobserver.c’: Implementing BEMF Observers</p></li>
+<li><p>‘rm_motor_api.h’: Motor Control API Definition</p></li>
+<li><p>‘rm_motor_sensor_api.h’: Motor sensor API definition</p></li>
+<li><p>‘rm_motor_mc_lib.h’: Header file of the motor control library</p></li>
+</ul>
+<p><strong>Support files for FSP registration</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_bemf_example.c’: Use Case</p></li>
+<li><p>‘rm_motor_sensor_bemf_usage_notes.md’: Documentation on how to use it</p></li>
+<li><p>‘rm_motor_sensor_bemf_tests_tg1.c’: Test code</p></li>
+<li><p>‘rm_motor_sensor_bemf_tests_runner.h’: The testrunner’s header file</p></li>
+<li><p>‘rm_motor_sensor_bemf_tests_runner.c’: Implement the testrunner</p></li>
+</ul>
+</section>
+<section id="dependencies">
+<h3>2.3 Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_bemf modules rely on the following modules:</p>
+<ol class="arabic simple">
+<li><p><strong>rm_motor_api</strong>: Common Interface for Motor Control</p></li>
+<li><p><strong>rm_motor_mc_lib</strong>: Basic Library Functions for Motor Control</p></li>
+<li><p><strong>rm_motor_bemfobserver</strong>: Implementing BEMF Observers</p></li>
+</ol>
+<p>It also takes advantage of the following hardware features:</p>
+<ul class="simple">
+<li><p>ADC: Current and Voltage Measurement</p></li>
+<li><p>Timer: Manage control cycles</p></li>
+<li><p>PWM Output: Generates motor drive signals</p></li>
+</ul>
+</section>
+<section id="interface-overview">
+<h3>2.4 Interface Overview<a class="headerlink" href="#interface-overview" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_bemf module implements a ‘motor_sensor_api_t’ interface and provides the following key APIs:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_api_t</span><span class="w"> </span><span class="n">g_motor_sensor_on_motor_sensor_bemf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Open</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Close</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Reset</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_ParameterUpdate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedPtrsSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_AngleSpeedPtrsSet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedCalc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_AngleSpeedCalc</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">positionSpeedGet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_PositionSpeedGet</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Through these functions, the higher-level module can initialize, set, and calculate the angle and velocity of the BEMF sensor.</p>
+</section>
+</section>
+<section id="module-details">
+<h2>3. Module Details<a class="headerlink" href="#module-details" title="Link to this heading"></a></h2>
+<section id="bemf-observer">
+<h3>3.1 BEMF Observer<a class="headerlink" href="#bemf-observer" title="Link to this heading"></a></h3>
+<p>The BEMF Observer provides the ability to estimate the back EMF from the voltage and current readings of the motor.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Estimation of voltage disturbances on the DQ axis</p></li>
+<li><p>Correction of voltage disturbances based on current feedback</p></li>
+<li><p>BEMF calculations for the d- and q-axis</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_bemf_obs_observer()’: Estimate voltage disturbances</p></li>
+<li><p>‘rm_motor_bemf_obs_calc_d()’: Calculate the BEMF on the d-axis</p></li>
+<li><p>‘rm_motor_bemf_obs_calc_q()’: Calculate the BEMF on the q-axis</p></li>
+<li><p>‘rm_motor_bemf_obs_gain_calc()’: Calculate observer gain</p></li>
+<li><p>‘rm_motor_bemf_obs_reset()’: Reset the observer state</p></li>
+</ul>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_bemf_observer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_dt</span><span class="p">;</span><span class="w">                      </span><span class="n">Control</span><span class="w"> </span><span class="n">cycle</span>
+<span class="w">    </span><span class="n">motor_bemf_obs_axis_t</span><span class="w"> </span><span class="n">st_d_axis</span><span class="p">;</span><span class="w">  </span><span class="n">D</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">observer</span>
+<span class="w">    </span><span class="n">motor_bemf_obs_axis_t</span><span class="w"> </span><span class="n">st_q_axis</span><span class="p">;</span><span class="w">  </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">observer</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_bemf_observer_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="pll-base-angle-and-velocity-estimator">
+<h3>3.2 PLL Base Angle and Velocity Estimator<a class="headerlink" href="#pll-base-angle-and-velocity-estimator" title="Link to this heading"></a></h3>
+<p>PLL-based estimators estimate the angle and velocity of the rotor based on information obtained from BEMF observers.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Phase error calculation</p></li>
+<li><p>PI-controlled velocity estimation</p></li>
+<li><p>Position estimation by integrating angles</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_bemf_obs_pll()’: Estimation of velocity by PLL</p></li>
+<li><p>‘rm_motor_bemf_obs_pll_gain_calc()’: Calculate PLL gain</p></li>
+<li><p>‘rm_motor_bemf_obs_pll_reset()’: Reset PLL state</p></li>
+</ul>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_pll_est</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_kp_est_speed</span><span class="p">;</span><span class="w">  </span><span class="n">P</span><span class="o">-</span><span class="n">gain</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">estimation</span><span class="p">.</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ki_est_speed</span><span class="p">;</span><span class="w">  </span><span class="n">I</span><span class="o">-</span><span class="n">gain</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">estimation</span><span class="p">.</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_i_est_speed</span><span class="p">;</span><span class="w">   </span><span class="n">Integral</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">estimation</span><span class="p">.</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_pll_est_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="open-loop-control">
+<h3>3.3 Open-Loop Control<a class="headerlink" href="#open-loop-control" title="Link to this heading"></a></h3>
+<p>Open-loop control is a control scheme used when the BEMF cannot be sufficiently detected at low speeds.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Forced angular generation</p></li>
+<li><p>Speed ramp-up control</p></li>
+<li><p>Setting ID/IQ Reference Values</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_bemf_set_id_ref()’: Set the ID reference value</p></li>
+<li><p>‘rm_motor_sensor_bemf_set_iq_ref()’: Set IQ reference value</p></li>
+</ul>
+</section>
+<section id="closed-loop-control">
+<h3>3.4 Closed-Loop Control<a class="headerlink" href="#closed-loop-control" title="Link to this heading"></a></h3>
+<p>Closed-loop control is a control scheme used in the high-speed range that BEMF can detect sufficiently.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Angle and velocity estimation by BEMF observer</p></li>
+<li><p>PLL smoothing of angle and velocity</p></li>
+<li><p>Speed feedback control</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘RM_MOTOR_SENSOR_BEMF_AngleSpeedCalc()’: Calculating angle and velocity</p></li>
+</ul>
+</section>
+<section id="open-loop-closed-loop-switching">
+<h3>3.5 Open-Loop/Closed-Loop Switching<a class="headerlink" href="#open-loop-closed-loop-switching" title="Link to this heading"></a></h3>
+<p>The ability to manage switching from open loop to closed loop and vice versa.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Switching decisions based on BEMF levels</p></li>
+<li><p>Smooth transition control</p></li>
+<li><p>Adjusting the ID/IQ reference value when switching</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>Switching from open loop to closed loop</p></li>
+<li><p>Switching from closed loop to open loop (when slowing down)</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>4. Configuration parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>4.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>BEMF-specific extension parameters are defined in the ‘motor_sensor_bemf_extended_cfg_t’ structure.
+The ‘motor_sensor_bemf_extended_cfg_t’ structure defines extended parameters to set the behavior of the rm_motor_sensor_bemf module in detail. This structure contains the characteristics of the BEMF observer, the open-loop control parameters, and the key elements for setting the mode switching conditions.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_bemf_extended_cfg</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w"> </span><span class="n">ol_param</span><span class="p">;</span><span class="w">         </span><span class="n">Open</span><span class="o">-</span><span class="n">loop</span><span class="w"> </span><span class="n">damping</span><span class="w"> </span><span class="n">parameters</span>
+<span class="w">    </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="w"> </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w"> </span><span class="n">Open</span><span class="w"> </span><span class="n">Loop</span><span class="w"> </span><span class="n">Damping</span><span class="w"> </span><span class="n">Enabled</span><span class="w"> </span><span class="n">Flag</span>
+<span class="w">    </span><span class="n">motor_mcsensor_less_switch_t</span><span class="w"> </span><span class="n">less_switch</span><span class="p">;</span><span class="w">           </span><span class="n">Soft</span><span class="w"> </span><span class="n">Switching</span><span class="w"> </span><span class="n">Enabled</span><span class="w"> </span><span class="n">Flag</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_omega</span><span class="p">;</span><span class="w">               </span><span class="n">Natural</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">BEMF</span><span class="w"> </span><span class="n">Observer</span><span class="w"> </span><span class="p">[</span><span class="n">Hz</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_zeta</span><span class="p">;</span><span class="w">                </span><span class="n">Attenuation</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">BEMF</span><span class="w"> </span><span class="n">observer</span><span class="p">.</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_omega</span><span class="p">;</span><span class="w">             </span><span class="n">Natural</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">PLL</span><span class="w"> </span><span class="n">Velocity</span><span class="w"> </span><span class="n">Estimation</span><span class="w"> </span><span class="n">Loops</span><span class="w"> </span><span class="p">[</span><span class="n">Hz</span><span class="p">].</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_zeta</span><span class="p">;</span><span class="w">              </span><span class="n">Attenuation</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">PLL</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">estimation</span><span class="w"> </span><span class="n">loops</span><span class="p">.</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_bemf_extended_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="structure-definition">
+<h3>4.2 Structure Definition<a class="headerlink" href="#structure-definition" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_bemf_extended_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Open Loop Control Parameters */</span>
+<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w"> </span><span class="n">ol_param</span><span class="p">;</span><span class="w">                      </span><span class="n">Open</span><span class="o">-</span><span class="n">loop</span><span class="w"> </span><span class="n">damping</span><span class="w"> </span><span class="n">parameters</span>
+
+<span class="w">    </span><span class="cm">/* Operating Mode Settings */</span>
+<span class="w">    </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="w"> </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w">  </span><span class="n">Open</span><span class="w"> </span><span class="n">Loop</span><span class="w"> </span><span class="n">Damping</span><span class="w"> </span><span class="n">Enabled</span><span class="w"> </span><span class="n">Flag</span>
+<span class="w">    </span><span class="n">motor_mcsensor_less_switch_t</span><span class="w"> </span><span class="n">less_switch</span><span class="p">;</span><span class="w">            </span><span class="n">Soft</span><span class="w"> </span><span class="n">Switching</span><span class="w"> </span><span class="n">Enabled</span><span class="w"> </span><span class="n">Flag</span>
+
+<span class="w">    </span><span class="cm">/* BEMF Observer Design Parameters */</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_omega</span><span class="p">;</span><span class="w">                            </span><span class="n">Natural</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">BEMF</span><span class="w"> </span><span class="n">Observer</span><span class="w"> </span><span class="p">[</span><span class="n">Hz</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_zeta</span><span class="p">;</span><span class="w">                             </span><span class="n">Attenuation</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">BEMF</span><span class="w"> </span><span class="n">observer</span><span class="p">.</span>
+
+<span class="w">    </span><span class="cm">/* PLL Estimator Design Parameters */</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_omega</span><span class="p">;</span><span class="w">                          </span><span class="n">Natural</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">PLL</span><span class="w"> </span><span class="n">Velocity</span><span class="w"> </span><span class="n">Estimation</span><span class="w"> </span><span class="n">Loops</span><span class="w"> </span><span class="p">[</span><span class="n">Hz</span><span class="p">].</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_zeta</span><span class="p">;</span><span class="w">                           </span><span class="n">Attenuation</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">PLL</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">estimation</span><span class="w"> </span><span class="n">loops</span><span class="p">.</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_bemf_extended_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="open-loop-control-parameters-motor-oldamp-t">
+<h4>4.3 Open-Loop Control Parameters (motor_oldamp_t)<a class="headerlink" href="#open-loop-control-parameters-motor-oldamp-t" title="Link to this heading"></a></h4>
+<p>The ‘ol_param’ member is a ‘motor_oldamp_t’ struct that defines parameters during open-loop control:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_oldamp</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_ref</span><span class="p">;</span><span class="w">                </span><span class="n">D</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">reference</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="n">loop</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_up_step</span><span class="p">;</span><span class="w">            </span><span class="n">D</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">rise</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_down_step</span><span class="p">;</span><span class="w">          </span><span class="n">D</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">descending</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_id_up_speed_rad</span><span class="p">;</span><span class="w">          </span><span class="n">Speed</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">rise</span><span class="w"> </span><span class="p">[</span><span class="n">rad</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_id_down_speed_rad</span><span class="p">;</span><span class="w">        </span><span class="n">Velocity</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">d</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">drop</span><span class="w"> </span><span class="p">[</span><span class="n">rad</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_ref</span><span class="p">;</span><span class="w">                </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">reference</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="n">loop</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_up_step</span><span class="p">;</span><span class="w">            </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">rise</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_down_step</span><span class="p">;</span><span class="w">          </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">descending</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iq_up_speed_rad</span><span class="p">;</span><span class="w">          </span><span class="n">Speed</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">rise</span><span class="w"> </span><span class="p">[</span><span class="n">rad</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iq_down_speed_rad</span><span class="p">;</span><span class="w">        </span><span class="n">Velocity</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Q</span><span class="o">-</span><span class="n">axis</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">drop</span><span class="w"> </span><span class="p">[</span><span class="n">rad</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_oldamp_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>These parameters determine the behavior of current and speed control during open-loop control:</p>
+<ul class="simple">
+<li><p>f4_ol_id_ref: D-axis current reference value during open loop</p>
+<ul>
+<li><p>Usually 0 or a small positive value (for weakened flux control)</p></li>
+<li><p>Unit: [A]</p></li>
+</ul>
+</li>
+<li><p><strong>f4_ol_id_up_step</strong>, <strong>f4_ol_id_down_step</strong>: D-axis current rise/fall step</p>
+<ul>
+<li><p>Control the rate of change of current</p></li>
+<li><p>Too large can cause sudden current changes</p></li>
+<li><p>Unit: [A]</p></li>
+</ul>
+</li>
+<li><p><strong>f4_id_up_speed_rad</strong>, <strong>f4_id_down_speed_rad</strong>: Velocity threshold for d-axis current change</p>
+<ul>
+<li><p>Current changes above this speed</p></li>
+<li><p>Unit: [rad/s]</p></li>
+</ul>
+</li>
+<li><p><strong>f4_ol_iq_ref</strong>: Q-axis current reference value during open loop</p>
+<ul>
+<li><p>Current value for torque generation</p></li>
+<li><p>Unit: [A]</p></li>
+</ul>
+</li>
+<li><p><strong>f4_ol_iq_up_step</strong>, <strong>f4_ol_iq_down_step</strong>: Q-axis current rise/fall step</p>
+<ul>
+<li><p>Control the rate of change in torque</p></li>
+<li><p>Unit: [A]</p></li>
+</ul>
+</li>
+<li><p><strong>f4_iq_up_speed_rad</strong>, <strong>f4_iq_down_speed_rad</strong>: Velocity threshold for q-axis current change</p>
+<ul>
+<li><p>Current changes above this speed</p></li>
+<li><p>Unit: [rad/s]</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="operating-mode-settings">
+<h4>4.4 Operating Mode Settings<a class="headerlink" href="#operating-mode-settings" title="Link to this heading"></a></h4>
+<ul>
+<li><p><strong>openloop_damping</strong>: Open Loop Damping Enabled Flag</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_mcsensor_openloop_damping</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_OPENLOOP_DAMPING_DISABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// Open Loop Damping Disabled</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_OPENLOOP_DAMPING_ENABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="c1">// Open Loop Damping Enabled</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Set to enable/disable the damping function during open-loop control</p></li>
+<li><p>Damping is enabled to suppress vibration during open-loop control</p></li>
+</ul>
+</li>
+<li><p><strong>less_switch</strong>: Soft switching enabled flag</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_mcsensor_less_switch</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_LESS_SWITCH_DISABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// Soft switching disabled</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_LESS_SWITCH_ENABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="c1">// Soft switching enabled</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_mcsensor_less_switch_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Set enable/disable soft switching between open and closed loops</p></li>
+<li><p>When enabled, it suppresses torque fluctuations when switching modes</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="bemf-observer-design-parameters">
+<h4>4.5 BEMF Observer Design Parameters<a class="headerlink" href="#bemf-observer-design-parameters" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>e_obs_omega</strong>: Natural Frequency of BEMF Observer [Hz]</p>
+<ul>
+<li><p>Determine the responsiveness of BEMF observers</p></li>
+<li><p>High value: Fast response but susceptible to noise</p></li>
+<li><p>Low value: Slow response but resistant to noise</p></li>
+<li><p>Recommended: 1000Hz or so</p></li>
+</ul>
+</li>
+<li><p>Setting Range: 100Hz to 2000Hz</p></li>
+<li><p><strong>e_obs_zeta</strong>: BEMF Observer’s attenuation ratio</p>
+<ul>
+<li><p>Determine the stability of the BEMF observer</p></li>
+<li><p>High value: Less overshoot but slower response</p></li>
+<li><p>Low value: Fast response but large overshoot</p></li>
+<li><p>Recommended: 1.0 (Critical Attenuation)</p></li>
+</ul>
+</li>
+<li><p>Setting Range: 0.5 to 1.5</p></li>
+</ul>
+<p>These parameters are used to calculate the gain of the BEMF observer based on the following formula:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\omega_{rad} &amp;= 2\pi \cdot \mathrm{e\_obs\_omega} \\
+\omega_{rad\_square} &amp;= \omega_{rad} \cdot \omega_{rad} \\
+k_{ed\_obs\_1} &amp;= 2 \cdot \mathrm{e\_obs\_zeta} \cdot \omega_{rad} \cdot L_d \\
+k_{ed\_obs\_2} &amp;= \omega_{rad\_square} \cdot L_d \\
+k_{eq\_obs\_1} &amp;= 2 \cdot \mathrm{e\_obs\_zeta} \cdot \omega_{rad} \cdot L_q \\
+k_{eq\_obs\_2} &amp;= \omega_{rad\_square} \cdot L_q
+\end{aligned}
+\end{split}\]</div>
+<p>Here, the <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> are the inductances of the d-axis and q-axis of the motor.</p>
+</section>
+<section id="pll-estimator-design-parameters">
+<h4>4.6 PLL Estimator Design Parameters<a class="headerlink" href="#pll-estimator-design-parameters" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>pll_est_omega</strong>: Natural Frequency of PLL Velocity Estimation Loop [Hz]</p>
+<ul>
+<li><p>Determine the responsiveness of the PLL estimator</p></li>
+<li><p>High value: Fast response to speed estimation but susceptible to noise</p></li>
+<li><p>Low value: Smooth speed estimation but slow response</p></li>
+<li><p>Recommended value: around 20Hz</p></li>
+</ul>
+</li>
+<li><p>Setting range: 5Hz to 50Hz</p></li>
+<li><p>pll_est_zeta: Attenuation ratio of the PLL velocity estimation loop</p>
+<ul>
+<li><p>Determine the stability of the PLL estimator</p></li>
+<li><p>High value: Less overshoot but slower response</p></li>
+<li><p>Low value: Fast response but large overshoot</p></li>
+<li><p>Recommended: 1.0 (Critical Attenuation)</p></li>
+</ul>
+</li>
+<li><p>Setting Range: 0.5 to 1.5</p></li>
+</ul>
+<p>These parameters are used to calculate the gain of the PLL estimator based on the following formula:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\omega_{rad} &amp;= 2\pi \cdot \mathrm{pll\_est\_omega} \\
+K_p &amp;= 2 \cdot \mathrm{pll\_est\_zeta} \cdot \omega_{rad} \\
+K_i &amp;= \omega_{rad} \cdot \omega_{rad}
+\end{aligned}
+\end{split}\]</div>
+</section>
+<section id="parameter-tuning-guidelines">
+<h4>4.7 Parameter Tuning Guidelines<a class="headerlink" href="#parameter-tuning-guidelines" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Tuning BEMF Observers</strong>:</p>
+<ul class="simple">
+<li><p>Set ‘e_obs_omega = 1000.0f’, ‘e_obs_zeta = 1.0f’ as the default value</p></li>
+<li><p>If there is a lot of noise, lower ‘e_obs_omega’ (e.g. 500Hz)</p></li>
+<li><p>If the response is slow, increase the ‘e_obs_omega’ (e.g. 1500Hz)</p></li>
+<li><p>If the overshoot is large, increase the ‘e_obs_zeta’ (e.g. 1.2)</p></li>
+</ul>
+</li>
+<li><p><strong>PLL Estimator Tuning</strong>:</p>
+<ul class="simple">
+<li><p>Set ‘pll_est_omega = 20.0f’, ‘pll_est_zeta = 1.0f’ as default values</p></li>
+<li><p>If the speed estimate is affected by noise, lower ‘pll_est_omega’ (e.g. 10Hz)</p></li>
+<li><p>If the response of the speed estimation is slow, increase the ‘pll_est_omega’ (e.g., 30Hz)</p></li>
+<li><p>If there is an overshoot in the velocity estimation, increase ‘pll_est_zeta’ (e.g., 1.2)</p></li>
+</ul>
+</li>
+<li><p><strong>Tuning Open-Loop Parameters</strong>:</p>
+<ul class="simple">
+<li><p>‘f4_ol_id_ref’ and ‘f4_ol_iq_ref’ are set based on motor current ratings</p></li>
+<li><p>If the torque at startup is insufficient, increase the ‘f4_ol_iq_ref’</p></li>
+<li><p>If the vibration is large at startup, lower the ‘f4_ol_iq_up_step’ and ‘f4_ol_iq_down_step’</p></li>
+<li><p>Speed thresholds (e.g., ‘f4_id_up_speed_rad’) are adjusted to the characteristics of the motor</p></li>
+</ul>
+</li>
+<li><p><strong>Operating Mode Settings</strong>:</p>
+<ul class="simple">
+<li><p>‘openloop_damping = MOTOR_MCSENSOR_OPENLOOP_DAMPING_ENABLE’ is usually recommended</p></li>
+<li><p>‘less_switch = MOTOR_MCSENSOR_LESS_SWITCH_ENABLE’ recommended to suppress torque fluctuations during mode switching</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="working-with-rm-motor-sensor-bemf-modules">
+<h4>4.8 Working with rm_motor_sensor_bemf Modules<a class="headerlink" href="#working-with-rm-motor-sensor-bemf-modules" title="Link to this heading"></a></h4>
+<p>The ‘motor_sensor_bemf_extended_cfg_t’ struct is passed to the rm_motor_sensor_bemf module through the ‘p_extend’ member of the ‘motor_sensor_cfg_t’ struct:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="n">g_motor0_sensor_bemf_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_extend</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_instance_t</span><span class="w"> </span><span class="n">g_motor0_sensor_bemf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_ctrl</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_cfg</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_sensor_on_motor_sensor_bemf</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>During module initialization, these parameters are loaded and the gain of the BEMF observer and PLL estimator is calculated:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rm_motor_bemf_obs_gain_calc</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">p_from_inner</span><span class="o">-&gt;</span><span class="n">p_motor_params</span><span class="p">,</span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">bemf_obs_ctrl</span><span class="p">),</span>
+<span class="w">                          </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">e_obs_omega</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">e_obs_zeta</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">inner_control_period</span><span class="p">);</span>
+
+<span class="n">rm_motor_bemf_obs_pll_gain_calc</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">pll_est_ctrl</span><span class="p">),</span>
+<span class="w">                              </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">pll_est_omega</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">pll_est_zeta</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">outer_control_period</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>These parameters should be adjusted appropriately according to the characteristics of the motor and the load conditions. The optimal value is determined by testing and tuning in a real system.</p>
+</section>
+</section>
+</section>
+<section id="operating-modes">
+<h2>5. Operating Modes<a class="headerlink" href="#operating-modes" title="Link to this heading"></a></h2>
+<section id="open-loop-mode">
+<h3>5.1 Open-Loop Mode<a class="headerlink" href="#open-loop-mode" title="Link to this heading"></a></h3>
+<p>Open-loop mode is used when starting the motor and in the low speed range. This mode does not use feedback from the actual rotor position, but forcibly generates an angle to drive the motor.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Driven by forced angular generation</p></li>
+<li><p>Ramp-up control of speed</p></li>
+<li><p>Effective in the low speed range where BEMF cannot be sufficiently detected</p></li>
+</ul>
+<p><strong>Sequence of Actions</strong>:</p>
+<ol class="arabic simple">
+<li><p>Start in open loop mode when starting the motor</p></li>
+<li><p>Increase speed with specified ramp up rate</p></li>
+<li><p>Switch to closed-loop mode when the BEMF exceeds the threshold</p></li>
+</ol>
+</section>
+<section id="closed-loop-mode">
+<h3>5.2 Closed-Loop Mode<a class="headerlink" href="#closed-loop-mode" title="Link to this heading"></a></h3>
+<p>Closed-loop mode is used in the medium and high speed range where BEMF can detect it sufficiently. In this mode, the BEMF observer and PLL are used to estimate the angle and speed of the rotor and control it based on that.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Angle and velocity estimation by BEMF observer</p></li>
+<li><p>PLL smoothing of angle and velocity</p></li>
+<li><p>Speed feedback control</p></li>
+</ul>
+<p><strong>Sequence of Actions</strong>:</p>
+<ol class="arabic simple">
+<li><p>Switch to closed-loop mode when BEMF exceeds the threshold</p></li>
+<li><p>Angle and velocity estimation by BEMF observer and PLL</p></li>
+<li><p>Revert to open-loop mode when the speed drops and the BEMF falls below the threshold</p></li>
+</ol>
+</section>
+<section id="debug-modes">
+<h3>5.3 Debug Modes<a class="headerlink" href="#debug-modes" title="Link to this heading"></a></h3>
+<p>Debug mode is a mode to assist in parameter tuning of the BEMF observer and PLL.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Verify the operation of the BEMF observer and PLL during open-loop operation</p></li>
+<li><p>Providing debugging information for parameter adjustment</p></li>
+<li><p>Integration with tuning tools</p></li>
+</ul>
+<p><strong>Implementation</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_ol_dbg_mode()’: Executes the operation for debug mode</p></li>
+<li><p>Access to internal variables for debugging</p></li>
+</ul>
+</section>
+</section>
+<section id="error-handling">
+<h2>6. Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>This module does not define error handling.</p>
+</section>
+<section id="appendix">
+<h2>7. Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="associations-theories">
+<h3>7.1 Associations Theories<a class="headerlink" href="#associations-theories" title="Link to this heading"></a></h3>
+<p><strong>BEMF Observer</strong>:
+The BEMF observer estimates the back EMF from the measured voltage and current based on the motor’s voltage equation. The voltage equation on the dq axis is expressed as follows:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+v_d &amp;= R\,i_d + L_d \frac{di_d}{dt} - \omega L_q i_q \\
+v_q &amp;= R\,i_q + L_q \frac{di_q}{dt} + \omega L_d i_d + \omega \lambda
+\end{aligned}
+\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\lambda\)</span> is the magnetic flux of the rotor, and <span class="math notranslate nohighlight">\(\omega\)</span> is the electrical angular velocity. The BEMF is calculated as follows:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+e_d &amp;= -\omega L_q i_q \\
+e_q &amp;= \omega L_d i_d + \omega \lambda
+\end{aligned}
+\end{split}\]</div>
+<p><strong>PLL-based angle and velocity estimation</strong>:
+PLLs are used to estimate the angle and velocity of the rotor from the estimated BEMF. The phase error is calculated as follows:</p>
+<div class="math notranslate nohighlight">
+\[
+\theta_{err} = \operatorname{atan2}(e_q, e_d) - \theta_{est}
+\]</div>
+<p>Input this phase error into the PI controller to estimate the speed:</p>
+<div class="math notranslate nohighlight">
+\[
+\omega_{est} = K_p \theta_{err} + K_i \int \theta_{err}\, dt
+\]</div>
+<p>Integrating the estimated velocity to get the angle of the rotor:</p>
+<div class="math notranslate nohighlight">
+\[
+\theta_{est} = \int \omega_{est}\, dt
+\]</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor Hallのパラメータ設定指針 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="センサレスオープンループのパラメータ設定指針" href="param_setting_sensor_ol.html" />
+    <link rel="prev" title="センサレスBEMFオブザーバーとPLLのパラメータ設定指針" href="param_setting_sensor_bemf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_control.html">モータ制御モジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_hal_driver.html">HAL Driverモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_pm_foc.html">PM FOCモジュールの設定項目と初期値</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_afo.html">Sensor AFOモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf.html">Sensor BEMFモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf_hfi.html">Sensor BEMF+HFIモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_hall.html">Sensor Hallモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_trajectory_linear.html">Trajectoryモジュールの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">Motor Sensor Hallのパラメータ設定指針</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-hall">
+<h1>Motor Sensor Hallのパラメータ設定指針<a class="headerlink" href="#motor-sensor-hall" title="Link to this heading"></a></h1>
+<p>このページでは、Motor Sensor Hallミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) の設定パラメータと、Hallセンサによる回転子角度・速度推定への影響を説明します。</p>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html">FSPドキュメントのMotor Sensor Hallミドルウェア</a>を参照してください。</p>
+<section id="id1">
+<h2>センサ設定<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>これらのパラメータは、3つのHallセンサ信号をMCU入力ピンに割り当て、電気角1回転における有効なHallパターンの順序を定義します。</p>
+<section id="u">
+<h3>U相入力ポート<a class="headerlink" href="#u" title="Link to this heading"></a></h3>
+<p>Hall U信号を入力するGPIOピンを指定します。対象ボードでHall U出力に接続されているピンを選択し、FSP Pin Configurationでデジタル入力に設定してください。</p>
+</section>
+<section id="v">
+<h3>V相入力ポート<a class="headerlink" href="#v" title="Link to this heading"></a></h3>
+<p>Hall V信号を入力するGPIOピンを指定します。対象ボードでHall V出力に接続されているピンを選択し、FSP Pin Configurationでデジタル入力に設定してください。</p>
+</section>
+<section id="w">
+<h3>W相入力ポート<a class="headerlink" href="#w" title="Link to this heading"></a></h3>
+<p>Hall W信号を入力するGPIOピンを指定します。対象ボードでHall W出力に接続されているピンを選択し、FSP Pin Configurationでデジタル入力に設定してください。</p>
+<p>U、V、W相のポート割り当ては対象ボードによって異なります。該当するRAMPサンプルプロジェクトまたは対象ハードウェアの回路図に記載された割り当てを使用してください。</p>
+</section>
+</section>
+<section id="hall">
+<h2>Hallセンサパターン<a class="headerlink" href="#hall" title="Link to this heading"></a></h2>
+<section id="pattern-1-pattern-6">
+<h3>Pattern #1～Pattern #6<a class="headerlink" href="#pattern-1-pattern-6" title="Link to this heading"></a></h3>
+<p>電気角1回転中に現れる6つの有効なHall信号の組み合わせ順を定義します。各パターンはU、V、WのHall入力からなる3ビット値です。次の項目に従って順序を設定してください。</p>
+<ul class="simple">
+<li><p>Hallセンサの取り付け位置</p></li>
+<li><p>Hall信号とモータ電気角の関係</p></li>
+<li><p>HallインターフェースのアクティブHigh/Low動作</p></li>
+<li><p>回転方向の定義</p></li>
+</ul>
+<p>6つの設定値は、遷移順に並ぶ有効なHall状態を表す必要があります。状態<code class="docutils literal notranslate"><span class="pre">0</span></code>と<code class="docutils literal notranslate"><span class="pre">7</span></code>は3つの入力がすべて同じレベルになるため、有効な転流パターンではありません。</p>
+<p>設定した順序がモータや配線と一致しない場合、推定方向または角度が誤ります。モータを低速で回転させ、Hall状態の遷移を観察して順序を確認してください。</p>
+</section>
+</section>
+<section id="id2">
+<h2>推定器の設定<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="compensation-angle-rad">
+<h3>Compensation Angle [rad]<a class="headerlink" href="#compensation-angle-rad" title="Link to this heading"></a></h3>
+<p>推定した電気角に加算する角度オフセットを指定します。次の補正に使用します。</p>
+<ul class="simple">
+<li><p>Hallセンサの取り付けオフセット</p></li>
+<li><p>モータの相合わせ</p></li>
+<li><p>システム固有の角度校正</p></li>
+</ul>
+<p>初期値は<code class="docutils literal notranslate"><span class="pre">0.0</span></code> radです。Hall信号から得た電気角がMotor Algorithmで必要な角度から一貫してずれている場合に調整してください。最終値は両方向の回転と想定する運転範囲で確認します。</p>
+</section>
+<section id="default-counts">
+<h3>Default Counts<a class="headerlink" href="#default-counts" title="Link to this heading"></a></h3>
+<p>有効なHall遷移周期がまだ得られていない場合、および推定器のリセット後に使用する初期Hall周期カウントを指定します。</p>
+<p><strong>Maximum Counts</strong>の80～100%の範囲に設定します。</p>
+<div class="math notranslate nohighlight">
+\[
+0.8 \times C_{maximum} \leq C_{default} \leq C_{maximum}
+\]</div>
+<p><strong>Maximum Counts</strong>に近い値にすると、初期速度推定を保守的にできます。<strong>Default Counts</strong>が<strong>Maximum Counts</strong>を超えないようにしてください。</p>
+</section>
+<section id="maximum-counts">
+<h3>Maximum Counts<a class="headerlink" href="#maximum-counts" title="Link to this heading"></a></h3>
+<p>最大Hall周期カウントを指定します。最後のHall遷移からの経過カウントがこの値に達すると、推定速度を0にします。</p>
+<p>内側ループ周期と、モータ停止と判定するまでの時間から設定します。元のHallパラメータ設定指針では、約0.25秒に相当するタイムアウトを推奨しています。</p>
+<div class="math notranslate nohighlight">
+\[
+C_{maximum} = \frac{0.25}{T_{inner}}
+\]</div>
+<p><span class="math notranslate nohighlight">\(T_{inner}\)</span> は内側ループ周期（秒）です。値を大きくすると速度を0にするまでの時間が長くなり、小さくすると停止検出が速くなります。内側ループ周期を変更した場合は、このパラメータも見直してください。</p>
+</section>
+</section>
+<section id="id3">
+<h2>速度計算<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Hall Sensorミドルウェアは3種類の速度計算方式をサポートします。方式によって応答速度と出力の滑らかさのバランスが異なります。</p>
+<section id="speed-calculation-method">
+<h3>Speed Calculation Method<a class="headerlink" href="#speed-calculation-method" title="Link to this heading"></a></h3>
+<p>Hall遷移タイミングから回転速度を計算する方法を選択します。</p>
+<section id="select-auto">
+<h4>Select Auto<a class="headerlink" href="#select-auto" title="Link to this heading"></a></h4>
+<p>移動平均法と最新パルス法の両方で速度を計算し、動的な重み付けで結果を合成します。速度と2つの推定値の偏差に応じて重みが変わるため、一般的な用途では<strong>Select Auto</strong>を使用してください。</p>
+</section>
+<section id="moving-average">
+<h4>Moving Average<a class="headerlink" href="#moving-average" title="Link to this heading"></a></h4>
+<p>直近6回のHallエッジ間隔から速度を計算します。速度リップルを抑えたい場合に適しますが、応答遅延が許容される必要があります。遷移ごとの変動を低減できますが、速度変化への応答は遅くなります。</p>
+</section>
+<section id="last-pulse">
+<h4>Last Pulse<a class="headerlink" href="#last-pulse" title="Link to this heading"></a></h4>
+<p>直近のHallエッジ間隔から速度を計算します。速い応答が必要な場合に適しますが、Hall周期の変動や信号タイミングのジッターの影響を受けやすくなります。</p>
+</section>
+</section>
+<section id="speed-mixing-deviation-threshold">
+<h3>Speed Mixing Deviation Threshold<a class="headerlink" href="#speed-mixing-deviation-threshold" title="Link to this heading"></a></h3>
+<p><strong>Select Auto</strong>選択時に、移動平均速度と最新パルス速度の重みを調整するための偏差比しきい値を指定します。</p>
+<p>有効範囲:</p>
+<div class="math notranslate nohighlight">
+\[
+0.0 \leq D_{mix} \leq 1.0
+\]</div>
+<p>偏差比がしきい値を超えると、重みは応答の速い速度推定側に移ります。値を低くすると2つの推定値の差に早く反応し、高くすると差が大きくなるまで滑らかな推定値を重視します。</p>
+<p>初期値は<code class="docutils literal notranslate"><span class="pre">0.1</span></code>です。加速時や負荷変化時の速度リップルと応答を観察しながら調整してください。</p>
+</section>
+<section id="speed-mixing-threshold-rad-s">
+<h3>Speed Mixing Threshold [rad/s]<a class="headerlink" href="#speed-mixing-threshold-rad-s" title="Link to this heading"></a></h3>
+<p><strong>Select Auto</strong>選択時に、2つの速度推定値の重みを切り替える速度を指定します。</p>
+<p>このしきい値を超えると、より精度の高い速度推定値を重視するよう重みが急速に変化します。その速度でのHall遷移サンプリング周波数が速度制御帯域から十分に離れるよう設定してください。</p>
+<p>FSP設定の初期値は<code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">rad/s</span></code>です。値を大きくすると、より広い速度範囲で応答の速い推定値の影響が強くなります。値を小さくすると、より低い速度から滑らかな推定値を重視します。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-left" title="センサレスBEMFオブザーバーとPLLのパラメータ設定指針" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_ol.html" class="btn btn-neutral float-right" title="センサレスオープンループのパラメータ設定指針" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

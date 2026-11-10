@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hallセンサベクトル制御機能 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RAMPミドルウェアインスタンス" href="../middleware_instances.html" />
+    <link rel="prev" title="サンプル遅延補償" href="Algorithm_SampleDelay_Compensation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">Hallセンサベクトル制御機能</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hall">
+<h1>Hallセンサベクトル制御機能<a class="headerlink" href="#hall" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>電気角1回転あたりにHallセンサ信号から検出できるパルスは6個です。1回転あたり6パルスでは分解能が低いため、ベクトル制御で任意のトルクを出力するには角度補間が必要です。Hallセンサのような低分解能エンコーダーを使うベクトル制御には複数の補間方式があります。このサンプルプログラムでは、簡単に実装できる微分・積分方式を使用します。回転中はパルス間の角度変化量を微分して速度を検出し、検出速度でモータが回転していると仮定して、各サンプリング周期の速度を積分して角度を求めます。</p>
+<p>この方式はハードウェアを使わずソフトウェアでパルスを検出するため、サンプリング周期に起因する検出誤差が速度に含まれます。過去の複数回の検出結果を用いた移動平均で補正する方式を選べるよう、パラメータを用意しています。</p>
+<p>Hallセンサベクトル制御の始動時に特有の現象として、速度が急変することがあります。停止状態から最初のHallセンサパルスが入力されるまで速度信号を得られないため、速度調節器の積分器が飽和し、過大なトルク電流指令によって速度が変動する場合があります。</p>
+<p>速度変動を抑えるには、後述する静止摩擦補償を使用し、モータと負荷に合わせて調整してください。補償を行っても、原理上、速度変動を完全に除去するのは困難です。</p>
+<p><img alt="始動時の速度変動" src="../../../_images/image_hallfoc_startup.png" /></p>
+<p><em>図1 始動時の速度変動</em></p>
+</section>
+<section id="hallhall">
+<h2>Hallセンサ信号とHallパターン番号<a class="headerlink" href="#hallhall" title="Link to this heading"></a></h2>
+<p>Hallセンサは図2のように3つのセンサで構成され、UVW巻線に対応して120度間隔で配置されます。それぞれHU、HV、HWと呼びます。</p>
+<p>Hallセンサ信号はHU、HV、HWの3信号です。各信号のHigh/Lowの組み合わせによって電気角360度の磁極位置を6つに分けられます。つまり、電気角1回転あたり6パルスのエンコーダーとして扱えます。</p>
+<p><img alt="Hallセンサの配置と信号" src="../../../_images/image_hallfoc_hallpattern.png" /></p>
+<p><em>図2 Hallセンサの配置とHallセンサ信号</em></p>
+<p>HU、HV、HWの1ビット信号から、次式でHall信号値を求めます。</p>
+<p><strong>Hall信号値</strong> <span class="math notranslate nohighlight">\(= \mathrm{HW} + 2\,\mathrm{HV} + 4\,\mathrm{HU}\)</span></p>
+<p>HU、HV、HW信号とHall信号値の関係を表1に示します。</p>
+<p><strong>表1 Hallセンサ信号値</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>HU</p></th>
+<th class="head text-center"><p>HV</p></th>
+<th class="head text-center"><p>HW</p></th>
+<th class="head text-center"><p>Hall信号値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>5</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+</tbody>
+</table>
+<p>次に、Hall信号値と、電気角360度を1～6で表すHallパターン番号の関係を表2に示します。</p>
+<p><strong>表2 Hallセンサ信号値とパターン番号の関係</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Hallパターン番号</p></th>
+<th class="head text-center"><p>Hall信号値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>5</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-center"><p>6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-center"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+</tbody>
+</table>
+<p>Hallパターン番号に基づいて速度検出と角度検出を行います。</p>
+</section>
+<section id="id2">
+<h2>速度検出方法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>GPIOを使って電流制御周期ごとにHallセンサ信号の変化を確認し、変化中の周期数を数えます。Hall信号変化の1区間に相当する電気角 <span class="math notranslate nohighlight">\(2\pi/6\)</span> [rad] の時間 <span class="math notranslate nohighlight">\(T_{60\mathrm{deg}}\)</span> を測定します。電流制御周期を <span class="math notranslate nohighlight">\(T_s\)</span>（50 µs）とすると、次式で表されます。</p>
+<div class="math notranslate nohighlight">
+\[T_{60\mathrm{deg}} = \text{電流制御周期数 } k \times T_s\]</div>
+<p>これにより、電気角速度 <span class="math notranslate nohighlight">\(\omega_e\)</span> [rad/s] を次式で求めます。</p>
+<div class="math notranslate nohighlight">
+\[\omega_e = \frac{2\pi}{6} \times \frac{1}{T_{60\mathrm{deg}}}\]</div>
+<p>Hall信号変化の1周期から速度を推定すると、電流制御周期（50 µs）のジッターによる誤差が含まれます。また、3つのHallセンサの取り付け誤差が速度検出の外乱になる場合があります。ジッターの影響を低減するため、移動平均を使用できます。このサンプルプログラムでは、直近1周期、直近6周期（電気角1回転）、自動切り替えの3方式を選択できます。</p>
+<p>たとえば、直近6周期の移動平均を使う場合、6周期の平均電気角速度 <span class="math notranslate nohighlight">\(\omega_{e6}\)</span> は次式で求められます。</p>
+<div class="math notranslate nohighlight">
+\[\omega_{e6} = \frac{2\pi}{6} \times \frac{6}{T_{360\mathrm{deg}}} = \frac{2\pi}{T_{360\mathrm{deg}}}\]</div>
+<p>ソフトウェアでの角度計算を簡略化するため、次の等価式を使用します。</p>
+<div class="math notranslate nohighlight">
+\[\text{1キャリア周期あたりの電気角変化 [rad]} = 2\pi\,[\mathrm{rad}] \div \text{キャリア割り込み数（}2\pi\text{周期）}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{電気角速度 [rad/s]} = \text{1キャリア周期あたりの電気角変化 [rad]} \times \text{キャリア周波数 [Hz]}\]</div>
+<p><img alt="速度推定の概念図" src="../../../_images/image_hallfoc_speed_estimation_diagram.png" /></p>
+<p><em>図3 速度推定の概念図</em></p>
+</section>
+<section id="id3">
+<h2>角度検出方法<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>角度検出では、回転方向と推定回転速度の2つの情報から電気角を推定します。回転方向はHallセンサの信号パターンから検出します。信号パターンは使用するモータによって異なるため、Hall信号が変化したときに現在と前回の信号パターンを比較して回転方向を判定します。</p>
+<p><img alt="電気角推定（時計回り）" src="../../../_images/image_hallfoc_electrical_angle_estimation_cw.png" /></p>
+<p><em>図4 電気角推定（時計回り）</em></p>
+<p><img alt="電気角推定（反時計回り）" src="../../../_images/image_hallfoc_electrical_angle_estimation_ccw.png" /></p>
+<p><em>図5 電気角推定（反時計回り）</em></p>
+<p>図5の点AではHall信号が1から5に変化するため、モータの回転方向は時計回りと判定できます。この点Aでは電気角を次式で設定します。</p>
+<p><strong>点A（時計回り）</strong></p>
+<div class="math notranslate nohighlight">
+\[\text{電気角 [rad]} = 2\pi\,[\mathrm{rad}] \times \text{基準角度補正値 (1/6)} + \text{Hall信号内の内部角 [rad]} + \text{オフセット値 [rad]}\]</div>
+<p>Hall信号が変化する境界では、基準角 <span class="math notranslate nohighlight">\(2\pi/6\)</span> [rad] を用いて電気角を推定します。基準角度補正値は、表3のようにHall信号に応じて設定します。</p>
+<p><strong>表3 基準角度補正値</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Hall信号</p></th>
+<th class="head text-center"><p>基準角度補正値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0 (0/6)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>5</p></td>
+<td class="text-center"><p>1/6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>4</p></td>
+<td class="text-center"><p>2/6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-center"><p>3/6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>4/6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>5/6</p></td>
+</tr>
+</tbody>
+</table>
+<p>図4の点AではHall信号が1から5に変化するため、Hall信号5に対応する基準角度補正値1/6を設定します。</p>
+<p><img alt="Hall信号内の内部角推定の概念図（時計回り）" src="../../../_images/image_hallfoc_internal_angle_estimation.png" /></p>
+<p><em>図6 Hall信号内の内部角推定の概念図（時計回り）</em></p>
+<p>Hall信号の変化境界では、時計回りの場合は内部角の初期値を <span class="math notranslate nohighlight">\(-2\pi/12\)</span> [rad]、反時計回りの場合は <span class="math notranslate nohighlight">\(2\pi/12\)</span> [rad] に設定します。各キャリア割り込みで、推定速度に基づく角度差を加算します。ただし、信号誤差と速度変動を考慮し、内部角は <span class="math notranslate nohighlight">\(-2\pi/12\)</span>～<span class="math notranslate nohighlight">\(2\pi/12\)</span> [rad] の範囲に制限します。算出角度が範囲を超えた場合は、この範囲内に丸めます。</p>
+<p><strong>表4 Hall信号内の方向別角度計算式</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方向</p></th>
+<th class="head"><p>Hall信号内の内部角 [rad]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>時計回り</p></td>
+<td><p>初期値 (<span class="math notranslate nohighlight">\(-2\pi/12\)</span>) + [推定速度 (rad/s) × <span class="math notranslate nohighlight">\(T_s\)</span> × キャリア割り込み数]、または初期値 (<span class="math notranslate nohighlight">\(-2\pi/12\)</span>) + 1キャリア周期あたりの電気角変化 [rad]</p></td>
+</tr>
+<tr class="row-odd"><td><p>反時計回り</p></td>
+<td><p>初期値 (<span class="math notranslate nohighlight">\(2\pi/12\)</span>) - [推定速度 (rad/s) × <span class="math notranslate nohighlight">\(T_s\)</span> × キャリア割り込み数]、または初期値 (<span class="math notranslate nohighlight">\(2\pi/12\)</span>) - 1キャリア周期あたりの電気角変化 [rad]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>摩擦補償<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>始動時に停止状態から滑らかに加速するには、速度・位置センサ信号を短時間で検出することが重要です。しかし、低分解能のHallセンサは信号変化の間隔が長いため、高いサンプリング周期で速度検出の感度を高めることが困難です。その結果、速度調節器が適切なトルクを出力できず、過大なトルク出力や速度の急変が起きる場合があります。</p>
+<p>このサンプルプログラムでは、負荷とモータの特性に応じて始動時の静止摩擦に関するパラメータを設定し、q軸電流指令値にフィードフォワード補償を加えて過大なトルクを抑えます。静止摩擦が非常に大きいモータや負荷、または負荷が急変する場合は、速度の急変を目標レベルまで抑えられないことがあります。</p>
+<p>図7に摩擦補償の例を示します。横軸は速度 <span class="math notranslate nohighlight">\(\omega\)</span> [rad/s]、縦軸は補償電流値 <span class="math notranslate nohighlight">\(I_{comp}\)</span> [A] です。補償は、静止摩擦速度しきい値 <span class="math notranslate nohighlight">\(V_s\)</span> [rad/s]、静止摩擦補償値 <span class="math notranslate nohighlight">\(F_s\)</span> [A]、粘性摩擦係数 <span class="math notranslate nohighlight">\(F_v\)</span> [A]、クーロン摩擦補償値 <span class="math notranslate nohighlight">\(F_c\)</span> [A] の4つのパラメータで設定します。補償値の単位はアンペアであり、速度調節器の補償に使用します。</p>
+<p>静止摩擦速度しきい値 <span class="math notranslate nohighlight">\(V_s\)</span> は、停止状態から回転を開始するときに、どの速度まで静止摩擦補償値 <span class="math notranslate nohighlight">\(F_s\)</span> を適用するかを決めます。静止摩擦補償では、回転開始に必要な静止摩擦を補う電流をあらかじめ設定します。</p>
+<p>粘性摩擦係数 <span class="math notranslate nohighlight">\(F_v\)</span> は、速度に応じて増加する摩擦を補償します。設定値が不明な場合は0にしてください。0の場合、このパラメータの代わりに速度調節器の積分器が制御します。クーロン摩擦補償値 <span class="math notranslate nohighlight">\(F_c\)</span> は、回転中にモータ軸に常に加わる摩擦を補償します。たとえば、ベアリングや接触部品による摩擦が対象です。</p>
+<p>回転方向が反転した場合、ソフトウェアは正負を反転して各補償を処理します。</p>
+<p><img alt="摩擦補償の概念図" src="../../../_images/image_hallfoc_friction_compensation.png" /></p>
+<p><em>図7 摩擦補償の概念図</em></p>
+<p>摩擦補償処理が出力する補償電流値 <span class="math notranslate nohighlight">\(I_{comp}\)</span> は次式で表されます。入力は速度指令値 <span class="math notranslate nohighlight">\(\omega_{ref}\)</span> [rad/s] と速度検出値 <span class="math notranslate nohighlight">\(\omega\)</span> [rad/s]、出力は電流補償値 [A] です。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+I_{\mathrm{comp}}(\omega, \omega_{\mathrm{ref}})=
+\begin{cases}
+0,
+&amp; |\omega_{\mathrm{ref}}| &lt; V_s
+\\[6pt]
+\operatorname{sgn}(\omega)\, F_s,
+&amp; |\omega_{\mathrm{ref}}| \ge V_s,\ |\omega| &lt; V_s
+\\[6pt]
+\operatorname{sgn}(\omega)\, F_C + F_V\,\omega,
+&amp; \text{それ以外}
+\end{cases}
+\end{split}\]</div>
+<p>前述のパラメータ、設定方法、設定例を表5に示します。理論計算が難しい環境への適用を想定しているため、実機を用いた実験による設定方法です。</p>
+<p><strong>表5 摩擦補償パラメータの算出方法</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head"><p>設定方法</p></th>
+<th class="head"><p>設定例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>静止摩擦補償 <span class="math notranslate nohighlight">\(F_s\)</span></p></td>
+<td><p>補償なしで始動するときのトルク指令（q軸電流）の約80%を設定します。</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_s = 0.8 \times I_{q\_ref}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>クーロン摩擦補償 <span class="math notranslate nohighlight">\(F_c\)</span></p></td>
+<td><p>実運転条件において、定格速度の40%での <span class="math notranslate nohighlight">\(I_q\)</span> 指令値を設定します。</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_c = I_{q\_ref}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>粘性摩擦係数 <span class="math notranslate nohighlight">\(F_v\)</span></p></td>
+<td><p>負荷変化が緩やかな場合、速度PI制御が支配的な場合、または条件が不明な場合は0を設定します。</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_v = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>静止摩擦速度 <span class="math notranslate nohighlight">\(V_s\)</span></p></td>
+<td><p>静止摩擦のしきい値です。停止時の速度検出精度を考慮して小さな値（例: 1.0 rad/s）を選びます。</p></td>
+<td><p><span class="math notranslate nohighlight">\(V_s = 1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_SampleDelay_Compensation.html" class="btn btn-neutral float-left" title="サンプル遅延補償" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../middleware_instances.html" class="btn btn-neutral float-right" title="RAMPミドルウェアインスタンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

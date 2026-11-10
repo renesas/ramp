@@ -1,0 +1,771 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_sensor_hall モジュール設計書 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="rm_motor_trajectory_linear モジュール設計書" href="fsp_mw_instances_trajectory_linear.html" />
+    <link rel="prev" title="rm_motor_sensor_bemf_hfi モジュール設計書" href="fsp_mw_instances_sensor_bemf_hfi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_sensor_hall モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+      <li class="breadcrumb-item active">rm_motor_sensor_hall モジュール設計書</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-sensor-hall">
+<h1>rm_motor_sensor_hall モジュール設計書<a class="headerlink" href="#rm-motor-sensor-hall" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>1. 概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3>1.1 目的<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_hallモジュールは、ホールセンサを使用してモータの回転角度と速度を検出し、モータ制御システムに提供することを目的としています。このモジュールは、Renesasのモータ制御ミドルウェアの一部として、様々なモータ制御アプリケーションで使用されます。</p>
+</section>
+<section id="id3">
+<h3>1.2 スコープ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>本設計書は、rm_motor_sensor_hallモジュールの設計、実装、インターフェース、および使用方法について説明します。このモジュールは、3相ブラシレスDCモータやPMSM（永久磁石同期モータ）のホールセンサによる位置・速度検出に使用されます。</p>
+</section>
+<section id="id4">
+<h3>1.3 関連文書<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Renesas FSP (Flexible Software Package) ユーザーマニュアル</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>1.4 用語と略語<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>BLDC</strong>: Brushless DC Motor（ブラシレスDCモータ）</p></li>
+<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor（永久磁石同期モータ）</p></li>
+<li><p><strong>FSP</strong>: Flexible Software Package（Renesasのソフトウェアパッケージ）</p></li>
+<li><p><strong>Hall Sensor</strong>: ホールセンサ、磁界を検出するセンサ</p></li>
+<li><p><strong>API</strong>: Application Programming Interface</p></li>
+<li><p><strong>CW</strong>: Clockwise（時計回り）</p></li>
+<li><p><strong>CCW</strong>: Counter-Clockwise（反時計回り）</p></li>
+<li><p><strong>LPF</strong>: Low Pass Filter（ローパスフィルター）</p></li>
+<li><p><strong>IPD</strong>: Initial Position Detection（初期位置検出）</p></li>
+<li><p><strong>HFI</strong>: High-Frequency Injection（高周波注入）</p></li>
+</ul>
+</section>
+</section>
+<section id="id6">
+<h2>2. アーキテクチャ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>2.1 モジュール構成<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>RM_MOTOR_SENSOR_HALLモジュールは、以下の主要コンポーネントで構成されています：</p>
+<ol class="arabic simple">
+<li><p><strong>初期化・終了処理コンポーネント</strong>：モジュールの初期化、リソースの解放を担当</p></li>
+<li><p><strong>角度・速度計算コンポーネント</strong>：ホールセンサ信号から角度と速度を計算</p></li>
+<li><p><strong>データ共有インターフェース</strong>：内部ループと外部ループ間のデータ共有を管理</p></li>
+<li><p><strong>パラメータ管理コンポーネント</strong>：モジュールの設定パラメータを管理</p></li>
+</ol>
+</section>
+<section id="id8">
+<h3>2.2 ファイル構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>モジュールは以下のファイルで構成されています：</p>
+<ul class="simple">
+<li><p><strong>ソースファイル</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall.c</span></code> - メイン実装ファイル</p></li>
+</ul>
+</li>
+<li><p><strong>ヘッダファイル</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall.h</span></code> - モジュール固有のヘッダファイル</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_api.h</span></code> - モータセンサ共通APIの定義</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_pos_speed_shared_data.h</span></code> - 位置・速度データ共有構造体の定義</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code> - モータ制御ライブラリのインクルードファイル</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_fundlib.h</span></code> - 基本定数と関数の定義</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id9">
+<h3>2.3 依存関係<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>RM_MOTOR_SENSOR_HALLモジュールは以下のモジュールに依存しています：</p>
+<ol class="arabic simple">
+<li><p><strong>BSP (Board Support Package)</strong></p>
+<ul class="simple">
+<li><p>ポート操作のためのR_BSP_PinReadなどの関数を使用</p></li>
+</ul>
+</li>
+<li><p><strong>モータ制御ライブラリ</strong></p>
+<ul class="simple">
+<li><p>基本定数と関数（<code class="docutils literal notranslate"><span class="pre">rm_motor_fundlib.h</span></code>）</p></li>
+<li><p>共有データ構造（<code class="docutils literal notranslate"><span class="pre">rm_motor_pos_speed_shared_data.h</span></code>）</p></li>
+</ul>
+</li>
+<li><p><strong>モータセンサAPI</strong></p>
+<ul class="simple">
+<li><p>共通インターフェース定義（<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_api.h</span></code>）</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id10">
+<h3>2.4 インターフェース概要<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>モジュールは以下のAPIインターフェースを提供します：</p>
+<ol class="arabic simple">
+<li><p><strong>初期化・終了関数</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Open</span></code> - モジュールの初期化</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Close</span></code> - モジュールの終了</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Reset</span></code> - 変数のリセット</p></li>
+</ul>
+</li>
+<li><p><strong>パラメータ管理関数</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_ParameterUpdate</span></code> - パラメータの更新</p></li>
+</ul>
+</li>
+<li><p><strong>データ設定・計算関数</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_AngleSpeedPtrsSet</span></code> - 速度・角度ポインタの設定</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_AngleSpeedCalc</span></code> - 角度・速度の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_PositionSpeedGet</span></code> - 機械的位置・速度の取得</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="id11">
+<h2>3. モジュール詳細<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>3.1 初期化と終了処理<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<section id="open">
+<h4>3.1.1 初期化処理（Open関数）<a class="headerlink" href="#open" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Open</span></code>関数は、モジュールの初期化を行います。主な処理内容は以下の通りです：</p>
+<ol class="arabic simple">
+<li><p>パラメータチェック（有効な場合）</p></li>
+<li><p>モジュールが既に開かれているかのチェック</p></li>
+<li><p>設定パラメータの保存</p></li>
+<li><p>内部変数の初期化</p></li>
+<li><p>モジュールを「開」状態にマーク</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">fsp_err_t</span><span class="w"> </span><span class="nf">RM_MOTOR_SENSOR_HALL_Open</span><span class="w"> </span><span class="p">(</span><span class="n">motor_sensor_ctrl_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">p_cfg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">fsp_err_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FSP_SUCCESS</span><span class="p">;</span>
+<span class="w">    </span><span class="n">motor_sensor_hall_instance_ctrl_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_instance_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">motor_sensor_hall_instance_ctrl_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">p_ctrl</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// パラメータチェック</span>
+<span class="w">    </span><span class="c1">// 設定パラメータの保存</span>
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_cfg</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 内部変数の初期化</span>
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">angle_el</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0F</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_SENSOR_HALL_OPEN</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">to_inner</span><span class="p">.</span><span class="n">mode_sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_CTRLMODE_DEFAULT</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">state_id_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_SENSOR_HALL_ID_STATE_DEFAULT</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">state_iq_ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_SENSOR_HALL_IQ_STATE_DEFAULT</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="close">
+<h4>3.1.2 終了処理（Close関数）<a class="headerlink" href="#close" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Close</span></code>関数は、モジュールの終了処理を行います：</p>
+<ol class="arabic simple">
+<li><p>パラメータチェック（有効な場合）</p></li>
+<li><p>モジュールが開かれているかのチェック</p></li>
+<li><p>モジュールを「閉」状態にマーク</p></li>
+</ol>
+</section>
+<section id="reset">
+<h4>3.1.3 リセット処理（Reset関数）<a class="headerlink" href="#reset" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_Reset</span></code>関数は、モジュールの内部変数をリセットします：</p>
+<ol class="arabic simple">
+<li><p>パラメータチェック（有効な場合）</p></li>
+<li><p>モジュールが開かれているかのチェック</p></li>
+<li><p>速度と角度の変数をゼロにリセット</p></li>
+</ol>
+</section>
+</section>
+<section id="id13">
+<h3>3.2 角度・速度計算処理<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_AngleSpeedCalc</span></code>関数は、ホールセンサの信号から角度と速度を計算します。主な処理内容は以下の通りです：</p>
+<ol class="arabic simple">
+<li><p>ホールセンサ信号の読み取り</p></li>
+<li><p>前回の信号との比較による回転方向の判定</p></li>
+<li><p>ホール信号変化時の処理</p>
+<ul class="simple">
+<li><p>回転方向の更新</p></li>
+<li><p>周期カウンタの更新</p></li>
+<li><p>速度計算（最新パルス法、移動平均法、または混合法）</p></li>
+</ul>
+</li>
+<li><p>同一ホール信号継続時の処理</p>
+<ul class="simple">
+<li><p>角度の更新</p></li>
+</ul>
+</li>
+<li><p>最大速度の制限処理</p></li>
+<li><p>角度の計算と2π範囲内への正規化</p></li>
+</ol>
+</section>
+<section id="id14">
+<h3>3.3 速度計算アルゴリズム<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>モジュールは以下の3つの速度計算アルゴリズムをサポートしています：</p>
+<ol class="arabic simple">
+<li><p><strong>最新パルス法（LAST_PULSE）</strong></p>
+<ul class="simple">
+<li><p>最新のホール信号変化から速度を計算</p></li>
+<li><p>応答性が高いが、ノイズの影響を受けやすい</p></li>
+</ul>
+</li>
+<li><p><strong>移動平均法（MOVAVG）</strong></p>
+<ul class="simple">
+<li><p>複数周期の平均から速度を計算</p></li>
+<li><p>安定しているが、応答性が低い</p></li>
+</ul>
+</li>
+<li><p><strong>混合法（AUTO）</strong></p>
+<ul class="simple">
+<li><p>速度と偏差に基づいて最新パルス法と移動平均法を混合</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_speed_mixed_calc</span></code>関数で実装</p></li>
+<li><p>低速時は移動平均法、高速時や偏差が大きい場合は最新パルス法の比重を高める</p></li>
+</ul>
+</li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="nf">rm_motor_sensor_hall_speed_mixed_calc</span><span class="w"> </span><span class="p">(</span><span class="n">motor_sensor_ctrl_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">p_ctrl</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="kt">float</span><span class="w">                       </span><span class="n">f4_speed_fast</span><span class="p">,</span>
+<span class="w">                                                   </span><span class="kt">float</span><span class="w">                       </span><span class="n">f4_speed_precision</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// 速度と偏差に基づいて重みを計算</span>
+<span class="w">    </span><span class="c1">// 重みを0～1の範囲に制限</span>
+<span class="w">    </span><span class="c1">// 重み付け平均を計算して返す</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>3.4 機械的位置・速度取得<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_PositionSpeedGet</span></code>関数は、電気的角度・速度から機械的角度・速度を計算します：</p>
+<ol class="arabic simple">
+<li><p>電気的速度を極対数で割って機械的速度に変換</p></li>
+<li><p>機械的位置は現在未実装（0.0を返す）</p></li>
+</ol>
+</section>
+</section>
+<section id="id16">
+<h2>4. 設定パラメータ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<p>モジュールの設定は、<code class="docutils literal notranslate"><span class="pre">motor_sensor_hall_extended_cfg_t</span></code>構造体を通じて行います：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_hall_extended_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_u</span><span class="p">;</span><span class="w">                     </span><span class="c1">// ホールU信号入力ポート</span>
+<span class="w">    </span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_v</span><span class="p">;</span><span class="w">                     </span><span class="c1">// ホールV信号入力ポート</span>
+<span class="w">    </span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_w</span><span class="p">;</span><span class="w">                     </span><span class="c1">// ホールW信号入力ポート</span>
+
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">hall_pattern</span><span class="p">[</span><span class="n">MOTOR_SENSOR_HALL_SPEED_COUNTS</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="c1">// ホール信号パターンの順序</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">angle_correct</span><span class="p">;</span><span class="w">                                      </span><span class="c1">// 角度補正係数</span>
+
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">default_counts</span><span class="p">;</span><span class="w">                                  </span><span class="c1">// ホール信号周期のデフォルト値</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">maximum_period</span><span class="p">;</span><span class="w">                                  </span><span class="c1">// ホール信号周期の最大値</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">spd_mix_dev_th</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// 速度混合偏差しきい値（0～1）</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">spd_mix_switch_th</span><span class="p">;</span><span class="w">                                  </span><span class="c1">// 速度混合切替しきい値 [rad/s]</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">speed_select</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// 速度出力選択</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_hall_extended_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="id17">
+<h3>4.1 ホールセンサ入力ポート設定<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_u</span><span class="p">;</span><span class="w">  </span><span class="c1">// ホールU信号入力ポート</span>
+<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_v</span><span class="p">;</span><span class="w">  </span><span class="c1">// ホールV信号入力ポート</span>
+<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_hall_sensor_w</span><span class="p">;</span><span class="w">  </span><span class="c1">// ホールW信号入力ポート</span>
+</pre></div>
+</div>
+<p>これらのパラメータは、3つのホールセンサ信号（U、V、W相）が接続されるマイコンのピンを指定します。<code class="docutils literal notranslate"><span class="pre">bsp_io_port_pin_t</span></code>型は、Renesasのボードサポートパッケージ（BSP）で定義されている型で、ポートとピンの組み合わせを表します。</p>
+<p><strong>設定例</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">extended_cfg</span><span class="p">.</span><span class="n">port_hall_sensor_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_00</span><span class="p">;</span><span class="w">  </span><span class="c1">// ポート1、ピン0</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">port_hall_sensor_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_01</span><span class="p">;</span><span class="w">  </span><span class="c1">// ポート1、ピン1</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">port_hall_sensor_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_02</span><span class="p">;</span><span class="w">  </span><span class="c1">// ポート1、ピン2</span>
+</pre></div>
+</div>
+<p><strong>注意点</strong>:</p>
+<ul class="simple">
+<li><p>選択したピンが、実際にホールセンサが接続されているピンと一致していることを確認</p></li>
+<li><p>ピンは入力モードに設定されている必要がある</p></li>
+<li><p>必要に応じて、プルアップ/プルダウン抵抗の設定も行う</p></li>
+</ul>
+</section>
+<section id="id18">
+<h3>4.2 ホール信号パターン設定<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">hall_pattern</span><span class="p">[</span><span class="n">MOTOR_SENSOR_HALL_SPEED_COUNTS</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="c1">// ホール信号パターンの順序</span>
+</pre></div>
+</div>
+<p>このパラメータは、モータの回転に伴うホール信号パターンの順序を定義します。MOTOR_SENSOR_HALL_SPEED_COUNTSは6に定義されており、配列サイズは7（6+1）となります。</p>
+<p><strong>設定例</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 時計回り（CW）回転時の一般的なホール信号パターン</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">;</span><span class="w">  </span><span class="c1">// 101b - U:1, V:0, W:1</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x01</span><span class="p">;</span><span class="w">  </span><span class="c1">// 001b - U:1, V:0, W:0</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x03</span><span class="p">;</span><span class="w">  </span><span class="c1">// 011b - U:1, V:1, W:0</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">;</span><span class="w">  </span><span class="c1">// 010b - U:0, V:1, W:0</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x06</span><span class="p">;</span><span class="w">  </span><span class="c1">// 110b - U:0, V:1, W:1</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x04</span><span class="p">;</span><span class="w">  </span><span class="c1">// 100b - U:0, V:0, W:1</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">hall_pattern</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">;</span><span class="w">  </span><span class="c1">// 最初のパターンを繰り返し（循環用）</span>
+</pre></div>
+</div>
+<p><strong>注意点</strong>:</p>
+<ul class="simple">
+<li><p>パターンはモータの種類と配線によって異なる場合がある</p></li>
+<li><p>最後の要素（インデックス6）は最初の要素（インデックス0）と同じ値に設定する必要がある</p></li>
+<li><p>ビット配置は、U相が2ビット目（シフト2）、V相が1ビット目（シフト1）、W相が0ビット目</p></li>
+</ul>
+</section>
+<section id="id19">
+<h3>4.3 角度補正係数<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">angle_correct</span><span class="p">;</span><span class="w">  </span><span class="c1">// 角度補正係数</span>
+</pre></div>
+</div>
+<p>このパラメータは、計算された電気角に対する補正値を指定します。ホールセンサの物理的な取り付け位置や、モータの特性に合わせて調整します。</p>
+<p><strong>設定例</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">extended_cfg</span><span class="p">.</span><span class="n">angle_correct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0F</span><span class="p">;</span><span class="w">       </span><span class="c1">// 補正なし</span>
+<span class="c1">// または</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">angle_correct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.52F</span><span class="p">;</span><span class="w">      </span><span class="c1">// 約30度の補正（ラジアン単位）</span>
+</pre></div>
+</div>
+<p><strong>注意点</strong>:</p>
+<ul class="simple">
+<li><p>値はラジアン単位で指定</p></li>
+<li><p>正の値は角度を進める方向、負の値は角度を遅らせる方向に補正</p></li>
+<li><p>適切な値はモータの特性や取り付け位置によって異なるため、実験的に決定することが多い</p></li>
+</ul>
+</section>
+<section id="id20">
+<h3>4.4 ホール信号周期設定<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">default_counts</span><span class="p">;</span><span class="w">  </span><span class="c1">// ホール信号周期のデフォルト値</span>
+<span class="kt">uint16_t</span><span class="w"> </span><span class="n">maximum_period</span><span class="p">;</span><span class="w">  </span><span class="c1">// ホール信号周期の最大値</span>
+</pre></div>
+</div>
+<p>これらのパラメータは、ホール信号の周期に関する設定です。</p>
+<ul class="simple">
+<li><p><strong>default_counts</strong>: 回転方向が変化した場合など、初期値として使用されるカウント値</p></li>
+<li><p><strong>maximum_period</strong>: ホール信号の最大周期。この値を超えると速度はゼロと判断される</p></li>
+</ul>
+<p><strong>設定例</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">extended_cfg</span><span class="p">.</span><span class="n">default_counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span><span class="w">   </span><span class="c1">// デフォルトカウント値</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">maximum_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span><span class="p">;</span><span class="w">  </span><span class="c1">// 最大周期カウント</span>
+</pre></div>
+</div>
+<p><strong>注意点</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">default_counts</span></code>は0より大きい値に設定する必要がある</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maximum_period</span></code>は<code class="docutils literal notranslate"><span class="pre">default_counts</span></code>より大きい値に設定する必要がある</p></li>
+<li><p>これらの値は、制御周期やモータの想定される最低速度に基づいて設定</p></li>
+</ul>
+</section>
+<section id="id21">
+<h3>4.5 速度計算パラメータ<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">spd_mix_dev_th</span><span class="p">;</span><span class="w">     </span><span class="c1">// 速度混合偏差しきい値（0～1）</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">spd_mix_switch_th</span><span class="p">;</span><span class="w">  </span><span class="c1">// 速度混合切替しきい値 [rad/s]</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">speed_select</span><span class="p">;</span><span class="w">     </span><span class="c1">// 速度出力選択</span>
+</pre></div>
+</div>
+<p>これらのパラメータは、速度計算方法に関する設定です。</p>
+<ul class="simple">
+<li><p><strong>spd_mix_dev_th</strong>: 速度混合時の偏差しきい値。この値を超える偏差が検出された場合、最新パルス法の重みが増加</p></li>
+<li><p><strong>spd_mix_switch_th</strong>: 速度混合切替しきい値。この値を基準に、低速時は移動平均法、高速時は最新パルス法の重みが調整される</p></li>
+<li><p><strong>speed_select</strong>: 速度計算方法の選択</p>
+<ul>
+<li><p>MOTOR_SENSOR_HALL_SPEED_SELECT_AUTO (0): 自動混合モード</p></li>
+<li><p>MOTOR_SENSOR_HALL_SPEED_SELECT_MOVAVG (1): 移動平均モード</p></li>
+<li><p>MOTOR_SENSOR_HALL_SPEED_SELECT_LAST_PULSE (2): 最新パルスモード</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>設定例</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">extended_cfg</span><span class="p">.</span><span class="n">spd_mix_dev_th</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2F</span><span class="p">;</span><span class="w">    </span><span class="c1">// 偏差しきい値20%</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">spd_mix_switch_th</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0F</span><span class="p">;</span><span class="w"> </span><span class="c1">// 10 rad/s</span>
+<span class="n">extended_cfg</span><span class="p">.</span><span class="n">speed_select</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_SENSOR_HALL_SPEED_SELECT_AUTO</span><span class="p">;</span><span class="w"> </span><span class="c1">// 自動混合モード</span>
+</pre></div>
+</div>
+<p><strong>注意点</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">spd_mix_dev_th</span></code>は0.0～1.0の範囲で設定</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spd_mix_switch_th</span></code>は0より大きい値に設定</p></li>
+<li><p>速度計算方法は、アプリケーションの要件（応答性vs安定性）に基づいて選択</p></li>
+</ul>
+</section>
+<section id="id22">
+<h3>4.6 設定例（全体）<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<p>以下に、<code class="docutils literal notranslate"><span class="pre">motor_sensor_hall_extended_cfg_t</span></code>構造体の設定例を示します：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_sensor_hall_extended_cfg_t</span><span class="w"> </span><span class="n">extended_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_hall_sensor_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_00</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_hall_sensor_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_01</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_hall_sensor_w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_02</span><span class="p">,</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">hall_pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0x05</span><span class="p">},</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">angle_correct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0F</span><span class="p">,</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">default_counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">maximum_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">spd_mix_dev_th</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2F</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">spd_mix_switch_th</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0F</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">speed_select</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_SENSOR_HALL_SPEED_SELECT_AUTO</span>
+<span class="p">};</span>
+
+<span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="n">sensor_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">extended_cfg</span>
+<span class="p">};</span>
+
+<span class="c1">// モジュールを開く</span>
+<span class="n">RM_MOTOR_SENSOR_HALL_Open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_motor_sensor_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sensor_cfg</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>この設定では、3つのホールセンサを指定されたピンに接続し、標準的なホール信号パターンを使用します。角度補正は行わず、速度計算は自動混合モードを使用します。デフォルトカウント値と最大周期カウントは、一般的なモータ制御アプリケーションに適した値に設定されています。</p>
+</section>
+</section>
+<section id="id23">
+<h2>5. 動作モード<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
+<section id="id24">
+<h3>5.1 速度計算モード<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<p>モジュールは以下の3つの速度計算モードをサポートしています：</p>
+<ol class="arabic simple">
+<li><p><strong>自動モード（MOTOR_SENSOR_HALL_SPEED_SELECT_AUTO）</strong></p>
+<ul class="simple">
+<li><p>速度と偏差に基づいて最新パルス法と移動平均法を自動的に混合</p></li>
+<li><p>低速時は移動平均法、高速時や偏差が大きい場合は最新パルス法の比重を高める</p></li>
+<li><p>デフォルトモード</p></li>
+</ul>
+</li>
+<li><p><strong>移動平均モード（MOTOR_SENSOR_HALL_SPEED_SELECT_MOVAVG）</strong></p>
+<ul class="simple">
+<li><p>複数周期の平均から速度を計算</p></li>
+<li><p>安定した速度推定が必要な場合に使用</p></li>
+</ul>
+</li>
+<li><p><strong>最新パルスモード（MOTOR_SENSOR_HALL_SPEED_SELECT_LAST_PULSE）</strong></p>
+<ul class="simple">
+<li><p>最新のホール信号変化から速度を計算</p></li>
+<li><p>応答性の高い速度推定が必要な場合に使用</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id25">
+<h3>5.2 制御モード<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
+<p>モジュールは以下の制御モードをサポートしています（<code class="docutils literal notranslate"><span class="pre">mode_sensor</span></code>フィールドで指定）：</p>
+<ol class="arabic simple">
+<li><p><strong>デフォルトモード（MOTOR_CTRLMODE_DEFAULT）</strong></p>
+<ul class="simple">
+<li><p>標準のPI制御モード</p></li>
+</ul>
+</li>
+<li><p><strong>Id上昇参照モード（MOTOR_CTRLMODE_ID_UP_REF）</strong></p>
+<ul class="simple">
+<li><p>初期位置決めのためのオープンループId上昇モード</p></li>
+</ul>
+</li>
+<li><p><strong>Id/Iq参照モード（MOTOR_CTRLMODE_IDIQ_REF）</strong></p>
+<ul class="simple">
+<li><p>オープンループ制御モード</p></li>
+</ul>
+</li>
+<li><p><strong>Vd/Vq注入モード（MOTOR_CTRLMODE_VDVQ_INJ）</strong></p>
+<ul class="simple">
+<li><p>高周波注入（HFI）モード</p></li>
+</ul>
+</li>
+<li><p><strong>Vd/Vq参照モード（MOTOR_CTRLMODE_VDVQ_REF）</strong></p>
+<ul class="simple">
+<li><p>電圧参照モード</p></li>
+</ul>
+</li>
+<li><p><strong>Vu/Vv/Vw参照モード（MOTOR_CTRLMODE_VUVW_REF）</strong></p>
+<ul class="simple">
+<li><p>初期位置検出（IPD）モード</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="id26">
+<h2>6. エラー処理<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<section id="id27">
+<h3>6.1 パラメータチェック<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
+<p>モジュールは、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_HALL_CFG_PARAM_CHECKING_ENABLE</span></code>が定義されている場合、以下のパラメータチェックを行います：</p>
+<ol class="arabic simple">
+<li><p><strong>NULL ポインタチェック</strong></p>
+<ul class="simple">
+<li><p>制御構造体ポインタ（p_ctrl）</p></li>
+<li><p>設定構造体ポインタ（p_cfg）</p></li>
+<li><p>拡張設定構造体ポインタ（p_extend）</p></li>
+</ul>
+</li>
+<li><p><strong>パラメータ範囲チェック</strong></p>
+<ul class="simple">
+<li><p>default_counts &gt; 0</p></li>
+<li><p>maximum_period &gt; default_counts</p></li>
+<li><p>0.0F &lt;= spd_mix_dev_th &lt;= 1.0F</p></li>
+<li><p>spd_mix_switch_th &gt; 0.0F</p></li>
+</ul>
+</li>
+<li><p><strong>モジュール状態チェック</strong></p>
+<ul class="simple">
+<li><p>Open時：既にオープンされていないこと</p></li>
+<li><p>Close/Reset/その他の関数：モジュールがオープンされていること</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id28">
+<h3>6.2 エラーコード<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p>モジュールは以下のエラーコードを返します：</p>
+<ol class="arabic simple">
+<li><p><strong>FSP_SUCCESS</strong></p>
+<ul class="simple">
+<li><p>処理が正常に完了</p></li>
+</ul>
+</li>
+<li><p><strong>FSP_ERR_ASSERTION</strong></p>
+<ul class="simple">
+<li><p>NULLポインタが渡された場合</p></li>
+<li><p>設定オプションが無効な場合</p></li>
+</ul>
+</li>
+<li><p><strong>FSP_ERR_ALREADY_OPEN</strong></p>
+<ul class="simple">
+<li><p>モジュールが既にオープンされている場合</p></li>
+</ul>
+</li>
+<li><p><strong>FSP_ERR_NOT_OPEN</strong></p>
+<ul class="simple">
+<li><p>モジュールがオープンされていない状態で操作が試みられた場合</p></li>
+</ul>
+</li>
+<li><p><strong>FSP_ERR_INVALID_ARGUMENT</strong></p>
+<ul class="simple">
+<li><p>設定パラメータが無効な場合</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="id29">
+<h2>7. 付録<a class="headerlink" href="#id29" title="Link to this heading"></a></h2>
+<section id="id30">
+<h3>7.1 関連理論<a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
+<section id="id31">
+<h4>7.1.1 ホールセンサの原理<a class="headerlink" href="#id31" title="Link to this heading"></a></h4>
+<p>ホールセンサは、磁界の存在を検出するセンサです。モータ制御では、通常3つのホールセンサが120度（電気角）間隔で配置され、回転子の位置を検出します。各センサは、磁極が近づくとHigh（1）、遠ざかるとLow（0）の信号を出力します。</p>
+</section>
+<section id="id32">
+<h4>7.1.2 速度計算方法<a class="headerlink" href="#id32" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>最新パルス法</strong></p>
+<ul class="simple">
+<li><p>ホール信号の変化間の時間を測定し、速度を計算</p></li>
+<li><p>速度 = 角度変化量 / 時間</p></li>
+<li><p>応答性が高いが、低速時に精度が低下</p></li>
+</ul>
+</li>
+<li><p><strong>移動平均法</strong></p>
+<ul class="simple">
+<li><p>複数周期の平均から速度を計算</p></li>
+<li><p>安定しているが、応答性が低い</p></li>
+</ul>
+</li>
+<li><p><strong>混合法</strong></p>
+<ul class="simple">
+<li><p>速度と偏差に基づいて上記2つの方法を混合</p></li>
+<li><p>広い速度範囲で安定した推定が可能</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id33">
+<h4>7.1.3 角度計算方法<a class="headerlink" href="#id33" title="Link to this heading"></a></h4>
+<p>ホールセンサは60度（電気角）ごとに信号が変化するため、60度の分解能しかありません。より高い分解能を得るために、以下の方法を使用します：</p>
+<ol class="arabic simple">
+<li><p>ホール信号から基本角度（60度単位）を決定</p></li>
+<li><p>最後のホール信号変化からの時間と速度から、60度区間内の補間角度を計算</p></li>
+<li><p>基本角度と補間角度を合わせて最終的な角度を計算</p></li>
+</ol>
+</section>
+</section>
+<section id="id34">
+<h3>7.2 参考文献<a class="headerlink" href="#id34" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Renesas FSP (Flexible Software Package) ユーザーマニュアル</p></li>
+<li><p>モータ制御ミドルウェアユーザーガイド</p></li>
+<li><p>ホールセンサによるモータ制御の基礎（技術文書）</p></li>
+<li><p>電気モータ制御の理論と実践（書籍）</p></li>
+</ol>
+</section>
+<section id="id35">
+<h3>7.3 変更履歴<a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>バージョン</p></th>
+<th class="head"><p>日付</p></th>
+<th class="head"><p>変更内容</p></th>
+<th class="head"><p>担当者</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0.0</p></td>
+<td><p>YYYY/MM/DD</p></td>
+<td><p>初版作成</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id36">
+<h3>7.4 サポート情報<a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>サポート窓口</strong>: Renesas Electronics サポートセンター</p></li>
+<li><p><strong>ウェブサイト</strong>: https://www.renesas.com/support</p></li>
+<li><p><strong>フォーラム</strong>: https://renesasrulz.com/</p></li>
+<li><p><strong>関連ドキュメント</strong>: FSPユーザーマニュアル、モータ制御アプリケーションノート</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_sensor_bemf_hfi.html" class="btn btn-neutral float-left" title="rm_motor_sensor_bemf_hfi モジュール設計書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-right" title="rm_motor_trajectory_linear モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

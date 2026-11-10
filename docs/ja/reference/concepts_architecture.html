@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMPの概念とアーキテクチャ &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ハードウェアリファレンス" href="hardware/index.html" />
+    <link rel="prev" title="PMFOC固定小数点Q形式設定マニュアル" href="pmfoc_fixedpoint_q_format_manual.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RAMPの概念とアーキテクチャ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">アーキテクチャの概要</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">モジュール間の連携</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">データフロー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control">Control層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#trajectory">Trajectory層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#motor-algorithm">Motor Algorithm層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sensor">Sensor層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tuner">Tuner層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hal-driver">HAL Driver層</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">インターフェースによる構成</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="index.html">RAMPリファレンス</a></li>
+      <li class="breadcrumb-item active">RAMPの概念とアーキテクチャ</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ramp">
+<h1>RAMPの概念とアーキテクチャ<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
+<p><strong>Rapidly Adaptable Motor Control Platform (RAMP)</strong> は、Renesas Flexible Software Package (FSP) に統合されたモジュール型モータ制御ミドルウェアです。RAMPは、アプリケーション制御、動作指令の生成、モータ制御アルゴリズム、フィードバック処理、パラメータ同定、ハードウェアアクセスを、連携して動作する各層に分離しています。</p>
+<p>このアーキテクチャでは、アプリケーションの動作やハードウェア固有の詳細を中核制御アルゴリズムから分離し、選択したモータ制御ソリューションに必要なモジュールを組み合わせられます。</p>
+<section id="id1">
+<h2>アーキテクチャの概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>RAMPベースのアプリケーションは、主に次の3つの領域で構成されます。</p>
+<ol class="arabic simple">
+<li><p><strong>アプリケーション層</strong><br />
+製品固有の動作を実装し、Control層を介してRAMPと連携します。必要に応じてTunerなどのオプションモジュールと直接連携することもできます。</p></li>
+<li><p><strong>RAMPミドルウェア</strong><br />
+モータ動作を調整し、Trajectory、Motor Algorithm、Sensor、Tuner、HAL Driverの各機能を提供します。</p></li>
+<li><p><strong>FSPドライバ</strong><br />
+ADC、GPT、GPIOなど、モータ動作に使用するMCU周辺機能を制御します。</p></li>
+</ol>
+<figure class="align-center" id="id5">
+<img alt="RAMPの階層アーキテクチャ" src="../../_images/ramp_architecture_overview.png" />
+<figcaption>
+<p><span class="caption-text">アプリケーション層とFSP周辺機能ドライバの間に位置するRAMPミドルウェア</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>RAMPの各層には定義済みのインターフェースがあります。プロジェクトでは、これらのインターフェースを実装する具体的なモジュールインスタンスを選択します。この構造により、アプリケーションが各モジュールの内部実装を管理することなく、互換性のあるインスタンスを組み合わせたり置き換えたりできます。</p>
+</section>
+<section id="id2">
+<h2>モジュール間の連携<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p><strong>Control層</strong>は、アプリケーションからRAMPへの主な入口です。選択されたTrajectoryおよびMotor Algorithmの各インスタンスを調整し、モータの上位動作を管理します。</p>
+<p><strong>Trajectory層</strong>はオプションです。選択したTrajectoryインスタンスを通じて、Motor Algorithm用の目標軌道を生成します。各インスタンスは、必要な軌道の動作に従って目標指令を処理します。</p>
+<p><strong>Motor Algorithm層</strong>は選択されたモータ制御方式を実行します。回転子の位置または速度フィードバックが必要な場合、<strong>Sensorインスタンス</strong>とデータを交換します。また、HAL Driverとも計測値や出力指令を交換します。</p>
+<p><strong>Sensor層</strong>は、物理センサまたはセンサレス推定によって位置と速度の情報を提供します。Sensorインスタンスを変更すると、フィードバックの取得・処理方法が変わりますが、Motor Algorithmは共通のセンサ非依存インターフェースを使用します。</p>
+<p><strong>Tuner</strong>はオプションです。使用する場合は、制御システムに必要なモータおよびインバータのパラメータを同定します。チューニング中はアプリケーションがTunerと直接連携し、Tunerが通常のモータ制御に代わって必要な励磁や動作を一時的に実行します。</p>
+<p><strong>HAL Driver層</strong>は、モータ制御ミドルウェアをFSP周辺機能ドライバに接続します。制御向けデータと、対象ハードウェアで使用するPWM、ADC、タイマーなどのMCUリソースとの変換を行います。</p>
+</section>
+<section id="id3">
+<h2>データフロー<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>通常運転時の情報は、次の順序で進みます。</p>
+<ol class="arabic simple">
+<li><p>アプリケーションが、運転、停止、リセット、目標速度などの対応する目標指令をControl層に送ります。</p></li>
+<li><p>Trajectoryインスタンスが設定されている場合、Control層は目標値をTrajectory層に渡します。</p></li>
+<li><p>Trajectory層がMotor Algorithmの入力となる設定値を生成します。</p></li>
+<li><p>HAL Driverが相電流やDC母線電圧などの測定値をMotor Algorithmに供給します。</p></li>
+<li><p>Sensor層が物理センサ信号またはセンサレス制御用データを処理し、位置と速度の情報をMotor Algorithmに供給します。</p></li>
+<li><p>Motor Algorithmが制御ループを実行し、電圧指令またはデューティ指令をHAL Driverに送ります。</p></li>
+<li><p>HAL DriverがFSPドライバを使用してPWM出力を更新し、次の測定値を取得します。</p></li>
+<li><p>状態およびエラー情報がControl層を通じてアプリケーションに伝わります。</p></li>
+</ol>
+<p>信号、実行周期、選択するインスタンスはプロジェクト設定によって異なります。各公開サンプルプロジェクトで使用する設定については、<a class="reference internal" href="../sample_projects/index.html"><span class="std std-doc">サンプルプロジェクト</span></a>のページを参照してください。</p>
+</section>
+<section id="control">
+<h2>Control層<a class="headerlink" href="#control" title="Link to this heading"></a></h2>
+<p>Control層は、アプリケーションとRAMPの主要なインターフェースを提供します。選択するモータ制御アルゴリズムに依存せず、RAMPプロジェクトで共通して使用します。</p>
+<p>Control層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>モータの上位状態を管理する</p></li>
+<li><p>運転、停止、リセット要求を処理する</p></li>
+<li><p>目標指令を受け付ける</p></li>
+<li><p>TrajectoryおよびMotor Algorithmの各インスタンスを調整する</p></li>
+<li><p>モータの状態を報告する</p></li>
+<li><p>エラー処理と復旧を調整する</p></li>
+</ul>
+<p>これにより、アプリケーションは選択したモータ制御実装の詳細を直接管理せずに、共通の動作モデルを使用できます。</p>
+</section>
+<section id="trajectory">
+<h2>Trajectory層<a class="headerlink" href="#trajectory" title="Link to this heading"></a></h2>
+<p>Trajectory層は、アプリケーションの目標値をMotor Algorithmが使用する設定値に変換します。</p>
+<p>Trajectory層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>制御された指令プロファイルを生成する</p></li>
+<li><p>設定された目標変化率を適用する</p></li>
+<li><p>急激な指令変化を防ぐ</p></li>
+<li><p>Trajectoryの状態をControl層に報告する</p></li>
+</ul>
+<p>利用できる軌道動作は選択したTrajectoryインスタンスによって異なります。アプリケーションまたは選択したソリューションが設定値を直接供給する場合、Trajectoryインスタンスは省略できます。</p>
+</section>
+<section id="motor-algorithm">
+<h2>Motor Algorithm層<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h2>
+<p>Motor Algorithm層にはモータ制御の中核機能が含まれます。選択したインスタンスによって、ベクトル制御などプロジェクトで使用する制御方式が決まります。</p>
+<p>Motor Algorithm層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>電流、速度、電圧など、対応する制御ループを実行する</p></li>
+<li><p>Control層またはTrajectory層から設定値を受け取る</p></li>
+<li><p>Sensor層から供給される位置・速度情報を使用する</p></li>
+<li><p>HAL Driver経由で電流・電圧の測定値を処理する</p></li>
+<li><p>電圧指令またはPWMデューティ指令を生成する</p></li>
+<li><p>アルゴリズム関連のエラーを検出して報告する</p></li>
+</ul>
+</section>
+<section id="sensor">
+<h2>Sensor層<a class="headerlink" href="#sensor" title="Link to this heading"></a></h2>
+<p>Sensor層はMotor Algorithmに回転子位置と速度の情報を提供します。Sensorインスタンスは、物理フィードバックデバイスまたはセンサレス推定方式を表します。</p>
+<p>Sensor層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>回転子フィードバックに必要な情報を取得または処理する</p></li>
+<li><p>センサレス方式を使用する場合に位置と速度を推定する</p></li>
+<li><p>共通インターフェースを通じて位置、速度、角度の情報を提供する</p></li>
+<li><p>センサ関連の状態やエラーを報告する</p></li>
+</ul>
+<p>共通インターフェースを使用するため、対応する組み合わせでは、主なMotor Algorithmとは独立してフィードバック方式を選択できます。</p>
+</section>
+<section id="tuner">
+<h2>Tuner層<a class="headerlink" href="#tuner" title="Link to this heading"></a></h2>
+<p>Tuner層はモータおよびインバータのパラメータ同定を支援するオプションモジュールです。実際のプロジェクトでパラメータ同定が不要な場合は省略できます。</p>
+<p>Tuner層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>設定された同定処理を実行する</p></li>
+<li><p>測定に必要な励磁または動作を行う</p></li>
+<li><p>対応するモータおよびインバータのパラメータを推定する</p></li>
+<li><p>チューニング状態とエラーを報告する</p></li>
+<li><p>同定したパラメータをアプリケーションから利用できるようにする</p></li>
+</ul>
+<p>アプリケーションはTunerを直接呼び出します。チューニング中は、パラメータ同定に必要なモータ制御処理をTunerが一時的に担当します。</p>
+</section>
+<section id="hal-driver">
+<h2>HAL Driver層<a class="headerlink" href="#hal-driver" title="Link to this heading"></a></h2>
+<p>HAL Driver層はMotor AlgorithmとTunerが使用するハードウェア向けインターフェースを提供し、モータ制御処理をMCU固有の周辺機能設定から分離します。</p>
+<p>HAL Driver層の責務は次のとおりです。</p>
+<ul class="simple">
+<li><p>相電流および電圧を取得する</p></li>
+<li><p>生の測定値を制御向けデータに変換する</p></li>
+<li><p>電圧指令またはデューティ指令をPWMハードウェアに適用する</p></li>
+<li><p>ADCサンプリングとPWMタイミングを調整する</p></li>
+<li><p>設定された電流検出方式をサポートする</p></li>
+<li><p>ハードウェアに依存する起動・停止動作を制御する</p></li>
+</ul>
+<p>HAL DriverはADCやGPTなどのFSP周辺機能インスタンスを使用して対象ハードウェアにアクセスします。上位のRAMPインターフェースを変更せずに、プロジェクトごとに対象固有の周辺機能割り当てやスケーリング値を設定できます。</p>
+</section>
+<section id="id4">
+<h2>インターフェースによる構成<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>RAMPモジュールは、各層に定義されたインターフェースに準拠するFSPインスタンスとして実装されます。プロジェクト設定で選択したインスタンスとその依存関係を接続します。</p>
+<p>インターフェースに基づく構成には、次の利点があります。</p>
+<ul class="simple">
+<li><p>アプリケーションコードは特定のアルゴリズム実装に依存せず、Controlインターフェースを使用できる</p></li>
+<li><p>フィードバック方式を独立したSensorインスタンスで提供できる</p></li>
+<li><p>ハードウェアアクセスをHAL Driverに分離できる</p></li>
+<li><p>必要な場合にのみTunerを組み込める</p></li>
+<li><p>対応するプロジェクトや対象デバイス間で共通の概念とインターフェースを再利用できる</p></li>
+</ul>
+<p>選択したRAMPリリースとプロジェクトでサポートされる組み合わせのみを使用してください。使用するモジュール、有効な機能、対象固有の設定、最小対応FSPバージョンについては、該当する<a class="reference internal" href="../sample_projects/index.html"><span class="std std-doc">サンプルプロジェクト</span></a>のページを参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pmfoc_fixedpoint_q_format_manual.html" class="btn btn-neutral float-left" title="PMFOC固定小数点Q形式設定マニュアル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hardware/index.html" class="btn btn-neutral float-right" title="ハードウェアリファレンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

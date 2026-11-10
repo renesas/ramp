@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>モータの動作確認 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="RAMPサンプルプロジェクト" href="../sample_projects/index.html" />
+    <link rel="prev" title="プロジェクトの設定、ビルド、書き込み" href="configure_build_program.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">はじめに</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="index.html#id2">作業を始める前に</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id3">このセクションで行うこと</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#id4">手順</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="installation.html">開発環境のセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepare_hardware.html">ハードウェアの準備</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_download_import.html">RAMPサンプルプロジェクトの取得</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configure_build_program.html">プロジェクトの設定、ビルド、書き込み</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">モータの動作確認</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id5">このドキュメントの対象範囲</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id6">次のステップ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id7">上級者向け</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMPリファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="index.html">はじめに</a></li>
+      <li class="breadcrumb-item active">モータの動作確認</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>モータの動作確認<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Motor Control Studioで書き込み済みの対象デバイスに接続し、アプリケーションの状態を監視して、モータの初期動作を確認します。</p>
+<p>この初期確認では、取得したサンプルプロジェクト、ハードウェア、通信経路が連携して動作することを確認します。詳細なモータチューニングについては、別のドキュメントを参照してください。</p>
+<section id="id2">
+<h2>作業を始める前に<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>次の項目を確認してください。</p>
+<ul class="simple">
+<li><p>RAMPアプリケーションが対象デバイスに書き込まれている</p></li>
+<li><p>Motor Control Studioとの通信経路が接続されている</p></li>
+<li><p>モータとインバータがハードウェアのドキュメントに従って接続されている</p></li>
+<li><p>モータが機械的に固定されている</p></li>
+<li><p>設定した電圧と電流の上限が適切である</p></li>
+<li><p>電源が正しく設定されている</p></li>
+<li><p>非常停止または電源遮断をすぐに行える</p></li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>モータが予期しない回転、トルク、電流、速度を発生させる場合があります。</p>
+<p>回転部に近づかないでください。ハードウェアの接続を変更する前に電源を切ってください。</p>
+</div>
+</section>
+<section id="motor-control-studio">
+<h2>Motor Control Studioを起動する<a class="headerlink" href="#motor-control-studio" title="Link to this heading"></a></h2>
+<p>Motor Control Studioを起動し、RAMPサンプルに必要な接続情報とプロジェクト情報を選択します。正確な接続手順はMotor Control Studioのバージョンによって異なります。</p>
+<p>ツール固有の接続手順については、<a class="reference internal" href="../../en/external/mcs.html"><span class="std std-doc">Motor Control Studioのドキュメント（英語）</span></a>を参照してください。</p>
+</section>
+<section id="id3">
+<h2>対象デバイスに接続する<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>サンプルプロジェクトで指定された設定を使用して接続を構成します。接続を開始し、Motor Control Studioが対象デバイスと通信できることを確認してください。</p>
+<p>接続できない場合は、次の項目を確認してください。</p>
+<ul class="simple">
+<li><p>対象デバイスとの接続とケーブル</p></li>
+<li><p>通信設定</p></li>
+<li><p>対象デバイスに電源が入り、動作していること</p></li>
+<li><p>別のアプリケーションが同じ通信インターフェースを使用していないこと</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>初期状態を確認する<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>モータを動作させる指令を出す前に、利用可能な状態情報と診断情報を監視します。次の項目を確認してください。</p>
+<ul class="simple">
+<li><p>通信が継続している</p></li>
+<li><p>モータ制御の状態が有効である</p></li>
+<li><p>想定外のエラーが報告されていない</p></li>
+<li><p>測定された母線電圧が接続システムに対して妥当である</p></li>
+<li><p>停止中の測定電流が想定値に近い</p></li>
+<li><p>モータ停止中の速度フィードバックがゼロまたはゼロに近い</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>モータを起動する<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>Motor Control Studioの操作でアプリケーションを必要な動作状態にし、低速の指令を出します。次の項目を観察してください。</p>
+<ul class="simple">
+<li><p>モータ制御の状態</p></li>
+<li><p>指令速度</p></li>
+<li><p>測定または推定された速度</p></li>
+<li><p>電流フィードバック</p></li>
+<li><p>母線電圧</p></li>
+<li><p>有効な警告またはエラー</p></li>
+</ul>
+<p>次のいずれかが発生した場合は、直ちにモータを停止してください。</p>
+<ul class="simple">
+<li><p>回転が不安定である</p></li>
+<li><p>回転方向が想定と異なる</p></li>
+<li><p>電流が予期せず上昇する</p></li>
+<li><p>過電流または低電圧が発生する</p></li>
+<li><p>測定速度が指令と一致しない</p></li>
+<li><p>機械的または電気的な異常が見られる</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>速度指令を変更する<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>初回動作が安定している場合は、次の確認を行います。</p>
+<ol class="arabic simple">
+<li><p>速度指令を少しだけ変更します。</p></li>
+<li><p>速度が指令に追従することを確認します。</p></li>
+<li><p>指令を初期値に戻します。</p></li>
+<li><p>モータに停止を指令します。</p></li>
+<li><p>アプリケーションが想定する停止状態に戻ることを確認します。</p></li>
+</ol>
+<p>この確認では、基本的な指令実行とフィードバック動作を確認します。正式なチューニングや性能検証の代わりにはなりません。</p>
+</section>
+<section id="id7">
+<h2>完了チェックリスト<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>次の項目を満たすと、「はじめに」の手順は完了です。</p>
+<ul class="simple">
+<li><p>Motor Control Studioが対象デバイスに接続できる</p></li>
+<li><p>アプリケーションが想定する動作状態を報告する</p></li>
+<li><p>想定外の保護エラーが発生していない</p></li>
+<li><p>指令によってモータを起動および停止できる</p></li>
+<li><p>基本的な速度指令の変更にモータが追従する</p></li>
+<li><p>主要な変数をモニターできる</p></li>
+<li><p>対象デバイスが安全に停止状態へ戻る</p></li>
+</ul>
+</section>
+<section id="id8">
+<h2>トラブルシューティング<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>問題が発生した場合は、<a class="reference internal" href="../../en/troubleshooting/index.html"><span class="std std-doc">トラブルシューティングガイド（英語）</span></a>を参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="configure_build_program.html" class="btn btn-neutral float-left" title="プロジェクトの設定、ビルド、書き込み" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sample_projects/index.html" class="btn btn-neutral float-right" title="RAMPサンプルプロジェクト" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

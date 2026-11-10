@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor PM FOC Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" href="param_setting_sensor_bemf.html" />
+    <link rel="prev" title="RAMP Parameter and Configuration" href="../parameter_reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor PM FOC Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-pm-foc-parameter-guidance">
+<h1>Motor PM FOC Parameter Guidance<a class="headerlink" href="#motor-pm-foc-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor PM FOC middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) and how each parameter affects motor-control behavior.</p>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">Motor PM FOC middleware (rm_motor_pm_foc) in the FSP documentation</a></p>
+<p>Use the configuration delivered with the applicable RAMP sample project as the starting point for the target system.</p>
+<section id="inverter-parameters">
+<h2>Inverter parameters<a class="headerlink" href="#inverter-parameters" title="Link to this heading"></a></h2>
+<section id="pwm-carrier-period-microsecond">
+<h3>PWM Carrier Period [microsecond]<a class="headerlink" href="#pwm-carrier-period-microsecond" title="Link to this heading"></a></h3>
+<p>Specifies the PWM carrier period of the inverter.</p>
+<p>Set this parameter according to the supported switching frequency of the inverter.</p>
+<p>Changing the carrier period changes the available current-control frequency. Recheck the current PI loop natural frequency and sampling-related parameters after changing this value.</p>
+<p>Refer to the <a class="reference internal" href="../../how_to/customize_hardware.html"><span class="std std-doc">how-to guide</span></a> for the detailed procedure on how to modify the PWM Carrier Period.</p>
+</section>
+<section id="dead-time-microsecond">
+<h3>Dead Time [microsecond]<a class="headerlink" href="#dead-time-microsecond" title="Link to this heading"></a></h3>
+<p>Specifies the interval during which the upper and lower switching devices are both turned off to prevent a short circuit.</p>
+<p>Use the value defined by the inverter design and switching-device requirements.</p>
+</section>
+</section>
+<section id="design-parameters">
+<h2>Design parameters<a class="headerlink" href="#design-parameters" title="Link to this heading"></a></h2>
+<section id="current-pi-loop-natural-frequency-hz">
+<h3>Current PI Loop Natural Frequency [Hz]<a class="headerlink" href="#current-pi-loop-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Defines the target response of the d-axis and q-axis current PI controllers.</p>
+<p>The recommended relationship is:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{current} &lt; 0.1 f_{inner}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(f_{inner}\)</span> is the inner-loop execution frequency.
+However, in many cases, a lower value may be set to leave a margin in consideration of noise during position detection and current detection.
+A higher value increases current response but can also increase sensitivity to parameter error and measurement noise.</p>
+</section>
+<section id="current-pi-loop-damping-ratio">
+<h3>Current PI Loop Damping Ratio<a class="headerlink" href="#current-pi-loop-damping-ratio" title="Link to this heading"></a></h3>
+<p>Defines the damping of the current-control response.</p>
+<p>Recommended range:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{current} \leq 1.0
+\]</div>
+<p>A value closer to 1.0 provides a more stable and moderate response.</p>
+</section>
+<section id="speed-pi-loop-natural-frequency-hz">
+<h3>Speed PI Loop Natural Frequency [Hz]<a class="headerlink" href="#speed-pi-loop-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Defines the target response of the speed PI controller.</p>
+<p>The recommended relationships are:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{speed} &lt; 0.33 f_{current}
+\]</div>
+<p>and, when the corresponding sensorless method is used:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{speed} &lt; f_{PLL}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(f_{PLL}\)</span> is the PLL natural frequency of the selected BEMF or HFI Sensor instance.</p>
+</section>
+<section id="speed-pi-loop-damping-ratio">
+<h3>Speed PI Loop Damping Ratio<a class="headerlink" href="#speed-pi-loop-damping-ratio" title="Link to this heading"></a></h3>
+<p>Defines the damping of the speed-control response.</p>
+<p>Recommended range:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{speed} \leq 1.0
+\]</div>
+<p>A value closer to 1.0 provides a more stable and moderate response.</p>
+</section>
+<section id="speed-observer-natural-frequency-hz">
+<h3>Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Defines the response frequency of the PI controller used by the Speed Observer feedback process.</p>
+<p>This parameter is used only when <strong>Speed Observer</strong> is selected for Speed Feedback Process. Increase the value for a faster observer response and decrease it for a smoother response. Verify the result under speed changes and load disturbances.</p>
+</section>
+<section id="speed-observer-damping-ratio">
+<h3>Speed Observer Damping Ratio<a class="headerlink" href="#speed-observer-damping-ratio" title="Link to this heading"></a></h3>
+<p>Defines the damping ratio of the PI controller used by the Speed Observer feedback process.</p>
+<p>This parameter is used only when <strong>Speed Observer</strong> is selected.</p>
+</section>
+<section id="speed-lpf-natural-frequency-hz">
+<h3>Speed LPF Natural Frequency [Hz]<a class="headerlink" href="#speed-lpf-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Defines the cutoff behavior of the low-pass filter applied to detected speed.</p>
+<p>This parameter is used only when <strong>LPF</strong> is selected for Speed Feedback Process. Decreasing the value increases filtering but reduces speed response. Avoid setting the frequency so low that the motor cannot follow the required speed or load change.</p>
+</section>
+<section id="disturbance-speed-observer-natural-frequency-hz">
+<h3>Disturbance Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#disturbance-speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Defines the response frequency of the disturbance torque and speed observer.</p>
+</section>
+</section>
+<section id="motor-sensor">
+<h2>Motor Sensor<a class="headerlink" href="#motor-sensor" title="Link to this heading"></a></h2>
+<section id="selected-slot-for-control">
+<h3>Selected Slot for Control<a class="headerlink" href="#selected-slot-for-control" title="Link to this heading"></a></h3>
+<p>Selects the Sensor instance that supplies the position and speed information used by PM FOC.</p>
+<p>Use Sensor slot 1 for the primary control Sensor unless the sample project defines another arrangement. Sensor slot 2 is intended for auxiliary use where supported by the project.</p>
+</section>
+</section>
+<section id="general-parameters">
+<h2>General parameters<a class="headerlink" href="#general-parameters" title="Link to this heading"></a></h2>
+<section id="inner-control-period-microsecond">
+<h3>Inner Control Period [microsecond]<a class="headerlink" href="#inner-control-period-microsecond" title="Link to this heading"></a></h3>
+<p>Defines the execution period of the PM FOC inner loop.</p>
+<p>Use the period provided by the applicable sample project. The correct value depends on the PWM carrier period, current-sensing method, target device, and configured execution strategy.</p>
+</section>
+<section id="speed-control-period-sec">
+<h3>Speed Control Period [sec]<a class="headerlink" href="#speed-control-period-sec" title="Link to this heading"></a></h3>
+<p>Defines the execution period of the PM FOC outer loop.</p>
+<p>If this parameter is changed, the timer that provides the outer-loop interval must use the same period.</p>
+</section>
+<section id="acceleration-to-target-speed-rpm-s">
+<h3>Acceleration to Target Speed [rpm/s]<a class="headerlink" href="#acceleration-to-target-speed-rpm-s" title="Link to this heading"></a></h3>
+<p>Defines the maximum rate at which the speed command approaches the target speed.</p>
+<p>The value must be greater than zero. Increase the value for a faster command transition and decrease it for a smoother transition. Confirm that the selected acceleration does not demand more torque-producing current than the configured q-axis current limit allows.</p>
+</section>
+<section id="current-pi-output-limit-v">
+<h3>Current PI Output Limit [V]<a class="headerlink" href="#current-pi-output-limit-v" title="Link to this heading"></a></h3>
+<p>Limits the voltage command produced by the current PI controllers.</p>
+<p>Typically, it is set to the same value as the reference bus voltage. A lower value causes earlier voltage saturation and can restrict acceleration or high-speed operation.</p>
+</section>
+<section id="limit-of-q-axis-current-arms">
+<h3>Limit of Q-axis Current [Arms]<a class="headerlink" href="#limit-of-q-axis-current-arms" title="Link to this heading"></a></h3>
+<p>Limits the torque-producing q-axis current reference. The value is expressed in Arms and it is internally translated in the equivalent q-phase current limit multiplying it by sqrt(3).</p>
+<p>The value must be greater than zero and lower than the software overcurrent threshold.</p>
+</section>
+<section id="decimation-for-inner-loop-control">
+<h3>Decimation for Inner Loop Control<a class="headerlink" href="#decimation-for-inner-loop-control" title="Link to this heading"></a></h3>
+<p>Defines whether PM FOC processing is decimated relative to the base inner-loop trigger.</p>
+</section>
+</section>
+<section id="protection-parameters">
+<h2>Protection parameters<a class="headerlink" href="#protection-parameters" title="Link to this heading"></a></h2>
+<section id="maximum-speed-rpm">
+<h3>Maximum Speed [rpm]<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h3>
+<p>Defines the highest speed allowed during normal operation.</p>
+<p>The value must be greater than zero and lower than <strong>Limit of Over Speed</strong>. Leave sufficient margin to prevent normal speed ripple or overshoot from reaching the protection threshold.</p>
+</section>
+<section id="limit-of-over-current-a">
+<h3>Limit of Over Current [A]<a class="headerlink" href="#limit-of-over-current-a" title="Link to this heading"></a></h3>
+<p>Defines the software overcurrent-detection threshold (istantaneous value).</p>
+<p>The value must be greater than zero. Set it below the maximum current supported by the inverter and current-sensing path, including the required design margin. Keep the q-axis current limit below this value.</p>
+</section>
+<section id="limit-of-over-voltage-v">
+<h3>Limit of Over Voltage [V]<a class="headerlink" href="#limit-of-over-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the DC-bus voltage at which PM FOC reports an overvoltage error.</p>
+<p>Set the threshold below the maximum permitted voltage of the inverter and connected components, while allowing for the expected power-supply variation and regenerative voltage rise.</p>
+</section>
+<section id="limit-of-over-speed-rpm">
+<h3>Limit of Over Speed [rpm]<a class="headerlink" href="#limit-of-over-speed-rpm" title="Link to this heading"></a></h3>
+<p>Defines the mechanical speed at which PM FOC reports an overspeed error.</p>
+<p>The value must be greater than the normal maximum operating speed and below the lowest applicable motor, inverter, load, or mechanical speed limit.</p>
+</section>
+<section id="limit-of-low-voltage-v">
+<h3>Limit of Low Voltage [V]<a class="headerlink" href="#limit-of-low-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the DC-bus voltage below which PM FOC reports a low-voltage error.</p>
+<p>Set this threshold above the minimum voltage required for valid inverter and control operation, while allowing for the expected power-supply variation.</p>
+</section>
+</section>
+<section id="sample-delay-compensation">
+<h2>Sample Delay Compensation<a class="headerlink" href="#sample-delay-compensation" title="Link to this heading"></a></h2>
+<section id="status">
+<h3>Status<a class="headerlink" href="#status" title="Link to this heading"></a></h3>
+<p>Enables or disables sample-delay compensation.</p>
+</section>
+<section id="period-magnification-value">
+<h3>Period Magnification Value<a class="headerlink" href="#period-magnification-value" title="Link to this heading"></a></h3>
+<p>Defines the angle advancement used to compensate for the delay between current sampling and PWM output.</p>
+</section>
+</section>
+<section id="voltage-error-compensation">
+<h2>Voltage Error Compensation<a class="headerlink" href="#voltage-error-compensation" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>Status<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Enables or disables voltage-error compensation.</p>
+<p>Enable this function only when a valid compensation table is available for the selected inverter and operating conditions.</p>
+</section>
+<section id="reference-voltage-v">
+<h3>Reference Voltage [V]<a class="headerlink" href="#reference-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the DC-bus voltage used when the compensation table was created.</p>
+<p>Set this value to the table’s reference voltage. The compensation calculation uses it to account for variation in the actual bus voltage.</p>
+</section>
+<section id="table-of-voltage-1-to-5-v">
+<h3>Table of Voltage 1 to 5 [V]<a class="headerlink" href="#table-of-voltage-1-to-5-v" title="Link to this heading"></a></h3>
+<p>Defines the voltage-error values at the corresponding current points.</p>
+<p>The points describe the compensation curve, particularly around the current zero crossing. Determine the values from an approved calculation or measurements on the target inverter.</p>
+</section>
+<section id="table-of-current-1-to-5-a">
+<h3>Table of Current 1 to 5 [A]<a class="headerlink" href="#table-of-current-1-to-5-a" title="Link to this heading"></a></h3>
+<p>Defines the current points associated with the voltage-error values.</p>
+<p>Each current point must remain paired with the voltage-error value obtained at the same operating point. Do not reuse a table created for another inverter without validation.</p>
+</section>
+</section>
+<section id="motor-parameters">
+<h2>Motor parameters<a class="headerlink" href="#motor-parameters" title="Link to this heading"></a></h2>
+<section id="pole-pairs">
+<h3>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h3>
+<p>Defines the number of motor pole pairs.</p>
+<p>Set this value to one-half of the total number of motor poles specified by the motor manufacturer.</p>
+</section>
+<section id="resistance-ohm">
+<h3>Resistance [ohm]<a class="headerlink" href="#resistance-ohm" title="Link to this heading"></a></h3>
+<p>Defines the one-phase motor resistance.</p>
+<p>When measuring DC resistance line-to-line between two phases, divide the measured value by two to obtain the one-phase resistance.</p>
+</section>
+<section id="inductance-of-d-axis-h">
+<h3>Inductance of D-axis [H]<a class="headerlink" href="#inductance-of-d-axis-h" title="Link to this heading"></a></h3>
+<p>Defines the one-phase d-axis inductance.</p>
+<p>When measuring with LCR meter, slowly rotate the shaft while measuring line-to-line inductance. Use one-half of the minimum measured value as <span class="math notranslate nohighlight">\(L_d\)</span>.</p>
+</section>
+<section id="inductance-of-q-axis-h">
+<h3>Inductance of Q-axis [H]<a class="headerlink" href="#inductance-of-q-axis-h" title="Link to this heading"></a></h3>
+<p>Defines the one-phase q-axis inductance.</p>
+<p>Using the same measurement method, use one-half of the maximum measured line-to-line inductance as <span class="math notranslate nohighlight">\(L_q\)</span>.</p>
+</section>
+<section id="permanent-magnetic-flux-wb">
+<h3>Permanent Magnetic Flux [Wb]<a class="headerlink" href="#permanent-magnetic-flux-wb" title="Link to this heading"></a></h3>
+<p>Defines the permanent-magnet flux linkage used by the PM motor model.</p>
+<p>Use the value provided by the motor manufacturer or obtained through a validated measurement or identification procedure.</p>
+</section>
+<section id="rotor-inertia-kgm2">
+<h3>Rotor Inertia [kgm²]<a class="headerlink" href="#rotor-inertia-kgm2" title="Link to this heading"></a></h3>
+<p>Defines the inertia used by the speed-control design.</p>
+<p>Include the rotor and shaft inertia and, where applicable, the reflected load inertia.</p>
+</section>
+<section id="rated-current-a">
+<h3>Rated Current [A]<a class="headerlink" href="#rated-current-a" title="Link to this heading"></a></h3>
+<p>Defines the rated RMS motor current.</p>
+<p>Use the value from the motor nameplate or motor specification. This value is also used when evaluating a suitable q-axis current limit.</p>
+</section>
+</section>
+<section id="extended-functions">
+<h2>Extended functions<a class="headerlink" href="#extended-functions" title="Link to this heading"></a></h2>
+<section id="mtpa">
+<h3>MTPA<a class="headerlink" href="#mtpa" title="Link to this heading"></a></h3>
+<p>Enables or disables Maximum Torque per Ampere control.</p>
+<p>Enable MTPA for a salient PM motor where <span class="math notranslate nohighlight">\(L_q &gt; L_d\)</span> and the motor parameters are valid. Disable MTPA when <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> are equal or nearly equal.</p>
+</section>
+<section id="flux-weakening">
+<h3>Flux-Weakening<a class="headerlink" href="#flux-weakening" title="Link to this heading"></a></h3>
+<p>Enables or disables flux-weakening control.</p>
+<p>Enable this function when operation beyond the voltage-limited speed region is required. PM FOC automatically applies negative d-axis current when the operating condition requires additional voltage margin.</p>
+</section>
+<section id="speed-feedback-process">
+<h3>Speed Feedback Process<a class="headerlink" href="#speed-feedback-process" title="Link to this heading"></a></h3>
+<p>Selects how the detected or estimated speed is passed to the speed controller.</p>
+<ul class="simple">
+<li><p><strong>Direct:</strong> Passes the detected speed directly to speed control. Use this selection for the normal configuration.</p></li>
+<li><p><strong>LPF:</strong> Applies a low-pass filter. Use it when speed ripple or noise requires attenuation, while accounting for the reduced response.</p></li>
+<li><p><strong>Speed Observer:</strong> Uses a motor-model-based observer to estimate and interpolate speed. Use it only when the required parameters are valid and the behavior has been validated for the target system.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../parameter_reference.html" class="btn btn-neutral float-left" title="RAMP Parameter and Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-right" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

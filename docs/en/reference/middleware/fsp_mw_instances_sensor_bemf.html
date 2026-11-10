@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor BEMF Middleware &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor Hall Middleware" href="fsp_mw_instances_sensor_hall.html" />
+    <link rel="prev" title="Motor Control Middleware" href="fsp_mw_instances_control.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor Sensor BEMF Middleware</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-bemf-middleware">
+<h1>Motor Sensor BEMF Middleware<a class="headerlink" href="#motor-sensor-bemf-middleware" title="Link to this heading"></a></h1>
+<p>The <strong>Motor Sensor BEMF middleware</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>) is one of the available RAMP Sensor instance for sensorless rotor position and speed feedback. This specific implementation combines open-loop startup with back electromotive force (BEMF) observer and Phase-Locked Loop (PLL) estimation, allowing a permanent-magnet motor to operate without any physical speed and position sensor like encoder or Hall sensors.</p>
+<p>Use this page to:</p>
+<ul class="simple">
+<li><p>understand how to integrate and configure the Motor Sensor BEMF middleware in an FSP project; and</p></li>
+<li><p>learn how open-loop startup, the BEMF observer, and the PLL work together to provide rotor angle and speed feedback.</p></li>
+</ul>
+<section id="integration-and-api-reference">
+<h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
+<p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code> in an FSP project or when you need API-level details.</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">Motor Sensor BEMF middleware (rm_motor_sensor_bemf) in the FSP documentation</a></p>
+<p>Use that page as the authoritative API reference. The remainder of this page explains the sensorless operating flow and the related control functions.</p>
+</section>
+<section id="interaction-with-other-ramp-middleware">
+<h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>The Motor Sensor BEMF instance is connected to the Motor PM FOC middleware. The Motor Algorithm provides the voltage-command, current-feedback, and motor data required by the Sensor instance and uses the estimated rotor angle and speed in its control calculations.</p>
+</section>
+</section>
+<section id="overall-operation">
+<h2>Overall operation<a class="headerlink" href="#overall-operation" title="Link to this heading"></a></h2>
+<p>Back EMF is small at standstill and at low speed. The Sensor instance therefore starts the motor in open loop, where it generates the angle and current references required to begin rotation.</p>
+<p>As the motor accelerates and the back EMF becomes suitable for estimation, the BEMF observer estimates the back-EMF components from the motor voltage and current information. The PLL uses the observer output to estimate rotor angle and speed. The Sensor instance then transitions from open-loop operation to BEMF-based sensorless feedback.</p>
+<p>During deceleration, the Sensor instance can return to open-loop operation when BEMF-based estimation is no longer suitable for the lower-speed operating range.</p>
+<p>Open-loop to Close-loop transition and vicevera are based on the requested reference speed.</p>
+<figure class="align-center" id="id1">
+<img alt="High-level operating flow of the Motor Sensor BEMF middleware" src="../../../_images/sensor_bemf_operation.png" />
+<figcaption>
+<p><span class="caption-text">High-level operating flow of the Motor Sensor BEMF middleware.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="implemented-features">
+<h2>Implemented features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
+<section id="open-loop-startup">
+<h3>Open-loop startup<a class="headerlink" href="#open-loop-startup" title="Link to this heading"></a></h3>
+<p>Open-loop startup is used to start and accelerate the motor through the low-speed range where back EMF cannot provide reliable rotor feedback.</p>
+<p>The function generates a forced electrical angle and manages the d-axis and q-axis current references used during startup. It also manages the transition between open-loop operation and BEMF-based sensorless control.</p>
+<p>For an explanation of the startup sequence, current-reference behavior, and transition to sensorless operation, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_OpenloopStartup.html"><span class="std std-doc">Open-Loop Startup</span></a>.</p>
+</section>
+<section id="bemf-observer-and-pll-estimation">
+<h3>BEMF observer and PLL estimation<a class="headerlink" href="#bemf-observer-and-pll-estimation" title="Link to this heading"></a></h3>
+<p>The BEMF observer estimates the back-EMF components from the motor voltage commands, measured currents, motor parameters, and control period.</p>
+<p>The estimated BEMF provides the information required to determine the rotor magnetic-pole position once the motor is operating in a suitable speed range.
+The PLL processes the estimated BEMF to provide a continuous rotor-angle and speed estimate for the Motor Algorithm.</p>
+<p>For the observer principle and its role in sensorless position estimation, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_BEMFObserver.html"><span class="std std-doc">BEMF Observer and PLL</span></a>.</p>
+</section>
+</section>
+<section id="configuration-and-parameters">
+<h2>Configuration and parameters<a class="headerlink" href="#configuration-and-parameters" title="Link to this heading"></a></h2>
+<p>The Motor Sensor BEMF parameters are organized by function. For parameter descriptions and setting guidance, see</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_ol.html"><span class="std std-doc"><strong>Open Loop</strong></span></a>;</p></li>
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_bemf.html"><span class="std std-doc"><strong>BEMF and PLL</strong></span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_control.html" class="btn btn-neutral float-left" title="Motor Control Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_hall.html" class="btn btn-neutral float-right" title="Motor Sensor Hall Middleware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1068 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Tuner Modules Design Document &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Motor Tuner Modules Design Document</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-tuner-modules-design-document">
+<h1>Motor Tuner Modules Design Document<a class="headerlink" href="#motor-tuner-modules-design-document" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The Motor Tuner module is a comprehensive system designed for identifying and tuning parameters of Permanent Magnet Synchronous Motors (PMSM). It provides a structured approach to motor parameter identification through various stages, enabling accurate motor control.</p>
+</section>
+<section id="module-list-and-functionality">
+<h2>Module List and Functionality<a class="headerlink" href="#module-list-and-functionality" title="Link to this heading"></a></h2>
+<section id="core-modules">
+<h3>Core Modules<a class="headerlink" href="#core-modules" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>rm_motor_tuner_pm</strong></p>
+<ul class="simple">
+<li><p>Main interface for the PMSM motor tuner</p></li>
+<li><p>Implements the motor_tuner_api_t interface</p></li>
+<li><p>Manages the overall tuning process and state machine</p></li>
+<li><p>Coordinates the various identification stages</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_core</strong></p>
+<ul class="simple">
+<li><p>Provides core FOC (Field-Oriented Control) functionality</p></li>
+<li><p>Handles basic motor control operations</p></li>
+<li><p>Manages PWM output and current control</p></li>
+<li><p>Serves as the foundation for parameter identification modules</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_internal</strong></p>
+<ul class="simple">
+<li><p>Contains internal helper functions and utilities</p></li>
+<li><p>Implements the state machine for the tuning process</p></li>
+<li><p>Manages transitions between different identification stages</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="parameter-identification-modules">
+<h3>Parameter Identification Modules<a class="headerlink" href="#parameter-identification-modules" title="Link to this heading"></a></h3>
+<ol class="arabic simple" start="4">
+<li><p><strong>rm_motor_tuner_pm_volterr</strong></p>
+<ul class="simple">
+<li><p>Voltage error identification module</p></li>
+<li><p>Creates lookup tables for voltage error compensation</p></li>
+<li><p>Measures inverter nonlinearities and dead-time effects</p></li>
+<li><p>Optional stage that improves accuracy of other parameter identification</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_rdiff</strong></p>
+<ul class="simple">
+<li><p>Stator resistance identification module using differential method</p></li>
+<li><p>Measures motor winding resistance</p></li>
+<li><p>First major parameter to be identified in the tuning sequence</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_ldq</strong></p>
+<ul class="simple">
+<li><p>Inductance identification module</p></li>
+<li><p>Identifies both d-axis (<span class="math notranslate nohighlight">\(L_d\)</span>) and q-axis (<span class="math notranslate nohighlight">\(L_q\)</span>) inductances</p></li>
+<li><p>Uses both RLS (Recursive Least Squares) and DFT (Discrete Fourier Transform) methods</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_ke</strong></p>
+<ul class="simple">
+<li><p>Back-EMF constant identification module</p></li>
+<li><p>Determines the motor’s voltage constant (<span class="math notranslate nohighlight">\(K_e\)</span>)</p></li>
+<li><p>Uses open-loop method for identification</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_pm_jd</strong></p>
+<ul class="simple">
+<li><p>Mechanical parameters identification module</p></li>
+<li><p>Measures inertia (J) and viscous friction coefficient (D)</p></li>
+<li><p>Final major parameter identification stage</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="support-modules">
+<h3>Support Modules<a class="headerlink" href="#support-modules" title="Link to this heading"></a></h3>
+<ol class="arabic simple" start="9">
+<li><p><strong>rm_motor_bemfobserver</strong></p>
+<ul class="simple">
+<li><p>Back-EMF observer implementation</p></li>
+<li><p>Used for sensorless motor control and parameter estimation</p></li>
+<li><p>Provides rotor position and speed estimation</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_function</strong></p>
+<ul class="simple">
+<li><p>Utility functions for motor parameter tuning</p></li>
+<li><p>Contains common algorithms used across different identification modules</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_rls</strong></p>
+<ul class="simple">
+<li><p>Implements Recursive Least Squares algorithm</p></li>
+<li><p>Used for online parameter estimation</p></li>
+<li><p>Supports identification of electrical parameters</p></li>
+</ul>
+</li>
+<li><p><strong>rm_motor_tuner_lib</strong></p>
+<ul class="simple">
+<li><p>Common library functions and definitions</p></li>
+<li><p>Provides mathematical utilities and constants</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="identification-process">
+<h2>Identification Process<a class="headerlink" href="#identification-process" title="Link to this heading"></a></h2>
+<p>The motor parameter identification follows a sequential process:</p>
+<ol class="arabic simple">
+<li><p><strong>Initialization</strong> - Setup and preparation for identification</p></li>
+<li><p><strong>Voltage Error Identification</strong> (Optional) - Measures inverter nonlinearities</p></li>
+<li><p><strong>Resistance Identification</strong> - Measures stator winding resistance</p></li>
+<li><p><strong>Inductance Identification</strong> - Measures d-axis and q-axis inductances using multiple methods</p></li>
+<li><p><strong>Back-EMF Constant Identification</strong> - Determines the motor’s voltage constant</p></li>
+<li><p><strong>Mechanical Parameters Identification</strong> - Measures inertia and friction</p></li>
+<li><p><strong>Completion</strong> - Finalizes the identification process</p></li>
+</ol>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="api-interface">
+<h1>API Interface<a class="headerlink" href="#api-interface" title="Link to this heading"></a></h1>
+<section id="api-architecture">
+<h2>API Architecture<a class="headerlink" href="#api-architecture" title="Link to this heading"></a></h2>
+<p>The Motor Tuner API follows a layered architecture:</p>
+<ol class="arabic simple">
+<li><p><strong>API Definition Layer</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_api.h</span></code>): Defines the interface functions and data structures</p></li>
+<li><p><strong>Implementation Layer</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm.c</span></code>, <code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm.h</span></code>): Implements the API for PMSM motors</p></li>
+<li><p><strong>Core Functionality Layer</strong> (Various submodules): Provides specific parameter identification functionality</p></li>
+</ol>
+<p>The API uses a state machine approach to manage the motor parameter identification process, with clearly defined states and transitions.</p>
+</section>
+<section id="state-machine">
+<h2>State Machine<a class="headerlink" href="#state-machine" title="Link to this heading"></a></h2>
+<p>The Motor Tuner operates according to the following state machine:</p>
+<ul class="simple">
+<li><p><strong>READY</strong>: Tuner is initialized and ready to start</p></li>
+<li><p><strong>RUNNING</strong>: Tuner is actively performing parameter identification</p></li>
+<li><p><strong>ERROR</strong>: An error has occurred during identification</p></li>
+<li><p><strong>RESET</strong>: Tuner is being reset</p></li>
+<li><p><strong>COMPLETED</strong>: Parameter identification has completed successfully</p></li>
+</ul>
+</section>
+<section id="identification-stages">
+<h2>Identification Stages<a class="headerlink" href="#identification-stages" title="Link to this heading"></a></h2>
+<p>The parameter identification process follows a sequential approach with the following stages:</p>
+<ol class="arabic simple">
+<li><p><strong>INIT</strong>: Initial stage</p></li>
+<li><p><strong>VOLTERR</strong> (Optional): Voltage error identification</p></li>
+<li><p><strong>R_DIFF</strong>: Resistance identification using differential method</p></li>
+<li><p><strong>RLD_RLS</strong>: d-axis inductance identification using RLS method</p></li>
+<li><p><strong>RLD_DFT</strong>: d-axis inductance identification using DFT method</p></li>
+<li><p><strong>LQ_RLS</strong>: q-axis inductance identification using RLS method</p></li>
+<li><p><strong>LQ_DFT</strong>: q-axis inductance identification using DFT method</p></li>
+<li><p><strong>KE</strong>: Back-EMF constant identification</p></li>
+<li><p><strong>JD</strong>: Inertia and friction identification</p></li>
+<li><p><strong>END</strong>: Identification process completed</p></li>
+</ol>
+</section>
+<section id="api-functions">
+<h2>API Functions<a class="headerlink" href="#api-functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Parameters</p></th>
+<th class="head"><p>Return Values</p></th>
+<th class="head"><p>Implementation Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open</span></code></p></td>
+<td><p>Initializes the motor tuner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_cfg</span></code>: Configuration structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ALREADY_OPEN</span></code>: Already open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Initializes the motor tuner system, sets up configuration parameters, and prepares for parameter identification</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">innerLoopProcess</span></code></p></td>
+<td><p>Processes inner control loop</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_in</span></code>: Input data<br><code class="docutils literal notranslate"><span class="pre">p_out</span></code>: Output data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Executes current control, rotor angle estimation, and parameter identification algorithms at high frequency (typically PWM frequency)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">outerLoopProcess</span></code></p></td>
+<td><p>Processes outer control loop</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_is_active</span></code>: Active status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Executes speed control and other slower processes at lower frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isActive</span></code></p></td>
+<td><p>Checks if tuner is active</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_is_active</span></code>: Active status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Returns whether the tuner is currently running (in RUNNING state)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pwmOutputControlPointGet</span></code></p></td>
+<td><p>Gets PWM control point</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">pp_enable_pwm</span></code>: PWM enable pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Returns a pointer to the PWM enable flag that can be used by the motor driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">statusGet</span></code></p></td>
+<td><p>Gets tuner status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_status</span></code>: Status pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Returns the current state of the tuner state machine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">errorGet</span></code></p></td>
+<td><p>Gets error code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_error</span></code>: Error code pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Returns the error code if the tuner is in ERROR state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">progressGet</span></code></p></td>
+<td><p>Gets identification progress</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_progress</span></code>: Progress pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ASSERTION</span></code>: Internal error</p></td>
+<td><p>Returns the progress of parameter identification as a value between 0.0 and 1.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start</span></code></p></td>
+<td><p>Starts the tuner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Initiates the parameter identification process</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p>Stops the tuner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Stops the parameter identification process</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset</span></code></p></td>
+<td><p>Resets the tuner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Resets the tuner to initial state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">abort</span></code></p></td>
+<td><p>Aborts the tuner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">error_code</span></code>: Error code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open</p></td>
+<td><p>Aborts the tuner operation with an optional error code</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">identifiedParamGet</span></code></p></td>
+<td><p>Gets identified parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">param_type</span></code>: Parameter type<br><code class="docutils literal notranslate"><span class="pre">p_value</span></code>: Parameter value pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Retrieves an identified motor parameter based on the specified type</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">identifiedVoltageErrorGet</span></code></p></td>
+<td><p>Gets voltage error data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">buffer_size</span></code>: Buffer size<br><code class="docutils literal notranslate"><span class="pre">p_current_breakpoints</span></code>: Current breakpoints<br><code class="docutils literal notranslate"><span class="pre">p_voltage_error</span></code>: Voltage error<br><code class="docutils literal notranslate"><span class="pre">p_vdc_ref</span></code>: DC voltage reference<br><code class="docutils literal notranslate"><span class="pre">p_rdc</span></code>: DC resistance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Retrieves the identified voltage error lookup table</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">knownParamSet</span></code></p></td>
+<td><p>Sets known parameter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">param_type</span></code>: Parameter type<br><code class="docutils literal notranslate"><span class="pre">value</span></code>: Parameter value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Sets a known motor parameter to skip its identification</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">voltageErrorLUTSet</span></code></p></td>
+<td><p>Sets voltage error LUT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">p_ctrl</span></code>: Control structure<br><code class="docutils literal notranslate"><span class="pre">p_lut</span></code>: Lookup table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: Success<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: Not open<br><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: Invalid arguments</p></td>
+<td><p>Sets a pre-defined voltage error lookup table</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="implementation-details">
+<h2>Implementation Details<a class="headerlink" href="#implementation-details" title="Link to this heading"></a></h2>
+<section id="control-structure">
+<h3>Control Structure<a class="headerlink" href="#control-structure" title="Link to this heading"></a></h3>
+<p>The PMSM implementation uses the <code class="docutils literal notranslate"><span class="pre">motor_tuner_pm_instance_ctrl_t</span></code> structure to maintain state:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_tuner_pm_ctrl</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w">                  </span><span class="n">open</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Open flag</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_core_foc_t</span><span class="w"> </span><span class="n">base_foc</span><span class="p">;</span><span class="w">              </span><span class="c1">// Base FOC control structure</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_volterr_t</span><span class="w">  </span><span class="n">tuner_volterr</span><span class="p">;</span><span class="w">         </span><span class="c1">// Voltage error identification structure</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_rdiff_t</span><span class="w">    </span><span class="n">tuner_rdiff</span><span class="p">;</span><span class="w">           </span><span class="c1">// Resistance identification structure</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ldq_t</span><span class="w">      </span><span class="n">tuner_ldq</span><span class="p">;</span><span class="w">             </span><span class="c1">// Inductance identification structure</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ke_t</span><span class="w">       </span><span class="n">tuner_ke</span><span class="p">;</span><span class="w">              </span><span class="c1">// Back-EMF constant identification structure</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_jd_t</span><span class="w">       </span><span class="n">tuner_jd</span><span class="p">;</span><span class="w">              </span><span class="c1">// Inertia and friction identification structure</span>
+
+<span class="w">    </span><span class="n">motor_tuner_request_t</span><span class="w"> </span><span class="n">last_request</span><span class="p">;</span><span class="w">              </span><span class="c1">// Last request</span>
+<span class="w">    </span><span class="n">motor_tuner_status_t</span><span class="w"> </span><span class="n">tune_status</span><span class="p">;</span><span class="w">                </span><span class="c1">// Overall tuning status</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">tune_stage</span><span class="p">;</span><span class="w">                             </span><span class="c1">// Current tuning stage</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">total_time_elapsed</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Time elapsed since start</span>
+
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_tuner_pm_user_inputs</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">current_setting</span><span class="p">;</span><span class="w">       </span><span class="c1">// Current reference for identification</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">inertia_setting</span><span class="p">;</span><span class="w">       </span><span class="c1">// Load inertia for identification</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">polepairs_setting</span><span class="p">;</span><span class="w">     </span><span class="c1">// Number of motor pole pairs</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">volterr_setting</span><span class="p">;</span><span class="w">       </span><span class="c1">// Voltage error identification setting</span>
+<span class="w">        </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">volterr_is_enabled</span><span class="p">;</span><span class="w">    </span><span class="c1">// Enable voltage error identification</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">init_r</span><span class="p">;</span><span class="w">                </span><span class="c1">// Initial resistance value</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">init_ld</span><span class="p">;</span><span class="w">               </span><span class="c1">// Initial d-axis inductance</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">init_lq</span><span class="p">;</span><span class="w">               </span><span class="c1">// Initial q-axis inductance</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">init_ke</span><span class="p">;</span><span class="w">               </span><span class="c1">// Initial back-EMF constant</span>
+<span class="w">        </span><span class="kt">float</span><span class="w">    </span><span class="n">init_j</span><span class="p">;</span><span class="w">                </span><span class="c1">// Initial inertia</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="n">user_inputs</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Derived parameters</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">rated_speed_elec_rad</span><span class="p">;</span><span class="w">         </span><span class="c1">// Rated electrical speed</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">rated_speed_mech_rpm</span><span class="p">;</span><span class="w">         </span><span class="c1">// Rated mechanical speed</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">rated_torque_nm</span><span class="p">;</span><span class="w">              </span><span class="c1">// Rated torque</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">rated_current_max</span><span class="p">;</span><span class="w">            </span><span class="c1">// Maximum rated current</span>
+
+<span class="w">    </span><span class="n">motor_tuner_cfg_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_cfg</span><span class="p">;</span><span class="w">    </span><span class="c1">// Configuration pointer</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_context</span><span class="p">;</span><span class="w">                   </span><span class="c1">// User context</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_tuner_pm_instance_ctrl_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-structure">
+<h3>Configuration Structure<a class="headerlink" href="#configuration-structure" title="Link to this heading"></a></h3>
+<p>The extended configuration structure <code class="docutils literal notranslate"><span class="pre">motor_tuner_pm_extend_cfg_t</span></code> contains parameters for each identification stage:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_tuner_pm_extend_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_volterr_cfg_t</span><span class="w">  </span><span class="n">tuner_volterr_cfg</span><span class="p">;</span><span class="w">  </span><span class="c1">// Voltage error identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_rdiff_cfg_t</span><span class="w">    </span><span class="n">tuner_rdiff_cfg</span><span class="p">;</span><span class="w">    </span><span class="c1">// Resistance identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ldq_cfg_t</span><span class="w">      </span><span class="n">tuner_ldq_cfg</span><span class="p">;</span><span class="w">      </span><span class="c1">// Inductance identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ke_cfg_t</span><span class="w">       </span><span class="n">tuner_ke_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">// Back-EMF constant identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_jd_cfg_t</span><span class="w">       </span><span class="n">tuner_jd_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">// Inertia and friction identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_core_foc_cfg_t</span><span class="w"> </span><span class="n">base_foc_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">// Base FOC configuration</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">                       </span><span class="n">pwm_tick_per_irq</span><span class="p">;</span><span class="w">   </span><span class="c1">// PWM ticks per control interrupt</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">                         </span><span class="n">speed_ctrl_period</span><span class="p">;</span><span class="w">  </span><span class="c1">// Speed control period in seconds</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_tuner_pm_extend_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="usage-flow">
+<h2>Usage Flow<a class="headerlink" href="#usage-flow" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Initialization</strong>:</p>
+<ul class="simple">
+<li><p>Create and configure a <code class="docutils literal notranslate"><span class="pre">motor_tuner_cfg_t</span></code> structure with appropriate extended configuration</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">open</span></code> to initialize the tuner</p></li>
+</ul>
+</li>
+<li><p><strong>Parameter Setting</strong> (Optional):</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">knownParamSet</span></code> to set any known parameters to skip their identification</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">voltageErrorLUTSet</span></code> to set a pre-defined voltage error lookup table</p></li>
+</ul>
+</li>
+<li><p><strong>Start Identification</strong>:</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">start</span></code> to begin the parameter identification process</p></li>
+</ul>
+</li>
+<li><p><strong>Regular Processing</strong>:</p>
+<ul class="simple">
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">innerLoopProcess</span></code> at high frequency (typically PWM frequency)</p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">outerLoopProcess</span></code> at lower frequency (typically 1ms)</p></li>
+<li><p>Monitor status with <code class="docutils literal notranslate"><span class="pre">statusGet</span></code> and progress with <code class="docutils literal notranslate"><span class="pre">progressGet</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Completion</strong>:</p>
+<ul class="simple">
+<li><p>When status is COMPLETED, retrieve identified parameters with <code class="docutils literal notranslate"><span class="pre">identifiedParamGet</span></code></p></li>
+<li><p>Retrieve voltage error lookup table with <code class="docutils literal notranslate"><span class="pre">identifiedVoltageErrorGet</span></code> if needed</p></li>
+</ul>
+</li>
+<li><p><strong>Error Handling</strong>:</p>
+<ul class="simple">
+<li><p>If status is ERROR, retrieve error code with <code class="docutils literal notranslate"><span class="pre">errorGet</span></code></p></li>
+<li><p>Call <code class="docutils literal notranslate"><span class="pre">reset</span></code> to reset the tuner or <code class="docutils literal notranslate"><span class="pre">abort</span></code> to abort with a specific error code</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="example-implementation">
+<h2>Example Implementation<a class="headerlink" href="#example-implementation" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Initialize tuner</span>
+<span class="n">motor_tuner_instance_t</span><span class="w"> </span><span class="n">g_motor_tuner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_tuner_ctrl</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_tuner_cfg</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_tuner_on_motor_tuner_pm</span>
+<span class="p">};</span>
+
+<span class="c1">// Open tuner</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">open</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_cfg</span><span class="p">);</span>
+
+<span class="c1">// Set known parameters (optional)</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">knownParamSet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_POLE_PAIRS</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0f</span><span class="p">);</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">knownParamSet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_RATED_CURRENT</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">);</span>
+
+<span class="c1">// Start identification</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">start</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">);</span>
+
+<span class="c1">// In high-frequency loop</span>
+<span class="n">motor_tuner_in_t</span><span class="w"> </span><span class="n">tuner_in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">iu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measured_current_u</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">iv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measured_current_v</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">iw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measured_current_w</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">vdc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measured_dc_voltage</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">va_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max_voltage</span>
+<span class="p">};</span>
+<span class="n">motor_tuner_out_t</span><span class="w"> </span><span class="n">tuner_out</span><span class="p">;</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">innerLoopProcess</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tuner_in</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tuner_out</span><span class="p">);</span>
+
+<span class="c1">// Apply output voltages to motor</span>
+<span class="n">apply_voltages</span><span class="p">(</span><span class="n">tuner_out</span><span class="p">.</span><span class="n">vu</span><span class="p">,</span><span class="w"> </span><span class="n">tuner_out</span><span class="p">.</span><span class="n">vv</span><span class="p">,</span><span class="w"> </span><span class="n">tuner_out</span><span class="p">.</span><span class="n">vw</span><span class="p">);</span>
+
+<span class="c1">// In lower-frequency loop</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">is_active</span><span class="p">;</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">outerLoopProcess</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">is_active</span><span class="p">);</span>
+
+<span class="c1">// Monitor progress</span>
+<span class="n">motor_tuner_status_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">statusGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MOTOR_TUNER_STATUS_COMPLETED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Retrieve identified parameters</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">ld</span><span class="p">,</span><span class="w"> </span><span class="n">lq</span><span class="p">,</span><span class="w"> </span><span class="n">ke</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">;</span>
+<span class="w">    </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">identifiedParamGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_PMSM_R</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">r</span><span class="p">);</span>
+<span class="w">    </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">identifiedParamGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_PMSM_LD</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ld</span><span class="p">);</span>
+<span class="w">    </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">identifiedParamGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_PMSM_LQ</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">lq</span><span class="p">);</span>
+<span class="w">    </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">identifiedParamGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_PMSM_KE</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ke</span><span class="p">);</span>
+<span class="w">    </span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_api</span><span class="o">-&gt;</span><span class="n">identifiedParamGet</span><span class="p">(</span><span class="n">g_motor_tuner</span><span class="p">.</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="n">MOTOR_TUNER_PARAM_TYPE_INERTIA</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">j</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="parameters">
+<h1>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">motor_tuner_pm_extend_cfg_t</span></code> structure is a comprehensive configuration container that holds all the parameters required for the PMSM (Permanent Magnet Synchronous Motor) parameter identification process. This structure is used to configure the behavior of various identification stages, including voltage error compensation, resistance measurement, inductance identification, back-EMF constant estimation, and mechanical parameter identification.</p>
+</section>
+<section id="structure-definition">
+<h2>Structure Definition<a class="headerlink" href="#structure-definition" title="Link to this heading"></a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_tuner_pm_extend_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_volterr_cfg_t</span><span class="w">            </span><span class="n">tuner_volterr_cfg</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; Voltage error identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_rdiff_cfg_t</span><span class="w">              </span><span class="n">tuner_rdiff_cfg</span><span class="p">;</span><span class="w">    </span><span class="c1">///&lt; Resistance identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ldq_cfg_t</span><span class="w">                </span><span class="n">tuner_ldq_cfg</span><span class="p">;</span><span class="w">      </span><span class="c1">///&lt; Inductance identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_ke_cfg_t</span><span class="w">                 </span><span class="n">tuner_ke_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">///&lt; Back-EMF constant identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_jd_cfg_t</span><span class="w">                 </span><span class="n">tuner_jd_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">///&lt; Inertia and friction identification configuration</span>
+<span class="w">    </span><span class="n">motor_tuner_pm_core_foc_cfg_t</span><span class="w">           </span><span class="n">base_foc_cfg</span><span class="p">;</span><span class="w">       </span><span class="c1">///&lt; Base FOC configuration</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">                                 </span><span class="n">pwm_tick_per_irq</span><span class="p">;</span><span class="w">   </span><span class="c1">///&lt; PWM ticks per control interrupt</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">                                   </span><span class="n">speed_ctrl_period</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; Speed control period in seconds</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_tuner_pm_extend_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="parameter-details">
+<h2>Parameter Details<a class="headerlink" href="#parameter-details" title="Link to this heading"></a></h2>
+<section id="tuner-volterr-cfg-voltage-error-identification-settings">
+<h3>1. <code class="docutils literal notranslate"><span class="pre">tuner_volterr_cfg</span></code> - Voltage Error Identification Settings<a class="headerlink" href="#tuner-volterr-cfg-voltage-error-identification-settings" title="Link to this heading"></a></h3>
+<p>Holds settings related to voltage error identification. Voltage error is used to compensate for the difference between the actual output voltage and the command value caused by inverter dead time or voltage drop.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable</span></code></p></td>
+<td><p>Enable/disable voltage error identification</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code> to enable, <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rls_fgt_factor</span></code></p></td>
+<td><p>Forgetting factor for RLS (Recursive Least Squares)</p></td>
+<td><p>Value between 0.9 and 1.0. Smaller values give more weight to new data. Typically around 0.995</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">avg_sample</span></code></p></td>
+<td><p>Number of samples for averaging</p></td>
+<td><p>Larger values provide stability but take more time. Typically around 250</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">avg_sample_fast</span></code></p></td>
+<td><p>Number of samples for averaging in fast mode</p></td>
+<td><p>Typically around 100</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">avg_wait_time</span></code></p></td>
+<td><p>Waiting time before averaging (ms)</p></td>
+<td><p>Wait until current stabilizes. Typically around 25 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">point_num</span></code></p></td>
+<td><p>Number of points in the voltage error table</p></td>
+<td><p>Typically 64. More points improve accuracy but take longer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_current_step_lsb</span></code></p></td>
+<td><p>Minimum current step (in LSB units)</p></td>
+<td><p>Typically around 2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iteration_num</span></code></p></td>
+<td><p>Number of iterations</p></td>
+<td><p>Typically around 16</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rls_upper_current</span></code></p></td>
+<td><p>Upper current factor for RLS</p></td>
+<td><p>Ratio to rated current. Typically 1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rls_lower_current</span></code></p></td>
+<td><p>Lower current factor for RLS</p></td>
+<td><p>Ratio to rated current. Typically 0.9</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">init_r</span></code></p></td>
+<td><p>Initial resistance value (Ω)</p></td>
+<td><p>Approximate motor resistance. If unknown, use around 1.0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tuner-rdiff-cfg-resistance-identification-settings">
+<h3>2. <code class="docutils literal notranslate"><span class="pre">tuner_rdiff_cfg</span></code> - Resistance Identification Settings<a class="headerlink" href="#tuner-rdiff-cfg-resistance-identification-settings" title="Link to this heading"></a></h3>
+<p>Settings for identifying motor winding resistance using the differential method.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vd_step_lsb</span></code></p></td>
+<td><p>dq-axis voltage step applied during resistance measurement (LSB units)</p></td>
+<td><p>Typically around 1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_current_a</span></code></p></td>
+<td><p>Target current A coefficient (0.0–1.0)</p></td>
+<td><p>Ratio to rated current. Typically around 0.6</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target_current_b</span></code></p></td>
+<td><p>Target current B coefficient (0.0–1.0)</p></td>
+<td><p>Ratio to rated current. Typically around 0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_current_margin</span></code></p></td>
+<td><p>Allowable upper margin for target current</p></td>
+<td><p>Typically around 0.05</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vd_step_wait_ms</span></code></p></td>
+<td><p>Waiting time after voltage step (ms)</p></td>
+<td><p>Typically around 5 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stab_wait</span></code></p></td>
+<td><p>Stabilization wait time before sampling (multiple of vd_step_wait_ms)</p></td>
+<td><p>Typically around 10.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measure_wait_ms</span></code></p></td>
+<td><p>Waiting time before measurement starts (ms)</p></td>
+<td><p>Typically around 50 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">measure_time_ms</span></code></p></td>
+<td><p>Measurement duration (ms)</p></td>
+<td><p>Typically around 200 ms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset_time_ms</span></code></p></td>
+<td><p>Reset time (ms)</p></td>
+<td><p>Typically around 10 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vd_adjust_timeout</span></code></p></td>
+<td><p>Timeout count for voltage step adjustment</p></td>
+<td><p>Typically around 5</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tuner-ldq-cfg-inductance-identification-settings">
+<h3>3. <code class="docutils literal notranslate"><span class="pre">tuner_ldq_cfg</span></code> - Inductance Identification Settings<a class="headerlink" href="#tuner-ldq-cfg-inductance-identification-settings" title="Link to this heading"></a></h3>
+<p>Settings for identifying d-axis and q-axis inductance.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reset_time_ms</span></code></p></td>
+<td><p>Reset time (ms)</p></td>
+<td><p>Typically around 10 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stab_time_coef</span></code></p></td>
+<td><p>Stabilization wait time coefficient</p></td>
+<td><p>Multiplied by motor time constant (<span class="math notranslate nohighlight">\(L/R\)</span>). Typically around 20.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ldq_init_assumption</span></code></p></td>
+<td><p>Initial inductance assumption (H)</p></td>
+<td><p>Used for wait time calculation. Typically around 0.001 H</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rld_freq</span></code></p></td>
+<td><p>R &amp; Ld measurement frequency (Hz)</p></td>
+<td><p>Typically around 200 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rld_vd_amp_coef</span></code></p></td>
+<td><p>Vd amplitude coefficient for R &amp; Ld measurement</p></td>
+<td><p>Multiplied by <span class="math notranslate nohighlight">\(R\)</span> × rated current. Typically around 0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rld_vd_offset_coef</span></code></p></td>
+<td><p>Vd offset coefficient for R &amp; Ld measurement</p></td>
+<td><p>Multiplied by <span class="math notranslate nohighlight">\(R\)</span> × rated current, plus <span class="math notranslate nohighlight">\(v_{err}\)</span>. Typically around 0.3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rld_rls_measure_offset_time</span></code></p></td>
+<td><p>Offset time for R &amp; Ld RLS measurement (ms)</p></td>
+<td><p>Typically around 100 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rld_rls_measure_num</span></code></p></td>
+<td><p>Number of cycles for R &amp; Ld RLS measurement</p></td>
+<td><p>Typically around 32.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rld_dft_measure_num</span></code></p></td>
+<td><p>Number of cycles for R &amp; Ld DFT measurement</p></td>
+<td><p>Typically around 32.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lq_freq</span></code></p></td>
+<td><p>Lq measurement frequency (Hz)</p></td>
+<td><p>Typically around 1000 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lq_vq_amp_coef</span></code></p></td>
+<td><p>Vq amplitude coefficient for Lq measurement</p></td>
+<td><p>Multiplied by impedance × rated current. Typically around 0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lq_vd_offset_coef</span></code></p></td>
+<td><p>Vd offset coefficient for Lq measurement</p></td>
+<td><p>Multiplied by <span class="math notranslate nohighlight">\(R\)</span> × rated current, plus <span class="math notranslate nohighlight">\(v_{err}\)</span>. Typically around 0.3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lq_rls_measure_num</span></code></p></td>
+<td><p>Number of cycles for Lq RLS measurement</p></td>
+<td><p>Typically around 32.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lq_dft_measure_num</span></code></p></td>
+<td><p>Number of cycles for Lq DFT measurement</p></td>
+<td><p>Typically around 256.0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tuner-ke-cfg-back-emf-constant-identification-settings">
+<h3>4. <code class="docutils literal notranslate"><span class="pre">tuner_ke_cfg</span></code> - Back EMF Constant Identification Settings<a class="headerlink" href="#tuner-ke-cfg-back-emf-constant-identification-settings" title="Link to this heading"></a></h3>
+<p>Settings for identifying the motor back EMF constant (<span class="math notranslate nohighlight">\(K_e\)</span>).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ol_target_freq_hz</span></code></p></td>
+<td><p>Target frequency for open-loop drive (Hz)</p></td>
+<td><p>Typically around 200 Hz. Set below BEMF threshold</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ol_ramp_up_rate_hzps</span></code></p></td>
+<td><p>Ramp-up rate for open-loop speed (Hz/s)</p></td>
+<td><p>Adjust based on motor inertia and friction load. Typically around 20 Hz/s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bemf_threshold_coef</span></code></p></td>
+<td><p>BEMF threshold coefficient</p></td>
+<td><p>Relative to maximum voltage on dq-axis. Typically around 0.25</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ol_stab_wait_ms</span></code></p></td>
+<td><p>Id stabilization wait time before Ke measurement (ms)</p></td>
+<td><p>Typically around 100 ms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measure_time_ms</span></code></p></td>
+<td><p>Ke measurement time in steady state (ms)</p></td>
+<td><p>Typically around 2000 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reset_time_ms</span></code></p></td>
+<td><p>Wait time after reset before next process starts (ms)</p></td>
+<td><p>Typically around 1000 ms</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tuner-jd-cfg-inertia-and-friction-identification-settings">
+<h3>5. <code class="docutils literal notranslate"><span class="pre">tuner_jd_cfg</span></code> - Inertia and Friction Identification Settings<a class="headerlink" href="#tuner-jd-cfg-inertia-and-friction-identification-settings" title="Link to this heading"></a></h3>
+<p>Settings for identifying motor inertia and friction coefficient.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speedpi_omega</span></code></p></td>
+<td><p>Natural frequency of speed PI control used for inertia identification (Hz)</p></td>
+<td><p>Greater than speed_osc_freq_hz × 2. Typically around 15 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_osc_freq_hz</span></code></p></td>
+<td><p>Speed sine wave frequency (Hz)</p></td>
+<td><p>Typically around 5 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_osc_amp_coef</span></code></p></td>
+<td><p>Speed sine wave amplitude coefficient (ratio to reference speed)</p></td>
+<td><p>Typically around 0.15</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_osc_amp_coef_min</span></code></p></td>
+<td><p>Minimum speed sine wave amplitude coefficient (ratio to reference speed)</p></td>
+<td><p>Typically around 0.05</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rls_init</span></code></p></td>
+<td><p>Initial value for RLS</p></td>
+<td><p>Typically around 50000</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rls_forget_k</span></code></p></td>
+<td><p>Forgetting factor for RLS</p></td>
+<td><p>Typically around 0.9995</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limit_speed_change</span></code></p></td>
+<td><p>Limit for speed change rate (rad/s²)</p></td>
+<td><p>Typically around 300.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dft_num</span></code></p></td>
+<td><p>Number of cycles sampled using DFT method</p></td>
+<td><p>Typically around 20</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measure_start_amp_rate</span></code></p></td>
+<td><p>Amplitude ratio at measurement start</p></td>
+<td><p>Measurement starts when this ratio of final amplitude is reached. Typically around 0.97</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stab_wait</span></code></p></td>
+<td><p>Stabilization wait time (ms)</p></td>
+<td><p>Typically around 500 ms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stop_time</span></code></p></td>
+<td><p>Stop time (ms)</p></td>
+<td><p>Typically around 2000 ms</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="base-foc-cfg-basic-foc-settings">
+<h3>6. <code class="docutils literal notranslate"><span class="pre">base_foc_cfg</span></code> - Basic FOC Settings<a class="headerlink" href="#base-foc-cfg-basic-foc-settings" title="Link to this heading"></a></h3>
+<p>Holds basic settings for FOC (Field-Oriented Control).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>How to Set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">current_omega_hz</span></code></p></td>
+<td><p>Natural frequency of current control (Hz)</p></td>
+<td><p>Typically around 400 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">current_zeta</span></code></p></td>
+<td><p>Damping factor for current control</p></td>
+<td><p>Typically 1.0 (critical damping)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">e_obs_omega_hz</span></code></p></td>
+<td><p>Natural frequency of back EMF observer (Hz)</p></td>
+<td><p>Typically around 1000 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">e_obs_zeta</span></code></p></td>
+<td><p>Damping factor for back EMF observer</p></td>
+<td><p>Typically 1.0 (critical damping)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pll_est_omega_hz</span></code></p></td>
+<td><p>Natural frequency of PLL estimator (Hz)</p></td>
+<td><p>Typically around 50 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pll_est_zeta</span></code></p></td>
+<td><p>Damping factor for PLL estimator</p></td>
+<td><p>Typically 1.0 (critical damping)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset_lpf_k</span></code></p></td>
+<td><p>Offset low-pass filter coefficient</p></td>
+<td><p>Typically around 1.0/64.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offset_calc_time</span></code></p></td>
+<td><p>Offset calculation time</p></td>
+<td><p>Typically around 512.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overcurrent_limit_mult</span></code></p></td>
+<td><p>Overcurrent limit multiplier</p></td>
+<td><p>Typically around 1.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ol2cl_bemf_th_coef</span></code></p></td>
+<td><p>BEMF threshold coefficient for transition from open-loop to closed-loop</p></td>
+<td><p>Typically around 0.30</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cl2ol_bemf_th_coef</span></code></p></td>
+<td><p>BEMF threshold coefficient for transition from closed-loop to open-loop</p></td>
+<td><p>Typically around 0.25</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_change_rate_limit</span></code></p></td>
+<td><p>Speed change rate limit</p></td>
+<td><p>Typically around 0.125</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iq_down_time</span></code></p></td>
+<td><p>Iq decrease time</p></td>
+<td><p>Typically around 128.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id_up_time</span></code></p></td>
+<td><p>Id increase time</p></td>
+<td><p>Typically around 128.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id_down_time</span></code></p></td>
+<td><p>Id decrease time</p></td>
+<td><p>Typically around 128.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phaseerr_lpf_band_hz</span></code></p></td>
+<td><p>Phase error LPF bandwidth (Hz)</p></td>
+<td><p>Typically around 10.0 Hz</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r_min</span></code></p></td>
+<td><p>Minimum allowable resistance value (Ω)</p></td>
+<td><p>Typically around 0.05 Ω</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num_pole_pair_limit</span></code></p></td>
+<td><p>Upper limit for number of pole pairs</p></td>
+<td><p>Typically around 100</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id_ref_coef</span></code></p></td>
+<td><p>Id reference coefficient</p></td>
+<td><p>Typically around 0.8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_omega</span></code></p></td>
+<td><p>Natural frequency of speed control</p></td>
+<td><p>Typically around 15.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_offset_coef</span></code></p></td>
+<td><p>Speed offset coefficient</p></td>
+<td><p>Typically around 0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assumed_inertia</span></code></p></td>
+<td><p>Assumed inertia value when unknown</p></td>
+<td><p>Typically around 1.0E-6</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default_rls_init</span></code></p></td>
+<td><p>Default RLS initial value</p></td>
+<td><p>Typically around 1000</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default_rls_forget_k</span></code></p></td>
+<td><p>Default RLS forgetting factor</p></td>
+<td><p>Typically around 0.9995</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcu_adc_resolution</span></code></p></td>
+<td><p>MCU ADC resolution (bits)</p></td>
+<td><p>Example: 4096 for 12-bit ADC</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcu_pwm_resolution</span></code></p></td>
+<td><p>MCU PWM resolution (digits)</p></td>
+<td><p>Depends on timer period and mode</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_current_full_range</span></code></p></td>
+<td><p>Inverter current detection full range (A)</p></td>
+<td><p>Typically around 16.5 A</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_current_limit</span></code></p></td>
+<td><p>Inverter current limit (A)</p></td>
+<td><p>Typically around half of supply voltage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_overvoltage_th</span></code></p></td>
+<td><p>Inverter overvoltage threshold (V)</p></td>
+<td><p>Typically around 60 V</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_undervoltage_th</span></code></p></td>
+<td><p>Inverter undervoltage threshold (V)</p></td>
+<td><p>Typically around 8 V</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_pwm_duty_min</span></code></p></td>
+<td><p>Minimum PWM duty cycle for inverter</p></td>
+<td><p>Typically around 0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_pwm_duty_max</span></code></p></td>
+<td><p>Maximum PWM duty cycle for inverter</p></td>
+<td><p>Typically around 0.9</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_pwm_cycle_s</span></code></p></td>
+<td><p>PWM cycle for inverter (seconds)</p></td>
+<td><p>Typically around 50e-6 s (50 μs)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inv_info_pwm_deadtime_s</span></code></p></td>
+<td><p>PWM dead time for inverter (seconds)</p></td>
+<td><p>Typically around 2e-6 s (2 μs)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pwm-tick-per-irq-pwm-ticks-per-control-interrupt">
+<h3>7. <code class="docutils literal notranslate"><span class="pre">pwm_tick_per_irq</span></code> - PWM Ticks per Control Interrupt<a class="headerlink" href="#pwm-tick-per-irq-pwm-ticks-per-control-interrupt" title="Link to this heading"></a></h3>
+<p>Specifies the number of PWM ticks processed per control interrupt. Typically set to 1.</p>
+</section>
+<section id="speed-ctrl-period-speed-control-period-seconds">
+<h3>8. <code class="docutils literal notranslate"><span class="pre">speed_ctrl_period</span></code> - Speed Control Period (seconds)<a class="headerlink" href="#speed-ctrl-period-speed-control-period-seconds" title="Link to this heading"></a></h3>
+<p>Specifies the execution period of speed control in seconds. Typically set to around 500e-6 s (500 μs).</p>
+</section>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<p>“””
+General Guidelines and Considerations:</p>
+<ol class="arabic simple">
+<li><p>Parameter settings must be adjusted according to motor characteristics and control requirements.</p></li>
+<li><p>Improper settings may cause unstable motor operation or identification failure.</p></li>
+<li><p>Each identification stage may depend on the results of the previous stage.</p></li>
+<li><p>Voltage error identification is important for compensating inverter nonlinearity.</p></li>
+<li><p>Resistance and inductance identification directly affect current control performance.</p></li>
+<li><p><span class="math notranslate nohighlight">\(K_e\)</span> (back EMF constant) identification affects speed estimation accuracy.</p></li>
+<li><p>Inertia and friction identification affect speed control performance.
+“””</p></li>
+</ol>
+</section>
+<section id="configuration-best-practices">
+<h2>Configuration Best Practices<a class="headerlink" href="#configuration-best-practices" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Voltage Error Identification</strong>:</p>
+<ul class="simple">
+<li><p>Enable this feature for high-precision applications</p></li>
+<li><p>Use higher point_num for more detailed compensation</p></li>
+<li><p>Ensure rls_upper_current and rls_lower_current are within safe operating range</p></li>
+</ul>
+</li>
+<li><p><strong>Resistance Identification</strong>:</p>
+<ul class="simple">
+<li><p>Set appropriate measurement currents based on motor size</p></li>
+<li><p>Allow sufficient stabilization time for accurate measurements</p></li>
+<li><p>Ensure vd_step is large enough for good signal-to-noise ratio</p></li>
+</ul>
+</li>
+<li><p><strong>Inductance Identification</strong>:</p>
+<ul class="simple">
+<li><p>Balance between frequency (higher frequencies reduce the effect of resistance) and signal quality</p></li>
+<li><p>Use both RLS and DFT methods for cross-validation</p></li>
+<li><p>Ensure sufficient measurement time for accurate results</p></li>
+</ul>
+</li>
+<li><p><strong>Back-EMF Constant Identification</strong>:</p>
+<ul class="simple">
+<li><p>Allow sufficient ramp-up time for stable rotation</p></li>
+<li><p>Ensure adequate measurement time for accurate results</p></li>
+<li><p>Set appropriate bemf_threshold_coef based on motor characteristics</p></li>
+</ul>
+</li>
+<li><p><strong>Inertia and Friction Identification</strong>:</p>
+<ul class="simple">
+<li><p>Use lower frequencies for better mechanical system excitation</p></li>
+<li><p>Ensure speed_amp_coef is appropriate for the motor size</p></li>
+<li><p>Allow sufficient stabilization time for accurate measurements</p></li>
+</ul>
+</li>
+<li><p><strong>Base FOC Configuration</strong>:</p>
+<ul class="simple">
+<li><p>Set current_omega based on motor electrical time constant</p></li>
+<li><p>Adjust observer parameters based on motor characteristics</p></li>
+<li><p>Set appropriate current and voltage limits to protect the hardware</p></li>
+</ul>
+</li>
+<li><p><strong>Timing Parameters</strong>:</p>
+<ul class="simple">
+<li><p>Set pwm_tick_per_irq based on CPU capabilities and control requirements</p></li>
+<li><p>Set speed_ctrl_period based on mechanical time constant and control requirements</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

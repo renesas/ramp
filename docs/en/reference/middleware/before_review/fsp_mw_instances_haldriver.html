@@ -1,0 +1,1105 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_hal_driver Modular Design Document &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rm_motor_hal_driver Modular Design Document</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-hal-driver-modular-design-document">
+<h1>rm_motor_hal_driver Modular Design Document<a class="headerlink" href="#rm-motor-hal-driver-modular-design-document" title="Link to this heading"></a></h1>
+<section id="table-of-contents">
+<h2>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>[Overview] (#1-Overview)</p>
+<ol class="arabic simple">
+<li><p>[Purpose] (#11 - Purpose)</p></li>
+<li><p>[Scope] (#12-Scope)</p></li>
+<li><p>[related document] (#13-related document)</p></li>
+<li><p>[Terms and Abbreviations] (#14 - Terms and Abbreviations)</p></li>
+</ol>
+</li>
+<li><p>[Architecture] (#2 - Architecture)</p>
+<ol class="arabic simple">
+<li><p>[Module Configuration] (#21 - Module Configuration)</p></li>
+<li><p>[File Configuration] (#22 - File Configuration)</p></li>
+<li><p>[Dependencies] (#23 - Dependencies)</p></li>
+<li><p>[Interface Overview] (#24 - Interface Overview)</p></li>
+</ol>
+</li>
+<li><p>[Module Details] (#3 - Module Details)</p>
+<ol class="arabic simple">
+<li><p>Main Module (#31 - Main Module)</p></li>
+<li><p>[Modulation Module] (#32-Modulation Module)</p></li>
+<li><p>[Current Sense Module] (#33 - Current Sense Module)</p></li>
+<li><p>[ADC Control Module] (#34-ADC Control Module)</p></li>
+</ol>
+</li>
+<li><p>[Configuration Parameters] (#4 - Configuration Parameters)</p>
+<ol class="arabic simple">
+<li><p>[Basic Settings] (#41 - Basic Settings)</p></li>
+<li><p>[Extended Settings] (#42 - Extended Settings)</p></li>
+<li><p>[Modulation Settings] (#43 - Modulation Settings)</p></li>
+</ol>
+</li>
+<li><p>[Operating Modes] (#5 - Operating Modes)</p>
+<ol class="arabic simple">
+<li><p>PWM Modulation Mode (#51-PWM Modulation Mode)</p></li>
+<li><p>[Current Detection Mode] (#52 - Current Detection Mode)</p></li>
+<li><p>[Bootstrap Charging Mode] (#53 - Bootstrap Charging Mode)</p></li>
+</ol>
+</li>
+<li><p>Error Handling (#6 - Error Handling)</p>
+<ol class="arabic simple">
+<li><p>Error Code (#61 - Error Code)</p></li>
+<li><p>[Error Detection and Handling] (#62 - Error Detection and Handling)</p></li>
+</ol>
+</li>
+<li><p>[Appendix] (#7-Appendix)</p>
+<ol class="arabic simple">
+<li><p>[References] (#71 - References)</p></li>
+<li><p>[Changelog] (#72-Changelog)</p></li>
+</ol>
+</li>
+</ol>
+</section>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>1.1 Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>rm_motor_hal_driver modules are intended to provide a hardware abstraction layer (HAL) for motor control. This module abstracts the basic functions required for motor control, such as PWM modulation, current sensing, and voltage sensing, and provides a consistent interface to the upper layers.</p>
+</section>
+<section id="scope">
+<h3>1.2 Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>This module provides the following features:</p>
+<ul class="simple">
+<li><p>3Phase PWM control (SWM、SVPWM、DPWM)</p></li>
+<li><p>Current detection (1 shunt, 2 shunts, 3 shunts)</p></li>
+<li><p>Voltage detection (DC voltage, phase voltage)</p></li>
+<li><p>Bootstrap charging control</p></li>
+<li><p>Current offset detection and correction</p></li>
+</ul>
+</section>
+<section id="related-document">
+<h3>1.3 Related document<a class="headerlink" href="#related-document" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>FSP (Flexible Software Package) user’s manual</p></li>
+<li><p>RA MCU Family Hardware Manual</p></li>
+<li><p>Motor Control Application Notes</p></li>
+</ul>
+</section>
+<section id="terminology-and-abbreviations">
+<h3>1.4 Terminology and Abbreviations<a class="headerlink" href="#terminology-and-abbreviations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>PWM</strong>: Pulse Width Modulation（パルス幅変調）</p></li>
+<li><p><strong>SPWM</strong>: Sinusoidal PWM (正弦波PWM)</p></li>
+<li><p><strong>SVPWM</strong>: Space Vector PWM(空間ベクトルPWM)</p></li>
+<li><p><strong>DPWM</strong>: Discontinuous PWM(二相変調)</p></li>
+<li><p><strong>ADC</strong>: Analog-to-Digital Converter</p></li>
+<li><p><strong>HAL</strong>: Hardware Abstraction Layer(ハードウェア抽象化層)</p></li>
+<li><p><strong>GPT</strong>: General PWM Timer(汎用PWMタイマー)</p></li>
+<li><p><strong>FSP</strong>: Flexible Software Package (Renesas software package)</p></li>
+</ul>
+</section>
+</section>
+<section id="architecture">
+<h2>2. Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="module-configuration">
+<h3>2.1 Module Configuration<a class="headerlink" href="#module-configuration" title="Link to this heading"></a></h3>
+<p>The rm_motor_hal_driver module consists of the following submodules:</p>
+<ol class="arabic simple">
+<li><p><strong>Main Module</strong>: Provides basic HAL functions and initialization</p></li>
+<li><p><strong>Modulation Module</strong>:P Implement WM Modulation Algorithm</p></li>
+<li><p><strong>Current Detection Module</strong>: Implements current detection through various shunt methods</p></li>
+<li><p><strong>ADC Control Module</strong>: Implements control of ADC hardware</p></li>
+</ol>
+</section>
+<section id="file-organization">
+<h3>2.2 File Organization<a class="headerlink" href="#file-organization" title="Link to this heading"></a></h3>
+<p>The module consists of the following files:</p>
+<ol class="arabic simple">
+<li><p><strong>Implementation Files</strong></p>
+<ul class="simple">
+<li><p>‘rm_motor_hal_driver.c’: Implementing the main module</p></li>
+<li><p>‘rm_motor_hal_driver_modulation.c’: Implementation of PWM modulation algorithm</p></li>
+</ul>
+</li>
+<li><p><strong>Header Files</strong></p>
+<ul class="simple">
+<li><p>‘rm_motor_hal_driver.h’: Instance definition header</p></li>
+<li><p>‘rm_motor_hal_driver_api.h’: API interface definition</p></li>
+<li><p>‘rm_motor_hal_driver_modulation.h’: Modulation-related type definitions and API declarations</p></li>
+<li><p>‘rm_motor_hal_driver_cfg.h’: Configuration-related definitions</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="dependencies">
+<h3>2.3 Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<p>This module relies on the following modules:</p>
+<ol class="arabic simple">
+<li><p><strong>FSP Basic Module</strong></p>
+<ul class="simple">
+<li><p>‘bsp_api.h’: Basic Support Package API</p></li>
+</ul>
+</li>
+<li><p><strong>Hardware Control Module</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r_adc_api.h</span></code>: ADC Control API</p></li>
+<li><p>‘r_adc_b.h’: Extended ADC Control API (conditional)</p></li>
+<li><p>‘r_gpt.h’: GPT Timer Control</p></li>
+<li><p>‘r_three_phase_api.h’: 3-phase PWM control API</p></li>
+<li><p>‘r_elc_api.h’: Event Link Controller API</p></li>
+</ul>
+</li>
+<li><p><strong>Utility Module</strong></p>
+<ul class="simple">
+<li><p>‘ccal_types.h’: Common Computation Library Type Definition</p></li>
+<li><p>‘ccal_macros.h’: Common Computation Library Macro</p></li>
+<li><p>‘rm_motor_fundlib.h’: Motor Base Library</p></li>
+<li><p>‘rm_motor_mc_lib.h’: Motor Control Library</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="interface-overview">
+<h3>2.4 Interface Overview<a class="headerlink" href="#interface-overview" title="Link to this heading"></a></h3>
+<p>The module provides the following API interfaces:</p>
+<ol class="arabic simple">
+<li><p><strong>Initialization and Exit Functions</strong></p>
+<ul class="simple">
+<li><p>‘RM_MOTOR_HAL_DRIVER_Open’: Initialize the module</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_Close’: Close the module</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_Reset’: Reset variables</p></li>
+</ul>
+</li>
+<li><p><strong>Control Function</strong></p>
+<ul class="simple">
+<li><p>‘RM_MOTOR_HAL_DRIVER_PhaseVoltageSet’: Setting the Phase Voltage</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_ActiveFlagPtrSet’: Set the active flag pointer</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_CurrentOffsetRestart’: Current offset detection resumes</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_ChargeBootstrap’: Charging the bootstrap circuit</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_ParameterUpdate’: Update parameter</p></li>
+</ul>
+</li>
+<li><p><strong>Data Acquisition Function</strong></p>
+<ul class="simple">
+<li><p>‘RM_MOTOR_HAL_DRIVER_CurrentGet’: Acquisition of phase current, DC voltage, and maximum voltage</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_OutputVoltageGet’: Obtaining the output voltage</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_FlagCurrentOffsetGet’: Obtaining the Current Offset Detection Complete Flag</p></li>
+<li><p>‘RM_MOTOR_HAL_DRIVER_FlagBootstrapGet’: Get the Bootstrap Charging Complete flag</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="module-details">
+<h2>3. Module Details<a class="headerlink" href="#module-details" title="Link to this heading"></a></h2>
+<section id="main-module">
+<h3>3.1 Main Module<a class="headerlink" href="#main-module" title="Link to this heading"></a></h3>
+<p>The main module (‘rm_motor_hal_driver.c’) implements the main functions of the motor driver HAL.</p>
+<section id="initialization">
+<h4>3.1.1 Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h4>
+<p>The ‘RM_MOTOR_HAL_DRIVER_Open’ function does the following:</p>
+<ul class="simple">
+<li><p>Verification of configuration parameters</p></li>
+<li><p>Initialization of internal variables</p></li>
+<li><p>Initialization of the 3-phase PWM module</p></li>
+<li><p>Initializing the ADC module</p></li>
+<li><p>Configuring Callback Functions</p></li>
+</ul>
+</section>
+<section id="exit-processing">
+<h4>3.1.2 Exit Processing<a class="headerlink" href="#exit-processing" title="Link to this heading"></a></h4>
+<p>The ‘RM_MOTOR_HAL_DRIVER_Close’ function does the following:</p>
+<ul class="simple">
+<li><p>Disable PWM output</p></li>
+<li><p>Reset internal variables</p></li>
+<li><p>Close ADC module</p></li>
+<li><p>Closed 3-phase PWM module</p></li>
+</ul>
+</section>
+<section id="periodic-processing">
+<h4>3.1.3 Periodic Processing<a class="headerlink" href="#periodic-processing" title="Link to this heading"></a></h4>
+<p>The ‘rm_motor_hal_driver_cyclic’ function is called from the ADC conversion completion interrupt and does the following:</p>
+<ul class="simple">
+<li><p>Acquisition of current and voltage data</p></li>
+<li><p>Current offset calculation (if required)</p></li>
+<li><p>Calling callback functions</p></li>
+<li><p>PWM modulation processing</p></li>
+</ul>
+</section>
+</section>
+<section id="modulation-modules">
+<h3>3.2 Modulation Modules<a class="headerlink" href="#modulation-modules" title="Link to this heading"></a></h3>
+<p>The modulation module (‘rm_motor_hal_driver_modulation.c’) implements a PWM modulation algorithm.</p>
+<section id="spwm-sine-wave-pwm">
+<h4>3.2.1 SPWM (Sine Wave PWM)<a class="headerlink" href="#spwm-sine-wave-pwm" title="Link to this heading"></a></h4>
+<p>The SPWM method uses the input 3-phase voltage as it is to generate a PWM signal.</p>
+</section>
+<section id="svpwm-spatial-vector-pwm">
+<h4>3.2.2 SVPWM (Spatial Vector PWM)<a class="headerlink" href="#svpwm-spatial-vector-pwm" title="Link to this heading"></a></h4>
+<p>The SVPWM method uses the ‘rm_motor_hal_driver_modulation_svpwm’ function to convert the input three-phase voltage into a spatial vector representation, resulting in a more efficient PWM signal.</p>
+</section>
+<section id="dpwm-discontinuous-pwm">
+<h4>3.2.3 DPWM(Discontinuous PWM)<a class="headerlink" href="#dpwm-discontinuous-pwm" title="Link to this heading"></a></h4>
+<p>The DPWM method uses the ‘rm_motor_hal_driver_modulation_dpwm’ function to temporarily stop the PWM output of a specific phase to reduce switching losses.</p>
+</section>
+<section id="duty-limits">
+<h4>3.2.4 Duty Limits<a class="headerlink" href="#duty-limits" title="Link to this heading"></a></h4>
+<p>The ‘rm_motor_hal_driver_modulation_limit’ function limits the calculated duty cycle to fall within the minimum and maximum values.</p>
+</section>
+</section>
+<section id="current-sensing-module">
+<h3>3.3 Current Sensing Module<a class="headerlink" href="#current-sensing-module" title="Link to this heading"></a></h3>
+<p>The current sense module provides current sensing capabilities for different shunt resistor configurations.</p>
+<section id="shunt-scheme">
+<h4>3.3.1 3 Shunt Scheme<a class="headerlink" href="#shunt-scheme" title="Link to this heading"></a></h4>
+<p>The three-shunt method measures the current directly in all three phases. ‘rm_motor_hal_driver_current_get’ function.</p>
+</section>
+<section id="two-shunt-scheme">
+<h4>3.3.2 Two-Shunt Scheme<a class="headerlink" href="#two-shunt-scheme" title="Link to this heading"></a></h4>
+<p>The two-shunt method measures the current in two phases and calculates the current in the remaining one. This is also handled within the ‘rm_motor_hal_driver_current_get’ function.</p>
+</section>
+<section id="shunt-method">
+<h4>3.3.3 1 Shunt Method<a class="headerlink" href="#shunt-method" title="Link to this heading"></a></h4>
+<p>The single-shunt method measures current in three phases with a single shunt resistor, requiring a special PWM pattern and measurement timing. It is implemented in the ‘rm_motor_hal_driver_1shunt_current_get’ and ‘rm_motor_hal_driver_1shunt_modulation’ functions.</p>
+</section>
+</section>
+<section id="adc-control-module">
+<h3>3.4 ADC Control Module<a class="headerlink" href="#adc-control-module" title="Link to this heading"></a></h3>
+<p>The ADC control module configures and controls the ADC hardware.</p>
+<section id="standard-adc-control">
+<h4>3.4.1 Standard ADC Control<a class="headerlink" href="#standard-adc-control" title="Link to this heading"></a></h4>
+<p>Control when using standard ADC modules is implemented with the ‘rm_motor_hal_driver_adc_open’ and ‘rm_motor_hal_driver_adc_close’ functions.</p>
+</section>
+<section id="extended-adc-control">
+<h4>3.4.2 Extended ADC Control<a class="headerlink" href="#extended-adc-control" title="Link to this heading"></a></h4>
+<p>Control when using the Extended ADC (ADC_B) module is implemented with the ‘rm_motor_hal_driver_adc_b_open’ and ‘rm_motor_hal_driver_adc_b_close’ functions.</p>
+</section>
+<section id="shared-adc-control">
+<h4>3.4.3 Shared ADC Control<a class="headerlink" href="#shared-adc-control" title="Link to this heading"></a></h4>
+<p>Control when multiple motors share a single ADC is implemented with the ‘rm_motor_hal_driver_shared_cyclic’ function.</p>
+</section>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="configuration-parameters">
+<h1>4. Configuration parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h1>
+<section id="basic-setup">
+<h2>4.1 Basic Setup<a class="headerlink" href="#basic-setup" title="Link to this heading"></a></h2>
+<p>The basic settings are defined in the ‘motor_hal_driver_cfg_t’ structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hal_driver_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* ADC Module */</span>
+<span class="w">    </span><span class="n">adc_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_adc_instance</span><span class="p">;</span><span class="w">           </span><span class="n">ADC</span><span class="w"> </span><span class="n">Instances</span>
+<span class="w">    </span><span class="n">adc_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_adc2_instance</span><span class="p">;</span><span class="w">          </span><span class="n">Second</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">Instance</span>
+
+<span class="w">    </span><span class="cm">/* PWM Output Module (GPT THREE PHASE) */</span>
+<span class="w">    </span><span class="n">three_phase_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_three_phase_instance</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="o">-</span><span class="n">phase</span><span class="w"> </span><span class="n">PWM</span><span class="w"> </span><span class="n">instance</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">p_callback</span><span class="p">)(</span><span class="n">motor_hal_driver_callback_args_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_args</span><span class="p">);</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="n">Functions</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_context</span><span class="p">;</span><span class="w">                                </span><span class="n">User</span><span class="w"> </span><span class="n">context</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_extend</span><span class="p">;</span><span class="w">                           </span><span class="n">Extended</span><span class="w"> </span><span class="nf">settings</span><span class="w"> </span><span class="p">(</span><span class="n">pointer</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">motor_hal_driver_extended_cfg_t</span><span class="w"> </span><span class="n">type</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hal_driver_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>This basic configuration structure contains the following parameters:</p>
+<ul class="simple">
+<li><p>p_adc_instance: A pointer to the ADC instance used for current and voltage measurements</p></li>
+<li><p>p_adc2_instance: A pointer to a second ADC instance used for a single shunt or additional measurements</p></li>
+<li><p>p_three_phase_instance: A pointer to a 3-phase PWM instance to use for PWM output</p></li>
+<li><p>p_callback: Callback function called when the current measurement is completed</p></li>
+<li><p>p_context: User context passed to the callback function</p></li>
+<li><p>p_extend: Pointer to the extension settings (motor_hal_driver_extended_cfg_t type)</p></li>
+</ul>
+</section>
+<section id="extended-settings-motor-hal-driver-extended-cfg-t">
+<h2>4.2 Extended Settings (motor_hal_driver_extended_cfg_t)<a class="headerlink" href="#extended-settings-motor-hal-driver-extended-cfg-t" title="Link to this heading"></a></h2>
+<p>The extended settings are defined in a ‘motor_hal_driver_extended_cfg_t’ structure and contain many parameters to control the detailed behavior of the motor driver. Below you will find the details of each parameter and how to configure it.</p>
+<section id="pwm-related-settings">
+<h3>4.2.1 PWM-Related Settings<a class="headerlink" href="#pwm-related-settings" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint16_t</span><span class="w">   </span><span class="n">pwm_timer_freq</span><span class="p">;</span><span class="w">           </span><span class="n">PWM</span><span class="w"> </span><span class="n">Timer</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="p">[</span><span class="n">MHz</span><span class="p">]</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">pwm_carrier_freq</span><span class="p">;</span><span class="w">         </span><span class="n">PWM</span><span class="w"> </span><span class="n">Carrier</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="p">[</span><span class="n">kHz</span><span class="p">]</span>
+<span class="kt">uint32_t</span><span class="w">   </span><span class="n">carrier_base</span><span class="p">;</span><span class="w">             </span><span class="n">PWM</span><span class="w"> </span><span class="n">Carry</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="n">Value</span>
+<span class="kt">uint16_t</span><span class="w">   </span><span class="n">deadtime</span><span class="p">;</span><span class="w">                 </span><span class="n">PWM</span><span class="w"> </span><span class="n">dead</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="n">value</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>pwm_timer_freq</strong>: Operating frequency of PWM timers (in MHz)</p>
+<ul>
+<li><p>Example configuration: ‘48’ (48MHz)</p></li>
+<li><p>Note: It must match the hardware clock settings</p></li>
+</ul>
+</li>
+<li><p><strong>pwm_carrier_freq</strong>: PWM carrier frequency (in kHz)</p>
+<ul>
+<li><p>Example configuration: ‘16.0f’ (16kHz)</p></li>
+<li><p>Note: Choose according to motor characteristics and noise requirements</p></li>
+</ul>
+</li>
+<li><p><strong>carrier_base</strong>: Maximum PWM carrier count value</p>
+<ul>
+<li><p>Example setting: ‘3000’ (3000 count)</p></li>
+<li><p>Calculation Formula: ‘pwm_timer_freq * 1000 / pwm_carrier_freq’</p></li>
+</ul>
+</li>
+<li><p><strong>deadtime</strong>: PWM dead time (timer count value)</p>
+<ul>
+<li><p>Example Configuration: ‘48’ (1μs &#64; 48MHz)</p></li>
+<li><p>Note: Set according to the characteristics of the power device used</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="adc-measurement-related-settings">
+<h3>4.2.2 ADC Measurement Related Settings<a class="headerlink" href="#adc-measurement-related-settings" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">current_range</span><span class="p">;</span><span class="w">            </span><span class="n">Current</span><span class="w"> </span><span class="n">measurement</span><span class="w"> </span><span class="n">range</span><span class="w"> </span><span class="p">[</span><span class="n">A</span><span class="p">]</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">voltage_range</span><span class="p">;</span><span class="w">            </span><span class="n">Phase</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">Measurement</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">v_dc_range</span><span class="p">;</span><span class="w">               </span><span class="n">DC</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">Measurement</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_current</span><span class="p">;</span><span class="w">            </span><span class="n">Conversion</span><span class="w"> </span><span class="n">factor</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">value</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_vdc</span><span class="p">;</span><span class="w">                </span><span class="n">Conversion</span><span class="w"> </span><span class="n">factor</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">DC</span><span class="w"> </span><span class="n">voltage</span><span class="w"> </span><span class="n">value</span><span class="p">.</span>
+<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_voltage</span><span class="p">;</span><span class="w">            </span><span class="n">Conversion</span><span class="w"> </span><span class="n">factor</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">voltage</span><span class="w"> </span><span class="n">value</span>
+<span class="kt">uint16_t</span><span class="w">   </span><span class="n">ad_resolution</span><span class="p">;</span><span class="w">            </span><span class="n">AD</span><span class="w"> </span><span class="n">Resolution</span>
+<span class="kt">uint16_t</span><span class="w">   </span><span class="n">ad_current_offset</span><span class="p">;</span><span class="w">        </span><span class="n">Current</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">offset</span>
+<span class="kt">int16_t</span><span class="w">    </span><span class="n">ad_voltage_offset</span><span class="p">;</span><span class="w">        </span><span class="n">Voltage</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">offset</span>
+<span class="kt">int16_t</span><span class="w">    </span><span class="n">ad_vdc_offset</span><span class="p">;</span><span class="w">            </span><span class="n">DC</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">AD</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="n">Offset</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>current_range</strong>: Maximum measured current of the current measurement circuit (in A units)</p>
+<ul>
+<li><p>Example configuration: ‘10.0f’ (±10A)</p></li>
+<li><p>Note: It must match the design values of the hardware circuit</p></li>
+</ul>
+</li>
+<li><p><strong>voltage_range</strong>: The maximum measured voltage of the phase voltage measurement circuit in V</p>
+<ul>
+<li><p>Example Configuration: ‘100.0f’ (±100V)</p></li>
+<li><p>Note: It must match the design values of the hardware circuit</p></li>
+</ul>
+</li>
+<li><p><strong>v_dc_range</strong>: The maximum measured voltage of the DC voltage measurement circuit (in V)</p>
+<ul>
+<li><p>Example configuration: ‘400.0f’ (0-400V)</p></li>
+<li><p>Note: It must match the design values of the hardware circuit</p></li>
+</ul>
+</li>
+<li><p><strong>sf_ad_current</strong>: Conversion factor from AD to current value</p>
+<ul>
+<li><p>Example configuration: ‘0.00488f’ (10A/2048)</p></li>
+<li><p>Calculation Formula: ‘current_range / (ad_resolution / 2)’</p></li>
+</ul>
+</li>
+<li><p>sf_ad_vdc: Conversion factor from AD value to DC voltage value</p>
+<ul>
+<li><p>Example Configuration: ‘0.1953f’ (400V/2048)</p></li>
+<li><p>Calculation Formula: ‘v_dc_range / ad_resolution’</p></li>
+</ul>
+</li>
+<li><p>sf_ad_voltage: Conversion factor from AD to phase voltage</p>
+<ul>
+<li><p>Example Configuration: ‘0.0488f’ (100V/2048)</p></li>
+<li><p>Calculation Formula: ‘voltage_range / ad_resolution’</p></li>
+</ul>
+</li>
+<li><p><strong>ad_resolution</strong>: ADC resolution</p>
+<ul>
+<li><p>Example configuration: ‘4096’ (12-bit ADC)</p></li>
+<li><p>Note: Configure to the specifications of the ADC you are using</p></li>
+</ul>
+</li>
+<li><p>ad_current_offset: AD value offset for current measurement</p>
+<ul>
+<li><p>Example configuration: ‘2048’ (midpoint of a 12-bit ADC)</p></li>
+<li><p>Note: Set to fit the design of the current measurement circuit</p></li>
+</ul>
+</li>
+<li><p><strong>ad_voltage_offset</strong>: AD value offset for phase voltage measurement</p>
+<ul>
+<li><p>Example setting: ‘0’ (no offset)</p></li>
+<li><p>Note: Set to match the design of the voltage measurement circuit</p></li>
+</ul>
+</li>
+<li><p>ad_vdc_offset: AD value offset for DC voltage measurement</p>
+<ul>
+<li><p>Example setting: ‘0’ (no offset)</p></li>
+<li><p>Note: Set to fit the design of the DC voltage measurement circuit</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="current-offset-bootstrap-related-settings">
+<h3>4.2.3 Current Offset Bootstrap Related Settings<a class="headerlink" href="#current-offset-bootstrap-related-settings" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">offset_calc_count</span><span class="p">;</span><span class="w">          </span><span class="n">Number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="n">calculations</span>
+<span class="kt">uint16_t</span><span class="w"> </span><span class="n">charge_bootstrap_time</span><span class="p">;</span><span class="w">      </span><span class="n">Bootstrap</span><span class="w"> </span><span class="n">charging</span><span class="w"> </span><span class="n">time</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>offset_calc_count: Number of samples to use for current offset calculations</p>
+<ul>
+<li><p>Example configuration: ‘1024’ (1024 sample)</p></li>
+<li><p>Note: The value must be a power of 2 (2^n)</p></li>
+</ul>
+</li>
+<li><p>Recommended value: 256 to 4096 (adjust according to noise environment)</p></li>
+<li><p><strong>charge_bootstrap_time</strong>: Bootstrap charging time (in control cycles)</p>
+<ul>
+<li><p>Example setting: ‘1000’ (1000 control cycles)</p></li>
+<li><p>Note: Set according to the capacity and charging current of the bootstrap circuit</p></li>
+<li><p>Approximate calculation: ‘10 * (Bootstrap Capacity [μF]) / (Charging Current [mA]) * pwm_carrier_freq’</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="modulation-method-settings">
+<h3>4.2.4 Modulation Method Settings<a class="headerlink" href="#modulation-method-settings" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_modulation_method_t</span><span class="w"> </span><span class="n">modulation_method</span><span class="p">;</span><span class="w"> </span><span class="n">Modulation</span><span class="w"> </span><span class="n">method</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>modulation_method</strong>: Selecting PWM Modulation Method</p>
+<ul>
+<li><p>Setpoints:</p>
+<ul>
+<li><p>‘MOTOR_HAL_DRIVER_MODULATION_METHOD_SPWM’: Sine wave PWM</p></li>
+<li><p>‘MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM’: Spatial vector PWM</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_DPWM</span></code>: 二相変調</p></li>
+</ul>
+</li>
+<li><p>Recommended: ‘MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM’ is generally the most efficient</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="pwm-output-port-configuration">
+<h3>4.2.5 PWM Output Port Configuration<a class="headerlink" href="#pwm-output-port-configuration" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_up</span><span class="p">,</span><span class="w"> </span><span class="n">port_un</span><span class="p">;</span><span class="w">  </span><span class="n">U</span><span class="o">-</span><span class="n">phase</span><span class="w"> </span><span class="n">port</span>
+<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_vp</span><span class="p">,</span><span class="w"> </span><span class="n">port_vn</span><span class="p">;</span><span class="w">  </span><span class="n">V</span><span class="o">-</span><span class="n">Phase</span><span class="w"> </span><span class="n">Port</span>
+<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_wp</span><span class="p">,</span><span class="w"> </span><span class="n">port_wn</span><span class="p">;</span><span class="w">  </span><span class="n">W</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="n">Port</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>port_up, port_un</strong>: U-phase high-side/low-side PWM output pins</p>
+<ul>
+<li><p>Example settings: ‘BSP_IO_PORT_01_PIN_00’, ‘BSP_IO_PORT_01_PIN_01’</p></li>
+<li><p>Note: Specify the pins assigned to GPT’s GTIOCA and GTIOCB</p></li>
+</ul>
+</li>
+<li><p><strong>port_vp, port_vn</strong>: V-phase high-side/low-side PWM output pins</p>
+<ul>
+<li><p>Example settings: ‘BSP_IO_PORT_01_PIN_02’, ‘BSP_IO_PORT_01_PIN_03’</p></li>
+<li><p>Note: Specify the pins assigned to GPT’s GTIOCA and GTIOCB</p></li>
+</ul>
+</li>
+<li><p><strong>port_wp, port_wn</strong>: W-phase high-side/low-side PWM output pins</p>
+<ul>
+<li><p>Example settings: ‘BSP_IO_PORT_01_PIN_04’, ‘BSP_IO_PORT_01_PIN_05’</p></li>
+<li><p>Note: Specify the pins assigned to GPT’s GTIOCA and GTIOCB</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="shunt-method-setting">
+<h3>4.2.6 Shunt Method Setting<a class="headerlink" href="#shunt-method-setting" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_shunt_type_t</span><span class="w"> </span><span class="n">shunt</span><span class="p">;</span><span class="w"> </span><span class="n">Shunt</span><span class="w"> </span><span class="n">method</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>SHUNT</strong>: Configuring the shunt resistor for current sensing</p>
+<ul>
+<li><p>Setpoints:</p>
+<ul>
+<li><p>‘MOTOR_HAL_DRIVER_SHUNT_TYPE_1_SHUNT’: 1 shunt method</p></li>
+<li><p>‘MOTOR_HAL_DRIVER_SHUNT_TYPE_2_SHUNT’: 2 shunts</p></li>
+<li><p>‘MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT’: 3 shunts</p></li>
+</ul>
+</li>
+<li><p>Note: It must match the hardware design</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="single-shunt-configuration">
+<h3>4.2.7 Single-Shunt Configuration<a class="headerlink" href="#single-shunt-configuration" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">difference_minimum</span><span class="p">;</span><span class="w">          </span><span class="n">PWM</span><span class="w"> </span><span class="n">Duty</span><span class="w"> </span><span class="n">Minimum</span><span class="w"> </span><span class="n">Difference</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="n">adjust_adc_delay</span><span class="p">;</span><span class="w">            </span><span class="n">AD</span><span class="w"> </span><span class="n">Conversion</span><span class="w"> </span><span class="n">Delay</span><span class="w"> </span><span class="n">Adjustment</span>
+<span class="n">motor_hal_driver_phase_t</span><span class="w"> </span><span class="n">trigger_phase</span><span class="p">;</span><span class="w"> </span><span class="n">Interrupt</span><span class="w"> </span><span class="n">trigger</span><span class="w"> </span><span class="n">phase</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>difference_minimum: Minimum difference in PWM duty in a single shunt method</p>
+<ul>
+<li><p>Example setting: ‘200’ (200 count)</p></li>
+<li><p>Note: Too small will reduce the current measurement accuracy, and too large will limit the output voltage</p></li>
+</ul>
+</li>
+<li><p><strong>adjust_adc_delay</strong>: ADC conversion timing adjustment</p>
+<ul>
+<li><p>Example setting: ‘20’ (20 count)</p></li>
+<li><p>Note: Adjust for hardware latency characteristics</p></li>
+</ul>
+</li>
+<li><p>trigger_phase: The phase that triggers the interrupt</p>
+<ul>
+<li><p>Setpoints:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_U_PHASE</span></code>: U phase</p></li>
+<li><p>‘MOTOR_HAL_DRIVER_PHASE_V_PHASE’: V phase</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_W_PHASE</span></code>: W phase</p></li>
+</ul>
+</li>
+<li><p>Recommended: Usually use ‘MOTOR_HAL_DRIVER_PHASE_U_PHASE’</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="adc-channel-assignment">
+<h3>4.2.8 ADC Channel Assignment<a class="headerlink" href="#adc-channel-assignment" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">adc_group_mask_t</span><span class="w"> </span><span class="n">adc_group</span><span class="p">;</span><span class="w">          </span><span class="n">ADC</span><span class="w"> </span><span class="n">Scan</span><span class="w"> </span><span class="n">Group</span>
+
+<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">i_u_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">i_v_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">i_w_ad_ch</span><span class="p">;</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="n">channel</span>
+<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">v_dc_ad_ch</span><span class="p">;</span><span class="w">                      </span><span class="n">DC</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">Channel</span>
+<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">v_u_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">v_v_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">v_w_ad_ch</span><span class="p">;</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">Channel</span>
+
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">i_u_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">i_v_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">i_w_ad_unit</span><span class="p">;</span><span class="w"> </span><span class="n">Phase</span><span class="w"> </span><span class="n">Current</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">Unit</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">v_dc_ad_unit</span><span class="p">;</span><span class="w">                          </span><span class="n">DC</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">Unit</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">v_u_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">v_v_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">v_w_ad_unit</span><span class="p">;</span><span class="w"> </span><span class="n">Phase</span><span class="o">-</span><span class="n">voltage</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">unit</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>adc_group: Specify the ADC scan group (when using the ADC_B module)</p>
+<ul>
+<li><p>Example configuration: ‘ADC_GROUP_MASK_0’</p></li>
+<li><p>Note: Valid only when using ADC_B modules</p></li>
+</ul>
+</li>
+<li><p><strong>i_u_ad_ch, i_v_ad_ch, i_w_ad_ch</strong>: ADC channel for U/V/W phase current measurement</p>
+<ul>
+<li><p>Example settings: ‘ADC_CHANNEL_0’, ‘ADC_CHANNEL_1’, ‘ADC_CHANNEL_2’</p></li>
+<li><p>Note: It must match the hardware connection</p></li>
+</ul>
+</li>
+<li><p><strong>v_dc_ad_ch</strong>: ADC channel for DC voltage measurement</p>
+<ul>
+<li><p>Example configuration: ‘ADC_CHANNEL_3’</p></li>
+<li><p>Note: It must match the hardware connection</p></li>
+</ul>
+</li>
+<li><p><strong>v_u_ad_ch, v_v_ad_ch, v_w_ad_ch</strong>: ADC channel for U/V/W phase voltage measurement</p>
+<ul>
+<li><p>Example settings: ‘ADC_CHANNEL_4’, ‘ADC_CHANNEL_5’, ‘ADC_CHANNEL_6’</p></li>
+<li><p>Note: It must match the hardware connection</p></li>
+</ul>
+</li>
+<li><p><strong>i_u_ad_unit, i_v_ad_unit, i_w_ad_unit</strong>: ADC unit number for U/V/W phase current measurement</p>
+<ul>
+<li><p>Example configuration: ‘0’, ‘0’, ‘0’ (all use the same ADC unit)</p></li>
+<li><p>Note: It only makes sense when using multiple ADC units</p></li>
+</ul>
+</li>
+<li><p><strong>v_dc_ad_unit</strong>: ADC unit number for DC voltage measurement</p>
+<ul>
+<li><p>Example setting: ‘0’</p></li>
+<li><p>Note: It only makes sense when using multiple ADC units</p></li>
+</ul>
+</li>
+<li><p><strong>v_u_ad_unit, v_v_ad_unit, v_w_ad_unit</strong>: ADC unit number for U/V/W phase voltage measurement</p>
+<ul>
+<li><p>Example configuration: ‘0’, ‘0’, ‘0’ (all use the same ADC unit)</p></li>
+<li><p>Note: It only makes sense when using multiple ADC units</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="modulation-parameters">
+<h3>4.2.9 Modulation Parameters<a class="headerlink" href="#modulation-parameters" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_modulation_t</span><span class="w"> </span><span class="n">mod_param</span><span class="p">;</span><span class="w">        </span><span class="n">Modulation</span><span class="w"> </span><span class="n">Parameters</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>mod_param: Detailed PWM modulation parameters (detailed in section 4.3)</p>
+<ul>
+<li><p>Key settings:</p>
+<ul>
+<li><p>‘max_duty’: Maximum duty cycle</p></li>
+<li><p>‘min_duty’: Minimum duty cycle</p></li>
+<li><p>‘voltage_error_ratio’: Voltage error ratio</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="multiple-motor-settings">
+<h3>4.2.10 Multiple Motor Settings<a class="headerlink" href="#multiple-motor-settings" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_select_adc_instance_t</span><span class="w"> </span><span class="n">interrupt_adc</span><span class="p">;</span><span class="w"> </span><span class="n">Interrupt</span><span class="w"> </span><span class="n">ADC</span><span class="w"> </span><span class="n">Selection</span>
+<span class="n">motor_hal_driver_extended_shared_cfg_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_shared_cfg</span><span class="p">;</span><span class="w"> </span><span class="n">Sharing</span><span class="w"> </span><span class="n">settings</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>interrupt_adc: Selecting an ADC instance to use interrupts</p>
+<ul>
+<li><p>Setpoints:</p>
+<ul>
+<li><p>‘MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_FIRST’: 1st ADC instance</p></li>
+<li><p>‘MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_SECOND’: Second ADC instance</p></li>
+</ul>
+</li>
+<li><p>Note: It only makes sense when controlling multiple motors</p></li>
+</ul>
+</li>
+<li><p>p_shared_cfg: A pointer to a setting to be shared across multiple motors</p>
+<ul>
+<li><p>Example configuration: ‘&amp;g_motor_shared_cfg’</p></li>
+<li><p>Note: Use only when controlling multiple motors</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="modulation-settings">
+<h2>4.3 Modulation Settings<a class="headerlink" href="#modulation-settings" title="Link to this heading"></a></h2>
+<p>Modulation settings are defined in the ‘motor_hal_driver_modulation_t’ structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hal_driver_modulation</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">v_dc</span><span class="p">;</span><span class="w">                 </span><span class="n">DC</span><span class="w"> </span><span class="n">Voltage</span><span class="w"> </span><span class="p">[</span><span class="n">V</span><span class="p">]</span>
+<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">voltage_error_ratio</span><span class="p">;</span><span class="w">  </span><span class="n">Voltage</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="n">ratio</span>
+<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">max_duty</span><span class="p">;</span><span class="w">             </span><span class="n">Maximum</span><span class="w"> </span><span class="n">duty</span><span class="w"> </span><span class="n">cycle</span>
+<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">min_duty</span><span class="p">;</span><span class="w">             </span><span class="n">Minimum</span><span class="w"> </span><span class="n">duty</span><span class="w"> </span><span class="n">cycle</span>
+<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">neutral_duty</span><span class="p">;</span><span class="w">         </span><span class="n">Neutral</span><span class="w"> </span><span class="n">Duty</span><span class="w"> </span><span class="n">Cycle</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">    </span><span class="n">u1_sat_flag</span><span class="p">;</span><span class="w">          </span><span class="n">Saturation</span><span class="w"> </span><span class="n">flag</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hal_driver_modulation_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>v_dc</strong>: DC voltage value (in V)</p>
+<ul>
+<li><p>Example configuration: ‘24.0f’ (24V)</p></li>
+<li><p>Note: Set to match the actual supply voltage or automatically update with measured values</p></li>
+</ul>
+</li>
+<li><p><strong>voltage_error_ratio</strong>: Voltage error ratio (voltage error due to dead time, etc.)</p>
+<ul>
+<li><p>Example setting: ‘0.05f’ (5%)</p></li>
+<li><p>Note: Depends on dead time and switching characteristics</p></li>
+</ul>
+</li>
+<li><p><strong>max_duty</strong>: Max duty cycle(0.0〜1.0)</p>
+<ul>
+<li><p>Example setting: ‘0.95f’ (95%)</p></li>
+<li><p>Note: Closer to 1.0 reduces the shoot-through prevention margin</p></li>
+</ul>
+</li>
+<li><p><strong>min_duty</strong>: Minimum duty cycle(0.0〜1.0)</p>
+<ul>
+<li><p>Example setting: ‘0.05f’ (5%)</p></li>
+<li><p>Note: Approaching 0.0 reduces the shoot-through prevention margin</p></li>
+</ul>
+</li>
+<li><p><strong>neutral_duty</strong>: Neutral duty cycle(0.0〜1.0)</p>
+<ul>
+<li><p>Example setting: ‘0.5f’ (50%)</p></li>
+<li><p>Note: Usually automatically calculated with ‘(max_duty + min_duty) / 2’</p></li>
+</ul>
+</li>
+<li><p><strong>u1_sat_flag</strong>: Saturation flag (for internal use)</p>
+<ul>
+<li><p>Note: Set to 0 during initialization, and manage internally thereafter.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="example-configuration">
+<h2>4.4 Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading"></a></h2>
+<p>Below is an example configuration in a typical motor control application:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Setting Modulation Parameters */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_modulation_t</span><span class="w"> </span><span class="n">g_mod_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_dc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">24.0f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Initial DC Voltage Value */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">voltage_error_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Voltage error ratio */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">max_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.95f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* max duty */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">min_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Minimum Duty */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">neutral_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Neutral Duty (Auto-Calculated) */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">u1_sat_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="cm">/* Saturation flag (default) */</span>
+<span class="p">};</span>
+
+<span class="cm">/* Configure Extended Settings */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_extended_cfg_t</span><span class="w"> </span><span class="n">g_motor_hal_extended_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pwm_timer_freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 48MHz PWM Timer Frequency */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pwm_carrier_freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 16kHz carrier frequency */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">carrier_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Carry Account Value */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">deadtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="cm">/* deadtime (1μs @ 48MHz) */</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">current_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* ±10A Current Range */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">voltage_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* ±100V Phase Voltage Range */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_dc_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">400.0f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 0-400V DC Voltage Range */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.00488f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Current conversion factor */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_vdc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1953f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* DC voltage conversion factor */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0488f</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Phase-voltage conversion factor */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ad_resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 12-bit ADC */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ad_current_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Current Offset */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ad_voltage_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Voltage offset */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ad_vdc_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* DC voltage offset */</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">offset_calc_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Number of samples for offset calculation */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">charge_bootstrap_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="cm">/* Bootstrap charging time */</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">modulation_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM</span><span class="p">,</span><span class="w"> </span><span class="cm">/* SVPWM modulation */</span>
+
+<span class="w">    </span><span class="cm">/* PWM Output Port Configuration */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_00</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_un</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_01</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_vp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_02</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_vn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_03</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_wp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_04</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">port_wn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_05</span><span class="p">,</span>
+
+<span class="w">    </span><span class="p">.</span><span class="n">shunt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 3 shunt method */</span>
+
+<span class="w">    </span><span class="cm">/* 1 shunt setting (ignored when using 3 shunts) */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">difference_minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adjust_adc_delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">trigger_phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_PHASE_U_PHASE</span><span class="p">,</span>
+
+<span class="w">    </span><span class="cm">/* ADC Group Settings (When using ADC_B) */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">adc_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_GROUP_MASK_0</span><span class="p">,</span>
+
+<span class="w">    </span><span class="cm">/* ADC Channel Settings */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_u_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_v_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_1</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_w_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_2</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_dc_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_3</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_u_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_4</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_v_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_5</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_w_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_6</span><span class="p">,</span>
+
+<span class="w">    </span><span class="cm">/* ADC Unit Configuration (When Using Multiple ADCs) */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_u_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_v_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i_w_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_dc_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_u_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_v_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">v_w_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+
+<span class="w">    </span><span class="cm">/* Modulation Parameters */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">mod_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_mod_param</span><span class="p">,</span>
+
+<span class="w">    </span><span class="cm">/* Multiple motor settings (NULL for single motors) */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">interrupt_adc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_FIRST</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_shared_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span>
+<span class="p">};</span>
+
+<span class="cm">/* Configure basic settings */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_cfg_t</span><span class="w"> </span><span class="n">g_motor_hal_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_adc_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_adc0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_adc2_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_three_phase_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_three_phase0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motor_control_callback</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_hal_extended_cfg</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="considerations-for-configuration">
+<h2>4.5 Considerations for Configuration<a class="headerlink" href="#considerations-for-configuration" title="Link to this heading"></a></h2>
+<section id="pwm-frequency-and-dead-time">
+<h3>4.5.1 PWM Frequency and Dead Time<a class="headerlink" href="#pwm-frequency-and-dead-time" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>PWM carrier frequency can be selected according to motor characteristics (inductance value) and noise requirements</p></li>
+<li><p>Dead time is set according to the switching characteristics of the power device (MOSFETs and IGBTs) used</p></li>
+<li><p>Dead times of around 0.5 to 1.0 μs are appropriate for typical MOSFETs</p></li>
+</ul>
+</section>
+<section id="current-and-voltage-measurement">
+<h3>4.5.2 Current and Voltage Measurement<a class="headerlink" href="#current-and-voltage-measurement" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>It is important that the conversion factor (e.g., sf_ad_current) matches the design value of the hardware circuit</p></li>
+<li><p>Current offset value set to the midpoint of a typical ADC (2048 for 12-bit ADCs)</p></li>
+<li><p>The number of offset calculation samples is adjusted according to the noise environment (higher values improve accuracy but take longer)</p></li>
+</ul>
+</section>
+<section id="selecting-a-shunt-method">
+<h3>4.5.3 Selecting a Shunt Method<a class="headerlink" href="#selecting-a-shunt-method" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>3Shunt method: The most accurate but also expensive</p></li>
+<li><p>2Shunt method: A common choice with a good balance of cost and precision</p></li>
+<li><p>1Shunt method: The most cost-effective but requires a specialized PWM pattern, which can reduce accuracy during high-speed rotations</p></li>
+</ul>
+</section>
+<section id="selecting-a-modulation-method">
+<h3>4.5.4 Selecting a Modulation Method<a class="headerlink" href="#selecting-a-modulation-method" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>SVPWM: Highest utilization efficiency of DC link voltage and generally recommended</p></li>
+<li><p>SPWM: simplest to implement, but less efficient voltage utilization</p></li>
+<li><p>DPWM: Reduces switching losses but may increase current ripple under certain conditions</p></li>
+</ul>
+</section>
+<section id="multi-motor-control">
+<h3>4.5.5 Multi-Motor Control<a class="headerlink" href="#multi-motor-control" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>When controlling multiple motors, it is important to set up ADC resource sharing</p></li>
+<li><p>The control timing of each motor must be shifted appropriately to avoid ADC contention</p></li>
+</ul>
+</section>
+</section>
+<section id="operating-modes">
+<h2>5. Operating Modes<a class="headerlink" href="#operating-modes" title="Link to this heading"></a></h2>
+<section id="pwm-modulation-modes">
+<h3>5.1 PWM Modulation Modes<a class="headerlink" href="#pwm-modulation-modes" title="Link to this heading"></a></h3>
+<p>The module supports three PWM modulation modes:</p>
+<section id="id1">
+<h4>5.1.1 SPWM (Sine Wave PWM)<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>The most basic modulation method</p></li>
+<li><p>Independently control the voltage of each phase into a sine wave shape</p></li>
+<li><p>How to set it: ‘modulation_method = MOTOR_HAL_DRIVER_MODULATION_METHOD_SPWM’</p></li>
+</ul>
+</section>
+<section id="id2">
+<h4>5.1.2 SVPWM (Spatial Vector PWM)<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Modulation method that treats three-phase voltage as a spatial vector</p></li>
+<li><p>High efficiency of DC link voltage utilization</p></li>
+<li><p>Setting: ‘modulation_method = MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM’</p></li>
+</ul>
+</section>
+<section id="id3">
+<h4>5.1.3 DPWM(Discontinuous PWM)<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Modulation method to temporarily stop switching of a specific phase</p></li>
+<li><p>Reduced switching losses</p></li>
+<li><p>Setting: ‘modulation_method = MOTOR_HAL_DRIVER_MODULATION_METHOD_DPWM’</p></li>
+</ul>
+</section>
+</section>
+<section id="current-detection-mode">
+<h3>5.2 Current Detection Mode<a class="headerlink" href="#current-detection-mode" title="Link to this heading"></a></h3>
+<p>The module supports three different current detection modes:</p>
+<section id="three-shunt-scheme">
+<h4>5.2.1 Three-Shunt Scheme<a class="headerlink" href="#three-shunt-scheme" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Direct measurement of current in all 3 phases</p></li>
+<li><p>The most accurate</p></li>
+<li><p>Set method: ‘shunt = MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT’</p></li>
+</ul>
+</section>
+<section id="two-shunt-method">
+<h4>5.2.2 Two-Shunt Method<a class="headerlink" href="#two-shunt-method" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Measures the current in two phases and calculates the remaining one phase</p></li>
+<li><p>Good balance between cost savings and accuracy</p></li>
+<li><p>Set method: ‘shunt = MOTOR_HAL_DRIVER_SHUNT_TYPE_2_SHUNT’</p></li>
+</ul>
+</section>
+<section id="id4">
+<h4>5.2.3 1 Shunt Scheme<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Measures 3 phases of current with a single shunt resistor</p></li>
+<li><p>The most cost-effective, but requires a special PWM pattern</p></li>
+<li><p>Set method: ‘shunt = MOTOR_HAL_DRIVER_SHUNT_TYPE_1_SHUNT’</p></li>
+</ul>
+</section>
+</section>
+<section id="bootstrap-charging-modes">
+<h3>5.3 Bootstrap Charging Modes<a class="headerlink" href="#bootstrap-charging-modes" title="Link to this heading"></a></h3>
+<p>The bootstrap circuit’s charging mode is used to ensure power to the high-side gate driver:</p>
+<section id="charging-process">
+<h4>5.3.1 Charging Process<a class="headerlink" href="#charging-process" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Call the ‘RM_MOTOR_HAL_DRIVER_ChargeBootstrap’ function</p></li>
+<li><p>Outputs a specific PWM pattern for a set time (‘charge_bootstrap_time’)</p></li>
+<li><p>After charging is complete, ‘charge_bootstrap_flag’ is set</p></li>
+</ol>
+</section>
+<section id="checking-the-charging-status">
+<h4>5.3.2 Checking the Charging Status<a class="headerlink" href="#checking-the-charging-status" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>‘RM_MOTOR_HAL_DRIVER_FlagBootstrapGet’ function to check the state of charge</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="error-handling">
+<h2>6. Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<section id="error-codes">
+<h3>6.1 Error Codes<a class="headerlink" href="#error-codes" title="Link to this heading"></a></h3>
+<p>The module uses the following FSP standard error codes:</p>
+<ul class="simple">
+<li><p>‘FSP_SUCCESS’: Processing Successful</p></li>
+<li><p>‘FSP_ERR_ASSERTION’: NULL pointer or invalid parameter</p></li>
+<li><p>‘FSP_ERR_ALREADY_OPEN’: The module is already open</p></li>
+<li><p>‘FSP_ERR_NOT_OPEN’: The module is not open</p></li>
+<li><p>‘FSP_ERR_INVALID_ARGUMENT’: Invalid argument</p></li>
+</ul>
+</section>
+<section id="error-detection-and-handling">
+<h3>6.2 Error Detection and Handling<a class="headerlink" href="#error-detection-and-handling" title="Link to this heading"></a></h3>
+<p>The module implements the following error detection and handling:</p>
+<section id="parameter-validation">
+<h4>6.2.1 Parameter Validation<a class="headerlink" href="#parameter-validation" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Controlled by conditional compilation (‘RM_MOTOR_HAL_DRIVER_CFG_PARAM_CHECKING_ENABLE’)</p></li>
+<li><p>NULL pointer check</p></li>
+<li><p>Range check</p></li>
+<li><p>Logical Integrity Check</p></li>
+</ul>
+</section>
+<section id="runtime-error-handling">
+<h4>6.2.2 Runtime Error Handling<a class="headerlink" href="#runtime-error-handling" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Safe disabling of PWM output</p></li>
+<li><p>Flagging error conditions</p></li>
+<li><p>Return error code</p></li>
+</ul>
+</section>
+<section id="duty-cycle-saturation-detection">
+<h4>6.2.3 Duty Cycle Saturation Detection<a class="headerlink" href="#duty-cycle-saturation-detection" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Saturation flag setting when duty cycle exceeds the limit range</p></li>
+<li><p>Saturation notification (‘u1_sat_flag’)</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="appendix">
+<h2>7. Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="references">
+<h3>7.1 References<a class="headerlink" href="#references" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>FSP (Flexible Software Package) user’s manual</p></li>
+<li><p>RA MCU Family Hardware Manual</p></li>
+<li><p>Motor Control Application Note</p></li>
+<li><p>“Motor Control Basics” Technical Document</p></li>
+</ol>
+</section>
+<section id="changelog">
+<h3>7.2 Changelog<a class="headerlink" href="#changelog" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Versions</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Changes</p></th>
+<th class="head"><p>Modified by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0.0</p></td>
+<td><p>2023/04/01</p></td>
+<td><p>First edition creation</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.1.0</p></td>
+<td><p>2023/07/15</p></td>
+<td><p>ADC_B Support Added</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>1.2.0</p></td>
+<td><p>2023/10/30</p></td>
+<td><p>Added Shared ADC Support</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Initial Pole Position Detection (IPD) &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Maximum Torque per Current Control (MTPA)" href="Algorithm_PMSM_MTPA.html" />
+    <link rel="prev" title="High-Frequency Injection (HFI)" href="Algorithm_PMSM_HFI.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">Initial Pole Position Detection (IPD)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="initial-pole-position-detection-ipd">
+<h1>Initial Pole Position Detection (IPD)<a class="headerlink" href="#initial-pole-position-detection-ipd" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The IPD algorithm estimates the initial magnetic pole position at standstill by applying pulse voltages and using the magnetic saturation of the iron core.</p>
+</section>
+<section id="basic-principle">
+<h2>Basic Principle<a class="headerlink" href="#basic-principle" title="Link to this heading"></a></h2>
+<p>When the direction of the magnetic flux generated by the current is the same as that of the permanent-magnet flux, the magnet flux is strengthened and magnetic saturation occurs in the iron core; at this time the inductance decreases. When the current-generated flux is opposite to the permanent-magnet flux, the magnet flux is weakened and no decrease in inductance occurs. The transient current response of an RL series circuit is:</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac{V}{R}\left(1 - e^{-\frac{R}{L}t}\right)\]</div>
+<p>From the second term, the rising speed of the motor current varies depending on the inductance. Therefore, due to magnetic saturation, the peak current value when a pulse voltage is applied changes with the rotor angle.</p>
+<p><img alt="Relationship between current-generated flux and magnetic saturation" src="../../../_images/IPD_sat.png" /></p>
+<p><em>Relationship between the current-generated flux direction, the N/S pole, and B-H saturation</em></p>
+<p><img alt="Relationship between electrical angle and peak current value" src="../../../_images/IPD_peaki_vs_angle.png" /></p>
+<p><em>Relationship between the electrical angle and the peak current value when a pulse voltage is applied</em></p>
+</section>
+<section id="current-difference">
+<h2>Current Difference<a class="headerlink" href="#current-difference" title="Link to this heading"></a></h2>
+<p>Positive and negative pulse voltages are applied for a fixed period between the phase pairs, and the peak (maximum absolute) value of the response current of each pair is detected. The differences of the peak currents for the opposite-direction pairs are calculated as:</p>
+<div class="math notranslate nohighlight">
+\[\Delta I_{UV} = \left| I_{UV} - I_{VU} \right|, \qquad
+\Delta I_{UW} = \left| I_{UW} - I_{WU} \right|, \qquad
+\Delta I_{VW} = \left| I_{VW} - I_{WV} \right|\]</div>
+<p>where <span class="math notranslate nohighlight">\(I_{UV}\)</span> is the peak response current when the pulse is applied in the U→V direction, and so on for the other pairs. Because these current differences contain pole position information caused by magnetic saturation, the initial pole position is estimated by comparing their relative magnitudes and the peak current directions as shown in the following table.</p>
+</section>
+<section id="correspondence-between-current-relationship-and-estimated-angle">
+<h2>Correspondence Between Current Relationship and Estimated Angle<a class="headerlink" href="#correspondence-between-current-relationship-and-estimated-angle" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Magnitude relationship of current differences</p></th>
+<th class="head text-center"><p>Peak current comparison</p></th>
+<th class="head text-center"><p>Estimated angle [deg]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UW} \geq \Delta I_{UV} &gt; \Delta I_{VW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UW} &gt; I_{WU}\)</span></p></td>
+<td class="text-center"><p>15</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UW} &gt; \Delta I_{VW} \geq \Delta I_{UV}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UW} &gt; I_{WU}\)</span></p></td>
+<td class="text-center"><p>45</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{VW} \geq \Delta I_{UW} \geq \Delta I_{UV}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{VW} &gt; I_{WV}\)</span></p></td>
+<td class="text-center"><p>75</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{VW} \geq \Delta I_{UV} &gt; \Delta I_{UW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{VW} &gt; I_{WV}\)</span></p></td>
+<td class="text-center"><p>105</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UV} &gt; \Delta I_{VW} \geq \Delta I_{UW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UV} &gt; I_{VU}\)</span></p></td>
+<td class="text-center"><p>135</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UV} &gt; \Delta I_{UW} &gt; \Delta I_{VW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UV} &lt; I_{VU}\)</span></p></td>
+<td class="text-center"><p>165</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UW} \geq \Delta I_{UV} &gt; \Delta I_{VW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UW} &lt; I_{WU}\)</span></p></td>
+<td class="text-center"><p>195</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UW} &gt; \Delta I_{VW} \geq \Delta I_{UV}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UW} &lt; I_{WU}\)</span></p></td>
+<td class="text-center"><p>225</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{VW} \geq \Delta I_{UW} \geq \Delta I_{UV}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{VW} &lt; I_{WV}\)</span></p></td>
+<td class="text-center"><p>255</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{VW} \geq \Delta I_{UV} &gt; \Delta I_{UW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{VW} &lt; I_{WV}\)</span></p></td>
+<td class="text-center"><p>285</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UV} &gt; \Delta I_{VW} \geq \Delta I_{UW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UV} &lt; I_{VU}\)</span></p></td>
+<td class="text-center"><p>315</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\Delta I_{UV} &gt; \Delta I_{UW} &gt; \Delta I_{VW}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{UV} &gt; I_{VU}\)</span></p></td>
+<td class="text-center"><p>345</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_HFI.html" class="btn btn-neutral float-left" title="High-Frequency Injection (HFI)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_MTPA.html" class="btn btn-neutral float-right" title="Maximum Torque per Current Control (MTPA)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

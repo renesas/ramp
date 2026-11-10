@@ -1,0 +1,142 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Parameter &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Motor Parameter</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-parameter">
+<h1>Motor Parameter<a class="headerlink" href="#motor-parameter" title="Link to this heading"></a></h1>
+<section id="pm-motor-parameter">
+<h2>PM Motor Parameter<a class="headerlink" href="#pm-motor-parameter" title="Link to this heading"></a></h2>
+<p>If the motor parameter information is not obtainable from the motor manufacturer, simple values for motor parameters <span class="math notranslate nohighlight">\(R\)</span>, <span class="math notranslate nohighlight">\(L_d\)</span>, and <span class="math notranslate nohighlight">\(L_q\)</span> can be obtained by using an LCR meter. A simple value for inductive voltage can also be obtained by using an oscilloscope. The methods described above are simplistic in that they do not take into account magnetic saturation or other phenomenon and are intended to quickly start the motor rotating, and the resulting values are subject to individual differences and measurement errors.
+Therefore, when the parameters are to be used in actual product development, measure the parameters by using measuring equipment having guaranteed accuracy.
+The LCR meter should be calibrated periodically and measurement should proceed in a warm-up completed state after power having been supplied for at least 30 minutes. In addition, perform open-circuit compensation and short-circuit compensation in advance to reduce probe errors by using the 4-terminal pair method. For details, refer to the LCR meter’s instruction manual.</p>
+<section id="pole-pairs">
+<h3>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h3>
+<p>Set the number of pole pairs of the PM motor. The number of pole pairs is 1/2 the number of poles. Refer to the PM motor specifications.</p>
+</section>
+<section id="resistance">
+<h3>Resistance<a class="headerlink" href="#resistance" title="Link to this heading"></a></h3>
+<p>For the wiring for measurement with an LCR meter, select two among the motor’s three-phase output lines U, V, and W and connect the probes to them. To measure the resistance, use the DC resistance (DCR) mode. The resistance value thus obtained is the composite resistance of the two phases, so the resistance value of the motor for one phase can be obtained by halving the composite value.</p>
+</section>
+<section id="inductance-ld-lq">
+<h3>Inductance Ld, Lq<a class="headerlink" href="#inductance-ld-lq" title="Link to this heading"></a></h3>
+<p>For the wiring for measurement with an LCR meter, select two among the motor’s three-phase output lines U, V, and W and connect the probes to them. Use the series equivalent circuit mode (Ls) as the measurement mode. For detailed measurement methods, refer to the LCR meter’s instruction manual.
+Turn the shaft slowly and write down the maximum and minimum inductance values that are displayed. Here, 1/2 of the maximum value is <span class="math notranslate nohighlight">\(L_q\)</span> and 1/2 of the minimum value is <span class="math notranslate nohighlight">\(L_d\)</span>.</p>
+</section>
+<section id="rotor-inertia">
+<h3>Rotor Inertia<a class="headerlink" href="#rotor-inertia" title="Link to this heading"></a></h3>
+<p>Specify the moment of inertia of the motor’s rotor and shaft. The unit is kgm2. Usually, you can find the value in the documentation provided with the motor. If a load is installed, the inertia of the load should be added to the setting.</p>
+</section>
+<section id="norminal-current-rated-current">
+<h3>Norminal current / rated current<a class="headerlink" href="#norminal-current-rated-current" title="Link to this heading"></a></h3>
+<p>Specify the rated current (RMS) of the motor. The unit is ampere. It is indicated on the nameplate of the motor or in the accompanying documentation.</p>
+</section>
+<section id="magnetic-flux">
+<h3>Magnetic flux<a class="headerlink" href="#magnetic-flux" title="Link to this heading"></a></h3>
+<p>Select two among the motor’s three-phase output lines U, V, and W and connect them to the oscilloscope. For example, connect the oscilloscope probes to the U and V phases so that the voltages can be measured. The U-V phase line voltage can be obtained by connecting another motor that can rotate at the rated speed to the end of the shaft of the target motor and rotating the connected motor at the rated speed. Dividing the line voltage by √3 gives the peak value of inductive voltage per phase. You can obtain the magnetic flux linkage Ψ (Wb) from the equation “inductive voltage = ωΨ”. Convert the rated speed to the frequency f (Hz) of the electrical angular velocity, substitute ω with 2πf to make the equation “inductive voltage = 2πfΨ”, rearrange the equation, and assign the value thus obtained as the result of calculating the magnetic flux linkage Ψ (Wb).
+In cases where a motor cannot be connected to the end of the shaft, a simplistic method of obtaining the voltage waveforms by quickly rotating the shaft by hand can also be used. However, the accuracy cannot be guaranteed with this method so it is only suitable for test run purposes. When the shaft is turned by hand, a voltage waveform similar to the following image will be obtained. Select a cycle that is close to a sine wave at a constant speed and find the peak of the voltage and the period of the cycle.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

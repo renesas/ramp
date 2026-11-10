@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuning Motor Parameter with Tuner Function &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tuning Motor Parameter with Tuner Function</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="tuning-motor-parameter-with-tuner-function">
+<h1>Tuning Motor Parameter with Tuner Function<a class="headerlink" href="#tuning-motor-parameter-with-tuner-function" title="Link to this heading"></a></h1>
+<section id="overview-of-tuner-function">
+<h2>Overview of Tuner Function<a class="headerlink" href="#overview-of-tuner-function" title="Link to this heading"></a></h2>
+<p>Tuner function measures motor parameters (such as R and L) automatically, and tunes
+various control parameters (such as PI control gains) required for sensorless control.
+If the motor parameter is available from the motor manufacturer, it is recommended
+to use those parameters. Motor parameters can also be measured using an LCR meter.
+For details, refer to the Motor Parameter section.</p>
+</section>
+<section id="operation-instructions">
+<h2>Operation Instructions<a class="headerlink" href="#operation-instructions" title="Link to this heading"></a></h2>
+<p>This section describes the set-up procedure for motor parameter tuning using the
+Tuner function. The overall operation flow is illustrated in the figures referenced
+in the following sections.</p>
+<section id="writing-the-executable-file">
+<h3>1. Writing the Executable File<a class="headerlink" href="#writing-the-executable-file" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Use <strong>e² studio</strong> to add the Motor Tuner stack to the <strong>Stacks Configuration</strong>
+in the <code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code> file.</p></li>
+<li><p>Build the project.</p></li>
+<li><p>Run the debugger to write the executable file to the CPU board.</p></li>
+</ol>
+<div align="center">
+<p><img alt="" src="../../../_images/image_add_tuner_stack.png" /></p>
+<div style="text-align: center;">Figure 1  Adding Motor Tuner Stack in e² studio</div>
+</div>
+</section>
+<section id="launching-renesas-motor-workbench">
+<h3>2. Launching Renesas Motor Workbench<a class="headerlink" href="#launching-renesas-motor-workbench" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Launch <strong>Renesas Motor Workbench</strong>.</p></li>
+<li><p>Load the <strong>RMT file</strong> generated by the build into Renesas Motor Workbench.</p></li>
+<li><p>Choose the COM port connected to the CPU board from the <strong>Connection</strong> tab.</p></li>
+<li><p>Choose the <strong>Tuner</strong> tool from the <strong>Select Tool</strong> tab of Renesas Motor Workbench.</p></li>
+</ol>
+<p>The initial window of Renesas Motor Workbench is shown in Figure 2.</p>
+<div align="center">
+<p><img alt="" src="../../../_images/image_RMW_startwindow.png" /></p>
+<div style="text-align: center;">Figure 2  Renesas Motor Workbench Start Window</div>
+</div>
+</section>
+<section id="execution-of-tuning">
+<h3>3. Execution of Tuning<a class="headerlink" href="#execution-of-tuning" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>After launching the Tuner tool, the <strong>Parameter Input</strong> screen appears
+(see Figure 3).</p>
+<p>In the <strong>Input Parameter</strong> section:</p>
+<ul class="simple">
+<li><p>Enter <strong>Rated Current</strong></p></li>
+<li><p>Enter <strong>Pole Pairs</strong></p></li>
+</ul>
+<p>These values are typically described in the motor specifications or on the motor label.</p>
+</li>
+<li><p>If motor parameters (such as resistance or inductance) are already known,
+they can be excluded from automatic measurement by enabling the corresponding
+items in the <strong>Skip Kind</strong> tab.</p></li>
+<li><p>Press the <strong>Start</strong> button to begin tuning.</p>
+<ul class="simple">
+<li><p>To stop tuning during execution, press the <strong>Stop</strong> button.</p></li>
+<li><p>If an error occurs, check the displayed error message and press the <strong>Reset</strong> button
+(an example error screen is shown in Figure 4).</p></li>
+</ul>
+</li>
+</ol>
+<div align="center">
+<p><img alt="" src="../../../_images/image_tuner_parameter_input.png" /></p>
+<div style="text-align: center;">Figure 3  Tuner Parameter Input Screen</div>
+<br>
+</div>
+<div align="center">
+<p><img alt="" src="../../../_images/image_tuner_error.png" /><br></p>
+<div style="text-align: center;">Figure 4  Example of Error Message</div>
+<br>
+</div>
+</section>
+<section id="confirming-the-tuning-result">
+<h3>4. Confirming the Tuning Result<a class="headerlink" href="#confirming-the-tuning-result" title="Link to this heading"></a></h3>
+<p>After tuning is finished, the <strong>Tune Window</strong> will appear, as shown in Figure 5.</p>
+<ol class="arabic simple">
+<li><p>Press the <strong>Report</strong> button to view the detailed tuning results.</p></li>
+<li><p>If needed, a PDF file containing the tuning results can be generated by pressing
+the <strong>Output</strong> button in the <strong>Result Report</strong> window (see Figure 6).</p></li>
+<li><p>Tuning results can also be output in header file format used by Renesas motor
+control programs. Pressing the <strong>Output Header File</strong> button in the <strong>Tune Window</strong>
+displays the save dialog for:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r_mtr_control_parameter.h</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_mtr_motor_parameter.h</span></code></p></li>
+</ul>
+</li>
+</ol>
+<p>The obtained parameters can be used directly in the motor control software by updating
+the corresponding motor parameter and control parameter header files.</p>
+<div align="center">
+<p><img alt="" src="../../../_images/image_tuner_tune_window.png" /></p>
+<div style="text-align: center;">Figure 5  Tune Window</div>
+<br>
+<p><img alt="" src="../../../_images/image_tuner_result_report.png" /><br></p>
+<div style="text-align: center;">Figure 6  Tuning Result Report Window</div>
+<br>
+</div>
+</section>
+</section>
+<section id="list-of-output-parameters">
+<h2>List of Output Parameters<a class="headerlink" href="#list-of-output-parameters" title="Link to this heading"></a></h2>
+<p>Table 1 lists the parameters that can be obtained using the Tuner function.</p>
+<div align="center">
+<p>Table 1  List of Output Parameters Obtained by Tuner Function</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Macro</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MP_POLE_PAIRS</p></td>
+<td><p>Number of pole pairs</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>MP_MAGNETIC_FLUX</p></td>
+<td><p>Permanent magnetic flux</p></td>
+<td><p>[Wb]</p></td>
+</tr>
+<tr class="row-even"><td><p>MP_RESISTANCE</p></td>
+<td><p>Resistance</p></td>
+<td><p>[ohm]</p></td>
+</tr>
+<tr class="row-odd"><td><p>MP_D_INDUCTANCE</p></td>
+<td><p>D-axis inductance</p></td>
+<td><p>[H]</p></td>
+</tr>
+<tr class="row-even"><td><p>MP_Q_INDUCTANCE</p></td>
+<td><p>Q-axis inductance</p></td>
+<td><p>[H]</p></td>
+</tr>
+<tr class="row-odd"><td><p>MP_ROTOR_INERTIA</p></td>
+<td><p>Rotor inertia</p></td>
+<td><p>[kg·m²]</p></td>
+</tr>
+<tr class="row-even"><td><p>MP_NOMINAL_CURRENT_RMS</p></td>
+<td><p>Nominal current</p></td>
+<td><p>[Arms]</p></td>
+</tr>
+<tr class="row-odd"><td><p>(N/A)</p></td>
+<td><p>Viscous friction coefficient</p></td>
+<td><p>[Nm/(rad/s)]</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_CURRENT_OMEGA</p></td>
+<td><p>Natural frequency for current loop</p></td>
+<td><p>[Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_CURRENT_ZETA</p></td>
+<td><p>Damping ratio for current loop</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_SPEED_OMEGA</p></td>
+<td><p>Natural frequency for speed loop</p></td>
+<td><p>[Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_SPEED_ZETA</p></td>
+<td><p>Damping ratio for speed loop</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_E_OBS_OMEGA</p></td>
+<td><p>Natural frequency of BEMF observer</p></td>
+<td><p>[Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_E_OBS_ZETA</p></td>
+<td><p>Damping ratio of BEMF observer</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_PLL_EST_OMEGA</p></td>
+<td><p>Natural frequency of PLL speed estimate loop</p></td>
+<td><p>[Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_PLL_EST_ZETA</p></td>
+<td><p>Damping ratio of PLL speed estimate loop</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_ID_DOWN_SPEED_RPM</p></td>
+<td><p>Speed to start decreasing Id (mechanical)</p></td>
+<td><p>[rpm]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_ID_UP_SPEED_RPM</p></td>
+<td><p>Speed to start increasing Id (mechanical)</p></td>
+<td><p>[rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_MAX_SPEED_RPM</p></td>
+<td><p>Maximum speed (mechanical)</p></td>
+<td><p>[rpm]</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP_SPEED_LIMIT_RPM</p></td>
+<td><p>Over speed limit (mechanical angle)</p></td>
+<td><p>[rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p>CP_OL_ID_REF</p></td>
+<td><p>Id reference when low speed</p></td>
+<td><p>[A]</p></td>
+</tr>
+</tbody>
+</table>
+</div></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

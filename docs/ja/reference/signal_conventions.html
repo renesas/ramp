@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>変数名規約 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="PMFOC固定小数点Q形式設定マニュアル" href="pmfoc_fixedpoint_q_format_manual.html" />
+    <link rel="prev" title="Trajectoryモジュールの設定" href="parameters/before_review/param_setting_trajectory_linear.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">変数名規約</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">名前に付加するバリアント接尾辞</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">変数名、記号、単位</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="index.html">RAMPリファレンス</a></li>
+      <li class="breadcrumb-item active">変数名規約</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>変数名規約<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>名前に付加するバリアント接尾辞<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接尾辞</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mech</span></code></p></td>
+<td><p>機械</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">el</span></code></p></td>
+<td><p>電気</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ref</span></code></p></td>
+<td><p>目標値</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">est</span></code></p></td>
+<td><p>推定値</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pm</span></code></p></td>
+<td><p>永久磁石</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>変数名、記号、単位<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech_ref</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega^*_{mech}\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>機械速度指令値</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega_{mech}\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>実機械速度</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_el</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega_{el}\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>実電気速度</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_el_est</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\hat\omega_{el}\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>推定電気速度</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_mech_ref</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\theta^*_{mech}\)</span></p></td>
+<td><p>rad</p></td>
+<td><p>機械角度位置指令値</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_mech</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\theta_{mech}\)</span></p></td>
+<td><p>rad</p></td>
+<td><p>実機械角度位置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_el</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\theta_{el}\)</span></p></td>
+<td><p>rad</p></td>
+<td><p>実電気角度位置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_el_est</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\hat\theta_{el}\)</span></p></td>
+<td><p>rad</p></td>
+<td><p>推定電気角度位置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_u</span></code>, <code class="docutils literal notranslate"><span class="pre">i_v</span></code>, <code class="docutils literal notranslate"><span class="pre">i_w</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i_u, i_v, i_w\)</span></p></td>
+<td><p>A</p></td>
+<td><p>三相電流（瞬時ピーク値）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">I_u_rms</span></code>, <code class="docutils literal notranslate"><span class="pre">I_v_rms</span></code>, <code class="docutils literal notranslate"><span class="pre">I_w_rms</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(I_{u,rms}, I_{v,rms}, I_{w,rms}\)</span></p></td>
+<td><p>A</p></td>
+<td><p>三相電流（実効値）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">i_beta</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i_\alpha, i_\beta\)</span></p></td>
+<td><p>A</p></td>
+<td><p>静止直交座標系 <span class="math notranslate nohighlight">\((\alpha,\beta)\)</span> の電流成分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i_d</span></code>, <code class="docutils literal notranslate"><span class="pre">i_q</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i_d, i_q\)</span></p></td>
+<td><p>A</p></td>
+<td><p>回転子磁束位置に同期した回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流成分</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_d_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">i_q_ref</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i^*_d, i^*_q\)</span></p></td>
+<td><p>A</p></td>
+<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流指令成分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_d_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">v_q_ref</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(v^*_d, v^*_q\)</span></p></td>
+<td><p>V</p></td>
+<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電圧指令成分</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v_u</span></code>, <code class="docutils literal notranslate"><span class="pre">v_v</span></code>, <code class="docutils literal notranslate"><span class="pre">v_w</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(v_u, v_v, v_w\)</span></p></td>
+<td><p>V</p></td>
+<td><p>三相電圧（瞬時ピーク値）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">d_u</span></code>, <code class="docutils literal notranslate"><span class="pre">d_v</span></code>, <code class="docutils literal notranslate"><span class="pre">d_w</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(d_u, d_v, d_w\)</span></p></td>
+<td><p>p.u. (0 = 0%、1 = 100%)</p></td>
+<td><p>インバータU/V/W相のデューティ比</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flux_pm</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\phi_{pm}\)</span></p></td>
+<td><p>Wb</p></td>
+<td><p>永久磁石磁束</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slip_speed</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\omega_s\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>すべり速度</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slip_speed_est</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\hat\omega_s\)</span></p></td>
+<td><p>rad/s</p></td>
+<td><p>推定すべり速度</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i_delta</span></code>, <code class="docutils literal notranslate"><span class="pre">i_gamma</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i_\delta, i_\gamma\)</span></p></td>
+<td><p>A</p></td>
+<td><p>ACIMのトルク電流と励磁電流</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_delta_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">i_gamma_ref</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(i^*_\delta, i^*_\gamma\)</span></p></td>
+<td><p>A</p></td>
+<td><p>ACIMのトルク電流指令と励磁電流指令</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameters/before_review/param_setting_trajectory_linear.html" class="btn btn-neutral float-left" title="Trajectoryモジュールの設定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pmfoc_fixedpoint_q_format_manual.html" class="btn btn-neutral float-right" title="PMFOC固定小数点Q形式設定マニュアル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

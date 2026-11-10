@@ -1,0 +1,194 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMPサンプルプロジェクトの取得 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="プロジェクトの設定、ビルド、書き込み" href="configure_build_program.html" />
+    <link rel="prev" title="ハードウェアの準備" href="prepare_hardware.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">はじめに</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="index.html#id2">作業を始める前に</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id3">このセクションで行うこと</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#id4">手順</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="installation.html">開発環境のセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepare_hardware.html">ハードウェアの準備</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">RAMPサンプルプロジェクトの取得</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configure_build_program.html">プロジェクトの設定、ビルド、書き込み</a></li>
+<li class="toctree-l4"><a class="reference internal" href="verify_motor_operation.html">モータの動作確認</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id5">このドキュメントの対象範囲</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id6">次のステップ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#id7">上級者向け</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMPリファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="index.html">はじめに</a></li>
+      <li class="breadcrumb-item active">RAMPサンプルプロジェクトの取得</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ramp">
+<h1>RAMPサンプルプロジェクトの取得<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
+<p>RAMPを始めるには、QE for Motorを使用して対応するサンプルプロジェクトを取得する方法を推奨します。プロジェクトはダウンロード後、e² studioにインポートします。</p>
+<section id="id1">
+<h2>作業を始める前に<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>次の項目を確認してください。</p>
+<ul class="simple">
+<li><p>必要な開発環境がインストールされている</p></li>
+<li><p>対象ハードウェアを特定している</p></li>
+<li><p>開発用PCがインターネットに接続されている</p></li>
+<li><p>Renesasアカウントを利用できる</p></li>
+</ul>
+</section>
+<section id="qe-for-motor">
+<h2>QE for Motorのワークフローを開く<a class="headerlink" href="#qe-for-motor" title="Link to this heading"></a></h2>
+<p>e² studioを起動し、モータのサンプルプロジェクトをダウンロードしてインポートするためのQE for Motorワークフローを開きます。</p>
+<p>ワークフローの正確な名称や画面構成は、QE for Motorのバージョンによって異なる場合があります。インストールされているQE for Motorの画面に表示される手順に従ってください。</p>
+<figure class="align-center" id="id6">
+<img alt="サンプルプロジェクトを選択して取得するQE for Motorのワークフロー" src="../../_images/qe_workflow.png" />
+<figcaption>
+<p><span class="caption-text">対応するモータ制御サンプルプロジェクトを取得するQE for Motorのワークフロー</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<h2>RAMPサンプルプロジェクトを選択する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>QE for Motorで利用可能なモータ制御ソリューションを参照し、対象ハードウェアとモータの種類に合うプロジェクトを探します。</p>
+<p>通常は対象キットまたはMCUから選択を開始し、利用可能なサンプルプロジェクト、制御方式、対応構成を選びます。</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>RAMPサンプルプロジェクトを選択してください。</p>
+<p>QE for Motorには、RAMPを使用しない従来のモータ制御プロジェクトも含まれる場合があります。このガイドでは、RAMPプロジェクトであることが明示されたものを選択してください。</p>
+</div>
+</section>
+<section id="id3">
+<h2>プロジェクトをダウンロードしてインポートする<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>RAMPサンプルプロジェクトを選択したら、QE for Motorのワークフローを使用してプロジェクトをダウンロードし、e² studioのワークスペースにインポートします。</p>
+<p>QE for Motorは選択したソリューションに対応するプロジェクトパッケージを取得し、指定したワークスペースにインポートします。インポート後のプロジェクトには、通常、次のものが含まれます。</p>
+<ul class="simple">
+<li><p>e² studioプロジェクト</p></li>
+<li><p>FSP設定</p></li>
+<li><p>RAMPスタック設定</p></li>
+<li><p>アプリケーション層のサンプルコード</p></li>
+<li><p>ボード固有の設定</p></li>
+<li><p>関連するプロジェクトメタデータ</p></li>
+</ul>
+<p>インポートが完了したら、e² studioのProject Explorerにプロジェクトが表示されていることを確認してください。</p>
+</section>
+<section id="id4">
+<h2>別のワークフロー<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>プロジェクトを手動で作成する方法は上級者向けであり、この「はじめに」の手順には含まれません。手動で設定する場合は、<a class="reference internal" href="../../en/how_to/build_from_scratch.html"><span class="std std-doc">RAMPプロジェクトを一から作成する（英語）</span></a>を参照してください。</p>
+</section>
+<section id="id5">
+<h2>次の手順<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="configure_build_program.html"><span class="std std-doc">プロジェクトを設定、ビルド、書き込みする</span></a>に進んでください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="prepare_hardware.html" class="btn btn-neutral float-left" title="ハードウェアの準備" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configure_build_program.html" class="btn btn-neutral float-right" title="プロジェクトの設定、ビルド、書き込み" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

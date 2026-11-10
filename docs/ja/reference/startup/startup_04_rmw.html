@@ -1,0 +1,811 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMWスタートアップガイド &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="サンプルプロジェクト共通アプリケーション層" href="../application_layer/application_common.html" />
+    <link rel="prev" title="モータ制御FSPプロジェクトのビルドと実行" href="startup_03_build_and_run_project.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RMWスタートアップガイド</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">概要</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">RMWのインストール</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#map">Mapファイルの登録更新</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">RMWの通信設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">RMW操作に使用する変数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rapidly-adaptable-motor-control-platform">Rapidly Adaptable Motor Control Platform共通</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sensor-bemf">Sensor BEMF固有の変数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tuner-pm">Tuner PM固有の変数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">チューニング結果の反映</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+      <li class="breadcrumb-item active">RMWスタートアップガイド</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rmw">
+<h1>RMWスタートアップガイド<a class="headerlink" href="#rmw" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>モータ制御開発支援ツールRenesas Motor Workbench (RMW) をユーザーインターフェースとして使用し、回転の開始・停止、回転速度などの指令を入力します。RMWはRenesasのWebサイトからダウンロードできます。</p>
+</section>
+<section id="id2">
+<h2>RMWのインストール<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Renesas Motor Workbenchは次のWebサイトからダウンロードできます。</p>
+<p><a class="reference external" href="https://www.renesas.com/en/software-tool/renesas-motor-workbench">Renesas Motor Workbench</a></p>
+</section>
+<section id="map">
+<h2>Mapファイルの登録更新<a class="headerlink" href="#map" title="Link to this heading"></a></h2>
+<p>サンプルプログラムの一部を変更して再ビルドすると、変数のアドレスなどの情報が変わる場合があります。変更後の情報を含めるには、Mapファイルを再登録してください。サンプルプログラムを変更していない場合は、Mapファイルを再登録する必要はありません。</p>
+</section>
+<section id="id3">
+<h2>RMWの通信設定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>このサンプルプログラムでは、RMWとの通信を次のように設定します。設定が正しくても、CPUボードの起動状態によって通信が正常に行われない場合があります。その場合は、CPUボードまたはインバータの制御電源を一度オフにしてから再投入すると、通信状態が改善することがあります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>設定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>転送レート</p></td>
+<td><p>921,600 bps</p></td>
+</tr>
+<tr class="row-odd"><td><p>クロック設定</p></td>
+<td><p>8,000,000 Hz</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>RMW操作に使用する変数<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>このサンプルプログラムではRMWを使ってモータを制御します。RMW UIを使用する際の入力変数を以下に示します。入力値をモータモジュール内の対応する変数に反映するには、<code class="docutils literal notranslate"><span class="pre">com_u1_enable_write</span></code>の値を0と1の間で切り替えて書き込む必要があります。ただし、表でアスタリスク (*) が付いた変数は、<code class="docutils literal notranslate"><span class="pre">com_u1_enable_write</span></code>の切り替え状態に関係なく書き込まれます。</p>
+<p>その他のモータ制御パラメータについては、表6-5を参照してください。変数名の接頭辞（<code class="docutils literal notranslate"><span class="pre">u1</span></code>、<code class="docutils literal notranslate"><span class="pre">f4</span></code>など）は変数型の略称です。RMWは接頭辞から型を自動認識し、Control Windowに数値を表示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>型</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">com_u1_system_mode</span></code> (*)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>インバータ状態を管理。0: モータ停止、1: モータ駆動、3: エラーリセット</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">com_f4_ref_speed_rpm</span></code> (*)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>速度指令値（機械角）[rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">com_u1_enable_write</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>ユーザー入力変数の書き換えを許可。切り替え時に入力データを反映し、<code class="docutils literal notranslate"><span class="pre">g_u1_enable_write</span></code>と一致させる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g_u1_update_param_flag</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>バッファ転送完了フラグ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">g_u1_system_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>システムモード。0: モータ停止、1: モータ駆動、2: エラー</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">g_u1_enable_write</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>変数の書き換えを許可</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rapidly-adaptable-motor-control-platform">
+<h2>Rapidly Adaptable Motor Control Platform共通<a class="headerlink" href="#rapidly-adaptable-motor-control-platform" title="Link to this heading"></a></h2>
+<p>RAMP共通のモニター変数と通信変数を以下に示します。</p>
+<section id="ramp">
+<h3>モニター変数（RAMP共通）<a class="headerlink" href="#ramp" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p>変数名</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_id_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流指令値 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_id_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流値 [A]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_iq_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流指令値 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_iq_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流値 [A]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_iu_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>U相電流値 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_iv_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>V相電流値 [A]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_iw_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>W相電流値 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_vdc_ad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>主回路電圧 [V]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_vd_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電圧指令値 [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_vq_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電圧指令値 [V]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_refu_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>U相電圧指令値 [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_refv_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>V相電圧指令値 [V]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_refw_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>W相電圧指令値 [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_phase_err_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>実際の回転子電気角に対する推定位相誤差 [rad]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_angle_rad_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>回転子角度 [rad]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_speed_est_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>推定速度 [rad/s]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_speed_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>速度PI制御への速度指令値 [rad/s]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_u1_state_id_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流指令の状態</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_u1_state_iq_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流指令の状態</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_u1_state_speed_ref_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>速度指令の状態</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_speed_kp_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>速度ループのKp</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_speed_ki_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>速度ループのKi</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_current_kp_d_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流ループのKp</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_current_ki_d_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流ループのKi</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_current_kp_q_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流ループのKp</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_current_ki_q_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流ループのKi</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_speed_rpm_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>モータ実速度（機械速度）[rpm]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>通信変数（RAMP共通）<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p>変数名</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_ref_speed_rpm</span></code></p></td>
+<td><p>0</p></td>
+<td><p>モータ速度指令（機械速度）[rpm]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_u2_mtr_pp</span></code></p></td>
+<td><p></p></td>
+<td><p>極対数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_mtr_r</span></code></p></td>
+<td><p></p></td>
+<td><p>抵抗 [Ω]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_mtr_ld</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸インダクタンス [H]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_mtr_lq</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸インダクタンス [H]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_mtr_m</span></code></p></td>
+<td><p></p></td>
+<td><p>永久磁石磁束 [Wb]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_mtr_j</span></code></p></td>
+<td><p></p></td>
+<td><p>回転子慣性 [kgm²]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_current_omega</span></code></p></td>
+<td><p></p></td>
+<td><p>電流ループの固有周波数 [Hz]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_current_zeta</span></code></p></td>
+<td><p></p></td>
+<td><p>電流ループの減衰比</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_speed_omega</span></code></p></td>
+<td><p></p></td>
+<td><p>速度ループの固有周波数 [Hz]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_speed_zeta</span></code></p></td>
+<td><p></p></td>
+<td><p>速度ループの減衰比</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_max_speed_rpm</span></code></p></td>
+<td><p></p></td>
+<td><p>最大速度 [rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_overspeed_limit_rpm</span></code></p></td>
+<td><p></p></td>
+<td><p>過速度制限 [rpm]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_overcurrent_limit</span></code></p></td>
+<td><p></p></td>
+<td><p>過電流制限 [A]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_iq_limit</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸電流制限 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_limit_speed_change</span></code></p></td>
+<td><p></p></td>
+<td><p>速度変化の制限</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sensor-bemf">
+<h2>Sensor BEMF固有の変数<a class="headerlink" href="#sensor-bemf" title="Link to this heading"></a></h2>
+<p>Sensor BEMFモジュール使用時に利用できる通信変数を以下に示します。</p>
+<section id="id6">
+<h3>モニター変数（Sensor BEMF）<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p>変数名</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_ed_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>永久磁石磁束によるd軸成分の推定値 [V]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_eq_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>永久磁石磁束によるq軸成分の推定値 [V]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_k_e_obs_1_d_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸BEMFオブザーバーゲイン1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_k_e_obs_2_d_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸BEMFオブザーバーゲイン2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_k_e_obs_1_q_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸BEMFオブザーバーゲイン1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_k_e_obs_2_q_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>q軸BEMFオブザーバーゲイン2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_kp_est_speed_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>PLLの比例ゲイン</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_f4_ki_est_speed_monitor</span></code></p></td>
+<td><p></p></td>
+<td><p>PLLの積分ゲイン</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h3>通信変数（Sensor BEMF）<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p>変数名</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_e_obs_omega</span></code></p></td>
+<td><p></p></td>
+<td><p>BEMFオブザーバーの固有周波数 [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_e_obs_zeta</span></code></p></td>
+<td><p></p></td>
+<td><p>BEMFオブザーバーの減衰比</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_pll_est_omega</span></code></p></td>
+<td><p></p></td>
+<td><p>回転子位置PLLの固有周波数 [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_pll_est_zeta</span></code></p></td>
+<td><p></p></td>
+<td><p>回転子位置PLLの減衰比</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_ref_id</span></code></p></td>
+<td><p></p></td>
+<td><p>オープンループ時のd軸電流指令値 [A]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_ol_id_up_step</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流指令の増加率</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_ol_id_down_step</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流指令の減少率</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_id_down_speed_rpm</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流を減少させる速度しきい値 [rpm]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">com_f4_id_up_speed_rpm</span></code></p></td>
+<td><p></p></td>
+<td><p>d軸電流を増加させる速度しきい値 [rpm]</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="tuner-pm">
+<h2>Tuner PM固有の変数<a class="headerlink" href="#tuner-pm" title="Link to this heading"></a></h2>
+<section id="id8">
+<h3>通信変数<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>以下はTuner動作時にRMWが使用するグローバル変数です。ユーザーが直接操作することはできません。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>型</p></th>
+<th class="head"><p>変数名</p></th>
+<th class="head"><p>初期値</p></th>
+<th class="head"><p>備考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_use_init_r</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_use_init_ld</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_use_init_lq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_use_init_ke</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_use_init_j</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_only_clear_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_params_applied</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FALSE</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u2_tuner_status</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_init_r</span></code></p></td>
+<td><p></p></td>
+<td><p>初期モータ抵抗R</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_init_ld</span></code></p></td>
+<td><p></p></td>
+<td><p>初期モータインダクタンスLd</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_init_lq</span></code></p></td>
+<td><p></p></td>
+<td><p>初期モータインダクタンスLq</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_init_ke</span></code></p></td>
+<td><p></p></td>
+<td><p>初期モータ磁束</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_init_j</span></code></p></td>
+<td><p></p></td>
+<td><p>初期モータ慣性</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_r</span></code></p></td>
+<td><p></p></td>
+<td><p>推定抵抗R</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_ld</span></code></p></td>
+<td><p></p></td>
+<td><p>推定Ld</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_lq</span></code></p></td>
+<td><p></p></td>
+<td><p>推定Lq</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_ke</span></code></p></td>
+<td><p></p></td>
+<td><p>推定磁束</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_j</span></code></p></td>
+<td><p></p></td>
+<td><p>推定慣性</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_d</span></code></p></td>
+<td><p></p></td>
+<td><p>推定摩擦係数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motor_tuner_volterr_lut_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_st_volterr_lut</span></code></p></td>
+<td><p></p></td>
+<td><p>電圧誤差テーブル</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float[5]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_volterr_table_current</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float[5]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_volterr_table_volterr</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u2_error_status</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_tune_mode</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u2_measure_progress</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_flag_tune_result</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_flg_reset</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_para_setting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_flag_tune_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_slide_parameter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50.0f</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_active_gui</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_flg_1para_init</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_1para_speed_omega</span></code></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_tune_current_setting</span></code></p></td>
+<td><p></p></td>
+<td><p>定格電流</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u2_tune_polepairs_setting</span></code></p></td>
+<td><p></p></td>
+<td><p>極対数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_f4_tune_inertia_setting</span></code></p></td>
+<td><p></p></td>
+<td><p>慣性同定範囲の設定 (0～1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u2_tune_volterr_setting</span></code></p></td>
+<td><p></p></td>
+<td><p>電圧誤差同定の電流ステップ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gui_u1_volterr_is_enabled</span></code></p></td>
+<td><p></p></td>
+<td><p>電圧誤差同定の有効/無効</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id9">
+<h2>チューニング結果の反映<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="qe-for-motor">
+<h3>QE for Motorを使用する方法<a class="headerlink" href="#qe-for-motor" title="Link to this heading"></a></h3>
+<p>QE for Motorを使用すると、RMWのチューニング結果をFSPプロパティに簡単に反映できます。詳細はQE for Motorユーザーガイドを参照してください。</p>
+</section>
+<section id="id10">
+<h3>手動で設定する方法<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>RMWで推定したモータパラメータをFSPプロパティに手動で反映する方法です。モータメーカーの仕様やLCRメーターの測定結果との比較、複数のモータ個体差を考慮したパラメータの決定に適しています。製造公差などによりモータパラメータは変動するため、常に唯一の確定値があるとは限りません。</p>
+</section>
+<section id="r-mtr-motor-parameter-h">
+<h3><code class="docutils literal notranslate"><span class="pre">r_mtr_motor_parameter.h</span></code>を使用する方法<a class="headerlink" href="#r-mtr-motor-parameter-h" title="Link to this heading"></a></h3>
+<p>RMWのみを使用して、サンプルプログラムにモータパラメータを適用する方法を説明します。デフォルトではFSPプロパティで設定したモータパラメータが使用されるため、RMWのチューニング結果はそのままでは反映されません。</p>
+<p>RMWからチューニング結果を含む<code class="docutils literal notranslate"><span class="pre">r_mtr_motor_parameter.h</span></code>を生成できます。このファイルを<code class="docutils literal notranslate"><span class="pre">src/application/main/</span></code>フォルダーに配置し、既存ファイルを上書きします。</p>
+<p>チューナーで取得したパラメータを有効にするには、<code class="docutils literal notranslate"><span class="pre">MTR_MOTOR_PARAMETER</span></code>マクロを<code class="docutils literal notranslate"><span class="pre">1</span></code>に変更します。これにより、取得した値が通信変数に割り当てられます。<strong>Enable Write</strong>を切り替えると、チューニング結果がシステムパラメータに書き込まれ、適用されます。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="startup_03_build_and_run_project.html" class="btn btn-neutral float-left" title="モータ制御FSPプロジェクトのビルドと実行" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../application_layer/application_common.html" class="btn btn-neutral float-right" title="サンプルプロジェクト共通アプリケーション層" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1シャント電流検出 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="誘導モータのV/f制御" href="Algorithm_ACIM_VF.html" />
+    <link rel="prev" title="RAMPの機能とアルゴリズム" href="../features_algorithms.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">1シャント電流検出</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>1シャント電流検出<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>ベクトル制御の電流検出には、CTやΔΣ変調器で三相出力電流を検出するインライン方式と、インバータ下アームのシャント抵抗で電流を検出するローサイド方式があります。回路の簡素化、低コスト化、小型化のため、家電製品ではシャント抵抗方式が広く使用されています。</p>
+<p>1シャント方式では抵抗を1つだけ使用し、PWMパターンに応じてインバータ母線電流を検出します。検出した母線電流から三相電流を再構成します。このセクションでは、本サンプルプログラムの1シャント電流検出アルゴリズムを説明します。</p>
+</section>
+<section id="id3">
+<h2>検出原理<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>MCUで制御するモータ駆動システムでは、ベクトル制御で計算した相電圧指令値をモータに印加する際、一般にキャリア比較方式を使用します。MCU周辺タイマーが出力する三角波キャリアと相電圧指令値から計算した比較一致値との関係に応じて、各相の上下アームにゲート信号を生成します。下アームには、デッドタイムを考慮して上アーム信号の論理反転を適用します。</p>
+<p>図1の <span class="math notranslate nohighlight">\(C_u\)</span>、<span class="math notranslate nohighlight">\(C_v\)</span>、<span class="math notranslate nohighlight">\(C_w\)</span> は各相の比較一致値、<span class="math notranslate nohighlight">\(G_{up}\)</span>、<span class="math notranslate nohighlight">\(G_{vp}\)</span>、<span class="math notranslate nohighlight">\(G_{wp}\)</span> は上アームのゲート信号、<span class="math notranslate nohighlight">\(S_0\)</span>～<span class="math notranslate nohighlight">\(S_7\)</span> はスイッチングパターン（電圧ベクトル）です。各キャリア周期ではパターンとその継続時間に応じてモータへ電圧を出力します。</p>
+<p>3シャント方式では、三相の下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span> 期間に電流を検出します。1シャント方式では、三相の上アームまたは下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span>、<span class="math notranslate nohighlight">\(S_7\)</span> 期間（ゼロ電圧ベクトル）には母線電流が流れず、検出できません。そのため、母線電流が流れる <span class="math notranslate nohighlight">\(S_1\)</span>～<span class="math notranslate nohighlight">\(S_6\)</span> 期間（非ゼロ電圧ベクトル）で検出します。たとえば <span class="math notranslate nohighlight">\(S_1\)</span> 期間はU相上アームのみがオンになるため、母線電流からU相電流を求められます。1キャリア周期に異なる2つの非ゼロ電圧ベクトルがある場合、2相の電流を検出し、残る1相をキルヒホッフの電流則で求めます。</p>
+<p><strong>表1 スイッチングパターンと母線電流から検出できる相電流</strong>（1: オン、0: オフ。上アームのみ表示）</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>パターン</p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_0\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_1\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_2\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_3\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_4\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_5\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_6\)</span></p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(S_7\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>U+</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>V+</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>W+</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(i_{bus}\)</span></p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-i_u\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(i_w\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-i_v\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(i_u\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-i_w\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(i_v\)</span></p></td>
+<td class="text-center"><p>-</p></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="1シャント・3シャント方式の電流検出タイミング" src="../../../_images/1shunt_image5.png" /></p>
+<p><em>図1 キャリア比較方式と1シャント・3シャント方式の電流検出タイミング</em></p>
+<p><img alt="S1期間のインバータ母線電流" src="../../../_images/pmsm_inv_motor.png" /></p>
+<p><em>図2 S1期間のインバータ母線電流</em></p>
+</section>
+<section id="id4">
+<h2>パルスシフト制御<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>1シャント方式では、2つの非ゼロ電圧ベクトル期間にA/D変換を完了できる時間を確保する必要があります。2相の電圧指令値（比較一致値）が近いと期間が不足し、電流を正しく検出できないため、このサンプルプログラムではパルスシフト制御を使用します。</p>
+<p>キャリア周期前半のカウントアップ中に3相の比較一致値の差を補正して非ゼロ電圧ベクトル期間を延ばし、A/D変換時間を確保します。後半のカウントダウン中には、前半の補正を相殺するよう再補正し、平均電圧を目標値に保ちます。A/D変換に必要な2相間の比較一致値の最小差を最小パルス幅 <span class="math notranslate nohighlight">\(\Delta\)</span> とし、次式で定義します。</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta = (\text{電流立ち上がり時間} + \text{リンギング時間}) + (\text{A/D変換遅延} + \text{サンプリング時間}) + \text{デッドタイム}
+\]</div>
+<p><img alt="パルスシフト制御の例" src="../../../_images/1shunt_image7.png" /></p>
+<p><em>図3 パルスシフト制御の例</em></p>
+</section>
+<section id="id5">
+<h2>1シャント電流検出の手順<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>処理は、A/D変換トリガ時刻と補正後の比較一致値を計算するパルスシフト制御と、母線電流から相電流を再構成する処理に分かれます。</p>
+<section id="id6">
+<h3>パルスシフト制御<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>図4に処理の流れを示します。各相の比較一致値を比較し、最大値の相を最大相、中間値の相を中間相、最小値の相を最小相とします。</p>
+<p><img alt="パルスシフト制御の処理" src="../../../_images/1shunt_image8.png" /></p>
+<p><em>図4 パルスシフト制御の処理</em></p>
+<section id="id7">
+<h4>1. 各相の仮比較一致値を計算する<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>電流制御演算のデューティ比 <span class="math notranslate nohighlight">\(M_u\)</span>、<span class="math notranslate nohighlight">\(M_v\)</span>、<span class="math notranslate nohighlight">\(M_w\)</span> から、次式で比較一致値を計算します。</p>
+<div class="math notranslate nohighlight">
+\[C_{u,v,w} = C_{peak} \times (1.0 - M_{u,v,w}) + 0.5 \times C_{dead}\]</div>
+<p><span class="math notranslate nohighlight">\(C_{u,v,w}\)</span>: 各相の比較一致値、<span class="math notranslate nohighlight">\(C_{peak}\)</span>: 三角波カウントのピーク値、<span class="math notranslate nohighlight">\(C_{dead}\)</span>: デッドタイムに相当するカウント値</p>
+</section>
+<section id="id8">
+<h4>2. 最大相、中間相、最小相を決定する<a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<p>各相の比較一致値を比較して、最大相、中間相、最小相を決定します。</p>
+</section>
+<section id="id9">
+<h4>3. 最小相と中間相の差を補正する<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>最小相と中間相の比較一致値の差を求めます。差が最小パルス幅より小さい場合は最小相を補正します。<span class="math notranslate nohighlight">\(C_{min1}\)</span> はキャリア周期前半、<span class="math notranslate nohighlight">\(C_{min2}\)</span> は後半の補正値です。必要な期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{min}\)</span> を両方に設定します。</p>
+<p><img alt="最小相と中間相の差の補正" src="../../../_images/1shunt_image9.png" /></p>
+<p><em>図5 最小相と中間相の差の補正</em></p>
+</section>
+<section id="id10">
+<h4>4. 中間相と最大相の差を補正する<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>中間相と最大相の比較一致値の差を求めます。差が最小パルス幅より小さい場合は最大相を補正します。<span class="math notranslate nohighlight">\(C_{max1}\)</span> は周期前半、<span class="math notranslate nohighlight">\(C_{max2}\)</span> は後半の補正値です。必要な期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{max}\)</span> を両方に設定します。</p>
+<p><img alt="中間相と最大相の差の補正" src="../../../_images/1shunt_image10.png" /></p>
+<p><em>図6 中間相と最大相の差の補正</em></p>
+</section>
+<section id="id11">
+<h4>5. 各相に割り当てる<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>MCUに比較一致値を設定するため、最大相、中間相、最小相に対応する補正値をU相、V相、W相に割り当てます。</p>
+</section>
+<section id="a-d">
+<h4>6. A/D変換トリガ時刻を計算する<a class="headerlink" href="#a-d" title="Link to this heading"></a></h4>
+<p>A/D変換は、電流を検出できる2つの非ゼロ電圧ベクトル期間に行います。三角波カウント値とトリガ値の比較一致で変換開始要求を生成します。手順3、4により、キャリア周期前半の2つのベクトル期間は最小パルス幅以上です。</p>
+<p>電流検出タイミングは、非ゼロ電圧ベクトル期間内で次の条件を満たす必要があります。</p>
+<ul class="simple">
+<li><p>スイッチング後に電流が立ち上がり、リンギングが収束している。</p></li>
+<li><p>変換開始からサンプリング中まで電流が安定している。A/D変換はデッドタイム開始より少なくともサンプリング時間分早く開始する。</p></li>
+<li><p>デッドタイム中ではない。</p></li>
+</ul>
+<p>図7にゲート信号、母線電流、A/D変換のタイミングを示します。<span class="math notranslate nohighlight">\(C_{max}\)</span>、<span class="math notranslate nohighlight">\(C_{mid}\)</span>、<span class="math notranslate nohighlight">\(C_{min}\)</span> は最大相、中間相、最小相の比較一致値です。<span class="math notranslate nohighlight">\(G_{maxp}\)</span>、<span class="math notranslate nohighlight">\(G_{midp}\)</span>、<span class="math notranslate nohighlight">\(G_{minp}\)</span> は各相の上アームゲート信号、<span class="math notranslate nohighlight">\(G_{midn}\)</span> はデッドタイムを考慮した <span class="math notranslate nohighlight">\(G_{midp}\)</span> の論理反転、<span class="math notranslate nohighlight">\(i_{bus}\)</span> は母線電流です。<span class="math notranslate nohighlight">\(C_{AD\_A}\)</span> は周期前半の最初のトリガ、<span class="math notranslate nohighlight">\(C_{AD\_B}\)</span> は次のトリガで、<span class="math notranslate nohighlight">\(C_{AD\_A}&lt;C_{AD\_B}\)</span> です。</p>
+<p>第3相の電流はキルヒホッフの電流則で求めるため、2つの電流検出時刻をできるだけ近づけることが望まれます。図7のように中間相を基準にトリガを設定します。電流立ち上がり時間とリンギング時間は回路条件によって異なるため、電流が安定するまで待てるよう <span class="math notranslate nohighlight">\(C_{adjust}\)</span> を設定してください。これはA/D変換開始遅延を調整する<code class="docutils literal notranslate"><span class="pre">DRIVER_CFG_AD_TRIGGER_DELAY_TIME</span></code>マクロで変更できます（µs）。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+C_{AD\_A} &amp;= C_{mid} - (C_{ADsample} + C_{dead}) \\
+         &amp;= C_{mid} - (\Delta - C_{adjust}) \\
+C_{AD\_B} &amp;= C_{mid} + C_{adjust}
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(C_{AD\_A}\)</span>、<span class="math notranslate nohighlight">\(C_{AD\_B}\)</span>: A/D変換開始トリガ、<span class="math notranslate nohighlight">\(C_{mid}\)</span>: 中間相のカウント値、<span class="math notranslate nohighlight">\(C_{ADsample}\)</span>: サンプリング時間と変換開始遅延に相当するカウント値、<span class="math notranslate nohighlight">\(C_{adjust}\)</span>: 電流立ち上がりとリンギング収束を待つカウント値、<span class="math notranslate nohighlight">\(C_{dead}\)</span>: デッドタイムに相当するカウント値</p>
+<p><img alt="A/D変換タイミングの設定" src="../../../_images/1shunt_image11.png" /></p>
+<p><em>図7 A/D変換タイミングの設定</em></p>
+</section>
+<section id="id12">
+<h4>7. 比較一致値を設定する<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>キャリア周期の前半・後半に使用する各相の補正後比較一致値をMCUレジスターに設定します。周期の前半と後半で比較一致値を更新できるPWMタイマーを使用してください。</p>
+</section>
+<section id="id13">
+<h4>8. A/D変換トリガを設定する<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<p>A/D変換トリガ値をMCUレジスターに設定します。2つのトリガを設定でき、各変換結果を個別に取得できるA/DコンバーターとPWMタイマーを使用してください。</p>
+</section>
+</section>
+<section id="id14">
+<h3>相電流の再構成<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>サンプルソフトウェアは三角波のカウントアップ中に電流を検出し、三角波の各ピークで電流制御割り込みを生成します。割り込みで計算したA/D変換トリガ時刻は、次の三角波の谷で有効になります。前回のキャリア周期に取得した比較一致値、スイッチングパターン、母線電流から相電流を再構成します。最小相はトリガA、最大相はトリガBで検出します。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+i[ph_{\min}] &amp;= -i_{busA} \\
+i[ph_{\max}] &amp;= i_{busB}
+\end{aligned}
+\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(i[\text{phase}]\)</span>: U、V、W相の相電流、<span class="math notranslate nohighlight">\(ph_{\min}\)</span>、<span class="math notranslate nohighlight">\(ph_{\max}\)</span>: 最小相、最大相、<span class="math notranslate nohighlight">\(i_{busA}\)</span>、<span class="math notranslate nohighlight">\(i_{busB}\)</span>: A/D変換トリガA、Bに応じて検出した母線電流</p>
+</section>
+</section>
+<section id="id15">
+<h2>周辺機能の設定<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<section id="id16">
+<h3>A/D変換トリガ<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>相ごとのデューティ比から計算した比較一致値に応じてA/D変換タイミングを制御します。サンプルプログラムでは、次の周辺機能を使用します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MCU</p></th>
+<th class="head"><p>周辺機能</p></th>
+<th class="head"><p>実装</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RA4T1、RA6T2、RA6T3、RA8T1、RA8T2</p></td>
+<td><p>GPT</p></td>
+<td><p>GPTの<code class="docutils literal notranslate"><span class="pre">GTADTRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTADTRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致でA/D変換開始要求を処理します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX26T</p></td>
+<td><p>GPT</p></td>
+<td><p>GPTの<code class="docutils literal notranslate"><span class="pre">GTADTRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTADTRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致でA/D変換開始要求を処理します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id17">
+<h3>A/D変換結果<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<p>1つのA/Dコンバーターで2回の変換結果を取得します。サンプルプログラムでは次の周辺機能を使用します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MCU</p></th>
+<th class="head"><p>周辺機能</p></th>
+<th class="head"><p>実装</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RA6T2、RA8T2</p></td>
+<td><p>ADC_B</p></td>
+<td><p>FIFO機能をリングバッファとして使用し、複数のA/D変換結果を格納します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RA4T1、RA6T3、RA8T1</p></td>
+<td><p>ADC</p></td>
+<td><p>拡張ダブルトリガモードを使用します。選択チャネルで最初に実行した変換結果は<code class="docutils literal notranslate"><span class="pre">ADDBLDRA</span></code>、<code class="docutils literal notranslate"><span class="pre">ADDBLDRB</span></code>に格納されます。</p></td>
+</tr>
+<tr class="row-even"><td><p>RX26T</p></td>
+<td><p>S12ADHa</p></td>
+<td><p>拡張ダブルトリガモードを使用します。選択チャネルで最初に実行した変換結果は<code class="docutils literal notranslate"><span class="pre">ADDBLDRA</span></code>、<code class="docutils literal notranslate"><span class="pre">ADDBLDRB</span></code>に格納されます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id18">
+<h3>キャリア周期の前半・後半における比較一致値の更新<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>キャリア周期の前半と後半で比較一致値を補正・更新します。サンプルプログラムでは次の周辺機能を使用します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>MCU</p></th>
+<th class="head"><p>周辺機能</p></th>
+<th class="head"><p>実装</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RA4T1、RA6T2、RA6T3、RA8T1、RA8T2</p></td>
+<td><p>GPT</p></td>
+<td><p>GPTの三角波PWMモード3を使用します。三角波のピークまたは谷で、一時レジスターから<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>、<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>を更新できます。ピン出力は<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致に応じて変化します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX26T</p></td>
+<td><p>GPT</p></td>
+<td><p>GPTの三角波PWMモード3を使用します。三角波のピークまたは谷で、一時レジスターから<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>、<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>を更新できます。ピン出力は<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致に応じて変化します。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../features_algorithms.html" class="btn btn-neutral float-left" title="RAMPの機能とアルゴリズム" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_ACIM_VF.html" class="btn btn-neutral float-right" title="誘導モータのV/f制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

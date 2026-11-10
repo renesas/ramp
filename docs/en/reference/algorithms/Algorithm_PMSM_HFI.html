@@ -1,0 +1,222 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High-Frequency Injection (HFI) &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Initial Pole Position Detection (IPD)" href="Algorithm_PMSM_IPD.html" />
+    <link rel="prev" title="Flying Start" href="Algorithm_PMSM_FlyingStart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">High-Frequency Injection (HFI)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="high-frequency-injection-hfi">
+<h1>High-Frequency Injection (HFI)<a class="headerlink" href="#high-frequency-injection-hfi" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>In the zero-to-low-speed range (500 r/min or lower), the induced voltage is not generated, so the magnetic pole position is estimated by applying a high-frequency pulse voltage (HFI) that uses the saliency of the motor. The high-frequency pulse voltage is superimposed on the d-axis voltage command, which has little effect on the torque of the motor. Because an SPM motor has the same value for <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> and produces no current change related to the angle, this algorithm is applicable only to IPM motors.</p>
+<p><img alt="Overview of the low-speed sensorless algorithm" src="../../../_images/HFI_block.png" /></p>
+<p><em>Overview of the low-speed sensorless algorithm (HFI)</em></p>
+</section>
+<section id="pulse-and-response-current">
+<h2>Pulse and Response Current<a class="headerlink" href="#pulse-and-response-current" title="Link to this heading"></a></h2>
+<p>A high-frequency pulse voltage that forms a positive/negative pair is superimposed on the d-axis voltage command. Since <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> of an IPM motor differ, the response currents <span class="math notranslate nohighlight">\(I_d\)</span> and <span class="math notranslate nohighlight">\(I_q\)</span> change according to the magnetic pole position in accordance with the ratio of <span class="math notranslate nohighlight">\(L_d\)</span> to <span class="math notranslate nohighlight">\(L_q\)</span>. The magnetic pole position is estimated from the detected currents <span class="math notranslate nohighlight">\(I_d\)</span> and <span class="math notranslate nohighlight">\(I_q\)</span>, the inductances <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span>, and the pulse voltage value.</p>
+<p><img alt="Example of the pulse and the response current" src="../../../_images/HFI_example_current_pulse.png" /></p>
+<p><em>Example of the pulse and the response current</em></p>
+</section>
+<section id="angle-estimation">
+<h2>Angle Estimation<a class="headerlink" href="#angle-estimation" title="Link to this heading"></a></h2>
+<p>The reference axes for angle estimation are defined as the dc-qc axes, and control is performed so that the dc-qc axes coincide with the dq axes by obtaining the angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span>. Assuming the rotational speed is zero or low (<span class="math notranslate nohighlight">\(\omega \approx 0\)</span>), the state equation of the current at standstill or low speed is derived from the voltage equation of the PM motor:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{d}{dt}\begin{bmatrix} i_{dc} \\ i_{qc} \end{bmatrix}
+= \frac{1}{L_{dc}L_{qc}}
+\begin{bmatrix}
+L_{qc} + (L_{qc}-L_{dc})\sin 2\Delta\theta &amp; (L_{dc}-L_{qc})\sin\Delta\theta\cos\Delta\theta \\
+(L_{qc}-L_{dc})\sin\Delta\theta\cos\Delta\theta &amp; L_{dc} + (L_{dc}-L_{qc})\sin 2\Delta\theta
+\end{bmatrix}
+\begin{bmatrix} v_{dc} \\ v_{qc} \end{bmatrix}\end{split}\]</div>
+<p>Injecting the pulse voltage only on the dc axis (<span class="math notranslate nohighlight">\(i_{dc}=i_{qc}=0\)</span>, <span class="math notranslate nohighlight">\(v_{qc}=0\)</span>, dc-axis pulse voltage <span class="math notranslate nohighlight">\(v_{dc}\)</span>) and focusing on the q-axis current derivative gives:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d}{dt}i_{qc}
+= \frac{(L_{qc}-L_{dc})\sin\Delta\theta\cos\Delta\theta}{L_{dc}L_{qc}}\,v_{dc}
+= \frac{(L_{qc}-L_{dc})\sin 2\Delta\theta}{2\,L_{dc}L_{qc}}\,v_{dc}\]</div>
+<p>When <span class="math notranslate nohighlight">\(\Delta\theta\)</span> is sufficiently small, <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span> is approximated as <span class="math notranslate nohighlight">\(2\Delta\theta\)</span>, and rearranging for <span class="math notranslate nohighlight">\(\Delta\theta\)</span> gives:</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta = \frac{L_{dc}L_{qc}}{L_{qc}-L_{dc}} \cdot \frac{v_{dc}}{\dfrac{d}{dt}i_{qc}}\]</div>
+<p>The angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> is driven to zero by a PLL (PI controller), which yields the estimated angular velocity <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> and, by integration, the estimated angle <span class="math notranslate nohighlight">\(\hat{\theta}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
+<p><img alt="Example of the estimated angle and the high-frequency pulse application" src="../../../_images/HFI_example_angle_pulse.png" /></p>
+<p><em>Example of the estimated angle and the high-frequency pulse application</em></p>
+</section>
+<section id="polarity-discrimination-at-startup">
+<h2>Polarity Discrimination at Startup<a class="headerlink" href="#polarity-discrimination-at-startup" title="Link to this heading"></a></h2>
+<p>The angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> derived above depends on <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span>, so the estimation only distinguishes the pole axis within a range of <span class="math notranslate nohighlight">\(\pm 90^\circ\)</span> (<span class="math notranslate nohighlight">\(180^\circ\)</span>). If the magnetic pole is located <span class="math notranslate nohighlight">\(180^\circ\)</span> opposite to the estimated angle, the motor rotates in reverse. Therefore, at startup, a pulse voltage higher than that during normal operation is applied to the d axis to cause magnetic saturation.</p>
+<p>When magnetic saturation occurs, the inductance <span class="math notranslate nohighlight">\(L_d\)</span> decreases in the direction of the permanent-magnet flux, so the ripple current amplitude differs between the positive pulse and the negative pulse. Let <span class="math notranslate nohighlight">\(\Delta i_{dc}^{+}\)</span> and <span class="math notranslate nohighlight">\(\Delta i_{dc}^{-}\)</span> be the d-axis ripple currents obtained for the positive and negative pulses, respectively. Their difference is accumulated to form the polarity flag value <span class="math notranslate nohighlight">\(PF\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[PF = \sum \left( \Delta i_{dc}^{+} - \Delta i_{dc}^{-} \right)\]</div>
+<p>The polarity is judged from the sign of <span class="math notranslate nohighlight">\(PF\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[PF &lt; 0 \ \Rightarrow \ \text{N pole}, \qquad PF &gt; 0 \ \Rightarrow \ \text{S pole}\]</div>
+<p>Polarity discrimination is regarded as complete when the magnitude of <span class="math notranslate nohighlight">\(PF\)</span> satisfies the following condition with the threshold <span class="math notranslate nohighlight">\(PF_{th}\)</span>; otherwise it is treated as a polarity discrimination error:</p>
+<div class="math notranslate nohighlight">
+\[\left| PF \right| \ge PF_{th}\]</div>
+<p>A current large enough to cause sufficient magnetic saturation is required, and polarity discrimination is performed only at startup.</p>
+</section>
+<section id="current-ripple-removal">
+<h2>Current Ripple Removal<a class="headerlink" href="#current-ripple-removal" title="Link to this heading"></a></h2>
+<p>The current ripple generated by the pulse injection is removed so that it does not affect the current control as a disturbance. This operates only in the low-speed range and is disabled in the medium-to-high-speed range.</p>
+<ul class="simple">
+<li><p><strong>Moving average</strong>: the detected current is averaged over the pulse injection cycle.</p></li>
+<li><p><strong>Previous difference</strong>: the ripple currents <span class="math notranslate nohighlight">\(\Delta i_{dc}\)</span> and <span class="math notranslate nohighlight">\(\Delta i_{qc}\)</span> are obtained from the difference from the previous value.</p></li>
+</ul>
+</section>
+<section id="switching-to-the-medium-to-high-speed-range">
+<h2>Switching to the Medium-to-High-Speed Range<a class="headerlink" href="#switching-to-the-medium-to-high-speed-range" title="Link to this heading"></a></h2>
+<p>When the switching speed is reached, the algorithm is switched. When switching from the low-speed range to the medium-to-high-speed range, the high-frequency pulse application is halved to suppress current fluctuation. When switching from the medium-to-high-speed range to the low-speed range, the sequence to start the high-frequency pulse application is performed. The switching speed can be adjusted by parameters.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_FlyingStart.html" class="btn btn-neutral float-left" title="Flying Start" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_IPD.html" class="btn btn-neutral float-right" title="Initial Pole Position Detection (IPD)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

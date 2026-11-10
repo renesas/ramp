@@ -1,0 +1,256 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor Hall Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Position Sensorless Open-Loop Parameter Guidance" href="param_setting_sensor_ol.html" />
+    <link rel="prev" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" href="param_setting_sensor_bemf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor Sensor Hall Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-hall-parameter-guidance">
+<h1>Motor Sensor Hall Parameter Guidance<a class="headerlink" href="#motor-sensor-hall-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor Sensor Hall middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) and how each parameter affects Hall-based rotor-angle and speed estimation.</p>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html">Motor Sensor Hall middleware (rm_motor_sensor_hall) in the FSP documentation</a></p>
+<section id="sensor-configuration">
+<h2>Sensor configuration<a class="headerlink" href="#sensor-configuration" title="Link to this heading"></a></h2>
+<p>These parameters map the three Hall sensor signals to MCU input pins and define the valid Hall pattern sequence for one electrical revolution.</p>
+<section id="u-phase-input-port">
+<h3>U phase input port<a class="headerlink" href="#u-phase-input-port" title="Link to this heading"></a></h3>
+<p>Specifies the GPIO input used for the Hall U signal.</p>
+<p>Select the pin connected to the Hall U output on the target board. Configure the selected pin as a digital input in the FSP Pin Configuration tool.</p>
+</section>
+<section id="v-phase-input-port">
+<h3>V phase input port<a class="headerlink" href="#v-phase-input-port" title="Link to this heading"></a></h3>
+<p>Specifies the GPIO input used for the Hall V signal.</p>
+<p>Select the pin connected to the Hall V output on the target board. Configure the selected pin as a digital input in the FSP Pin Configuration tool.</p>
+</section>
+<section id="w-phase-input-port">
+<h3>W phase input port<a class="headerlink" href="#w-phase-input-port" title="Link to this heading"></a></h3>
+<p>Specifies the GPIO input used for the Hall W signal.</p>
+<p>Select the pin connected to the Hall W output on the target board. Configure the selected pin as a digital input in the FSP Pin Configuration tool.</p>
+<p>The U, V, and W port assignments depend on the target board. Use the assignments provided by the applicable RAMP sample project or the target hardware schematic.</p>
+</section>
+</section>
+<section id="hall-sensor-pattern">
+<h2>Hall sensor pattern<a class="headerlink" href="#hall-sensor-pattern" title="Link to this heading"></a></h2>
+<section id="pattern-1-to-pattern-6">
+<h3>Pattern #1 to Pattern #6<a class="headerlink" href="#pattern-1-to-pattern-6" title="Link to this heading"></a></h3>
+<p>Define the order of the six valid Hall signal combinations during one electrical revolution.</p>
+<p>Each pattern is the three-bit value formed by the U, V, and W Hall inputs. Configure the sequence according to:</p>
+<ul class="simple">
+<li><p>the Hall sensor mounting arrangement;</p></li>
+<li><p>the relationship between the Hall signals and motor electrical angle;</p></li>
+<li><p>the active-high or active-low behavior of the Hall interface; and</p></li>
+<li><p>the required direction convention.</p></li>
+</ul>
+<p>The six configured entries must represent the six valid Hall states in their transition order. The states <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">7</span></code> are not valid commutation patterns because all three Hall inputs have the same level.</p>
+<p>If the configured order does not match the motor and wiring, the estimated direction or angle will be incorrect. Verify the sequence while rotating the motor slowly and observing the Hall state transitions.</p>
+</section>
+</section>
+<section id="estimator-configuration">
+<h2>Estimator configuration<a class="headerlink" href="#estimator-configuration" title="Link to this heading"></a></h2>
+<section id="compensation-angle-rad">
+<h3>Compensation Angle [rad]<a class="headerlink" href="#compensation-angle-rad" title="Link to this heading"></a></h3>
+<p>Specifies the angular offset added to the estimated electrical angle.</p>
+<p>Use this parameter to compensate for:</p>
+<ul class="simple">
+<li><p>Hall sensor mounting offset;</p></li>
+<li><p>motor phase alignment; and</p></li>
+<li><p>system-specific angle calibration.</p></li>
+</ul>
+<p>Start with <code class="docutils literal notranslate"><span class="pre">0.0</span></code> rad. Adjust the value when the Hall-derived electrical angle is consistently shifted from the angle required by the Motor Algorithm. Verify the final value in both rotation directions and across the intended operating range.</p>
+</section>
+<section id="default-counts">
+<h3>Default Counts<a class="headerlink" href="#default-counts" title="Link to this heading"></a></h3>
+<p>Specifies the initial Hall-period count used before a valid Hall transition period is available and after the estimator is reset.</p>
+<p>Set this parameter to a value between 80% and 100% of <strong>Maximum Counts</strong>:</p>
+<div class="math notranslate nohighlight">
+\[
+0.8 \times C_{maximum} \leq C_{default} \leq C_{maximum}
+\]</div>
+<p>A value close to <strong>Maximum Counts</strong> provides a conservative initial speed estimate. Ensure that <strong>Default Counts</strong> does not exceed <strong>Maximum Counts</strong>.</p>
+</section>
+<section id="maximum-counts">
+<h3>Maximum Counts<a class="headerlink" href="#maximum-counts" title="Link to this heading"></a></h3>
+<p>Specifies the maximum Hall-period count. When the elapsed count since the last Hall transition reaches this value, the estimated speed is set to zero.</p>
+<p>Set the value from the inner-loop period and the time after which the motor should be treated as stopped. The original Hall parameter guidance recommends a timeout equivalent to approximately 0.25 seconds:</p>
+<div class="math notranslate nohighlight">
+\[
+C_{maximum} = \frac{0.25}{T_{inner}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(T_{inner}\)</span> is the inner-loop period in seconds.</p>
+<p>Increase the value to allow a longer interval before speed is set to zero. Decrease it for faster stopped-motor detection. Review this parameter whenever the inner-loop period changes.</p>
+</section>
+</section>
+<section id="speed-calculation">
+<h2>Speed calculation<a class="headerlink" href="#speed-calculation" title="Link to this heading"></a></h2>
+<p>The Hall Sensor middleware supports three speed-calculation methods. The selected method determines the balance between response speed and output smoothness.</p>
+<section id="speed-calculation-method">
+<h3>Speed Calculation Method<a class="headerlink" href="#speed-calculation-method" title="Link to this heading"></a></h3>
+<p>Selects how rotational speed is calculated from Hall transition timing.</p>
+<section id="select-auto">
+<h4>Select Auto<a class="headerlink" href="#select-auto" title="Link to this heading"></a></h4>
+<p>Calculates speed using both the moving-average and last-pulse methods and combines the results with a dynamic weighting.</p>
+<p>Use <strong>Select Auto</strong> for the general-purpose configuration. The weighting changes according to speed and the deviation between the two estimates.</p>
+</section>
+<section id="moving-average">
+<h4>Moving Average<a class="headerlink" href="#moving-average" title="Link to this heading"></a></h4>
+<p>Calculates speed using the latest six Hall edge intervals.</p>
+<p>Use <strong>Moving Average</strong> when a smoother speed estimate is preferred and additional response delay is acceptable. This method reduces transition-to-transition ripple but responds more slowly to speed changes.</p>
+</section>
+<section id="last-pulse">
+<h4>Last Pulse<a class="headerlink" href="#last-pulse" title="Link to this heading"></a></h4>
+<p>Calculates speed using the latest Hall edge interval.</p>
+<p>Use <strong>Last Pulse</strong> when faster response is preferred. This method reacts quickly to speed changes but is more sensitive to Hall-period variation and signal timing jitter.</p>
+</section>
+</section>
+<section id="speed-mixing-deviation-threshold">
+<h3>Speed Mixing Deviation Threshold<a class="headerlink" href="#speed-mixing-deviation-threshold" title="Link to this heading"></a></h3>
+<p>Specifies the deviation ratio used to adjust the weighting between the moving-average and last-pulse speed estimates when <strong>Select Auto</strong> is selected.</p>
+<p>Valid range:</p>
+<div class="math notranslate nohighlight">
+\[
+0.0 \leq D_{mix} \leq 1.0
+\]</div>
+<p>When the deviation ratio exceeds this threshold, the weighting shifts toward the faster speed estimate. A lower threshold makes the automatic method react sooner to a difference between the two estimates. A higher threshold keeps more weight on the smoother estimate until the deviation becomes larger.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">0.1</span></code> as the initial setting. Adjust the value while observing the speed ripple and response during acceleration and load changes.</p>
+</section>
+<section id="speed-mixing-threshold-rad-s">
+<h3>Speed Mixing Threshold [rad/s]<a class="headerlink" href="#speed-mixing-threshold-rad-s" title="Link to this heading"></a></h3>
+<p>Specifies the speed used by <strong>Select Auto</strong> to change the weighting between the two speed estimates.</p>
+<p>Above this threshold, the weighting moves rapidly toward the more precise speed estimate. Select the threshold so that the Hall transition sampling rate at that speed is sufficiently separated from the speed-control bandwidth.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">rad/s</span></code> as the initial setting provided by the FSP configuration. Increase the value to keep the faster estimate influential over a wider speed range. Decrease it to favor the smoother estimate at a lower speed.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-left" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_ol.html" class="btn btn-neutral float-right" title="Position Sensorless Open-Loop Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

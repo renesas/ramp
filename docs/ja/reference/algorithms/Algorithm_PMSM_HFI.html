@@ -1,0 +1,229 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高周波パルス電圧印加（HFI） &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="初期磁極位置検出（IPD）" href="Algorithm_PMSM_IPD.html" />
+    <link rel="prev" title="フライングスタート" href="Algorithm_PMSM_FlyingStart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">高周波パルス電圧印加（HFI）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hfi">
+<h1>高周波パルス電圧印加（HFI）<a class="headerlink" href="#hfi" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ゼロ速～低速域（数百 r/min以下）では誘起電圧が発生しないため、モータの突極性を利用した高周波パルス電圧印加（HFI）により磁極位置を推定する。高周波パルス電圧は、モータの回転力への影響が少ないd軸電圧指令に重畳される。SPMモータは <span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が同じ値であり、角度に関係する電流変化が発生しないため、本アルゴリズムはIPMモータにのみ適用できる。</p>
+<p><img alt="低速域センサレスアルゴリズムの概要" src="../../../_images/HFI_block.png" /></p>
+<p><em>低速域センサレスアルゴリズム（HFI）の概要</em></p>
+</section>
+<section id="id2">
+<h2>パルスと応答電流<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>正負で対となる高周波パルス電圧をd軸電圧指令に重畳する。IPMモータは <span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が異なるため、<span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> の比率に応じて、応答電流 <span class="math notranslate nohighlight">\(I_d\)</span>、<span class="math notranslate nohighlight">\(I_q\)</span> が磁極位置に応じて変化する。磁極位置は、検出電流 <span class="math notranslate nohighlight">\(I_d\)</span>、<span class="math notranslate nohighlight">\(I_q\)</span>、インダクタンス <span class="math notranslate nohighlight">\(L_d\)</span>、<span class="math notranslate nohighlight">\(L_q\)</span>、およびパルス電圧値から推定する。</p>
+<p><img alt="パルスと応答電流の例" src="../../../_images/HFI_example_current_pulse.png" /></p>
+<p><em>パルスと応答電流の例</em></p>
+</section>
+<section id="id3">
+<h2>角度推定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>角度推定の基準軸をdc-qc軸と定義し、角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> を求めてdc-qc軸をdq軸に一致させるよう制御する。回転速度が停止・低速（<span class="math notranslate nohighlight">\(\omega \approx 0\)</span>）と仮定し、PMモータの電圧方程式から低速・停止時の電流の状態方程式を導出する。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{d}{dt}\begin{bmatrix} i_{dc} \\ i_{qc} \end{bmatrix}
+= \frac{1}{L_{dc}L_{qc}}
+\begin{bmatrix}
+L_{qc} + (L_{qc}-L_{dc})\sin 2\Delta\theta &amp; (L_{dc}-L_{qc})\sin\Delta\theta\cos\Delta\theta \\
+(L_{qc}-L_{dc})\sin\Delta\theta\cos\Delta\theta &amp; L_{dc} + (L_{dc}-L_{qc})\sin 2\Delta\theta
+\end{bmatrix}
+\begin{bmatrix} v_{dc} \\ v_{qc} \end{bmatrix}\end{split}\]</div>
+<p>dc軸のみにパルス電圧を印加し（<span class="math notranslate nohighlight">\(i_{dc}=i_{qc}=0\)</span>、<span class="math notranslate nohighlight">\(v_{qc}=0\)</span>、dc軸パルス電圧 <span class="math notranslate nohighlight">\(v_{dc}\)</span>）、q軸電流微分値に着目すると次式が得られる。</p>
+<div class="math notranslate nohighlight">
+\[\frac{d}{dt}i_{qc}
+= \frac{(L_{qc}-L_{dc})\sin\Delta\theta\cos\Delta\theta}{L_{dc}L_{qc}}\,v_{dc}
+= \frac{(L_{qc}-L_{dc})\sin 2\Delta\theta}{2\,L_{dc}L_{qc}}\,v_{dc}\]</div>
+<p><span class="math notranslate nohighlight">\(\Delta\theta\)</span> が十分小さいとき <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span> は <span class="math notranslate nohighlight">\(2\Delta\theta\)</span> に近似でき、<span class="math notranslate nohighlight">\(\Delta\theta\)</span> について整理すると次式となる。</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta = \frac{L_{dc}L_{qc}}{L_{qc}-L_{dc}} \cdot \frac{v_{dc}}{\dfrac{d}{dt}i_{qc}}\]</div>
+<p>角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> をPLL（PI制御）で0になるよう制御することで、推定角速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> が得られ、これを積分して推定角度 <span class="math notranslate nohighlight">\(\hat{\theta}\)</span> が得られる。</p>
+<div class="math notranslate nohighlight">
+\[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
+<p><img alt="推定角度と高周波パルス印加の例" src="../../../_images/HFI_example_angle_pulse.png" /></p>
+<p><em>推定角度と高周波パルス印加の例</em></p>
+</section>
+<section id="id4">
+<h2>始動時の極性判別<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>上記で導出した角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> は <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span> に依存するため、磁極軸を <span class="math notranslate nohighlight">\(\pm 90^\circ\)</span>（<span class="math notranslate nohighlight">\(180^\circ\)</span>）の範囲でしか判別できない。推定角度に対して磁極が <span class="math notranslate nohighlight">\(180^\circ\)</span> 反対に位置していた場合、モータは逆回転する。そのため始動時には、通常運転時よりも高いパルス電圧をd軸に印加し、磁気飽和を発生させる。</p>
+<p>磁気飽和が発生すると、永久磁石磁束の方向でインダクタンス <span class="math notranslate nohighlight">\(L_d\)</span> が低下するため、正パルスと負パルスとでリプル電流の振幅が異なる。正パルス・負パルスで得られるd軸リプル電流をそれぞれ <span class="math notranslate nohighlight">\(\Delta i_{dc}^{+}\)</span>、<span class="math notranslate nohighlight">\(\Delta i_{dc}^{-}\)</span> とすると、その差を積算して極性判別値 <span class="math notranslate nohighlight">\(PF\)</span> を求める。</p>
+<div class="math notranslate nohighlight">
+\[PF = \sum \left( \Delta i_{dc}^{+} - \Delta i_{dc}^{-} \right)\]</div>
+<p>極性は <span class="math notranslate nohighlight">\(PF\)</span> の符号から判別する。</p>
+<div class="math notranslate nohighlight">
+\[PF &lt; 0 \ \Rightarrow \ \text{N極}, \qquad PF &gt; 0 \ \Rightarrow \ \text{S極}\]</div>
+<p>極性判別は、<span class="math notranslate nohighlight">\(PF\)</span> の大きさが閾値 <span class="math notranslate nohighlight">\(PF_{th}\)</span> に対して次の条件を満たしたときに完了とし、満たさない場合は極性判別エラーとする。</p>
+<div class="math notranslate nohighlight">
+\[\left| PF \right| \ge PF_{th}\]</div>
+<p>磁気飽和を十分に発生させる大きな電流が必要であり、極性判別は始動時のみ行う。</p>
+</section>
+<section id="id5">
+<h2>電流リプル除去<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>パルス印加によって発生する電流リプルを、外乱として電流制御に影響を与えないように除去する。低速域のみで動作し、中高速域では無効とする。</p>
+<ul class="simple">
+<li><p><strong>移動平均</strong>：検出電流をパルス印加周期にわたって平均する。</p></li>
+<li><p><strong>前回微分</strong>：リプル電流 <span class="math notranslate nohighlight">\(\Delta i_{dc}\)</span>、<span class="math notranslate nohighlight">\(\Delta i_{qc}\)</span> を前回値との差から求める。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>中高速域への切り替え<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>切替速度に達するとアルゴリズムを切り替える。低速域から中高速域へ切り替える際は、電流変動を抑えるため高周波パルス印加を1/2にする。中高速域から低速域へ切り替える速度に達した場合は、高周波パルス印加を開始するシーケンスを行う。切替速度はパラメータで調整できる。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_FlyingStart.html" class="btn btn-neutral float-left" title="フライングスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_IPD.html" class="btn btn-neutral float-right" title="初期磁極位置検出（IPD）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

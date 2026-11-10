@@ -1,0 +1,452 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Trajectory Linear Middleware Design &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RAMP Features and Algorithms" href="../features_algorithms.html" />
+    <link rel="prev" title="Motor Sensor Hall Middleware" href="fsp_mw_instances_sensor_hall.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor Trajectory Linear Middleware Design</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-trajectory-linear-middleware-design">
+<h1>Motor Trajectory Linear Middleware Design<a class="headerlink" href="#motor-trajectory-linear-middleware-design" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>1.1 Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code> module generates a linear trajectory from the current reference to a target value at a specified slew rate. It helps avoid abrupt command changes and smooths changes in motor response, current demand, and mechanical load.</p>
+<p>The units of the target and slew rate depend on the control mode. When supported by the connected Motor Algorithm, the same trajectory mechanism can be used for references such as speed, torque, or position.</p>
+</section>
+<section id="scope">
+<h3>1.2 Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>This document describes the module architecture, API, trajectory calculation, command states, configuration parameters, operating modes, and error handling. See the FSP documentation for detailed integration and API guidance.</p>
+</section>
+<section id="related-documents">
+<h3>1.3 Related documents<a class="headerlink" href="#related-documents" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html">Motor Trajectory Linear middleware in the FSP documentation</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code> interface definition</p></li>
+</ul>
+</section>
+<section id="terms-and-abbreviations">
+<h3>1.4 Terms and abbreviations<a class="headerlink" href="#terms-and-abbreviations" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FSP</p></td>
+<td><p>Flexible Software Package</p></td>
+</tr>
+<tr class="row-odd"><td><p>API</p></td>
+<td><p>Application Programming Interface</p></td>
+</tr>
+<tr class="row-even"><td><p>Slew rate</p></td>
+<td><p>Rate of change per unit time toward the target value</p></td>
+</tr>
+<tr class="row-odd"><td><p>CW / CCW</p></td>
+<td><p>Clockwise / counterclockwise</p></td>
+</tr>
+<tr class="row-even"><td><p>MTLN</p></td>
+<td><p>Identifier for Motor Trajectory Linear</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="architecture">
+<h2>2. Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="module-composition">
+<h3>2.1 Module composition<a class="headerlink" href="#module-composition" title="Link to this heading"></a></h3>
+<p>The module implements <code class="docutils literal notranslate"><span class="pre">motor_trajectory_api_t</span></code> and updates references between the Motor Control middleware and the Motor Algorithm. Its main components are the linear trajectory calculator, execution-state management, a one-command queue, and the callback that transfers the reference value.</p>
+</section>
+<section id="files">
+<h3>2.2 Files<a class="headerlink" href="#files" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear.c</span></code></p></td>
+<td><p>Trajectory calculation, state management, and API implementation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear.h</span></code></p></td>
+<td><p>Instance-specific structures, configuration, and API declarations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code></p></td>
+<td><p>Common Trajectory API, states, commands, and configuration structures</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dependencies">
+<h3>2.3 Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_api.h</span></code>: FSP basic services and error codes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code>: Trajectory API and common data types</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">string.h</span></code>: Used for operations such as clearing queued state</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">math.h</span></code>: Used for floating-point operations such as target-reached checks</p></li>
+</ul>
+</section>
+<section id="interface-overview">
+<h3>2.4 Interface overview<a class="headerlink" href="#interface-overview" title="Link to this heading"></a></h3>
+<p>The module implements the following main APIs:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>API</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Open</span></code></p></td>
+<td><p>Initializes the module</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Close</span></code></p></td>
+<td><p>Closes the module</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Reset</span></code></p></td>
+<td><p>Resets the state and reference</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_TargetSet</span></code></p></td>
+<td><p>Sets a target and slew rate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_StatusGet</span></code></p></td>
+<td><p>Gets the trajectory state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_BypassModeSet</span></code></p></td>
+<td><p>Enables or disables bypass mode</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Callback</span></code></p></td>
+<td><p>Calculates and returns the next reference</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="module-details">
+<h2>3. Module details<a class="headerlink" href="#module-details" title="Link to this heading"></a></h2>
+<section id="initialization-and-shutdown">
+<h3>3.1 Initialization and shutdown<a class="headerlink" href="#initialization-and-shutdown" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Open</span></code> reads the control period, bypass state, and alignment flag from the extended configuration. It initializes the state to <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> and the reference values to zero, records that the module is open, and stores the configured user callback.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Close</span></code> marks the module as closed. <code class="docutils literal notranslate"><span class="pre">Reset</span></code> returns the state to <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>, clears the current reference and initial value, and disables bypass mode.</p>
+</section>
+<section id="trajectory-calculation">
+<h3>3.2 Trajectory calculation<a class="headerlink" href="#trajectory-calculation" title="Link to this heading"></a></h3>
+<p>Each call to <code class="docutils literal notranslate"><span class="pre">Callback</span></code> uses the elapsed time since the previous update to calculate the next change amount:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{change\ amount} = \mathrm{slew\ rate} \times \mathrm{elapsed\ time}
+\]</div>
+<p>If the difference between the current value and target is no greater than the change amount, the reference is set to the target. Otherwise, the reference moves toward the target by the change amount. This prevents overshooting the target. If the elapsed time is below the minimum time threshold, the reference is unchanged.</p>
+</section>
+<section id="state-management">
+<h3>3.3 State management<a class="headerlink" href="#state-management" title="Link to this heading"></a></h3>
+<p>The module manages these states:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_IDLE</span></code>: No trajectory is running.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_IN_PROGRESS</span></code>: A trajectory is running.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_QUEUED</span></code>: A trajectory is running and one subsequent command is queued.</p></li>
+</ul>
+<p>When a trajectory reaches its target, the module starts a queued command if one exists; otherwise, it returns to <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>. The control block also tracks rotation direction and acceleration/deceleration state based on the sign and change of the reference value.</p>
+</section>
+<section id="command-handling">
+<h3>3.4 Command handling<a class="headerlink" href="#command-handling" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">TargetSet</span></code> validates the target parameter type ID, version, and structure size. A normal command is handled according to the current state:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Current state</p></th>
+<th class="head"><p>Action</p></th>
+<th class="head"><p>Command status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IDLE</span></code></p></td>
+<td><p>Starts a trajectory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_ACCEPTED_IMMEDIATE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code></p></td>
+<td><p>Queues the next command</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_QUEUED</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QUEUED</span></code></p></td>
+<td><p>Rejects the command because the queue is full</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_REJECTED</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>When <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_FLAG_IMMEDIATE</span></code> is set, the module aborts the current trajectory, clears the queue, and immediately sets the new target as the current reference.</p>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>4. Configuration parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<section id="basic-configuration">
+<h3>4.1 Basic configuration<a class="headerlink" href="#basic-configuration" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_cfg_t</span></code> contains the user callback, callback arguments, context, and a pointer to the extended configuration. The extended configuration is passed through <code class="docutils literal notranslate"><span class="pre">p_extend</span></code>.</p>
+</section>
+<section id="extended-configuration">
+<h3>4.2 Extended configuration<a class="headerlink" href="#extended-configuration" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_linear_extended_cfg_t</span></code> contains the following settings:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cycle_time_sec</span></code></p></td>
+<td><p>Callback period in seconds. Set it to match the actual control period.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_mode</span></code></p></td>
+<td><p>Initial bypass state. It can also be changed at runtime with <code class="docutils literal notranslate"><span class="pre">BypassModeSet</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force_align</span></code></p></td>
+<td><p>Alignment flag in the extended configuration. Runtime output override is determined by the callback argument.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="trajectory-parameters">
+<h3>4.3 Trajectory parameters<a class="headerlink" href="#trajectory-parameters" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_linear_params_t</span></code> contains the common parameter header, target value, and slew rate.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base.type_id</span></code></p></td>
+<td><p>Trajectory type. Linear uses <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_TYPE_ID_LINEAR</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base.version</span></code></p></td>
+<td><p>Parameter structure version. The current version is <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_PARAMS_VERSION_1</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base.size</span></code></p></td>
+<td><p>Structure size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base.command_flags</span></code></p></td>
+<td><p>Command flags, including immediate execution.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
+<td><p>Target reference value.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slew_rate</span></code></p></td>
+<td><p>Rate of change toward the target.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_LINEAR_PARAMS_INIT(target,</span> <span class="pre">slew_rate)</span></code> macro can be used for initialization. Use compatible units for the target and slew rate, and set <code class="docutils literal notranslate"><span class="pre">cycle_time_sec</span></code> to the actual callback period.</p>
+</section>
+</section>
+<section id="operating-modes">
+<h2>5. Operating modes<a class="headerlink" href="#operating-modes" title="Link to this heading"></a></h2>
+<section id="normal-mode">
+<h3>5.1 Normal mode<a class="headerlink" href="#normal-mode" title="Link to this heading"></a></h3>
+<p>With bypass disabled, each callback moves the reference toward the target according to the configured slew rate. When the target is reached, a queued trajectory is started if present.</p>
+</section>
+<section id="bypass-mode">
+<h3>5.2 Bypass mode<a class="headerlink" href="#bypass-mode" title="Link to this heading"></a></h3>
+<p>While bypass mode is active, trajectory calculation is skipped and the module outputs its current stored reference. Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_BypassModeSet</span></code> to enable or disable this mode. In the implementation, bypass is checked before alignment, so an alignment value does not override the reference while bypass is active.</p>
+</section>
+<section id="forced-alignment">
+<h3>5.3 Forced alignment<a class="headerlink" href="#forced-alignment" title="Link to this heading"></a></h3>
+<p>When the callback argument <code class="docutils literal notranslate"><span class="pre">force_align</span></code> is true, <code class="docutils literal notranslate"><span class="pre">align_value</span></code> is assigned to both the current reference and the output reference. The extended configuration also has a <code class="docutils literal notranslate"><span class="pre">force_align</span></code> member, but the callback processing checks the callback argument.</p>
+</section>
+<section id="immediate-execution">
+<h3>5.4 Immediate execution<a class="headerlink" href="#immediate-execution" title="Link to this heading"></a></h3>
+<p>Set <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_FLAG_IMMEDIATE</span></code> in the target parameter’s <code class="docutils literal notranslate"><span class="pre">command_flags</span></code> to discard the running trajectory and any queued command, then apply the new target immediately.</p>
+</section>
+</section>
+<section id="error-handling">
+<h2>6. Error handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<section id="error-codes">
+<h3>6.1 Error codes<a class="headerlink" href="#error-codes" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code></p></td>
+<td><p>Operation succeeded</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ASSERTION</span></code></p></td>
+<td><p>Assertion failure, such as a required null pointer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ALREADY_OPEN</span></code></p></td>
+<td><p>The module is already open</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code></p></td>
+<td><p>The module is not open</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code></p></td>
+<td><p>Invalid argument, such as an unsupported trajectory type, version, or size</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="error-detection-and-recovery">
+<h3>6.2 Error detection and recovery<a class="headerlink" href="#error-detection-and-recovery" title="Link to this heading"></a></h3>
+<p>When parameter checking is enabled, the APIs validate pointers, open state, and configuration. <code class="docutils literal notranslate"><span class="pre">TargetSet</span></code> checks the trajectory type, parameter version, and structure size. On a mismatch, it sets the command status to rejected and returns <code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>. Use <code class="docutils literal notranslate"><span class="pre">Reset</span></code> to restore the module state.</p>
+</section>
+</section>
+<section id="appendix">
+<h2>7. Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="usage-example">
+<h3>7.1 Usage example<a class="headerlink" href="#usage-example" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_trajectory_linear_params_t</span><span class="w"> </span><span class="n">params</span><span class="w"> </span><span class="o">=</span>
+<span class="n">MOTOR_TRAJECTORY_LINEAR_PARAMS_INIT</span><span class="p">(</span><span class="n">target_value</span><span class="p">,</span><span class="w"> </span><span class="n">slew_rate_value</span><span class="p">);</span>
+<span class="n">motor_trajectory_target_t</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="p">.</span><span class="n">p_params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">params</span><span class="p">.</span><span class="n">base</span>
+<span class="p">};</span>
+<span class="n">motor_trajectory_command_status_t</span><span class="w"> </span><span class="n">command_status</span><span class="p">;</span>
+
+<span class="n">fsp_err_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_TRAJECTORY_LINEAR_TargetSet</span><span class="p">(</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command_status</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Check <code class="docutils literal notranslate"><span class="pre">command_status</span></code> as well as <code class="docutils literal notranslate"><span class="pre">err</span></code>. Even when <code class="docutils literal notranslate"><span class="pre">err</span></code> is <code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>, the command may have been queued or rejected based on the current state.</p>
+</section>
+<section id="references">
+<h3>7.2 References<a class="headerlink" href="#references" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html">Motor Trajectory Linear middleware in the FSP documentation</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_sensor_hall.html" class="btn btn-neutral float-left" title="Motor Sensor Hall Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../features_algorithms.html" class="btn btn-neutral float-right" title="RAMP Features and Algorithms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
