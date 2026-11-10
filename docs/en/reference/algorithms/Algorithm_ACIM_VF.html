@@ -1,0 +1,306 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V/f Control for an Induction Motor &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Voltage Error Compensation" href="Algorithm_Deadtime_Compensation.html" />
+    <link rel="prev" title="One-Shunt Current Detection" href="Algorithm_1shunt.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">V/f Control for an Induction Motor</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="v-f-control-for-an-induction-motor">
+<h1>V/f Control for an Induction Motor<a class="headerlink" href="#v-f-control-for-an-induction-motor" title="Link to this heading"></a></h1>
+<p>For users who are unfamiliar with induction motors, section 1 explains the principles of torque generation in an induction motor and “slip”, which is a unique characteristic of induction motors, and gives an overview of V/f control.</p>
+<section id="principles-of-torque-generation-and-slip-in-an-induction-motor">
+<h2>Principles of Torque Generation and Slip in an Induction Motor<a class="headerlink" href="#principles-of-torque-generation-and-slip-in-an-induction-motor" title="Link to this heading"></a></h2>
+<p>The principles of torque generation in a three-phase squirrel-cage induction motor can be explained by using Fleming’s left-hand and right-hand rules.</p>
+<ol class="arabic simple">
+<li><p>Applying three-phase AC voltage to the stator of an induction motor generates a rotating flux in the same way as in a permanent magnet (PM) motor.</p></li>
+<li><p>When the rotating flux crosses the cage-shaped conductor, a voltage is induced in the conductor according to Fleming’s right-hand rule.</p></li>
+<li><p>The inductive voltage causes a current (a secondary current) to flow through the cage-shaped conductor.</p></li>
+<li><p>An electromagnetic force is generated from the secondary current and rotating magnetic field according to Fleming’s left-hand rule and the motor rotates.</p></li>
+</ol>
+<p>Here, voltage induction occurs due to the relative movement between the rotating magnetic field and the cage-shaped conductor. Therefore, rotation of the rotor due to the torque thus generated is slower than that of the rotating magnetic field. This relative movement is generally called slip, s. This slip, s, is calculated from the speeds of rotation (synchronous speed) <span class="math notranslate nohighlight">\(\omega\)</span> of the rotating magnetic field, of rotation <span class="math notranslate nohighlight">\(\omega_{r}\)</span> of the rotor, and of slip <span class="math notranslate nohighlight">\(\omega_{s}\)</span> by using the following equation.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Slip}\ s = \frac{\omega - \omega_{r}}{\omega} = \frac{\omega_{s}}{\omega}
+\]</div>
+<div align="center">
+$s$: Slip, $\omega_{r}$: Rotation speed of the rotor, $\omega$: Synchronous speed, $\omega_{s}$: Slip speed
+</div><br>  
+<p>The general relationship between the torque and slip in an induction motor operating at the rated voltage and frequency is shown in Figure 1. In the absence of a load, the rotation speed of the rotor is equal to the synchronous speed and the slip becomes 0. Applying a load increases the torque and the slip also increases. The figure shows that the relationship between the slip and torque is close to linear until the torque reaches the rated value. Even when the rated load is applied, the slip is several %, which indicates that the rotor is rotating at a speed close to the synchronous speed.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_slip.png" alt="Description" width="400" />
+<figurecaption><p>Figure 1 General Relationship between the Slip and
+Torque in an Induction Motor</p></figurecaption>
+</figure>
+</div>
+</section>
+<section id="overview-of-v-f-control">
+<h2>Overview of V/f Control<a class="headerlink" href="#overview-of-v-f-control" title="Link to this heading"></a></h2>
+<p>V/f control is a type of average value control and an equivalent circuit is often used in describing the characteristics of the control. The equivalent circuit of an induction motor can be drawn by arranging the equivalent circuit of a transformer as shown in Figure 2. Note that the equivalent circuit shown is only for a single phase of an induction motor. The number of phases needs to be taken into account in the calculation of output.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_t_motor_circuit.png" alt="Description" width="600" />
+<p><span class="math notranslate nohighlight">\(V\)</span>: Stator voltage (V), <span class="math notranslate nohighlight">\(R_{1}\)</span>: Primary winding resistance (Ω), <span class="math notranslate nohighlight">\(L_{1}\)</span>: Primary inductance (H), <span class="math notranslate nohighlight">\(L_{p}\)</span>: Excitation inductance (H), <span class="math notranslate nohighlight">\(R_{2}^{*}\)</span>: Equivalent secondary resistance (Ω), <em>s</em> : Slip, <span class="math notranslate nohighlight">\(E\)</span> : Excitation voltage (V)
+<span class="math notranslate nohighlight">\(I_{1}\)</span>: Primary current (A), <span class="math notranslate nohighlight">\(I_{2}\)</span>: Secondary current (A)</p>
+<p><figurecaption>Figure 2 Simplified Equivalent Circuit Diagram for a Single Phase of an Induction Motor in the Stationary State</figurecaption></p>
+</figure>
+</div>
+<p>V/f control is for control to obtain a constant ratio of the stator voltage V to its frequency f. Here, <span class="math notranslate nohighlight">\(L_{p}\)</span> in the equivalent circuit is an excitation induction, that is, the inductance component related to generation of a rotating flux, and the rotating flux is expressed by the following equation, which does not take the voltage drop due to the primary winding resistance <span class="math notranslate nohighlight">\(R_{1}\)</span> and primary leakage inductance <span class="math notranslate nohighlight">\(L_{1}\)</span> into account.</p>
+<div class="math notranslate nohighlight">
+\[\Phi = \frac{E}{2\pi f} \cong \frac{V}{2\pi f}\]</div>
+<div align="center">
+$\Phi$: Magnetic flux, $E$: Excitation voltage, $V$: Stator voltage, $f$: Output frequency of the inverter
+</div><br>
+<p>This equation shows that flux <span class="math notranslate nohighlight">\(\Phi\)</span> can be controlled to be constant by obtaining a fixed V/f ratio.</p>
+<p>The output torque is generated by interaction between the secondary current and rotating flux and is expressed by the following equation.</p>
+<div class="math notranslate nohighlight">
+\[T = I_{2} \times \Phi \cong \left(\frac{V}{\omega}\right)^{2} \frac{\omega_{s}}{R_{2}^{*}} = \frac{\Phi^{2} \omega_{s}}{R_{2}^{*}}\]</div>
+<div align="center">
+$T$: Output torque, $I_{2}$: Secondary current, $\Phi$: Magnetic flux, $R_{2}^{*}$: Secondary resistance, $\omega_{s}$: Slip frequency
+</div><br>
+<p>Proportionality of the torque to the slip frequency and the square of the magnetic flux and that the torque can be made proportional to the slip by controlling the magnetic flux to be constant can be confirmed from this equation. Therefore, V/f control can easily be used to control the speed to be close to the commanded value over a wide range of speed by simply changing the stator voltage V in response to the speed command value f.
+In addition, when the load torque increases under V/f control, the rotation speed of the motor decreases and the slip increases as shown in the block diagram of Figure 3. As the slip increases, the equivalent negative feedback operation is generated in the motor for the output of a larger torque. Therefore, V/f control can handle changes in the load torque although it does not involve direct control over the state of the load on the motor.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_nagativefb_load.png" alt="Description" width="600" />
+<p>J: Moment of inertia (kgm<sup>2</sup>), s: Laplace operator <br>
+<figurecaption>Figure 3 Negative Feedback Operation and the Relationship between the Load Torque, Slip, and Rotation Speed</figurecaption></p>
+</figure>
+</div>
+</section>
+<section id="overview-of-the-implemented-functions">
+<h2>Overview of the Implemented Functions<a class="headerlink" href="#overview-of-the-implemented-functions" title="Link to this heading"></a></h2>
+<p>This section describes the motor control algorithms of this sample program. The following lists the motor control functions.</p>
+<ul class="simple">
+<li><p>V/f speed control</p></li>
+<li><p>V/f current control</p></li>
+<li><p>Torque boost compensation</p></li>
+<li><p>Flux weakening control</p></li>
+</ul>
+</section>
+<section id="control-block-diagram">
+<h2>Control Block Diagram<a class="headerlink" href="#control-block-diagram" title="Link to this heading"></a></h2>
+<p>Figure 4 shows a sample block diagram of the overall V/f control system.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_controlblock.png" alt="Description" />
+<figurecaption>Figure 4 Schematic Block Diagram of V/f Control</figurecaption>
+</figure>
+</div>
+</section>
+<section id="speed-control-function">
+<h2>Speed Control Function<a class="headerlink" href="#speed-control-function" title="Link to this heading"></a></h2>
+<p>The speed control function creates the speed commands for the motor. The increases and decreases of the speed are adjusted within a limited range to prevent sudden acceleration or deceleration.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_speed_ctrl.png" alt="Description" width="800" /> <br>
+<figurecaption>Figure 5 Functional Block Diagram of Speed Control</figurecaption>
+</figure>
+</div>
+</section>
+<section id="current-control-function">
+<h2>Current Control Function<a class="headerlink" href="#current-control-function" title="Link to this heading"></a></h2>
+<p>The current control function uses the values of the input frequency commands to generate the angle and voltage commands that are necessary for V/f control and then calculates the voltage of the PWM outputs. Figure 6 shows the configuration of the module.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_current_ctrl.png" alt="Description" />
+<p><figurecaption>Figure 6 Functional Block Diagram for Current Control</figurecaption></p>
+</figure>
+</div>
+</section>
+<section id="v-f-control-method">
+<h2>V/f Control method<a class="headerlink" href="#v-f-control-method" title="Link to this heading"></a></h2>
+<p>The following describes the typical procedure of V/f control processing.</p>
+<p>The control commands for inverters in general that are used with V/f control are usually electrical angle frequency commands (Hz). However, the electrical angle frequency commands require conversion to mechanical angles to obtain the actual speed of motor rotation. In this sample program, speed commands are received as mechanical angles (rpm) and internally converted to frequency commands (Hz).</p>
+<div class="math notranslate nohighlight">
+\[f_{ref} = \frac{N_{ref}}{60} \times P\]</div>
+<div align="center">
+$f_{ref}$: Frequency command (Hz), $N_{ref}$: Speed command (rpm), P: Number of pole pairs
+</div><br>
+<p>In the current-control loop, two signals, voltage command and angle command signals, are generated from the frequency commands. In control of the induction motor, the position of the rotor is internally generated and controlled by the inverter. The angles required for motor rotation are generated from the frequency commands.</p>
+<p>The following equation is used to obtain the voltage commands. The motor in use determines the rated frequency and voltage. Note that the lower limit on the voltage command values is determined through torque boost compensation, to be described in next section.</p>
+<div class="math notranslate nohighlight">
+\[V_{ref} = \frac{V_{rated}}{f_{rated}} \times f_{ref}\]</div>
+<div align="center">
+$f_{rated}$: Rated frequency (Hz), $V_{rated}$: Rated voltage (Vrms)
+</div><br>
+<p>The angle command <span class="math notranslate nohighlight">\(\theta\)</span> (rad) is calculated by obtaining and integrating <span class="math notranslate nohighlight">\(\Delta\theta\)</span> (rad). The angle <span class="math notranslate nohighlight">\(\Delta\theta\)</span>, which is the angle to move per sampling interval, can be obtained by dividing the frequency command (Hz) by the sampling interval for angle generation (current control interval in most cases, otherwise, speed control interval).</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{\Delta}\theta = 2\pi \times \frac{f_{ref}}{T_{s}}\]</div>
+<div class="math notranslate nohighlight">
+\[\theta = \int_{}^{}{\mathrm{\Delta}\theta}\]</div>
+<p>The value of the voltage command is used as <span class="math notranslate nohighlight">\(V_{q}\)</span> and an inverse Park transformation (inverse dq transformation) based on the angle command value <span class="math notranslate nohighlight">\(\theta\)</span> is used to obtain the <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> axes of the stator coordinate system from the <span class="math notranslate nohighlight">\(d\)</span> and <span class="math notranslate nohighlight">\(q\)</span> axes.</p>
+<p>The value of the voltage command has been multiplied by <span class="math notranslate nohighlight">\(\sqrt{2/3}\)</span> through absolute conversion from <span class="math notranslate nohighlight">\(V_{q}^{*}\)</span> to <span class="math notranslate nohighlight">\(V_{u}^{*}\)</span>, <span class="math notranslate nohighlight">\(V_{v}^{*}\)</span>, and <span class="math notranslate nohighlight">\(V_{w}^{*}\)</span>. This multiplication factor is the same as that used for conversion from the rms voltage between lines to the peak phase voltage and matches that used with settings for the GPT or MTU to obtain the phase voltage command values. Therefore, this value can be used as it is.</p>
+<p>The obtained <span class="math notranslate nohighlight">\(V_{u}^{*}\)</span>, <span class="math notranslate nohighlight">\(V_{v}^{*}\)</span>, and <span class="math notranslate nohighlight">\(V_{w}^{*}\)</span> values are divided by the bus voltage in the same way as in general PWM control for an inverter to obtain the modulation rate (duty cycle).</p>
+</section>
+<section id="torque-boost-compensation">
+<h2>Torque Boost Compensation<a class="headerlink" href="#torque-boost-compensation" title="Link to this heading"></a></h2>
+<p>In low-speed operation, the voltage drop due to the winding resistance in the induction motor comes to have such a large effect that sufficient magnetic flux cannot be generated by the voltage between lines, which leads to a smaller torque. To prevent such a situation, by compensating the reference voltage showed in Figure 7 Characteristic of Torque Boost Compensation and V/ftorque in low speed can be increased. This function is called torque boost compensation.</p>
+<p>Setting larger values for torque compensation may increase torque in low-speed, on the other hand, larger current flows. Therefore, settings must be adjusted appropriately in the range from approximately 0 to 5%.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_drop_graph.png" alt="Description" />
+<figurecaption><p>Figure 7 Characteristic of Torque Boost Compensation and V/f</p></figurecaption>
+</figure>
+</div>
+</section>
+<section id="v-f-flux-weakening-control">
+<h2>V/f Flux Weakening Control<a class="headerlink" href="#v-f-flux-weakening-control" title="Link to this heading"></a></h2>
+<p>Flux weakening control enables the operation of a motor in a higher range of speeds than the rated speed. In this operation, the product of the rotation speed of the rotor and the torque is limited to the rated output, so the torque requires control to make it inversely proportional to the rotation speed. This function is implemented in V/f control by limiting the applied voltage to the rated voltage when speeds enter a higher range than the rated speed.</p>
+<div align="center">
+<figure>
+<img src="../../../assets/algorithms/acim_vf_fluxweak.png" alt="Description" />
+<figurecaption>Figure 8 Flux Weakening Control</figurecaption>
+</figure>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_1shunt.html" class="btn btn-neutral float-left" title="One-Shunt Current Detection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_Deadtime_Compensation.html" class="btn btn-neutral float-right" title="Voltage Error Compensation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

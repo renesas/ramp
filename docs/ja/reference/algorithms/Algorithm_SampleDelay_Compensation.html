@@ -1,0 +1,168 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サンプル遅延補償 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Hallセンサベクトル制御機能" href="Algorithm_Sensor_HallFOC.html" />
+    <link rel="prev" title="PMモータチューニング" href="Algorithm_PMSM_Tuning.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">サンプル遅延補償</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>サンプル遅延補償<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>U相、V相、W相の三相電圧指令値を生成するため、推定角度から制御周期の任意のサンプル数だけ進めた角度を用いて二相から三相への変換を行います。この処理によって制御の安定性を改善します。</p>
+<p>指令値の計算中もモータの回転に伴って角度は連続的に変化します。この補償機能は、指令値の計算時間が一定であることを利用し、前回の角度変化量から進行角度を補間します。</p>
+<p><img alt="PWMキャリア周期における角度進み量の例" src="../../../_images/inv_sampledelay_comp.png" /></p>
+<p><em>図1 PWMキャリア周期における角度進み量の例</em></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_Tuning.html" class="btn btn-neutral float-left" title="PMモータチューニング" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_Sensor_HallFOC.html" class="btn btn-neutral float-right" title="Hallセンサベクトル制御機能" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

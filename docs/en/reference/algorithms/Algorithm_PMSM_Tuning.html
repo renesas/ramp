@@ -1,0 +1,608 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM Motor Tuning &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Sample Delay Compensation" href="Algorithm_SampleDelay_Compensation.html" />
+    <link rel="prev" title="Torque Vibration Suppression" href="Algorithm_PMSM_TorqueVibrationSuppression.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">PM Motor Tuning</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pm-motor-tuning">
+<h1>PM Motor Tuning<a class="headerlink" href="#pm-motor-tuning" title="Link to this heading"></a></h1>
+<section id="pm-motor-parameters">
+<h2>1. PM Motor Parameters<a class="headerlink" href="#pm-motor-parameters" title="Link to this heading"></a></h2>
+<p>To control a PM motor, the following parameters (motor constants) are required:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PM Motor Parameter</p></th>
+<th class="head"><p>Symbol</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Resistance</p></td>
+<td><p>Ra (R)</p></td>
+<td><p>Ω</p></td>
+<td><p>Winding resistance</p></td>
+</tr>
+<tr class="row-odd"><td><p>d-axis inductance</p></td>
+<td><p>Ld</p></td>
+<td><p>H</p></td>
+<td><p>Inductance of the motor in the d-axis (d-axis)</p></td>
+</tr>
+<tr class="row-even"><td><p>q-axis inductance</p></td>
+<td><p>Lq</p></td>
+<td><p>H</p></td>
+<td><p>Inductance of the motor in the q-axis (q-axis)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flux linkage / Back-EMF constant</p></td>
+<td><p>Ke, Ψ(Φf)</p></td>
+<td><p>Wb</p></td>
+<td><p>Magnitude of induced voltage due to magnet rotation</p></td>
+</tr>
+<tr class="row-even"><td><p>Moment of inertia</p></td>
+<td><p>J</p></td>
+<td><p>kg·m²</p></td>
+<td><p>Mechanical inertia</p></td>
+</tr>
+<tr class="row-odd"><td><p>Viscous friction coefficient</p></td>
+<td><p>D</p></td>
+<td><p>Nm·s/rad</p></td>
+<td><p>Mechanical friction</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="methods-to-obtain-parameters">
+<h2>2. Methods to Obtain Parameters<a class="headerlink" href="#methods-to-obtain-parameters" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>RMW Support</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Consult motor manufacturer</p></td>
+<td><p>Most reliable and accurate</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>LCR meter / Oscilloscope</p></td>
+<td><p>Electrical measurements (mechanical parameters not measurable)</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RMW Tuner</strong></p></td>
+<td><p>Using RMW tuner feature</p></td>
+<td><p><strong>Supported</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Measurement devices with parameter estimation</p></td>
+<td><p>Specialized equipment such as HIOKI power meters</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>Motor self-design</p></td>
+<td><p>Electromagnetic and mechanical design</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tuning-methods">
+<h2>3. Tuning Methods<a class="headerlink" href="#tuning-methods" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>RMW Support</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LCR meter / Oscilloscope</p></td>
+<td><p>Electrical measurement</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Offline tuning</strong></p></td>
+<td><p>Parameter measurement with motor stationary</p></td>
+<td><p><strong>RMW</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Rotational tuning</strong></p></td>
+<td><p>Mechanical parameter measurement during rotation</p></td>
+<td><p><strong>RMW</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Online tuning</p></td>
+<td><p>Estimation during actual operation (not covered in this document)</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="measurement-using-electrical-instruments">
+<h2>4. Measurement Using Electrical Instruments<a class="headerlink" href="#measurement-using-electrical-instruments" title="Link to this heading"></a></h2>
+<section id="measuring-r-ld-lq-with-an-lcr-meter">
+<h3>4.1 Measuring R, Ld, Lq with an LCR Meter<a class="headerlink" href="#measuring-r-ld-lq-with-an-lcr-meter" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Use a calibrated LCR meter and perform open/short adjustments</p></li>
+<li><p>Measure Rs (series resistance) and Ls (series inductance)</p></li>
+<li><p>Measurement frequency: <strong>around 100 Hz</strong> (near the motor’s fundamental operating frequency)</p></li>
+</ul>
+<p><strong>Procedure:</strong></p>
+<ol class="arabic simple">
+<li><p>Place probes across U–V (also V–W, W–U)</p></li>
+<li><p>Read Rs and divide by <strong>1/2</strong> → yields motor resistance <strong>Ra</strong></p></li>
+<li><p>Slowly rotate rotor and record minimum inductance (Ls-min) and maximum inductance (Ls-max):</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(L_{s,\min} = 2L_d\)</span> → <strong><span class="math notranslate nohighlight">\(L_d = L_{s,\min} / 2\)</span></strong></p></li>
+<li><p><span class="math notranslate nohighlight">\(L_{s,\max} = 2L_q\)</span> → <strong><span class="math notranslate nohighlight">\(L_q = L_{s,\max} / 2\)</span></strong></p></li>
+</ul>
+</li>
+<li><p>Confirm across other phases as well</p></li>
+</ol>
+</section>
+<section id="measuring-flux-linkage-f-using-an-oscilloscope">
+<h3>4.2 Measuring Flux Linkage Ψ (Φf) Using an Oscilloscope<a class="headerlink" href="#measuring-flux-linkage-f-using-an-oscilloscope" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Rotate motor at a constant speed using a power tool, etc., and observe induced voltage</p></li>
+<li><p>Measure frequency <span class="math notranslate nohighlight">\(f\)</span> and peak voltage <span class="math notranslate nohighlight">\(V_p\)</span></p></li>
+<li><p><strong>Note</strong>: Line-to-line voltage is <span class="math notranslate nohighlight">\(\sqrt{3}\)</span> times larger and phase-shifted by 30°</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\Phi_f = \frac{V_p}{\sqrt{2} \cdot \omega} = \frac{V_p}{\sqrt{2} \cdot 2\pi f}\]</div>
+<p>Set the measured <span class="math notranslate nohighlight">\(\Psi\)</span> into the PMFOC motor parameter “magnetic flux” in FSP properties.</p>
+</section>
+<section id="calculating-inertia-j">
+<h3>4.3 Calculating Inertia J<a class="headerlink" href="#calculating-inertia-j" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Often listed in the motor datasheet/UM (otherwise contact manufacturer)</p></li>
+<li><p>If a load is connected, sum the following:</p>
+<ul>
+<li><p>Motor inertia</p></li>
+<li><p>Coupling</p></li>
+<li><p>Shaft (non-motor components)</p></li>
+<li><p>Load-side inertia</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="parameter-acquisition-algorithms-and-flow">
+<h2>5. Parameter Acquisition Algorithms and Flow<a class="headerlink" href="#parameter-acquisition-algorithms-and-flow" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3>5.1 Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Measurement Method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R</p></td>
+<td><p>Two-point difference / RLS / Fourier integral</p></td>
+<td><p>DC voltage injection → estimate from current</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ld, Lq</p></td>
+<td><p>RLS / Fourier integral</p></td>
+<td><p>200 Hz AC voltage injection → estimate from current</p></td>
+</tr>
+<tr class="row-even"><td><p>Ψ (Emf, Ke)</p></td>
+<td><p>Back-EMF observer</p></td>
+<td><p>Accelerate up to 25% supply voltage → remeasure at 50% speed</p></td>
+</tr>
+<tr class="row-odd"><td><p>J, D</p></td>
+<td><p>RLS / Fourier integral</p></td>
+<td><p>Estimate from torque during ±15% speed variation around 50% max speed</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="measurement-flow">
+<h3>5.2 Measurement Flow<a class="headerlink" href="#measurement-flow" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Inject DC voltage → measure current → <strong>estimate R</strong></p></li>
+<li><p>Inject AC voltage → measure current → <strong>estimate Ld</strong></p></li>
+<li><p>Inject AC voltage → measure current → <strong>estimate Lq</strong></p></li>
+<li><p>Motor drive → Back-EMF observer → <strong>estimate Ψ (Ke)</strong></p></li>
+<li><p>Motor drive with speed variation → measure current → <strong>estimate J, D</strong></p></li>
+</ol>
+</section>
+</section>
+<section id="pmsm-parameter-identification-algorithm">
+<h2>6. PMSM Parameter Identification Algorithm<a class="headerlink" href="#pmsm-parameter-identification-algorithm" title="Link to this heading"></a></h2>
+<section id="dq-axis-equivalent-circuits-figure-1">
+<h3>6.1 dq-axis Equivalent Circuits (Figure 1)<a class="headerlink" href="#dq-axis-equivalent-circuits-figure-1" title="Link to this heading"></a></h3>
+<p><strong>(a) d-axis equivalent circuit:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vd → [Ra] → [Ld] → (current source: ωLqIq) → id
+</pre></div>
+</div>
+<p><strong>(b) q-axis equivalent circuit:</strong></p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>vq → [Ra] → [Lq] → (voltage source: ωLdId + Φf) → iq
+</pre></div>
+</div>
+</section>
+<section id="mechanical-output-equivalent-model-figure-2">
+<h3>6.2 Mechanical Output Equivalent Model (Figure 2)<a class="headerlink" href="#mechanical-output-equivalent-model-figure-2" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>τ (torque) → [1/(JS+D)] → ωm → [1/s] → θm
+         ↑ TL (load torque)
+</pre></div>
+</div>
+<p>Mechanical equation:</p>
+<div class="math notranslate nohighlight">
+\[J\frac{d\omega_m}{dt} + D\omega_m = T_e - T_L\]</div>
+</section>
+</section>
+<section id="measurement-of-ra-ld-lq-using-the-fourier-integral-method-static-method">
+<h2>7. Measurement of Ra, Ld, Lq Using the Fourier Integral Method (Static Method)<a class="headerlink" href="#measurement-of-ra-ld-lq-using-the-fourier-integral-method-static-method" title="Link to this heading"></a></h2>
+<section id="principle">
+<h3>7.1 Principle<a class="headerlink" href="#principle" title="Link to this heading"></a></h3>
+<p>Fix the rotor d‑axis to the U‑phase axis (<span class="math notranslate nohighlight">\(\omega = 0\)</span>), then apply an AC voltage to the d‑axis:</p>
+<div class="math notranslate nohighlight">
+\[V_{dref} = E\sin\omega t \quad \cdots (1)\]</div>
+<p>Under these conditions, the equivalent circuit becomes a simple RL series (no induced EMF), and the current is:</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac{E}{\sqrt{R_a^2 + (\omega L_d)^2}} \left\{ \sin(\omega t - \varphi) + e^{-\frac{R_a}{L_d}t} \sin\varphi \right\} \quad \cdots (2)\]</div>
+<p>where<br />
+$<span class="math notranslate nohighlight">\(\varphi = \tan^{-1}\dfrac{\omega L_d}{R_a}\)</span>$</p>
+</section>
+<section id="fourier-integral-expansion">
+<h3>7.2 Fourier Integral Expansion<a class="headerlink" href="#fourier-integral-expansion" title="Link to this heading"></a></h3>
+<section id="expansion-of-i-cdot-sin-omega-t">
+<h4>Expansion of <span class="math notranslate nohighlight">\(i \cdot \sin\omega t\)</span>:<a class="headerlink" href="#expansion-of-i-cdot-sin-omega-t" title="Link to this heading"></a></h4>
+<div class="math notranslate nohighlight">
+\[i \cdot \sin\omega t = \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}}\{-\cos(2\omega t-\varphi)+\cos\varphi\}\]</div>
+<div class="math notranslate nohighlight">
+\[+ \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}} e^{-\frac{R_a}{L_d}t}\{-\cos(\omega t+\varphi)+\cos(\omega t-\varphi)\} \quad \cdots (3)\]</div>
+</section>
+<section id="expansion-of-i-cdot-cos-omega-t">
+<h4>Expansion of <span class="math notranslate nohighlight">\(i \cdot \cos\omega t\)</span>:<a class="headerlink" href="#expansion-of-i-cdot-cos-omega-t" title="Link to this heading"></a></h4>
+<div class="math notranslate nohighlight">
+\[i \cdot \cos\omega t = \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}}\{\sin(2\omega t-\varphi)-\sin\varphi\}\]</div>
+<div class="math notranslate nohighlight">
+\[+ \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}} e^{-\frac{R_a}{L_d}t}\{\sin(\omega t+\varphi)-\sin(\omega t-\varphi)\}\]</div>
+</section>
+</section>
+<section id="extraction-of-dc-components-by-integral-averaging">
+<h3>7.3 Extraction of DC Components by Integral Averaging<a class="headerlink" href="#extraction-of-dc-components-by-integral-averaging" title="Link to this heading"></a></h3>
+<p>After sufficient time (transient term = 0), integrate over several cycles of frequency <span class="math notranslate nohighlight">\(\omega\)</span>; the AC terms cancel, leaving only DC components:</p>
+<div class="math notranslate nohighlight">
+\[A_{sin} = \frac{E R_a / 2}{R_a^2 + (\omega L_d)^2} \quad \cdots (4)\]</div>
+<div class="math notranslate nohighlight">
+\[A_{cos} = \frac{-E \omega L_d / 2}{R_a^2 + (\omega L_d)^2} \quad \cdots (6)\]</div>
+</section>
+<section id="calculating-ra-and-ld">
+<h3>7.4 Calculating Ra and Ld<a class="headerlink" href="#calculating-ra-and-ld" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[R_a = \frac{E A_{sin}}{2(A_{sin}^2 + A_{cos}^2)}\]</div>
+<div class="math notranslate nohighlight">
+\[L_d = \frac{E A_{cos}}{2(A_{sin}^2 + A_{cos}^2)}\]</div>
+<p>Lq is obtained in the same way by applying AC voltage to the q‑axis.</p>
+</section>
+</section>
+<section id="measurement-of-ra-ld-lq-using-recursive-least-squares-rls">
+<h2>8. Measurement of Ra, Ld, Lq Using Recursive Least Squares (RLS)<a class="headerlink" href="#measurement-of-ra-ld-lq-using-recursive-least-squares-rls" title="Link to this heading"></a></h2>
+<section id="difference-equation-derivation">
+<h3>8.1 Difference Equation Derivation<a class="headerlink" href="#difference-equation-derivation" title="Link to this heading"></a></h3>
+<p>For the d‑axis RL series:</p>
+<div class="math notranslate nohighlight">
+\[i_d = \frac{1}{L_d S + R_a} v_d \quad \cdots (1)\]</div>
+<p>Discretizing the derivative:</p>
+<div class="math notranslate nohighlight">
+\[i_d(k) = \frac{L_d/T_s}{L_d/T_s + R_a} i_d(k-1) + \frac{1}{L_d/T_s + R_a} v_d(k-1) \quad \cdots (2)\]</div>
+<p>Thus:</p>
+<div class="math notranslate nohighlight">
+\[i_d(k) = A\, i_d(k-1) + B\, v_d(k-1) \quad \cdots (3)\]</div>
+<p>Matrix form:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}i_d(k) = [A, B] \begin{bmatrix} i_d(k-1) \\ v_d(k-1) \end{bmatrix} \quad \cdots (4)\end{split}\]</div>
+</section>
+<section id="least-squares-model">
+<h3>8.2 Least Squares Model<a class="headerlink" href="#least-squares-model" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[Y(k) = \theta^T \varphi(k)\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(Y(k) = i_d(k)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\theta^T = [A, B]\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\varphi(k) = [i_d(k-1), v_d(k-1)]^T\)</span></p></li>
+</ul>
+<p>Prediction error:</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon(k,\theta) = Y(k) - \theta^T\varphi(k)\]</div>
+</section>
+<section id="cost-function-and-minimization">
+<h3>8.3 Cost Function and Minimization<a class="headerlink" href="#cost-function-and-minimization" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[J_N(\theta) = \frac{1}{N}\sum_{k=1}^{N} \{Y(k)-\theta^T\varphi(k)\}^2\]</div>
+<p>Expanding:</p>
+<div class="math notranslate nohighlight">
+\[J_N(\theta) = \theta^T R(N)\theta - 2\theta^T f(N) + C(N)\]</div>
+<p>Where:</p>
+<div class="math notranslate nohighlight">
+\[R(N) = \frac{1}{N}\sum_{k=1}^{N}\varphi(k)\varphi^T(k)\]</div>
+<div class="math notranslate nohighlight">
+\[f(N) = \frac{1}{N}\sum_{k=1}^{N}\varphi(k)Y(k)\]</div>
+<div class="math notranslate nohighlight">
+\[C(N) = \frac{1}{N}\sum_{k=1}^{N}Y^2(k)\]</div>
+<p>Setting derivative = 0:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N) = R(N)^{-1} f(N)\]</div>
+</section>
+<section id="recursive-form-rls">
+<h3>8.4 Recursive Form (RLS)<a class="headerlink" href="#recursive-form-rls" title="Link to this heading"></a></h3>
+<p>Applying matrix inversion lemma:</p>
+<div class="math notranslate nohighlight">
+\[P(N) = P(N-1) - \frac{P(N-1)\varphi(N)\varphi^T(N)P(N-1)}{1 + \varphi^T(N)P(N-1)\varphi(N)}\]</div>
+<p>Parameter update:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N) = \hat{\theta}(N-1) + \frac{P(N-1)\varphi(N)}{1+\varphi^T(N)P(N-1)\varphi(N)}\varepsilon(N)\]</div>
+<p>Initial values:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\hat{\theta}(0)=\begin{bmatrix}0\\0\end{bmatrix},\quad P(0)=\begin{bmatrix}\gamma &amp; 0 \\ 0 &amp; \gamma \end{bmatrix},\ \gamma &gt; 1000\sim10000\end{split}\]</div>
+</section>
+<section id="rls-with-forgetting-factor-for-time-varying-systems">
+<h3>8.5 RLS with Forgetting Factor (for Time-Varying Systems)<a class="headerlink" href="#rls-with-forgetting-factor-for-time-varying-systems" title="Link to this heading"></a></h3>
+<p>Cost function:</p>
+<div class="math notranslate nohighlight">
+\[I_N(\theta)=\sum_{k=1}^{N}\lambda^{N-k}\varepsilon^2(k),\quad \lambda=0.97\sim0.995\]</div>
+<p>Updates:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N)=\hat{\theta}(N-1)+\frac{P(N-1)\varphi(N)}{\lambda+\varphi^T(N)P(N-1)\varphi(N)}\varepsilon(N)\]</div>
+<div class="math notranslate nohighlight">
+\[P(N)=\frac{1}{\lambda}\left\{P(N-1)-\frac{P(N-1)\varphi(N)\varphi^T(N)P(N-1)}{\lambda+\varphi^T(N)P(N-1)\varphi(N)}\right\}\]</div>
+</section>
+<section id="recovering-ra-and-ld">
+<h3>8.6 Recovering Ra and Ld<a class="headerlink" href="#recovering-ra-and-ld" title="Link to this heading"></a></h3>
+<p>From RLS‑estimated <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[L_d = \frac{A}{B}T_s,\quad R_a = \frac{1-A}{B}\]</div>
+<p>q‑axis:</p>
+<div class="math notranslate nohighlight">
+\[L_q = \frac{C}{D}T_s,\quad R_a = \frac{1-C}{D}\]</div>
+</section>
+</section>
+<section id="measurement-of-flux-linkage-f-using-the-backemf-observer">
+<h2>9. Measurement of Flux Linkage Ψ (Φf) Using the Back‑EMF Observer<a class="headerlink" href="#measurement-of-flux-linkage-f-using-the-backemf-observer" title="Link to this heading"></a></h2>
+<section id="backemf-observer-block-diagram">
+<h3>9.1 Back‑EMF Observer Block Diagram<a class="headerlink" href="#backemf-observer-block-diagram" title="Link to this heading"></a></h3>
+<section id="daxis-observer">
+<h4>d‑axis observer:<a class="headerlink" href="#daxis-observer" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Input: <span class="math notranslate nohighlight">\(v_d^*\)</span></p></li>
+<li><p>Model: <span class="math notranslate nohighlight">\(\frac{1}{L_d s}\)</span> → estimated current <span class="math notranslate nohighlight">\(\hat{i}_d\)</span></p></li>
+<li><p>Feedback: <span class="math notranslate nohighlight">\(R\)</span>, <span class="math notranslate nohighlight">\(L_d K_{Ed1}\)</span></p></li>
+<li><p>Integrator → disturbance estimate:<br />
+$<span class="math notranslate nohighlight">\(
+  \hat{d}_d = \omega^* L_q i_q - e_d
+  \)</span>$</p></li>
+</ul>
+</section>
+<section id="qaxis-observer">
+<h4>q‑axis observer:<a class="headerlink" href="#qaxis-observer" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Input: <span class="math notranslate nohighlight">\(v_q^*\)</span></p></li>
+<li><p>Model: <span class="math notranslate nohighlight">\(\frac{1}{L_q s}\)</span></p></li>
+<li><p>Integrator → disturbance estimate:<br />
+$<span class="math notranslate nohighlight">\(
+  \hat{d}_q = -\omega^* L_d i_d + e_q
+  \)</span>$</p></li>
+</ul>
+</section>
+</section>
+<section id="computing-induced-voltage">
+<h3>9.2 Computing Induced Voltage<a class="headerlink" href="#computing-induced-voltage" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[E_d = -\hat{d}_d + \omega L_q i_q \cong \omega\Phi_f\sin\Delta\theta\]</div>
+<div class="math notranslate nohighlight">
+\[E_q = -\hat{d}_q - \omega L_d i_d \cong \omega\Phi_f\cos\Delta\theta\]</div>
+</section>
+<section id="computing-flux-linkage-backemf-constant">
+<h3>9.3 Computing Flux Linkage (Back‑EMF Constant)<a class="headerlink" href="#computing-flux-linkage-backemf-constant" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\Phi_f = \frac{E}{\omega} = \frac{\sqrt{E_d^2 + E_q^2}}{\omega}\]</div>
+</section>
+</section>
+<section id="measurement-of-j-and-d-rls-rotational-method">
+<h2>10. Measurement of J and D (RLS / Rotational Method)<a class="headerlink" href="#measurement-of-j-and-d-rls-rotational-method" title="Link to this heading"></a></h2>
+<section id="mechanical-difference-equation">
+<h3>10.1 Mechanical Difference Equation<a class="headerlink" href="#mechanical-difference-equation" title="Link to this heading"></a></h3>
+<p>For no‑load (<span class="math notranslate nohighlight">\(T_L = 0\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\omega_m(k) = [E, F] \begin{bmatrix}\omega_m(k-1)\\P_n\Phi_f i_q(k-1)\end{bmatrix}\end{split}\]</div>
+<p>Expanded:</p>
+<div class="math notranslate nohighlight">
+\[\omega_m(k)=\frac{J/T_s}{J/T_s + D}\omega_m(k-1)+\frac{1}{J/T_s + D}P_n\Phi_f i_q(k-1)\]</div>
+</section>
+<section id="recovering-j-and-d">
+<h3>10.2 Recovering J and D<a class="headerlink" href="#recovering-j-and-d" title="Link to this heading"></a></h3>
+<p>After estimating <span class="math notranslate nohighlight">\(E\)</span> and <span class="math notranslate nohighlight">\(F\)</span> via RLS:</p>
+<div class="math notranslate nohighlight">
+\[J = \frac{E}{F}T_s P_n\Phi_f,\quad D = \frac{1-E}{F}P_n\Phi_f\]</div>
+</section>
+</section>
+<section id="control-system-block-diagrams">
+<h2>11. Control System Block Diagrams<a class="headerlink" href="#control-system-block-diagrams" title="Link to this heading"></a></h2>
+<section id="measuring-ra-ld">
+<h3>11.1 Measuring Ra, Ld<a class="headerlink" href="#measuring-ra-ld" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Sinusoidal Excitation → dq Transform → PWM → Motor
+                            ↑
+                      DFT or RLS → Ra_est, Ld_est
+(Vq_ref = 0 fixed)
+</pre></div>
+</div>
+</section>
+<section id="measuring-lq">
+<h3>11.2 Measuring Lq<a class="headerlink" href="#measuring-lq" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Sinusoidal Excitation (Vd_ref = V0_REF) → dq Transform → PWM → Motor
+                                             ↑
+                                       DFT or RLS → Lq_est
+</pre></div>
+</div>
+</section>
+<section id="simplified-f-measurement">
+<h3>11.3 Simplified Φf Measurement<a class="headerlink" href="#simplified-f-measurement" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Id_ref = ID_REF,  Iq_ref = 0
+→ ACR × 2 → dq Transform → PWM → Motor
+                ↑             ↓
+          BEMF OBSERVER → Speed Estimator (PI)
+                          → 1/(Pn × OMEGA_REF) → Φf_est
+</pre></div>
+</div>
+</section>
+<section id="f-j-d-measurement">
+<h3>11.4 Φf, J, D Measurement<a class="headerlink" href="#f-j-d-measurement" title="Link to this heading"></a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>OMEGA_REF → ASR → Iq_ref → ACR × 2 → dq Transform → PWM → Motor
+Id_ref = ID_REF ↗                                    ↓
+                    BEMF OBSERVER ← dq Transform ←───┘
+                         ↓
+                       Speed Estimator (PI) → ω_est
+                    RLS Method → J_est, D_est
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_TorqueVibrationSuppression.html" class="btn btn-neutral float-left" title="Torque Vibration Suppression" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_SampleDelay_Compensation.html" class="btn btn-neutral float-right" title="Sample Delay Compensation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

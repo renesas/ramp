@@ -1,0 +1,255 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>パルス幅変調 (PWM) 方式 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="電流引き込み制御（オープンループ）" href="Algorithm_PMSM_OpenloopStartup.html" />
+    <link rel="prev" title="最大トルク/電流 (MTPA) 制御" href="Algorithm_PMSM_MTPA.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">パルス幅変調 (PWM) 方式</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pwm">
+<h1>パルス幅変調 (PWM) 方式<a class="headerlink" href="#pwm" title="Link to this heading"></a></h1>
+<p>サンプルプログラムでは、パルス幅変調 (PWM) によってモータに入力する電圧を生成します。サンプルプログラム内のモジュールがPWMデューティ比を計算します。また、変調した電圧を出力して電圧利用率を改善できます。変調方式は電流制御モジュールのAPIで指定します。このサンプルプログラムでは、次の3つのPWM駆動方式から選択できます。</p>
+<section id="spwm">
+<h2>正弦波変調 (SPWM)<a class="headerlink" href="#spwm" title="Link to this heading"></a></h2>
+<p>永久磁石同期モータのベクトル制御では、通常、各相の電圧指令値を正弦波として生成します。モータに印加する線間電圧の利用率は、インバータの母線電圧に対して最大86.7%に制限されます。正弦波変調では電圧利用率が100%に達しないため、インバータの性能を最大限に活用できない場合があります。</p>
+<p>この方式における変調率 <span class="math notranslate nohighlight">\(m\)</span> は次式で定義されます。</p>
+<div class="math notranslate nohighlight">
+\[m = \frac{V}{E}\]</div>
+<p><span class="math notranslate nohighlight">\(m\)</span>: 変調率、<span class="math notranslate nohighlight">\(V\)</span>: 電圧指令値 (V)、<span class="math notranslate nohighlight">\(E\)</span>: インバータ母線電圧 (V)</p>
+</section>
+<section id="svpwm">
+<h2>空間ベクトル変調 (SVPWM)<a class="headerlink" href="#svpwm" title="Link to this heading"></a></h2>
+<p>正弦波変調では、生成した値をそのままPWM生成用の変調波に使用するため、モータに印加する線間電圧の利用率はインバータ母線電圧に対して最大86.7%に制限されます。</p>
+<p>そこで、各相の最大電圧指令値と最小電圧指令値の平均を求め、その平均値を各相の電圧指令値から差し引いた値を変調波として使用します。これにより、変調波の最大振幅は <span class="math notranslate nohighlight">\(\frac{\sqrt{3}}{2}\)</span> 倍となり、線間電圧を変えずに電圧利用率を100%にできます。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}
+V_{u}' \\
+V_{v}' \\
+V_{w}'
+\end{pmatrix} = \begin{pmatrix}
+V_{u} \\
+V_{v} \\
+V_{w}
+\end{pmatrix} + \mathrm{\Delta}V\begin{pmatrix}
+1 \\
+1 \\
+1
+\end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Delta V = - \frac{V_{\max} + V_{\min}}{2}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+V_{\max} = \max\left\{ V_{u},\ V_{v},\ V_{w} \right\}, \qquad
+V_{\min} = \min\left\{ V_{u},\ V_{v},\ V_{w} \right\}
+\]</div>
+<p><span class="math notranslate nohighlight">\(V_u,V_v,V_w\)</span>: U相、V相、W相の電圧指令値<br />
+<span class="math notranslate nohighlight">\(V_u',V_v',V_w'\)</span>: PWM生成用（変調波）のU相、V相、W相の電圧指令値</p>
+<p>変調率 <span class="math notranslate nohighlight">\(m\)</span> は次式で定義されます。</p>
+<div class="math notranslate nohighlight">
+\[m = \frac{V'}{E}\]</div>
+<p><span class="math notranslate nohighlight">\(m\)</span>: 変調率、<span class="math notranslate nohighlight">\(V'\)</span>: PWM生成用の相電圧指令値 (V)、<span class="math notranslate nohighlight">\(E\)</span>: インバータ母線電圧 (V)</p>
+</section>
+<section id="dpwm">
+<h2>2相変調 (DPWM)<a class="headerlink" href="#dpwm" title="Link to this heading"></a></h2>
+<p>2相変調では、空間ベクトルPWM (SVPWM) と同じ電圧利用率を保ちながらスイッチング損失を低減するため、3相のうち1相を正または負のDC母線電圧にクランプします。</p>
+<p>次式のように、FOCアルゴリズムが生成した三相正弦波電圧指令値に等しいゼロ相電圧を加算し、補正後の電圧指令値をPWM生成用の変調波として使用します。その結果、モータに印加する線間電圧は変化しません。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{pmatrix}
+V_{u}' \\
+V_{v}' \\
+V_{w}'
+\end{pmatrix}
+=
+\begin{pmatrix}
+V_{u} \\
+V_{v} \\
+V_{w}
+\end{pmatrix}
++
+\Delta V
+\begin{pmatrix}
+1 \\
+1 \\
+1
+\end{pmatrix}
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\Delta V = -\frac{E}{2} - \min\left\{ V_{u},\ V_{v},\ V_{w} \right\}
+\]</div>
+<p><span class="math notranslate nohighlight">\(V_u,V_v,V_w\)</span>: U相、V相、W相の電圧指令値<br />
+<span class="math notranslate nohighlight">\(V_u',V_v',V_w'\)</span>: PWM生成用（変調波）のU相、V相、W相の電圧指令値</p>
+<p>最小相電圧が負のDC母線電圧にクランプされるようにゼロ相電圧を生成します。これにより1相のスイッチングを停止し、スイッチング損失を低減します。</p>
+<p>変調率 <span class="math notranslate nohighlight">\(m\)</span> は次式で定義されます。</p>
+<div class="math notranslate nohighlight">
+\[
+m = \frac{V'}{E}
+\]</div>
+<p><span class="math notranslate nohighlight">\(m\)</span>: 変調率<br />
+<span class="math notranslate nohighlight">\(V'\)</span>: PWM生成用の相電圧指令値 (V)<br />
+<span class="math notranslate nohighlight">\(E\)</span>: インバータ母線電圧 (V)</p>
+<p>SVPWMでは1キャリア周期内に6回スイッチングしますが、DPWMでは1相をクランプするゼロベクトルを選ぶことで、同じ空間ベクトルを4回のスイッチングで生成します。理想的には、スイッチング回数をSVPWMの3分の2に減らせます。</p>
+<p><img alt="スイッチングパターンの概要" src="../../../_images/mod_image1.png" /></p>
+<p><em>図1 スイッチングパターンの概要</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_MTPA.html" class="btn btn-neutral float-left" title="最大トルク/電流 (MTPA) 制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_OpenloopStartup.html" class="btn btn-neutral float-right" title="電流引き込み制御（オープンループ）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

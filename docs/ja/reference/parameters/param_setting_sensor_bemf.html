@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>センサレスBEMFオブザーバーとPLLのパラメータ設定指針 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor Hallのパラメータ設定指針" href="param_setting_sensor_hall.html" />
+    <link rel="prev" title="RAMPのパラメータと設定" href="../parameter_reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_control.html">モータ制御モジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_hal_driver.html">HAL Driverモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_pm_foc.html">PM FOCモジュールの設定項目と初期値</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_afo.html">Sensor AFOモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf.html">Sensor BEMFモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf_hfi.html">Sensor BEMF+HFIモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_hall.html">Sensor Hallモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_trajectory_linear.html">Trajectoryモジュールの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="bemfpll">
+<h1>センサレスBEMFオブザーバーとPLLのパラメータ設定指針<a class="headerlink" href="#bemfpll" title="Link to this heading"></a></h1>
+<p>このページでは、次のMotor Sensorミドルウェアインスタンスに適用するBEMFオブザーバーとPLLのパラメータを説明します。</p>
+<ul class="simple">
+<li><p>Motor Sensor BEMFミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
+<li><p>Motor Sensor BEMF+HFIミドルウェア (<code class="docutils literal notranslate"><span class="pre">xxx</span></code>)</p></li>
+</ul>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">FSPドキュメントのMotor Sensor BEMFミドルウェア</a>を参照してください。</p>
+<p>対象のモータとインバータに合わせる際は、該当するRAMPサンプルプロジェクトに含まれる設定を出発点として使用してください。</p>
+<section id="bemf">
+<h2>BEMFオブザーバー<a class="headerlink" href="#bemf" title="Link to this heading"></a></h2>
+<p>BEMFオブザーバーは、モータ電圧指令、検出電流、モータパラメータ、制御周期から逆起電力成分を推定します。推定した逆起電力をPLLに入力し、回転子角度と速度を計算します。</p>
+<p>安定した推定には、モータ抵抗、d軸インダクタンス、q軸インダクタンス、磁束の正確な値が重要です。</p>
+<section id="hz">
+<h3>固有周波数 [Hz]<a class="headerlink" href="#hz" title="Link to this heading"></a></h3>
+<p>BEMFオブザーバーの応答周波数を指定します。</p>
+<p>値を高くすると応答が速くなりますが、電流測定ノイズ、電圧指令誤差、モータパラメータ誤差に敏感になります。値を低くすると応答は滑らかになりますが、推定遅延が増えます。</p>
+<p>電流PIの固有周波数を基準として、次の範囲を使用します。</p>
+<div class="math notranslate nohighlight">
+\[
+2f_{current} \leq f_{BEMF} \leq 4f_{current}
+\]</div>
+<p>電流PIの固有周波数に近すぎると、オブザーバー出力が振動し、角度推定が不安定になる場合があります。十分な周波数差を確保してください。</p>
+</section>
+<section id="id1">
+<h3>減衰比<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>BEMFオブザーバー応答の減衰を指定します。</p>
+<p>推奨範囲:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{BEMF} \leq 1.0
+\]</div>
+<p>値を低くすると応答は速くなりますが、オーバーシュートや振動が増える場合があります。1.0に近づけると、より安定した穏やかな応答になります。</p>
+</section>
+</section>
+<section id="pll">
+<h2>PLL<a class="headerlink" href="#pll" title="Link to this heading"></a></h2>
+<p>PLLは、推定したBEMFの位相情報から連続的な回転子角度と速度を計算し、Motor Algorithmに提供します。</p>
+<p>PLLはBEMFオブザーバーより遅く応答させ、オブザーバーノイズを増幅せずに推定位相を追従させます。</p>
+<section id="id2">
+<h3>固有周波数 [Hz]<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>PLL速度推定ループの応答周波数を指定します。</p>
+<p>値を高くすると角度や速度の変化に速く追従しますが、ノイズやオブザーバーリップルに敏感になります。値を低くすると推定値は滑らかになりますが、遅延が増えます。</p>
+<p>PLLの固有周波数は、BEMFオブザーバーの固有周波数のおよそ10分の1に設定します。</p>
+<div class="math notranslate nohighlight">
+\[
+f_{PLL} \approx \frac{f_{BEMF}}{10}
+\]</div>
+<p>また、PLLの固有周波数は速度PIの固有周波数より高くします。</p>
+<div class="math notranslate nohighlight">
+\[
+f_{speed} &lt; f_{PLL}
+\]</div>
+<p>この関係により、BEMFオブザーバー、PLL、速度制御の応答を分離できます。</p>
+</section>
+<section id="id3">
+<h3>減衰比<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>PLLの角度・速度推定応答の減衰を指定します。</p>
+<p>推奨範囲:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{PLL} \leq 1.0
+\]</div>
+<p>値を低くすると応答は速くなりますが、オーバーシュートや振動が増える場合があります。1.0に近づけると、より安定した穏やかな推定になります。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../parameter_reference.html" class="btn btn-neutral float-left" title="RAMPのパラメータと設定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_hall.html" class="btn btn-neutral float-right" title="Motor Sensor Hallのパラメータ設定指針" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

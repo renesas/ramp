@@ -1,0 +1,671 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List of Tuner PM Module &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">List of Tuner PM Module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="list-of-tuner-pm-module">
+<h1>List of Tuner PM Module<a class="headerlink" href="#list-of-tuner-pm-module" title="Link to this heading"></a></h1>
+<p>The changeable parameters that are used in Tuner PM module control and their initial values are listed below.</p>
+<p><strong>Table 1 Configuration Options (rm_motor_tuner_pm)</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Initial Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>General</p></td>
+<td><p>PWM timer clock frequency (Hz)</p></td>
+<td><p>RA4T1, RA6T3 : 100000000 <br> RA6T2, RA8T1 : 120000000 <br> RA8T2 : 250000000</p></td>
+<td><p>PWM timer clock frequency.</p></td>
+</tr>
+<tr class="row-odd"><td><p>General</p></td>
+<td><p>PWM cycle per control interrupt</p></td>
+<td><p>1 <br> (RA4T1 only : 2)</p></td>
+<td><p>Number of PWM cycles per current control interrupt.</p></td>
+</tr>
+<tr class="row-even"><td><p>General</p></td>
+<td><p>Speed control period (s)</p></td>
+<td><p>[3shunt]: 500e-6F (RA4T1 only: 0.001) <br> [1shunt]: 0.001 (RA4T1 only: 0.002)</p></td>
+<td><p>Speed control period in seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU Setting</p></td>
+<td><p>ADC resolution</p></td>
+<td><p>4096</p></td>
+<td><p>MCU ADC resolution.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverter Setting</p></td>
+<td><p>Current full range (A)</p></td>
+<td><p>16.5F</p></td>
+<td><p>Inverter full scale current range in Amperes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverter Setting</p></td>
+<td><p>Current limit (A)</p></td>
+<td><p>12.0F</p></td>
+<td><p>Inverter current limit in Amperes.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverter Setting</p></td>
+<td><p>Overvoltage threshold (V)</p></td>
+<td><p>60.0F</p></td>
+<td><p>Inverter overvoltage threshold in Volts.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverter Setting</p></td>
+<td><p>Undervoltage threshold (V)</p></td>
+<td><p>8.0F</p></td>
+<td><p>Inverter undervoltage threshold in Volts.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverter Setting</p></td>
+<td><p>PWM cycle time (s)</p></td>
+<td><p>50.0e-6F</p></td>
+<td><p>Inverter PWM cycle time in seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverter Setting</p></td>
+<td><p>PWM dead time (s)</p></td>
+<td><p>2.0e-6F</p></td>
+<td><p>Inverter PWM dead time in seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverter Setting</p></td>
+<td><p>Minimum duty cycle</p></td>
+<td><p>0.1F</p></td>
+<td><p>Minimum PWM duty cycle.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverter Setting</p></td>
+<td><p>Maximum duty cycle</p></td>
+<td><p>0.9F</p></td>
+<td><p>Maximum PWM duty cycle.</p></td>
+</tr>
+<tr class="row-even"><td><p>Rdiff Settings</p></td>
+<td><p>Target current A</p></td>
+<td><p>0.6F</p></td>
+<td><p>Target current A (normalized).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rdiff Settings</p></td>
+<td><p>Target current B</p></td>
+<td><p>0.8F</p></td>
+<td><p>Target current B (normalized).</p></td>
+</tr>
+<tr class="row-even"><td><p>Rdiff Settings</p></td>
+<td><p>VD step wait (ms)</p></td>
+<td><p>5.0F</p></td>
+<td><p>VD step wait time (ms).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rdiff Settings</p></td>
+<td><p>Stabilization wait</p></td>
+<td><p>10.0F</p></td>
+<td><p>Stabilization wait time (same unit as VD step wait).</p></td>
+</tr>
+<tr class="row-even"><td><p>LDQ Settings</p></td>
+<td><p>RLD frequency (Hz)</p></td>
+<td><p>200.0F</p></td>
+<td><p>RLD injection frequency (Hz).</p></td>
+</tr>
+<tr class="row-odd"><td><p>LDQ Settings</p></td>
+<td><p>LQ frequency (Hz)</p></td>
+<td><p>1000.0F</p></td>
+<td><p>LQ injection frequency (Hz).</p></td>
+</tr>
+<tr class="row-even"><td><p>Ke Settings</p></td>
+<td><p>Open-loop target frequency (Hz)</p></td>
+<td><p>200.0F</p></td>
+<td><p>Open-loop target frequency (Hz).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ke Settings</p></td>
+<td><p>Open-loop ramp-up rate (Hz/s)</p></td>
+<td><p>20.0F</p></td>
+<td><p>Open-loop ramp-up rate (Hz/s).</p></td>
+</tr>
+<tr class="row-even"><td><p>JD Settings</p></td>
+<td><p>Speed oscillation frequency (Hz)</p></td>
+<td><p>5.0F</p></td>
+<td><p>Speed oscillation frequency (Hz).</p></td>
+</tr>
+<tr class="row-odd"><td><p>JD Settings</p></td>
+<td><p>Speed oscillation amplitude coef</p></td>
+<td><p>0.15F</p></td>
+<td><p>Speed oscillation amplitude coefficient.</p></td>
+</tr>
+<tr class="row-even"><td><p>JD Settings</p></td>
+<td><p>Speed oscillation amplitude coef min</p></td>
+<td><p>0.05F</p></td>
+<td><p>Minimum speed oscillation amplitude coefficient.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FOC Base Settings</p></td>
+<td><p>Open-loop to Closed-loop speed threshold coefficient</p></td>
+<td><p>0.30F</p></td>
+<td><p>Speed threshold coefficient for Open-loop to Closed-loop transition. Final value will be multiplied by base speed.</p></td>
+</tr>
+<tr class="row-even"><td><p>FOC Base Settings</p></td>
+<td><p>Closed-loop to Open-loop speed threshold coefficient</p></td>
+<td><p>0.25F</p></td>
+<td><p>Speed threshold coefficient for Closed-loop to Open-loop transition. Final value will be multiplied by base speed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FOC Base Settings</p></td>
+<td><p>Assumed inertia</p></td>
+<td><p>1.0E-6F</p></td>
+<td><p>Assumed mechanical inertia.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="how-to-set-each-parameter">
+<h1>How to set each parameter<a class="headerlink" href="#how-to-set-each-parameter" title="Link to this heading"></a></h1>
+<p>This section explains how to determine each parameter in <strong>Motor Tuner PM</strong> based on
+motor control theory (FOC), inverter hardware, and how the parameters are actually
+used inside <code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code> (see XML configuration).</p>
+<hr class="docutils" />
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
+<section id="pwm-timer-clock-frequency-hz">
+<h3>PWM timer clock frequency (Hz)<a class="headerlink" href="#pwm-timer-clock-frequency-hz" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Clock frequency driving the PWM timer.</p>
+<p><strong>Used in XML</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">mcu_pwm_resolution</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">pwm_timer_clock_freq_hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">inv_info_pwm_cycle_s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span>
+</pre></div>
+</div>
+<p><strong>Guideline</strong>
+Set this to the <strong>actual timer clock after prescaler</strong>, not CPU clock.</p>
+<p><strong>Formula</strong></p>
+<div class="math notranslate nohighlight">
+\[
+N_{\text{PWM}} = f_{\text{timer}} \cdot T_{\text{PWM}} \cdot 0.5
+\]</div>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>Timer clock = 120 MHz</p></li>
+<li><p>PWM period = 50 µs</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[
+N_{\text{PWM}} = 120\times10^6 \cdot 50\times10^{-6} \cdot 0.5 = 3000
+\]</div>
+</section>
+<hr class="docutils" />
+<section id="pwm-cycle-per-control-interrupt">
+<h3>PWM cycle per control interrupt<a class="headerlink" href="#pwm-cycle-per-control-interrupt" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Number of PWM cycles per <strong>current control interrupt</strong>.</p>
+<p><strong>Motor control meaning</strong>
+Defines the <strong>current loop sampling frequency</strong>:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{i} = \frac{f_{\text{PWM}}}{N_{\text{tick}}}
+\]</div>
+<p><strong>Guideline</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code> → fastest response (recommended)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&gt;1</span></code> → reduce CPU load but slows current loop</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>PWM = 20 kHz</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PWM</span> <span class="pre">cycle</span> <span class="pre">per</span> <span class="pre">control</span> <span class="pre">interrupt</span> <span class="pre">=</span> <span class="pre">2</span></code></p></li>
+</ul>
+<p>→ Current loop = 10 kHz</p>
+</section>
+<hr class="docutils" />
+<section id="speed-control-period-s">
+<h3>Speed control period (s)<a class="headerlink" href="#speed-control-period-s" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Execution period of the <strong>speed PI loop</strong>.</p>
+<p><strong>Motor control rule</strong>
+Speed loop bandwidth should be <strong>5–10× slower</strong> than current loop.</p>
+<p><strong>Formula</strong></p>
+<div class="math notranslate nohighlight">
+\[
+T_{\omega} \ge 10 \cdot T_{i}
+\]</div>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>Current loop = 10 kHz → 100 µs</p></li>
+<li><p>Speed loop = 500 µs ✅</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="mcu-setting">
+<h2>MCU Setting<a class="headerlink" href="#mcu-setting" title="Link to this heading"></a></h2>
+<section id="adc-resolution">
+<h3>ADC resolution<a class="headerlink" href="#adc-resolution" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+ADC counts corresponding to full scale.</p>
+<p><strong>Used in XML</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">mcu_adc_resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_resolution</span>
+</pre></div>
+</div>
+<p><strong>Guideline</strong>
+Set exactly to MCU ADC resolution:</p>
+<ul class="simple">
+<li><p>12‑bit → 4096</p></li>
+<li><p>14‑bit → 16384</p></li>
+</ul>
+<p><strong>Effect</strong>
+Directly affects:</p>
+<ul class="simple">
+<li><p>current quantization</p></li>
+<li><p>observer noise floor</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="inverter-setting">
+<h2>Inverter Setting<a class="headerlink" href="#inverter-setting" title="Link to this heading"></a></h2>
+<section id="current-full-range-a">
+<h3>Current full range (A)<a class="headerlink" href="#current-full-range-a" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Maximum measurable phase current.</p>
+<p><strong>Used in FOC</strong>
+Current normalization:</p>
+<div class="math notranslate nohighlight">
+\[
+i_{\text{norm}} = \frac{i_{\text{meas}}}{I_{\text{full}}}
+\]</div>
+<p><strong>Guideline</strong></p>
+<div class="math notranslate nohighlight">
+\[
+I_{\text{full}} \ge 1.2 \times I_{\text{rated}}
+\]</div>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>Motor rated current = 12 A</p></li>
+<li><p>Set full range = 16.5 A ✅</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="current-limit-a">
+<h3>Current limit (A)<a class="headerlink" href="#current-limit-a" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Software overcurrent limit.</p>
+<p><strong>Used in XML</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">inv_info_current_limit</span>
+</pre></div>
+</div>
+<p><strong>Guideline</strong></p>
+<div class="math notranslate nohighlight">
+\[
+I_{\text{limit}} \le I_{\text{full}}
+\]</div>
+<p>Typical:</p>
+<ul class="simple">
+<li><p>70–90% of inverter rating</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>Full range = 16.5 A</p></li>
+<li><p>Limit = 12 A ✅</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="overvoltage-threshold-v">
+<h3>Overvoltage threshold (V)<a class="headerlink" href="#overvoltage-threshold-v" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+DC bus overvoltage protection threshold.</p>
+<p><strong>Guideline</strong></p>
+<div class="math notranslate nohighlight">
+\[
+V_{\text{OV}} \le 0.9 \cdot V_{\text{DC,max}}
+\]</div>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>48 V system</p></li>
+<li><p>Threshold = 60 V (regen margin)</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="undervoltage-threshold-v">
+<h3>Undervoltage threshold (V)<a class="headerlink" href="#undervoltage-threshold-v" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+DC bus undervoltage shutdown threshold.</p>
+<p><strong>Guideline</strong>
+Set above:</p>
+<ul class="simple">
+<li><p>gate driver UVLO</p></li>
+<li><p>control logic minimum voltage</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>12 V system → 8 V ✅</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="pwm-cycle-time-s">
+<h3>PWM cycle time (s)<a class="headerlink" href="#pwm-cycle-time-s" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+PWM switching period.</p>
+<p><strong>Motor control tradeoff</strong></p>
+<ul class="simple">
+<li><p>Smaller → better current ripple</p></li>
+<li><p>Larger → lower switching loss</p></li>
+</ul>
+<p><strong>Guideline</strong>
+Typical PMSM:</p>
+<ul class="simple">
+<li><p>20–40 kHz → 25–50 µs</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="pwm-dead-time-s">
+<h3>PWM dead time (s)<a class="headerlink" href="#pwm-dead-time-s" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Dead time inserted between high/low switches.</p>
+<p><strong>Guideline</strong>
+Set from gate driver + MOSFET data:</p>
+<div class="math notranslate nohighlight">
+\[
+t_{\text{dead}} &gt; t_{\text{fall}} + t_{\text{delay}}
+\]</div>
+<p><strong>Typical</strong></p>
+<ul class="simple">
+<li><p>1–3 µs</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="minimum-duty-cycle">
+<h3>Minimum duty cycle<a class="headerlink" href="#minimum-duty-cycle" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Lower PWM clamp.</p>
+<p><strong>Purpose</strong>
+Avoid:</p>
+<ul class="simple">
+<li><p>bootstrap UV</p></li>
+<li><p>nonlinear switching region</p></li>
+</ul>
+<p><strong>Typical</strong>
+0.05–0.1</p>
+</section>
+<hr class="docutils" />
+<section id="maximum-duty-cycle">
+<h3>Maximum duty cycle<a class="headerlink" href="#maximum-duty-cycle" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Upper PWM clamp.</p>
+<p><strong>Purpose</strong>
+Reserve dead‑time margin.</p>
+<p><strong>Typical</strong>
+0.9–0.95</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="rdiff-settings-stator-resistance-measurement">
+<h2>Rdiff Settings (Stator Resistance Measurement)<a class="headerlink" href="#rdiff-settings-stator-resistance-measurement" title="Link to this heading"></a></h2>
+<section id="target-current-a-b">
+<h3>Target current A / B<a class="headerlink" href="#target-current-a-b" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Normalized current injection levels.</p>
+<div class="math notranslate nohighlight">
+\[
+I = I_{\text{full}} \cdot I_{\text{target}}
+\]</div>
+<p><strong>Guideline</strong></p>
+<ul class="simple">
+<li><p>A: low current (thermal safe)</p></li>
+<li><p>B: higher current (better SNR)</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<ul class="simple">
+<li><p>Full range = 16.5 A</p></li>
+<li><p>Target A = 0.6 → 9.9 A</p></li>
+<li><p>Target B = 0.8 → 13.2 A</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="vd-step-wait-ms">
+<h3>VD step wait (ms)<a class="headerlink" href="#vd-step-wait-ms" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Wait time after voltage step.</p>
+<p><strong>Motor control meaning</strong>
+Allow current to reach steady state:</p>
+<div class="math notranslate nohighlight">
+\[
+t \ge 5\tau_e = 5\frac{L}{R}
+\]</div>
+</section>
+<hr class="docutils" />
+<section id="stabilization-wait">
+<h3>Stabilization wait<a class="headerlink" href="#stabilization-wait" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Extra settling time before measurement.</p>
+<p><strong>Guideline</strong>
+Same unit as VD step wait.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="ldq-settings-inductance-identification">
+<h2>LDQ Settings (Inductance Identification)<a class="headerlink" href="#ldq-settings-inductance-identification" title="Link to this heading"></a></h2>
+<section id="rld-frequency-hz">
+<h3>RLD frequency (Hz)<a class="headerlink" href="#rld-frequency-hz" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+High‑frequency d‑axis voltage injection.</p>
+<p><strong>Guideline</strong></p>
+<div class="math notranslate nohighlight">
+\[
+f_{RLD} \gg f_{\text{elec}}
+\]</div>
+<p>but</p>
+<div class="math notranslate nohighlight">
+\[
+f_{RLD} &lt; 0.2 f_{\text{PWM}}
+\]</div>
+<p><strong>Typical</strong>
+100–300 Hz</p>
+</section>
+<hr class="docutils" />
+<section id="lq-frequency-hz">
+<h3>LQ frequency (Hz)<a class="headerlink" href="#lq-frequency-hz" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+q‑axis inductance injection frequency.</p>
+<p><strong>Guideline</strong>
+Higher than RLD for better separation.</p>
+<p><strong>Typical</strong>
+800–1500 Hz</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="ke-settings-backemf-constant">
+<h2>Ke Settings (Back‑EMF Constant)<a class="headerlink" href="#ke-settings-backemf-constant" title="Link to this heading"></a></h2>
+<section id="open-loop-target-frequency-hz">
+<h3>Open-loop target frequency (Hz)<a class="headerlink" href="#open-loop-target-frequency-hz" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Final electrical frequency during open‑loop spin.</p>
+<p><strong>Relation</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\omega_e = 2\pi f_e
+\]</div>
+<p><strong>Guideline</strong>
+Reach region where BEMF is measurable but safe.</p>
+</section>
+<hr class="docutils" />
+<section id="open-loop-ramp-up-rate-hz-s">
+<h3>Open-loop ramp-up rate (Hz/s)<a class="headerlink" href="#open-loop-ramp-up-rate-hz-s" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Acceleration of electrical frequency.</p>
+<p><strong>Guideline</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\frac{df}{dt} &lt; \frac{T_{\max}}{J \cdot 2\pi}
+\]</div>
+<p>Lower value for high inertia loads.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="jd-settings-inertia-identification">
+<h2>JD Settings (Inertia Identification)<a class="headerlink" href="#jd-settings-inertia-identification" title="Link to this heading"></a></h2>
+<section id="speed-oscillation-frequency-hz">
+<h3>Speed oscillation frequency (Hz)<a class="headerlink" href="#speed-oscillation-frequency-hz" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong><br />
+Injected speed oscillation frequency.</p>
+<p><strong>Guideline</strong>
+Below mechanical resonance:</p>
+<ul class="simple">
+<li><p>2–10 Hz typical</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="speed-oscillation-amplitude-coef">
+<h3>Speed oscillation amplitude coef<a class="headerlink" href="#speed-oscillation-amplitude-coef" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong>
+Normalized oscillation amplitude.</p>
+<p><strong>Tradeoff</strong></p>
+<ul class="simple">
+<li><p>Too small → poor SNR</p></li>
+<li><p>Too large → nonlinear torque</p></li>
+</ul>
+<p><strong>Typical</strong>
+0.1–0.2</p>
+</section>
+<hr class="docutils" />
+<section id="speed-oscillation-amplitude-coef-min">
+<h3>Speed oscillation amplitude coef min<a class="headerlink" href="#speed-oscillation-amplitude-coef-min" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong>
+Lower bound for adaptive reduction.</p>
+<p><strong>Typical</strong>
+0.05</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="foc-base-settings">
+<h2>FOC Base Settings<a class="headerlink" href="#foc-base-settings" title="Link to this heading"></a></h2>
+<section id="open-loop-to-closed-loop-speed-threshold-coefficient">
+<h3>Open-loop to Closed-loop speed threshold coefficient<a class="headerlink" href="#open-loop-to-closed-loop-speed-threshold-coefficient" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong>
+Transition speed from open‑loop to sensorless FOC.</p>
+<p><strong>Used in XML</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\omega_{\text{th}} = \text{coef} \times \text{base\_speed}
+\]</div>
+<p><strong>Guideline</strong>
+0.2–0.4</p>
+</section>
+<hr class="docutils" />
+<section id="closed-loop-to-open-loop-speed-threshold-coefficient">
+<h3>Closed-loop to Open-loop speed threshold coefficient<a class="headerlink" href="#closed-loop-to-open-loop-speed-threshold-coefficient" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong>
+Fallback threshold for loss of observer lock.</p>
+<p><strong>Guideline</strong>
+Slightly lower than OL→CL threshold to avoid chattering.</p>
+</section>
+<hr class="docutils" />
+<section id="assumed-inertia">
+<h3>Assumed inertia<a class="headerlink" href="#assumed-inertia" title="Link to this heading"></a></h3>
+<p><strong>Definition</strong>
+Mechanical inertia used for observer and speed PI.</p>
+<p><strong>Used in</strong></p>
+<ul class="simple">
+<li><p>speed observer</p></li>
+<li><p>acceleration limiting</p></li>
+</ul>
+<p><strong>Guideline</strong>
+If unknown:</p>
+<ul class="simple">
+<li><p>start small (1e‑6)</p></li>
+<li><p>increase if oscillation occurs</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

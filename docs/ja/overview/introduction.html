@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMPとは &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ドキュメントの対象範囲" href="documentation_scope.html" />
+    <link rel="prev" title="概要とイントロダクション" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">概要とイントロダクション</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RAMPとは</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">次に読むページ</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="documentation_scope.html">ドキュメントの対象範囲</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMPリファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="index.html">概要とイントロダクション</a></li>
+      <li class="breadcrumb-item active">RAMPとは</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ramp">
+<h1>RAMPとは<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
+<p><strong>Rapidly Adaptable Motor Control Platform (RAMP)</strong> は、Renesas Flexible Software Package (FSP) に統合されたモジュール型のモータ制御ミドルウェアです。制御、軌道、フィードバック、チューニング、ハードウェアインターフェースなどの機能を連携するモジュールとして構成し、アプリケーションに必要な機能を組み合わせて使用できます。</p>
+<p>RAMPは、モータ制御ソリューションの主な役割を次のレイヤーに分けています。</p>
+<ul class="simple">
+<li><p><strong>Control</strong>: アプリケーション向けの主要インターフェースを提供し、モータ動作、状態遷移、エラー処理を調整します。</p></li>
+<li><p><strong>Trajectory</strong>: アプリケーションからの指令を、制御された設定値に変換します。</p></li>
+<li><p><strong>Motor Algorithm</strong>: モータ制御方式の中核と制御ループを実装します。</p></li>
+<li><p><strong>Position and Speed Sensor</strong>: センサまたはセンサレス方式によるフィードバックを提供します。</p></li>
+<li><p><strong>Tuner</strong>: モータおよびインバータのパラメータ同定を支援します。</p></li>
+<li><p><strong>HAL Driver</strong>: モータ制御ミドルウェアをFSPの周辺機能ドライバおよび対象ハードウェアに接続します。</p></li>
+</ul>
+<p>このドキュメントでは、これらのモジュールの連携方法と、RAMPプロジェクトの使用、設定、カスタマイズ、理解に必要な情報を扱います。詳細なAPI定義はFSPミドルウェアのドキュメントを参照してください。</p>
+<section id="id1">
+<h2>次に読むページ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../get_started/index.html"><span class="std std-doc">はじめに</span></a>: プロジェクトの取得、インポート、ビルド、実行方法を確認します。</p></li>
+<li><p><a class="reference internal" href="../../en/sample_projects/index.html"><span class="std std-doc">RAMPサンプルプロジェクト</span></a>: インポートしたプロジェクトの詳細を確認します（英語）。</p></li>
+<li><p><a class="reference internal" href="../../en/how_to/index.html"><span class="std std-doc">How-toガイド</span></a>: アプリケーションロジックの組み込みやハードウェアへの適応方法を確認します（英語）。</p></li>
+<li><p><a class="reference internal" href="../../en/reference/index.html"><span class="std std-doc">リファレンス</span></a>: アーキテクチャ、モジュール、パラメータ、機能、アルゴリズムの詳細を確認します（英語）。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="概要とイントロダクション" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="documentation_scope.html" class="btn btn-neutral float-right" title="ドキュメントの対象範囲" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

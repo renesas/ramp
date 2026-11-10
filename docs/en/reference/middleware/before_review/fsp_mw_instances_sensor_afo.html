@@ -1,0 +1,826 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_sensor_afo Modular Design Document &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rm_motor_sensor_afo Modular Design Document</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-sensor-afo-modular-design-document">
+<h1>rm_motor_sensor_afo Modular Design Document<a class="headerlink" href="#rm-motor-sensor-afo-modular-design-document" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>1.1 Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_afo module is used to estimate the rotor position and rotational speed without the use of physical position sensors such as encoders or Hall sensors in the control of permanent magnet synchronous motors (PMSM). The module uses an Adaptive Flux Observer (AFO) at high speed, High Frequency Injection (HFI) or open-loop drive at low speed, and Initial Position Detection (IPD) via pulse injection at standstill. The module enables sensorless motor control, reducing system costs, improving reliability, and reducing sensor mounting space.</p>
+</section>
+<section id="scope">
+<h3>1.2 Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>This design document describes the internal structure, operating principle, configuration parameters, and API interface of the rm_motor_sensor_afo module. This module is used as a component to realize sensorless vector control (FOC) in Rapidly Adaptable Motor control Platform.</p>
+</section>
+<section id="related-document">
+<h3>1.3 Related document<a class="headerlink" href="#related-document" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>MCK Software Req Standards v0.9.docx</p></li>
+<li><p>EBD7-YA-25-0217_FSP_MC_MW_Architecture_sensor</p></li>
+<li><p>EBD7-YA-25-0222_FSP_MC_MW_Architecture_common</p></li>
+</ul>
+</section>
+<section id="terminology-and-abbreviations">
+<h3>1.4 Terminology and Abbreviations<a class="headerlink" href="#terminology-and-abbreviations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>AFO</strong>: Adaptive Flux Observer</p></li>
+<li><p><strong>HFI</strong>: High Frequency Injection</p></li>
+<li><p><strong>IPD</strong>: Initial Position Detection</p></li>
+<li><p><strong>FOC</strong>: Field Oriented Control</p></li>
+<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor</p></li>
+<li><p><strong>PLL</strong>: Phase Locked Loop</p></li>
+<li><p><strong>DQ axis</strong>: Cartesian coordinates in the rotation coordinate system (D-axis: Straight axis, Q-axis: Horizontal axis)</p></li>
+<li><p><strong>αβ axis</strong>: Cartesian coordinates in the stationary reference frame (α-axis / β-axis)</p></li>
+<li><p><strong>OL</strong>: Open Loop</p></li>
+<li><p><strong>API</strong>: Application Programming Interface</p></li>
+</ul>
+</section>
+</section>
+<section id="architecture">
+<h2>2. Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="module-configuration">
+<h3>2.1 Module Configuration<a class="headerlink" href="#module-configuration" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_afo module consists of the following key components:</p>
+<ol class="arabic simple">
+<li><p><strong>AFO</strong>: Estimating the rotor angle and speed by an Adaptive Flux Observer at high speed</p></li>
+<li><p><strong>HFI</strong>: Estimating the rotor angle from the differential current response at low speed</p></li>
+<li><p><strong>PLL Estimator</strong>: Calculating speed from the HFI phase error</p></li>
+<li><p><strong>IPD</strong>: Detecting the initial rotor position by pulse injection at standstill</p></li>
+<li><p><strong>Open-Loop Control</strong>: Responsible for control in the low speed range as an alternative to HFI</p></li>
+<li><p><strong>Mode Switching Control</strong>: Manage slow mode (open-loop or HFI) and high-speed AFO switching</p></li>
+</ol>
+<p>These components implement the Motor Sensor API and work in conjunction with the higher-level motor control modules.</p>
+</section>
+<section id="file-organization">
+<h3>2.2 File Organization<a class="headerlink" href="#file-organization" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_afo module consists of the following files:</p>
+<p><strong>Core Files</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_afo.c’: The main implementation of the module</p></li>
+<li><p>‘rm_motor_sensor_afo.h’: Module header file (instance definition)</p></li>
+</ul>
+<p><strong>Dependent Library Files</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_afobserver.h’: The header file of the AFO</p></li>
+<li><p>‘rm_motor_afobserver.c’: Implementing the AFO</p></li>
+<li><p>‘rm_motor_hfi.h’: The header file of the HFI</p></li>
+<li><p>‘rm_motor_hfi.c’: Implementing the HFI</p></li>
+<li><p>‘rm_motor_ipd.h’: The header file of the IPD</p></li>
+<li><p>‘rm_motor_ipd.c’: Implementing the IPD</p></li>
+<li><p>‘rm_motor_api.h’: Motor Control API Definition</p></li>
+<li><p>‘rm_motor_sensor_api.h’: Motor sensor API definition</p></li>
+<li><p>‘rm_motor_mc_lib.h’: Header file of the motor control library</p></li>
+</ul>
+<p><strong>Support files for FSP registration</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_sensor_afo_example.c’: Use Case</p></li>
+<li><p>‘rm_motor_sensor_afo_usage_notes.md’: Documentation on how to use it</p></li>
+<li><p>‘rm_motor_sensor_afo_tests_tg1.c’: Test code</p></li>
+<li><p>‘rm_motor_sensor_afo_tests_runner.h’: The testrunner’s header file</p></li>
+<li><p>‘rm_motor_sensor_afo_tests_runner.c’: Implement the testrunner</p></li>
+</ul>
+</section>
+<section id="dependencies">
+<h3>2.3 Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo modules rely on the following modules:</p>
+<ol class="arabic simple">
+<li><p><strong>rm_motor_api</strong>: Common Interface for Motor Control</p></li>
+<li><p><strong>rm_motor_mc_lib</strong>: Basic Library Functions for Motor Control</p></li>
+<li><p><strong>rm_motor_afobserver</strong>: Implementing the AFO</p></li>
+<li><p><strong>rm_motor_hfi</strong>: Implementing the HFI</p></li>
+<li><p><strong>rm_motor_ipd</strong>: Implementing the IPD</p></li>
+</ol>
+<p>It also takes advantage of the following hardware features:</p>
+<ul class="simple">
+<li><p>ADC: Current and Voltage Measurement</p></li>
+<li><p>Timer: Manage control cycles</p></li>
+<li><p>PWM Output: Generates motor drive signals</p></li>
+</ul>
+</section>
+<section id="interface-overview">
+<h3>2.4 Interface Overview<a class="headerlink" href="#interface-overview" title="Link to this heading"></a></h3>
+<p>The rm_motor_sensor_afo module implements a ‘motor_sensor_api_t’ interface and provides the following key APIs:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_api_t</span><span class="w"> </span><span class="n">g_motor_sensor_on_motor_sensor_afo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Open</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Close</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Reset</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_ParameterUpdate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedInit</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_AngleSpeedInit</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedCalc</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">positionSpeedGet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_PositionSpeedGet</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Through these functions, the higher-level module can initialize, set, and calculate the angle and velocity of the AFO sensor.</p>
+</section>
+</section>
+<section id="module-details">
+<h2>3. Module Details<a class="headerlink" href="#module-details" title="Link to this heading"></a></h2>
+<section id="afo">
+<h3>3.1 AFO<a class="headerlink" href="#afo" title="Link to this heading"></a></h3>
+<p>The AFO provides the ability to estimate the rotor angle and speed using an Adaptive Flux Observer at high speed.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Estimation of the rotor flux from voltage and current on the stationary (αβ) axes</p></li>
+<li><p>Adaptive speed estimation by the adaptive mechanism</p></li>
+<li><p>Estimated angle and speed calculation from the estimated rotor flux vector</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_af_obs_observer()’: Run the observer</p></li>
+<li><p>‘rm_motor_af_obs_gain_calc()’: Calculate observer gain</p></li>
+<li><p>‘rm_motor_af_obs_calc_adaptive_speed()’: Calculate the adaptive speed</p></li>
+<li><p>‘rm_motor_af_obs_calc_est_angle()’: Calculate the estimated angle</p></li>
+<li><p>‘rm_motor_af_obs_calc_est_speed()’: Calculate the estimated speed</p></li>
+<li><p>‘rm_motor_af_obs_reset()’: Reset the observer state</p></li>
+</ul>
+<p><strong>Control Structure</strong>: <code class="docutils literal notranslate"><span class="pre">motor_af_observer_t</span> <span class="pre">af_obs_ctrl</span></code></p>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_af_observer</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_dt</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Control period</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// A-axis estimated current [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// B-axis estimated current [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ra_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// A-axis rotor flux [Wb]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_rb_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// B-axis rotor flux [Wb]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_est_speed</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Estimated speed [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_adaptive_speed</span><span class="p">;</span><span class="w">               </span><span class="c1">// Adaptive speed [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ki_term</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Integral term of adaptive mechanism</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_acceleration</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Adaptive acceleration [rad/s^2]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_err</span><span class="p">;</span><span class="w">                       </span><span class="c1">// Error of estimated A-axis current [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_err</span><span class="p">;</span><span class="w">                       </span><span class="c1">// Error of estimated B-axis current [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e1</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Correction term for estimated A-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e2</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Correction term for estimated B-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e3</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Correction term for estimated A-axis rotor flux</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e4</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Correction term for estimated B-axis rotor flux</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// Integral term for A-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// Integral term for B-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ra_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// Integral term for A-axis rotor flux</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_rb_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// Integral term for B-axis rotor flux</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_model_err</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Model error of observer output</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k</span><span class="p">;</span><span class="w">                            </span><span class="c1">// Observer gain parameter for parallel axis</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k0</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Observer gain parameter for orthogonal axis</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k0_base</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Input parameter of k0 for observer gain calculation</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_cpeff_lpf_omega</span><span class="p">;</span><span class="w"> </span><span class="c1">// Cut-off frequency of LPF for k0 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_wac</span><span class="p">;</span><span class="w">                          </span><span class="c1">// Cut-off frequency of adaptive mechanism [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g1</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Observer gain g1</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g2</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Observer gain g2</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g3</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Observer gain g3</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g4</span><span class="p">;</span><span class="w">                           </span><span class="c1">// Observer gain g4</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_va</span><span class="p">;</span><span class="w">                           </span><span class="c1">// A-axis input voltage for observer [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_vb</span><span class="p">;</span><span class="w">                           </span><span class="c1">// B-axis input voltage for observer [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_angle_est</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Estimated angle [rad]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_angle_table</span><span class="p">[</span><span class="n">ANGLE_ARY_SIZE</span><span class="p">];</span><span class="w">  </span><span class="c1">// Angle table for calculating estimated speed</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ref_speed_rad</span><span class="p">;</span><span class="w">                </span><span class="c1">// Reference speed (electrical) [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_limit_for_gain</span><span class="p">;</span><span class="w">  </span><span class="c1">// Limit speed of stable k0 = k [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_limit_for_model</span><span class="p">;</span><span class="w"> </span><span class="c1">// Limit speed of adaptive speed used in gain calculation [rad/s]</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_speed_table_full_flag</span><span class="p">;</span><span class="w">        </span><span class="c1">// Flag indicating whether the table is full</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_angle_table_index</span><span class="p">;</span><span class="w">            </span><span class="c1">// Index of angle table</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_fc_div_fs</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Current control frequency / speed control frequency</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ctrl_on</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Flag for controlling AFO (ON/OFF)</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_af_observer_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hfi">
+<h3>3.2 HFI<a class="headerlink" href="#hfi" title="Link to this heading"></a></h3>
+<p>The HFI injects a high-frequency voltage and estimates the rotor angle from the differential current response in the low speed range.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>High-frequency voltage pulse injection</p></li>
+<li><p>Differential current calculation</p></li>
+<li><p>Magnetic pole polarity discrimination for initial position detection (position flag PF evaluation)</p></li>
+<li><p>Angle error calculation</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_hfi_vd_pulse_injection()’: Inject the high-frequency voltage pulse</p></li>
+<li><p>‘rm_motor_hfi_calc_current()’: Calculate the differential current</p></li>
+<li><p>‘rm_motor_hfi_calc_pf()’: Calculate the position flag (PF)</p></li>
+<li><p>‘rm_motor_hfi_calc_dtheta()’: Calculate the angle error</p></li>
+<li><p>‘rm_motor_hfi_reset()’: Reset the HFI state</p></li>
+</ul>
+<p><strong>Control Structure</strong>: <code class="docutils literal notranslate"><span class="pre">motor_hfi_est_t</span> <span class="pre">hfi_ctrl</span></code></p>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hfi_est</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_ang_est_count</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Cycle count during initial position detection</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_estmode_state_chg_cnt</span><span class="p">;</span><span class="w">            </span><span class="c1">// Wait count during transition between Slow and High</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_div_ang_cnt</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Convergence count for angle during initial position detection</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pf_calculated</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Completed flag of polarity detection calculation</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_posest_calculated</span><span class="p">;</span><span class="w">                </span><span class="c1">// Completed flag of angle estimation convergence</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_freq</span><span class="p">;</span><span class="w">                       </span><span class="c1">// Ratio of the HFI frequency</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_cur_chg_cnt</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Count of transition between Slow and High</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_cnt</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Count of same-direction voltage applications per cycle</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_sign</span><span class="p">;</span><span class="w">                       </span><span class="c1">// Direction of injected voltage (0: minus, 1: plus)</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pf_start_cnt</span><span class="p">;</span><span class="w">                     </span><span class="c1">// Wait count before starting PF calculation</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_div_ang</span><span class="p">;</span><span class="w">                          </span><span class="c1">// Difference between new and old angle from HFI</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_last_ang</span><span class="p">;</span><span class="w">                         </span><span class="c1">// Last estimated angle</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf</span><span class="p">;</span><span class="w">                               </span><span class="c1">// Polarity flag from magnetic saturation current change</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_volt_pulse_inj</span><span class="p">;</span><span class="w">                   </span><span class="c1">// Magnitude of injected voltage</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_id_p</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// Table of detected d-axis current for positive pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_id_n</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// Table of detected d-axis current for negative pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_iq_p</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// Table of detected q-axis current for positive pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_iq_n</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// Table of detected q-axis current for negative pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_id</span><span class="p">;</span><span class="w">                         </span><span class="c1">// Delta of d-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_iq</span><span class="p">;</span><span class="w">                         </span><span class="c1">// Delta of q-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_ang</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Estimation error of angle used in HFI</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_ref_pulse_inj</span><span class="p">;</span><span class="w">                    </span><span class="c1">// Injected voltage reference</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_ad_ave</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Average of d-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_iq_ad_ave</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Average of q-axis current</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_peak_p</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Peak of d-axis current for positive pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_peak_n</span><span class="p">;</span><span class="w">                        </span><span class="c1">// Peak of d-axis current for negative pulse</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf_last_idc_plus</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Last positive peak of d-axis current for PF</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf_last_idc_minus</span><span class="p">;</span><span class="w">                </span><span class="c1">// Last negative peak of d-axis current for PF</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_ctrl_period</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Control period</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_boot_pulse_vd_inj</span><span class="p">;</span><span class="w">                </span><span class="c1">// Magnitude of injected voltage during Boot</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_drive_pulse_vd_inj</span><span class="p">;</span><span class="w">               </span><span class="c1">// Magnitude of injected voltage during Drive</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_boot_pulse_freq</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Ratio of the HFI frequency at boot</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_drive_pulse_freq</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Ratio of the HFI frequency at drive</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hfi_est_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="pll-estimator">
+<h3>3.3 PLL Estimator<a class="headerlink" href="#pll-estimator" title="Link to this heading"></a></h3>
+<p>The PLL estimator calculates the rotor speed from the HFI phase error.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Phase error calculation</p></li>
+<li><p>PI-controlled speed estimation</p></li>
+<li><p>Position estimation by integrating angles</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_hfi_pll()’: Estimate speed by PLL</p></li>
+<li><p>‘rm_motor_hfi_pll_gain_calc()’: Calculate PLL gain</p></li>
+<li><p>‘rm_motor_hfi_pll_reset()’: Reset PLL state</p></li>
+</ul>
+<p><strong>Control Structure</strong>: <code class="docutils literal notranslate"><span class="pre">motor_hfi_pll_est_t</span> <span class="pre">hfi_pll_est_ctrl</span></code></p>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hfi_pll_est</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_kp_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// Proportional gain for PLL</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ki_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// Integral gain for PLL</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_i_est_speed</span><span class="p">;</span><span class="w">   </span><span class="c1">// Integrator for PLL</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hfi_pll_est_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="ipd-initial-position-detection">
+<h3>3.4 IPD (Initial Position Detection)<a class="headerlink" href="#ipd-initial-position-detection" title="Link to this heading"></a></h3>
+<p>IPD estimates the initial rotor position at standstill by injecting short voltage pulses and comparing the resulting current responses.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Voltage pulse injection in multiple directions</p></li>
+<li><p>Maximum current comparison</p></li>
+<li><p>Initial electrical angle estimation</p></li>
+</ul>
+<p><strong>Implementation Function</strong>:</p>
+<ul class="simple">
+<li><p>‘rm_motor_ipd_init()’: Initialize the IPD instance</p></li>
+<li><p>‘rm_motor_ipd_run()’: Execute the IPD sequence</p></li>
+<li><p>‘rm_motor_ipd_reset()’: Reset the IPD state</p></li>
+</ul>
+<p><strong>Control Structure</strong>: <code class="docutils literal notranslate"><span class="pre">motor_ipd_ctrl_t</span> <span class="pre">ipd_ctrl</span></code></p>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_ipd</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_count</span><span class="p">;</span><span class="w">                   </span><span class="c1">// Internal counter</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_inj_status</span><span class="p">;</span><span class="w">              </span><span class="c1">// Voltage injection status</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_wait_status</span><span class="p">;</span><span class="w">             </span><span class="c1">// Wait status</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_flag_ipd_end</span><span class="p">;</span><span class="w">                </span><span class="c1">// Set to 1 when angle estimation completed</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vu_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// U phase voltage reference [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vv_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// V phase voltage reference [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vw_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// W phase voltage reference [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuvw_max</span><span class="p">[</span><span class="n">MOTOR_IPD_INDEX_NUM</span><span class="p">];</span><span class="w"> </span><span class="c1">// Stored max value of current [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuv_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Iuv - Ivu|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuw_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Iuw - Iwu|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ivw_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Ivw - Iwv|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_idif_max</span><span class="p">;</span><span class="w">                      </span><span class="c1">// Maximum of the above differences</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ipd_angle_rad</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Estimated electrical angle [rad]</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_ipd_ctrl_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="open-loop-control">
+<h3>3.5 Open-Loop Control<a class="headerlink" href="#open-loop-control" title="Link to this heading"></a></h3>
+<p>Open-loop control is a control scheme used at low speed as an alternative to HFI, selected by the slow mode setting.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Forced angular generation</p></li>
+<li><p>Speed ramp-up control</p></li>
+<li><p>Setting Id/Iq Reference Values</p></li>
+<li><p>Optional open-loop damping to suppress vibration</p></li>
+</ul>
+<p><strong>Control Structure</strong>: <code class="docutils literal notranslate"><span class="pre">motor_oldamp_sub_t</span> <span class="pre">openloop_ctrl</span></code></p>
+<p><strong>Data Structure</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_oldamp_sub</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_common_lpf_t</span><span class="w"> </span><span class="n">st_ed_lpf</span><span class="p">;</span><span class="w">             </span><span class="c1">// Ed LPF structure</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">              </span><span class="n">f_damp_comp_gain</span><span class="p">;</span><span class="w">      </span><span class="c1">// Gain for open-loop damping</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">              </span><span class="n">f_fb_speed_limit_rate</span><span class="p">;</span><span class="w"> </span><span class="c1">// Limit of speed feedback rate</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_oldamp_sub_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="mode-switching">
+<h3>3.6 Mode Switching<a class="headerlink" href="#mode-switching" title="Link to this heading"></a></h3>
+<p>The module manages switching between the slow mode (open-loop or HFI) and the high-speed AFO mode.</p>
+<p><strong>Key Features</strong>:</p>
+<ul class="simple">
+<li><p>Switching decisions based on speed thresholds</p></li>
+<li><p>Smooth transition control</p></li>
+<li><p>Adjusting the Id/Iq reference value when switching</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>4. Configuration parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>4.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>AFO-specific extension parameters are defined in the ‘motor_sensor_afo_extended_cfg_t’ structure.
+The ‘motor_sensor_afo_extended_cfg_t’ structure defines extended parameters to set the behavior of the rm_motor_sensor_afo module in detail. This structure contains the open-loop control parameters, the AFO characteristics, the HFI parameters, the IPD parameters, and the mode selection settings.</p>
+</section>
+<section id="structure-definition">
+<h3>4.2 Structure Definition<a class="headerlink" href="#structure-definition" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_afo_extended_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w">                     </span><span class="n">ol_param</span><span class="p">;</span><span class="w">         </span><span class="c1">// Parameter for open-loop damping</span>
+<span class="w">    </span><span class="n">motor_oldamp_sub_t</span><span class="w">                 </span><span class="n">ol_sub_param</span><span class="p">;</span><span class="w">     </span><span class="c1">// Sub parameter for open-loop damping</span>
+<span class="w">    </span><span class="n">motor_mcsensor_design_params_afo_t</span><span class="w"> </span><span class="n">d_param</span><span class="p">;</span><span class="w">          </span><span class="c1">// Design parameter for speed control</span>
+<span class="w">    </span><span class="n">motor_openloop_damping_t</span><span class="w">           </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w"> </span><span class="c1">// Open-loop damping active flag</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_res_coeff</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Coefficient for observer gain related with resistance [-]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_speed_coeff</span><span class="p">;</span><span class="w">               </span><span class="c1">// Coefficient for observer gain related with speed [-]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_mech_speed_limit_for_gain</span><span class="p">;</span><span class="w"> </span><span class="c1">// Speed limit for speed coeff [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_mech_speed_limit_for_model</span><span class="p">;</span><span class="c1">// Speed limit for speed in model [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_adaptive_omega</span><span class="p">;</span><span class="w">            </span><span class="c1">// Cut-off frequency for adaptive speed [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_speed_coeff_lpf_omega</span><span class="p">;</span><span class="w">     </span><span class="c1">// Cut-off frequency for speed coeff [rad/s]</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">afo_fc_div_fs</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Current cyclic freq divided by speed cycle freq [-]</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pll_est_omega</span><span class="p">;</span><span class="w">             </span><span class="c1">// Natural frequency of PLL speed estimate loop for HFI [Hz]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pll_est_zeta</span><span class="p">;</span><span class="w">              </span><span class="c1">// Damping ratio of PLL speed estimate loop for HFI</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">hfi_posest_time</span><span class="p">;</span><span class="w">               </span><span class="c1">// Minimum initial position detection time [cycle]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pf_threshold</span><span class="p">;</span><span class="w">              </span><span class="c1">// Threshold of PF whether finishing initial position detection</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hfi_pulsefreq_boot</span><span class="p">;</span><span class="w">            </span><span class="c1">// Ratio of the HFI frequency at boot to the current control frequency</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hfi_pulsefreq_drive</span><span class="p">;</span><span class="w">           </span><span class="c1">// Ratio of the HFI frequency at drive to the current control frequency</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_est_timeout_cnt</span><span class="p">;</span><span class="w">            </span><span class="c1">// Timeout count for HFI estimation</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pulsevolt_boot</span><span class="p">;</span><span class="w">            </span><span class="c1">// Magnitude of injected voltage during Boot [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pulsevolt_drive</span><span class="p">;</span><span class="w">           </span><span class="c1">// Magnitude of injected voltage during Drive [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_mech_speed_slow_to_high</span><span class="p">;</span><span class="w">   </span><span class="c1">// Threshold mechanical speed from slow to high [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_mech_speed_high_to_slow</span><span class="p">;</span><span class="w">   </span><span class="c1">// Threshold mechanical speed from high to slow [rad/s]</span>
+
+<span class="w">    </span><span class="n">motor_sensor_afo_slow_mode_t</span><span class="w">       </span><span class="n">afo_slow_mode</span><span class="p">;</span><span class="w">       </span><span class="c1">// AFO slow mode selection</span>
+<span class="w">    </span><span class="n">motor_sensor_afo_standstill_mode_t</span><span class="w"> </span><span class="n">afo_standstill_mode</span><span class="p">;</span><span class="w"> </span><span class="c1">// AFO standstill mode selection</span>
+<span class="w">    </span><span class="n">motor_ipd_cfg_t</span><span class="w">                    </span><span class="n">ipd_cfg</span><span class="p">;</span><span class="w">             </span><span class="c1">// IPD configuration parameters</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_extended_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="control-mode-settings">
+<h3>4.3 Control Mode Settings<a class="headerlink" href="#control-mode-settings" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>afo_slow_mode</strong>: Slow mode selection</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_sensor_afo_slow_mode</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_WITH_OPENLOOP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// AFO with open-loop</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_WITH_HFI</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// AFO with HFI</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_slow_mode_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Selects the control method used in the low-speed region (open-loop or HFI)</p></li>
+</ul>
+</li>
+<li><p><strong>afo_standstill_mode</strong>: Standstill mode selection</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_sensor_afo_standstill_mode</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_FROM_DEFAULT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// Default based on slow mode</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_FROM_IPD</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// IPD</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_standstill_mode_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Selects the standstill control method (default or IPD)</p></li>
+</ul>
+</li>
+<li><p><strong>openloop_damping</strong>: Open-loop damping active flag</p>
+<ul class="simple">
+<li><p>Enable/disable the damping function during open-loop control to suppress vibration</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="afo-design-parameters">
+<h3>4.4 AFO Design Parameters<a class="headerlink" href="#afo-design-parameters" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>afo_res_coeff</strong>: Coefficient for observer gain related with resistance [-]</p>
+<ul>
+<li><p>Determines the weight of the observer gain for the resistance component</p></li>
+<li><p>Default: 1.1</p></li>
+</ul>
+</li>
+<li><p><strong>afo_speed_coeff</strong>: Coefficient for observer gain related with speed [-]</p>
+<ul>
+<li><p>Determines the weight of the observer gain for the speed component</p></li>
+<li><p>Default: 1.1</p></li>
+</ul>
+</li>
+<li><p><strong>afo_mech_speed_limit_for_gain</strong>: Speed limit for speed coefficient [rad/s]</p>
+<ul>
+<li><p>Above this speed, the gain set by <strong>afo_speed_coeff</strong> is applied through the low-pass filter of <strong>afo_speed_coeff_lpf_omega</strong></p></li>
+<li><p>Default: equivalent to 700.0 rpm</p></li>
+</ul>
+</li>
+<li><p><strong>afo_mech_speed_limit_for_model</strong>: Speed limit for speed in model [rad/s]</p>
+<ul>
+<li><p>Above this speed, the calculated adaptive speed is used inside the observer model</p></li>
+<li><p>Default: equivalent to 700.0 rpm</p></li>
+</ul>
+</li>
+<li><p><strong>afo_adaptive_omega</strong>: Cut-off frequency for adaptive speed [rad/s]</p>
+<ul>
+<li><p>Determines the responsiveness of the adaptive mechanism (speed estimation)</p></li>
+<li><p>Default: equivalent to 25.0 Hz</p></li>
+</ul>
+</li>
+<li><p><strong>afo_speed_coeff_lpf_omega</strong>: Cut-off frequency for speed coefficient LPF [rad/s]</p>
+<ul>
+<li><p>Determines the responsiveness of the speed coefficient low-pass filter</p></li>
+<li><p>Default: equivalent to 3.18 Hz</p></li>
+</ul>
+</li>
+<li><p><strong>afo_fc_div_fs</strong>: Current control frequency divided by speed control frequency [-]</p>
+<ul>
+<li><p>Ratio of the speed control period to the current control period</p></li>
+<li><p>Default: 10</p></li>
+</ul>
+</li>
+</ul>
+<p>These parameters determine the gain and response of the AFO and adaptive speed estimation.</p>
+</section>
+<section id="hfi-parameters">
+<h3>4.5 HFI Parameters<a class="headerlink" href="#hfi-parameters" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>hfi_pll_est_omega</strong>: Natural frequency of PLL speed estimate loop for HFI [Hz]</p>
+<ul>
+<li><p>Determines the responsiveness of the HFI PLL speed estimation</p></li>
+<li><p>Default: 50.0 Hz</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pll_est_zeta</strong>: Damping ratio of PLL speed estimate loop for HFI</p>
+<ul>
+<li><p>Determines the stability of the HFI PLL speed estimation</p></li>
+<li><p>Default: 1.0 (Critical Damping)</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_posest_time</strong>: Minimum initial position detection time [cycle]</p>
+<ul>
+<li><p>Minimum number of cycles to run the initial position detection</p></li>
+<li><p>Default: 4000</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pf_threshold</strong>: Threshold of PF whether finishing initial position detection</p>
+<ul>
+<li><p>The estimation is regarded as complete when the polarity flag (PF) reaches this threshold</p></li>
+<li><p>Default: 10.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsefreq_boot</strong>: Ratio of the HFI frequency at boot to the current control frequency</p>
+<ul>
+<li><p>Pulse injection frequency ratio at startup (initial position detection)</p></li>
+<li><p>Default: 3</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsefreq_drive</strong>: Ratio of the HFI frequency at drive to the current control frequency</p>
+<ul>
+<li><p>Pulse injection frequency ratio during normal drive</p></li>
+<li><p>Default: 2</p></li>
+</ul>
+</li>
+<li><p><strong>u2_est_timeout_cnt</strong>: Timeout count for HFI estimation</p>
+<ul>
+<li><p>Count regarded as a timeout when the estimation does not complete</p></li>
+<li><p>Default: 6000</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsevolt_boot</strong>: Magnitude of injected voltage during Boot [V]</p>
+<ul>
+<li><p>Injected voltage to cause magnetic saturation at startup</p></li>
+<li><p>Default: 8.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsevolt_drive</strong>: Magnitude of injected voltage during Drive [V]</p>
+<ul>
+<li><p>Injected voltage during normal drive</p></li>
+<li><p>Default: 8.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_mech_speed_slow_to_high</strong>: Threshold mechanical speed from slow to high [rad/s]</p>
+<ul>
+<li><p>Above this speed, the control switches from HFI to AFO</p></li>
+<li><p>Default: equivalent to 275.0 rpm</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_mech_speed_high_to_slow</strong>: Threshold mechanical speed from high to slow [rad/s]</p>
+<ul>
+<li><p>Below this speed, the control returns from AFO to HFI</p></li>
+<li><p>Default: equivalent to 205.0 rpm</p></li>
+</ul>
+</li>
+</ul>
+<p>These parameters control the high-frequency injection and the transition between HFI and AFO.
+The HFI pulse voltage should be large enough to produce measurable differential current but small enough to avoid audible noise. <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_slow_to_high</span></code> and <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_high_to_slow</span></code> define the hysteresis for transitioning between HFI and AFO.</p>
+</section>
+<section id="ipd-parameters-motor-ipd-cfg-t">
+<h3>4.6 IPD Parameters (motor_ipd_cfg_t)<a class="headerlink" href="#ipd-parameters-motor-ipd-cfg-t" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_ipd_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_input_count</span><span class="p">;</span><span class="w">   </span><span class="c1">// Duration of pulse injection</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_wait_count</span><span class="p">;</span><span class="w">    </span><span class="c1">// Wait time for current falling</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_inj_voltage</span><span class="p">;</span><span class="w">   </span><span class="c1">// Injection voltage amplitude [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_iq_ref_const</span><span class="p">;</span><span class="w">  </span><span class="c1">// Constant Iq reference for IPD [A]</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_ipd_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>u1_input_count</strong>: Duration of pulse injection [steps]</p>
+<ul>
+<li><p>Number of steps to apply the pulse voltage</p></li>
+<li><p>Default: 6</p></li>
+</ul>
+</li>
+<li><p><strong>u1_wait_count</strong>: Wait time for current falling [steps]</p>
+<ul>
+<li><p>Number of steps to wait for the current to decay after the pulse</p></li>
+<li><p>Default: 100</p></li>
+</ul>
+</li>
+<li><p><strong>f4_inj_voltage</strong>: Injection voltage amplitude [V]</p>
+<ul>
+<li><p>Amplitude of the pulse voltage used for initial position detection</p></li>
+<li><p>Default: 3.0</p></li>
+</ul>
+</li>
+<li><p><strong>f4_iq_ref_const</strong>: Constant Iq reference for IPD [A]</p>
+<ul>
+<li><p>Constant q-axis current reference applied during IPD</p></li>
+<li><p>Default: 1.0</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="parameter-tuning-guidelines">
+<h3>4.7 Parameter Tuning Guidelines<a class="headerlink" href="#parameter-tuning-guidelines" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>Tuning the AFO</strong>:</p>
+<ul class="simple">
+<li><p>Set ‘afo_res_coeff = 1.1f’, ‘afo_speed_coeff = 1.1f’ as default values</p></li>
+<li><p>If the observer is unstable, lower these coefficients</p></li>
+<li><p>Adjust ‘afo_adaptive_omega’ to change the responsiveness of the adaptive speed estimation (a higher value gives a faster response but is more susceptible to noise)</p></li>
+<li><p>Use ‘afo_speed_coeff_lpf_omega’ to smooth the speed coefficient transition</p></li>
+</ul>
+</li>
+<li><p><strong>Tuning the HFI PLL Estimator</strong>:</p>
+<ul class="simple">
+<li><p>Set ‘hfi_pll_est_omega = 50.0f’, ‘hfi_pll_est_zeta = 1.0f’ as default values</p></li>
+<li><p>If the speed estimation is affected by noise, lower ‘hfi_pll_est_omega’</p></li>
+<li><p>If there is an overshoot in the speed estimation, increase ‘hfi_pll_est_zeta’</p></li>
+</ul>
+</li>
+<li><p><strong>Tuning HFI Injection Parameters</strong>:</p>
+<ul class="simple">
+<li><p>Set the HFI pulse voltage large enough to produce measurable differential current but small enough to avoid audible noise</p></li>
+<li><p>Use a higher ‘hfi_pulsevolt_boot’ at startup to cause magnetic saturation for polarity discrimination</p></li>
+<li><p>Adjust ‘hfi_mech_speed_slow_to_high’ and ‘hfi_mech_speed_high_to_slow’ to provide sufficient hysteresis for stable switching</p></li>
+</ul>
+</li>
+<li><p><strong>Tuning IPD Parameters</strong>:</p>
+<ul class="simple">
+<li><p>Adjust ‘f4_inj_voltage’ large enough to detect the current difference by magnetic saturation but small enough to avoid excessive current</p></li>
+<li><p>Increase ‘u1_wait_count’ if the current does not sufficiently decay between pulses</p></li>
+</ul>
+</li>
+<li><p><strong>Control Mode Settings</strong>:</p>
+<ul class="simple">
+<li><p>Select ‘afo_slow_mode’ according to whether HFI or open-loop drive is used in the low-speed region</p></li>
+<li><p>Set ‘afo_standstill_mode’ to IPD when initial position detection is required to prevent reverse rotation at startup</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="working-with-rm-motor-sensor-afo-module">
+<h3>4.8 Working with rm_motor_sensor_afo Module<a class="headerlink" href="#working-with-rm-motor-sensor-afo-module" title="Link to this heading"></a></h3>
+<p>The ‘motor_sensor_afo_extended_cfg_t’ struct is passed to the rm_motor_sensor_afo module through the ‘p_extend’ member of the ‘motor_sensor_cfg_t’ struct:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="n">g_motor0_sensor_afo_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_extend</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_instance_t</span><span class="w"> </span><span class="n">g_motor0_sensor_afo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_ctrl</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_cfg</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_sensor_on_motor_sensor_afo</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>During module initialization, these parameters are loaded and the gain of the AFO and PLL estimator is calculated.</p>
+</section>
+</section>
+<section id="operating-modes">
+<h2>5. Operating Modes<a class="headerlink" href="#operating-modes" title="Link to this heading"></a></h2>
+<section id="standstill-mode">
+<h3>5.1 Standstill Mode<a class="headerlink" href="#standstill-mode" title="Link to this heading"></a></h3>
+<p>Standstill mode is used before the motor starts. When <code class="docutils literal notranslate"><span class="pre">afo_standstill_mode</span></code> is set to IPD, the initial rotor position is estimated by pulse injection (IPD). Otherwise the default startup based on the slow mode is used.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Estimation of the initial magnetic pole position by pulse injection (when IPD is selected)</p></li>
+<li><p>Magnetic pole position detection using magnetic saturation</p></li>
+<li><p>Prevention of reverse rotation immediately after startup</p></li>
+</ul>
+<p><strong>Sequence of Actions</strong>:</p>
+<ol class="arabic simple">
+<li><p>Select IPD or default startup at standstill</p></li>
+<li><p>When IPD is selected, apply pulse voltage to estimate the initial magnetic pole position</p></li>
+<li><p>After estimation completes, move to slow mode</p></li>
+</ol>
+</section>
+<section id="slow-mode-open-loop-or-hfi">
+<h3>5.2 Slow Mode (Open-Loop or HFI)<a class="headerlink" href="#slow-mode-open-loop-or-hfi" title="Link to this heading"></a></h3>
+<p>Slow mode is used in the low speed range where the back-EMF is too small for the AFO to estimate the angle, and the control method is selected by <code class="docutils literal notranslate"><span class="pre">afo_slow_mode</span></code>.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Open-Loop: Forced angle generation and speed ramp-up, with optional damping to suppress vibration</p></li>
+<li><p>HFI: Superimposition of high-frequency voltage and angle estimation from the differential current response</p></li>
+<li><p>Stable startup and drive in the low speed range</p></li>
+</ul>
+<p><strong>Sequence of Actions</strong>:</p>
+<ol class="arabic simple">
+<li><p>Start in slow mode after standstill mode or IPD</p></li>
+<li><p>Generate or estimate the rotor angle by open-loop or HFI</p></li>
+<li><p>When the speed exceeds the transition threshold (<code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_slow_to_high</span></code> for HFI), switch to high-speed mode</p></li>
+</ol>
+</section>
+<section id="high-speed-mode-afo">
+<h3>5.3 High-Speed Mode (AFO)<a class="headerlink" href="#high-speed-mode-afo" title="Link to this heading"></a></h3>
+<p>High-speed mode is used in the medium and high speed range where the back-EMF can be sufficiently detected. The AFO and adaptive mechanism estimate the rotor angle and speed, and control is based on them.</p>
+<p><strong>Features</strong>:</p>
+<ul class="simple">
+<li><p>Angle and speed estimation by the adaptive flux observer</p></li>
+<li><p>Continuous adjustment to the actual speed by the adaptive mechanism</p></li>
+<li><p>Speed feedback control</p></li>
+</ul>
+<p><strong>Sequence of Actions</strong>:</p>
+<ol class="arabic simple">
+<li><p>Move from slow mode to high-speed mode when the transition threshold is exceeded</p></li>
+<li><p>Continuous angle and speed estimation by the AFO and adaptive mechanism</p></li>
+<li><p>When the speed falls below <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_high_to_slow</span></code>, return to slow mode</p></li>
+</ol>
+</section>
+</section>
+<section id="error-handling">
+<h2>6. Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>This module does not define error handling.</p>
+</section>
+<section id="appendix">
+<h2>7. Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="associated-theories">
+<h3>7.1 Associated Theories<a class="headerlink" href="#associated-theories" title="Link to this heading"></a></h3>
+<p><strong>Adaptive Flux Observer (AFO)</strong>:
+The AFO consists of a flux observer that estimates the rotor flux from the voltage equation, and an adaptive mechanism that adjusts the speed contained in the observer model. Taking the rotor flux <span class="math notranslate nohighlight">\(\lambda = [\lambda_\alpha, \lambda_\beta]^\top\)</span> on the stationary (<span class="math notranslate nohighlight">\(\alpha\beta\)</span>) axes as the state, the voltage <span class="math notranslate nohighlight">\(v\)</span> as the input and the current <span class="math notranslate nohighlight">\(i\)</span> as the output, the state equation is given as follows.</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\lambda}{dt} = A(\omega)\,\lambda + B\,v, \qquad i = C\,\lambda\]</div>
+<p>The observer emulates this model and adds a feedback term proportional to the difference between the detected current <span class="math notranslate nohighlight">\(i\)</span> and the estimated current <span class="math notranslate nohighlight">\(\hat{i}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\hat{\lambda}}{dt} = A(\hat{\omega})\,\hat{\lambda} + B\,v + K\left(i - \hat{i}\right), \qquad \hat{i} = C\,\hat{\lambda}\]</div>
+<p>The magnetic pole position is obtained from the estimated rotor flux vector.</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta} = \operatorname{atan2}\!\left(\hat{\lambda}_\beta,\ \hat{\lambda}_\alpha\right)\]</div>
+<p>The adaptive mechanism computes the modeling error <span class="math notranslate nohighlight">\(\varepsilon\)</span> from the current difference and the estimated flux, and outputs the adaptive speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> by PI control so that this error decreases.</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon = \hat{\lambda}_\alpha\left(i_\beta - \hat{i}_\beta\right) - \hat{\lambda}_\beta\left(i_\alpha - \hat{i}_\alpha\right), \qquad \hat{\omega} = K_p\,\varepsilon + K_i \int \varepsilon \, dt\]</div>
+<p>The adaptive speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> is fed back to the flux observer, so that the observer model is continuously adjusted to the actual speed.</p>
+<p><strong>High Frequency Injection (HFI)</strong>:
+Since no induced voltage is generated in the low speed range, the magnetic pole position is estimated using the motor saliency. The high-frequency pulse voltage is superimposed on the d-axis voltage command. Defining the reference axes as the dc-qc axes and applying the pulse voltage <span class="math notranslate nohighlight">\(v_{dc}\)</span> only to the dc axis, the angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> is obtained from the q-axis current derivative.</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta = \frac{L_{dc}L_{qc}}{L_{qc}-L_{dc}} \cdot \frac{v_{dc}}{\dfrac{d}{dt}i_{qc}}\]</div>
+<p>The angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> is controlled to zero by a PLL (PI control), giving the estimated angular speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> and the estimated angle <span class="math notranslate nohighlight">\(\hat{\theta}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
+<p>At startup, since the angle error depends on <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span> and the polarity can only be discriminated within <span class="math notranslate nohighlight">\(\pm 90^\circ\)</span>, a higher pulse voltage than usual is applied to cause magnetic saturation. The polarity is discriminated from the sign of the polarity flag <span class="math notranslate nohighlight">\(PF\)</span>, which integrates the difference of the d-axis ripple current between the positive and negative pulses, and the discrimination is regarded as complete when <span class="math notranslate nohighlight">\(|PF| \ge PF_{th}\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[PF = \sum \left( \Delta i_{dc}^{+} - \Delta i_{dc}^{-} \right)\]</div>
+<p><strong>Initial Position Detection (IPD)</strong>:
+IPD applies pulse voltage at standstill and estimates the initial magnetic pole position using the magnetic saturation of the iron core. When the current-generated flux is in the same direction as the permanent magnet flux, the inductance decreases due to magnetic saturation, and the rising speed of the current changes according to the transient response of the RL series circuit.</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac{V}{R}\left(1 - e^{-\frac{R}{L}t}\right)\]</div>
+<p>Positive and negative pulse voltages are applied to phase pairs to detect the peak response current, and the peak current differences of the opposite pairs <span class="math notranslate nohighlight">\(\Delta I_{UV}\)</span>, <span class="math notranslate nohighlight">\(\Delta I_{UW}\)</span>, <span class="math notranslate nohighlight">\(\Delta I_{VW}\)</span> are obtained. The initial magnetic pole position is estimated from the magnitude relation of these values and the direction of the peak current.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

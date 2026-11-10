@@ -1,0 +1,641 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List of Sensor AFO Module &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">List of Sensor AFO Module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="list-of-sensor-afo-module">
+<h1>List of Sensor AFO Module<a class="headerlink" href="#list-of-sensor-afo-module" title="Link to this heading"></a></h1>
+<p>The changeable parameters that are used in AFO (Adaptive Flux Observer) Sensor module control and their initial values are listed below.</p>
+<p><strong>Table 1 Configuration Options (rm_motor_sensor_afo)</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Category</p></th>
+<th class="head text-center"><p>Sub-Category</p></th>
+<th class="head text-left"><p>Item</p></th>
+<th class="head text-left"><p>Descriptions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Control Mode</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Slow Mode</p></td>
+<td class="text-left"><p>Switches slow mode control (Open Loop or HFI)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Control Mode</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Standstill</p></td>
+<td class="text-left"><p>Enables standstill control (Default or IPD)</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Open Loop Damping</p></td>
+<td class="text-left"><p>Enable or disable damping control in open-loop</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Reference [A]</p></td>
+<td class="text-left"><p>The d-axis current reference [A] in open-loop drive</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Up Step [step]</p></td>
+<td class="text-left"><p>Number of steps required to reach the Id reference, with one step applied each inner-loop period</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Down Step [step]</p></td>
+<td class="text-left"><p>Number of steps required to ramp-down from the Id reference, with one step applied each inner-loop period</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Iq Down Proportion</p></td>
+<td class="text-left"><p>The Iq reference ramping down proportion to Iqref before open-loop</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Speed Threshold to FOC [rpm]</p></td>
+<td class="text-left"><p>The control method switches from Open-loop to FOC when speed exceeds this value</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Speed Threshold to Open-loop [rpm]</p></td>
+<td class="text-left"><p>The control method switches from FOC to Open-loop when speed falls below this value</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Transition Time to FOC [s]</p></td>
+<td class="text-left"><p>Transition time from Open-loop to FOC</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Limit of Speed Feedback Rate</p></td>
+<td class="text-left"><p>The limit of speed feedback rate</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Design Parameter</p></td>
+<td class="text-left"><p>Open-loop Damping Zeta</p></td>
+<td class="text-left"><p>Damping ratio for open-loop damping gain design</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Resistance Coefficient</p></td>
+<td class="text-left"><p>Resistance Coefficient of AFO</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Speed Coefficient</p></td>
+<td class="text-left"><p>Speed Coefficient of AFO</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Limit for Gain [rpm]</p></td>
+<td class="text-left"><p>Mechanical speed limit for AFO gain scheduling</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Limit for Model [rpm]</p></td>
+<td class="text-left"><p>Mechanical speed limit for AFO model</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Adaptive Omega [Hz]</p></td>
+<td class="text-left"><p>Adaptive omega for AFO</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Speed Coefficient LPF Cut-off [Hz]</p></td>
+<td class="text-left"><p>Speed coefficient LPF cut-off frequency for AFO</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Current Cycle Divider</p></td>
+<td class="text-left"><p>Current cycle divider for AFO</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PLL Natural Frequency [Hz]</p></td>
+<td class="text-left"><p>PLL natural frequency for HFI</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PLL Damping Ratio</p></td>
+<td class="text-left"><p>PLL damping ratio for HFI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Initial Position Detection Time [cycle]</p></td>
+<td class="text-left"><p>Initial position detection time for HFI</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PF Threshold</p></td>
+<td class="text-left"><p>PF threshold for HFI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Frequency at Boot</p></td>
+<td class="text-left"><p>Pulse frequency at boot for HFI</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Frequency at Drive</p></td>
+<td class="text-left"><p>Pulse frequency at drive for HFI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Timeout count</p></td>
+<td class="text-left"><p>Timeout count for HFI estimation</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Voltage at Boot [V]</p></td>
+<td class="text-left"><p>Pulse voltage at boot for HFI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Voltage at Drive [V]</p></td>
+<td class="text-left"><p>Pulse voltage at drive for HFI</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Slow to High [rpm]</p></td>
+<td class="text-left"><p>Mechanical speed from slow to high for HFI</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed High to Slow [rpm]</p></td>
+<td class="text-left"><p>Mechanical speed from high to slow for HFI</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Input Count [steps]</p></td>
+<td class="text-left"><p>Duration of pulse injection in IPD [steps]</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Wait Count [steps]</p></td>
+<td class="text-left"><p>Wait time for current falling in IPD [steps]</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Injection Voltage [V]</p></td>
+<td class="text-left"><p>Injection voltage amplitude for IPD [V]</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Constant Iq Reference [A]</p></td>
+<td class="text-left"><p>Constant Iq reference for IPD [A]</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 2 Configuration Options initial value (rm_motor_sensor_afo)</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Category</p></th>
+<th class="head text-center"><p>Sub-Category</p></th>
+<th class="head text-left"><p>Item</p></th>
+<th class="head"><p>Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>Control Mode</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Slow Mode</p></td>
+<td><p>Open Loop</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Control Mode</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Standstill</p></td>
+<td><p>Default</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Open Loop Damping</p></td>
+<td><p>Enable</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Reference [A]</p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Up Step [step]</p></td>
+<td><p>256</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Id Down Step [step]</p></td>
+<td><p>500</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Current Reference</p></td>
+<td class="text-left"><p>Iq Down Proportion</p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Speed Threshold to FOC [rpm]</p></td>
+<td><p>600.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Speed Threshold to Open-loop [rpm]</p></td>
+<td><p>400.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Transition</p></td>
+<td class="text-left"><p>Transition Time to FOC [s]</p></td>
+<td><p>0.025</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Limit of Speed Feedback Rate</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>Open Loop</p></td>
+<td class="text-center"><p>Design Parameter</p></td>
+<td class="text-left"><p>Open-loop Damping Zeta</p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Resistance Coefficient</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Speed Coefficient</p></td>
+<td><p>1.1</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Limit for Gain [rpm]</p></td>
+<td><p>700.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Limit for Model [rpm]</p></td>
+<td><p>700.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Adaptive Omega [Hz]</p></td>
+<td><p>25.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Speed Coefficient LPF Cut-off [Hz]</p></td>
+<td><p>3.18</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>AFO Observer</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Current Cycle Divider</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PLL Natural Frequency [Hz]</p></td>
+<td><p>50.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PLL Damping Ratio</p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Initial Position Detection Time [cycle]</p></td>
+<td><p>4000</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>PF Threshold</p></td>
+<td><p>10.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Frequency at Boot</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Frequency at Drive</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Timeout count</p></td>
+<td><p>6000</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Voltage at Boot [V]</p></td>
+<td><p>8.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Pulse Voltage at Drive [V]</p></td>
+<td><p>8.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed Slow to High [rpm]</p></td>
+<td><p>275.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>HFI</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Mechanical Speed High to Slow [rpm]</p></td>
+<td><p>205.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Input Count [steps]</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Wait Count [steps]</p></td>
+<td><p>100</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Injection Voltage [V]</p></td>
+<td><p>3.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>IPD</p></td>
+<td class="text-center"><p>-</p></td>
+<td class="text-left"><p>Constant Iq Reference [A]</p></td>
+<td><p>1.0</p></td>
+</tr>
+</tbody>
+</table>
+<section id="setting-parameters">
+<h2>Setting Parameters<a class="headerlink" href="#setting-parameters" title="Link to this heading"></a></h2>
+<p>The Motor Sensor AFO module provides sensorless rotor angle and speed estimation using an Adaptive Flux Observer (AFO). At high speed, the AFO provides continuous angle and speed estimation. At low speed, either High Frequency Injection (HFI) or open-loop drive is used, selected by the slow mode control setting. The initial rotor position can be determined using Initial Position Detection (IPD) via pulse injection.</p>
+<p>The parameters are described in the following groups:</p>
+<ul class="simple">
+<li><p>Parameters to select the control method at low speed and standstill (Control Mode)</p></li>
+<li><p>Parameters for open-loop control at low speed (Open-Loop)</p></li>
+<li><p>Parameters for the Adaptive Flux Observer at high speed (AFO Observer)</p></li>
+<li><p>Parameters for High Frequency Injection at low speed (HFI)</p></li>
+<li><p>Parameters for Initial Position Detection (IPD)</p></li>
+</ul>
+<section id="control-mode">
+<h3>Control Mode<a class="headerlink" href="#control-mode" title="Link to this heading"></a></h3>
+<p>Use the parameters below to select the control method used in the low-speed region and at standstill.</p>
+<section id="slow-mode">
+<h4>Slow Mode<a class="headerlink" href="#slow-mode" title="Link to this heading"></a></h4>
+<p>Select the control method to be used in the low-speed region. Select “Open Loop” to drive the motor in open-loop control, or “HFI” to use High Frequency Injection.</p>
+</section>
+<section id="standstill">
+<h4>Standstill<a class="headerlink" href="#standstill" title="Link to this heading"></a></h4>
+<p>Enable standstill control. Select “Default” to use the default startup, or “IPD” to use Initial Position Detection by pulse injection.</p>
+</section>
+</section>
+<section id="open-loop">
+<h3>Open-Loop<a class="headerlink" href="#open-loop" title="Link to this heading"></a></h3>
+<p>Open-loop is a method to drive the motor without using feedback of speed position, applied in the low-speed region. These parameters are used when the slow mode is set to “Open Loop”.</p>
+<section id="open-loop-damping">
+<h4>Open Loop Damping<a class="headerlink" href="#open-loop-damping" title="Link to this heading"></a></h4>
+<p>Enable or disable damping control in open-loop, which reduces vibration of the motor under open-loop control.</p>
+</section>
+<section id="id-reference-a">
+<h4>Id Reference [A]<a class="headerlink" href="#id-reference-a" title="Link to this heading"></a></h4>
+<p>Specify the d-axis current reference [A] in open-loop drive. This value should be no greater than the rated current.</p>
+</section>
+<section id="id-up-step-step">
+<h4>Id Up Step [step]<a class="headerlink" href="#id-up-step-step" title="Link to this heading"></a></h4>
+<p>Specify the number of steps required to reach the Id reference, with one step applied each inner-loop period.</p>
+</section>
+<section id="id-down-step-step">
+<h4>Id Down Step [step]<a class="headerlink" href="#id-down-step-step" title="Link to this heading"></a></h4>
+<p>Specify the number of steps required to ramp-down from the Id reference, with one step applied each inner-loop period.</p>
+</section>
+<section id="iq-down-proportion">
+<h4>Iq Down Proportion<a class="headerlink" href="#iq-down-proportion" title="Link to this heading"></a></h4>
+<p>Specify the Iq reference ramping down proportion to Iqref before open-loop.</p>
+</section>
+<section id="speed-threshold-to-foc-rpm">
+<h4>Speed Threshold to FOC [rpm]<a class="headerlink" href="#speed-threshold-to-foc-rpm" title="Link to this heading"></a></h4>
+<p>Specify the mechanical angular velocity (rpm) at which the control method switches from open-loop to FOC. Specify a velocity that is sufficiently higher than the “Speed Threshold to Open-loop” parameter.</p>
+</section>
+<section id="speed-threshold-to-open-loop-rpm">
+<h4>Speed Threshold to Open-loop [rpm]<a class="headerlink" href="#speed-threshold-to-open-loop-rpm" title="Link to this heading"></a></h4>
+<p>Specify the mechanical angular velocity (rpm) at which the control method switches from FOC to open-loop.</p>
+</section>
+<section id="transition-time-to-foc-s">
+<h4>Transition Time to FOC [s]<a class="headerlink" href="#transition-time-to-foc-s" title="Link to this heading"></a></h4>
+<p>Specify the transition time from open-loop to FOC.</p>
+</section>
+<section id="limit-of-speed-feedback-rate">
+<h4>Limit of Speed Feedback Rate<a class="headerlink" href="#limit-of-speed-feedback-rate" title="Link to this heading"></a></h4>
+<p>Specify the limit of the speed feedback rate.</p>
+</section>
+<section id="open-loop-damping-zeta">
+<h4>Open-loop Damping Zeta<a class="headerlink" href="#open-loop-damping-zeta" title="Link to this heading"></a></h4>
+<p>Specify the damping ratio for open-loop damping gain design.</p>
+</section>
+</section>
+<section id="afo-observer">
+<h3>AFO Observer<a class="headerlink" href="#afo-observer" title="Link to this heading"></a></h3>
+<p>The AFO (Adaptive Flux Observer) estimates the rotor angle and speed at high speed.</p>
+<section id="resistance-coefficient">
+<h4>Resistance Coefficient<a class="headerlink" href="#resistance-coefficient" title="Link to this heading"></a></h4>
+<p>Specify the coefficient for the observer gain related with resistance.</p>
+</section>
+<section id="speed-coefficient">
+<h4>Speed Coefficient<a class="headerlink" href="#speed-coefficient" title="Link to this heading"></a></h4>
+<p>Specify the coefficient for the observer gain related with speed.</p>
+</section>
+<section id="mechanical-speed-limit-for-gain-rpm">
+<h4>Mechanical Speed Limit for Gain [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-gain-rpm" title="Link to this heading"></a></h4>
+<p>Specify the mechanical speed limit for AFO gain scheduling.</p>
+</section>
+<section id="mechanical-speed-limit-for-model-rpm">
+<h4>Mechanical Speed Limit for Model [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-model-rpm" title="Link to this heading"></a></h4>
+<p>Specify the mechanical speed limit for the AFO model.</p>
+</section>
+<section id="adaptive-omega-hz">
+<h4>Adaptive Omega [Hz]<a class="headerlink" href="#adaptive-omega-hz" title="Link to this heading"></a></h4>
+<p>Specify the cut-off frequency for the adaptive speed estimation.</p>
+</section>
+<section id="speed-coefficient-lpf-cut-off-hz">
+<h4>Speed Coefficient LPF Cut-off [Hz]<a class="headerlink" href="#speed-coefficient-lpf-cut-off-hz" title="Link to this heading"></a></h4>
+<p>Specify the cut-off frequency for the speed coefficient LPF.</p>
+</section>
+<section id="current-cycle-divider">
+<h4>Current Cycle Divider<a class="headerlink" href="#current-cycle-divider" title="Link to this heading"></a></h4>
+<p>Specify the current control frequency divided by the speed control frequency.</p>
+</section>
+</section>
+<section id="hfi">
+<h3>HFI<a class="headerlink" href="#hfi" title="Link to this heading"></a></h3>
+<p>High Frequency Injection (HFI) injects high-frequency voltage and estimates the angle from the differential current response, applied in the low-speed region when the slow mode is set to “HFI”.</p>
+<section id="pll-natural-frequency-hz">
+<h4>PLL Natural Frequency [Hz]<a class="headerlink" href="#pll-natural-frequency-hz" title="Link to this heading"></a></h4>
+<p>Specify the natural frequency of the PLL speed estimate loop for HFI.</p>
+</section>
+<section id="pll-damping-ratio">
+<h4>PLL Damping Ratio<a class="headerlink" href="#pll-damping-ratio" title="Link to this heading"></a></h4>
+<p>Specify the damping ratio of the PLL speed estimate loop for HFI.</p>
+</section>
+<section id="initial-position-detection-time-cycle">
+<h4>Initial Position Detection Time [cycle]<a class="headerlink" href="#initial-position-detection-time-cycle" title="Link to this heading"></a></h4>
+<p>Specify the minimum initial position detection time [cycle] for HFI.</p>
+</section>
+<section id="pf-threshold">
+<h4>PF Threshold<a class="headerlink" href="#pf-threshold" title="Link to this heading"></a></h4>
+<p>Specify the threshold of PF for initial position detection.</p>
+</section>
+<section id="pulse-frequency-at-boot">
+<h4>Pulse Frequency at Boot<a class="headerlink" href="#pulse-frequency-at-boot" title="Link to this heading"></a></h4>
+<p>Specify the HFI frequency ratio at boot.</p>
+</section>
+<section id="pulse-frequency-at-drive">
+<h4>Pulse Frequency at Drive<a class="headerlink" href="#pulse-frequency-at-drive" title="Link to this heading"></a></h4>
+<p>Specify the HFI frequency ratio at drive.</p>
+</section>
+<section id="timeout-count">
+<h4>Timeout count<a class="headerlink" href="#timeout-count" title="Link to this heading"></a></h4>
+<p>Specify the timeout count for HFI estimation.</p>
+</section>
+<section id="pulse-voltage-at-boot-v">
+<h4>Pulse Voltage at Boot [V]<a class="headerlink" href="#pulse-voltage-at-boot-v" title="Link to this heading"></a></h4>
+<p>Specify the injected voltage at boot [V].</p>
+</section>
+<section id="pulse-voltage-at-drive-v">
+<h4>Pulse Voltage at Drive [V]<a class="headerlink" href="#pulse-voltage-at-drive-v" title="Link to this heading"></a></h4>
+<p>Specify the injected voltage at drive [V].</p>
+</section>
+<section id="mechanical-speed-slow-to-high-rpm">
+<h4>Mechanical Speed Slow to High [rpm]<a class="headerlink" href="#mechanical-speed-slow-to-high-rpm" title="Link to this heading"></a></h4>
+<p>Specify the speed threshold from slow to high. When the speed exceeds this value, the module transitions from HFI to AFO mode.</p>
+</section>
+<section id="mechanical-speed-high-to-slow-rpm">
+<h4>Mechanical Speed High to Slow [rpm]<a class="headerlink" href="#mechanical-speed-high-to-slow-rpm" title="Link to this heading"></a></h4>
+<p>Specify the speed threshold from high to slow. When the speed falls below this value, the module returns from AFO to HFI mode.</p>
+</section>
+</section>
+<section id="ipd">
+<h3>IPD<a class="headerlink" href="#ipd" title="Link to this heading"></a></h3>
+<p>Initial Position Detection (IPD) estimates the initial rotor position by injecting short voltage pulses. It is used when the standstill mode is set to “IPD”.</p>
+<section id="input-count-steps">
+<h4>Input Count [steps]<a class="headerlink" href="#input-count-steps" title="Link to this heading"></a></h4>
+<p>Specify the duration of pulse injection in IPD [steps].</p>
+</section>
+<section id="wait-count-steps">
+<h4>Wait Count [steps]<a class="headerlink" href="#wait-count-steps" title="Link to this heading"></a></h4>
+<p>Specify the wait time for current falling in IPD [steps].</p>
+</section>
+<section id="injection-voltage-v">
+<h4>Injection Voltage [V]<a class="headerlink" href="#injection-voltage-v" title="Link to this heading"></a></h4>
+<p>Specify the injection voltage amplitude for IPD [V].</p>
+</section>
+<section id="constant-iq-reference-a">
+<h4>Constant Iq Reference [A]<a class="headerlink" href="#constant-iq-reference-a" title="Link to this heading"></a></h4>
+<p>Specify the constant Iq reference for IPD [A].</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

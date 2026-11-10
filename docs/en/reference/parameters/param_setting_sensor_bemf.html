@@ -1,0 +1,207 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Position Sensorless BEMF Observer and PLL Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor Hall Parameter Guidance" href="param_setting_sensor_hall.html" />
+    <link rel="prev" title="Motor PM FOC Parameter Guidance" href="param_setting_pm_foc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Position Sensorless BEMF Observer and PLL Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="position-sensorless-bemf-observer-and-pll-parameter-guidance">
+<h1>Position Sensorless BEMF Observer and PLL Parameter Guidance<a class="headerlink" href="#position-sensorless-bemf-observer-and-pll-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the BEMF Observer and PLL parameters applicable to the following Motor Sensor Middleware instances:</p>
+<ul class="simple">
+<li><p>Motor Sensor BEMF middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
+<li><p>Motor Sensor BEMF+HFI middleware (<code class="docutils literal notranslate"><span class="pre">xxx</span></code>)</p></li>
+</ul>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">Motor Sensor BEMF middleware (rm_motor_sensor_bemf) in the FSP documentation</a></p>
+<p>Use the configuration delivered with the applicable RAMP sample project as the starting point for the target motor and inverter.</p>
+<section id="bemf-observer">
+<h2>BEMF observer<a class="headerlink" href="#bemf-observer" title="Link to this heading"></a></h2>
+<p>The BEMF observer estimates the back-EMF components from the motor voltage commands, measured currents, motor parameters, and control period. The estimated BEMF is then used by the PLL to calculate rotor angle and speed.</p>
+<p>Accurate motor resistance, d-axis inductance, q-axis inductance, and magnetic-flux parameters are important for stable estimation.</p>
+<section id="natural-frequency-hz">
+<h3>Natural Frequency [Hz]<a class="headerlink" href="#natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Specifies the response frequency of the BEMF observer.</p>
+<p>A higher value provides a faster observer response but increases sensitivity to current-measurement noise, voltage-command error, and motor-parameter error. A lower value provides a smoother response but increases estimation delay.</p>
+<p>Use the current PI natural frequency as the reference.</p>
+<div class="math notranslate nohighlight">
+\[
+2f_{current} \leq f_{BEMF} \leq 4f_{current}
+\]</div>
+<p>Keep sufficient separation from the current PI natural frequency because values that are too close can cause oscillation in the observer output and unstable angle estimation.</p>
+</section>
+<section id="damping-ratio">
+<h3>Damping Ratio<a class="headerlink" href="#damping-ratio" title="Link to this heading"></a></h3>
+<p>Specifies the damping of the BEMF observer response.</p>
+<p>Recommended range:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{BEMF} \leq 1.0
+\]</div>
+<p>A lower value provides a faster response but can increase overshoot and oscillation. A value closer to 1.0 provides a more stable and moderate response.</p>
+</section>
+</section>
+<section id="pll">
+<h2>PLL<a class="headerlink" href="#pll" title="Link to this heading"></a></h2>
+<p>The PLL uses the phase information from the estimated BEMF to calculate a continuous rotor-angle and speed estimate for the Motor Algorithm.</p>
+<p>The PLL should respond more slowly than the BEMF observer so that it tracks the estimated phase without amplifying observer noise.</p>
+<section id="id1">
+<h3>Natural Frequency [Hz]<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Specifies the response frequency of the PLL speed-estimation loop.</p>
+<p>A higher value follows angle and speed changes more quickly but increases sensitivity to noise and observer ripple. A lower value produces a smoother estimate but increases delay.</p>
+<p>Set the PLL natural frequency to approximately one-tenth of the BEMF observer natural frequency:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{PLL} \approx \frac{f_{BEMF}}{10}
+\]</div>
+<p>Also keep the PLL natural frequency above the speed PI natural frequency:</p>
+<div class="math notranslate nohighlight">
+\[
+f_{speed} &lt; f_{PLL}
+\]</div>
+<p>These relationships provide separation between the BEMF observer, PLL, and speed-control responses.</p>
+</section>
+<section id="id2">
+<h3>Damping Ratio<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Specifies the damping of the PLL angle- and speed-estimation response.</p>
+<p>Recommended range:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{PLL} \leq 1.0
+\]</div>
+<p>A lower value provides a faster response but can increase overshoot and oscillation. A value closer to 1.0 provides a more stable and moderate estimate.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-left" title="Motor PM FOC Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_hall.html" class="btn btn-neutral float-right" title="Motor Sensor Hall Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

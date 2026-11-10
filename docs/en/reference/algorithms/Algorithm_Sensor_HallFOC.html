@@ -1,0 +1,413 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hall Sensor Vector Control Function &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RAMP Parameter and Configuration" href="../parameter_reference.html" />
+    <link rel="prev" title="Sample Delay Compensation" href="Algorithm_SampleDelay_Compensation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">Hall Sensor Vector Control Function</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hall-sensor-vector-control-function">
+<h1>Hall Sensor Vector Control Function<a class="headerlink" href="#hall-sensor-vector-control-function" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>From the signal of the Hall sensor, six pulses can be detected in one rotation of the electrical angle. Normally, six pulses per rotation is a low resolution, so when vector control is performed, angular complementing is required to output arbitrary torque. When a low-resolution encoder such as a Hall sensor is used for vector control, multiple methods are proposed as complementary processing. This sample program uses a simple and easy-to-implement calculus method. In the rotating state, the speed is detected by differentiating the amount of change in the angle of the pulse. Also, assuming that the motor is rotating at the detected speed, the angle can be obtained by integrating the speed by each sampling cycle.
+This detection method uses software to detect pulses without using hardware and includes the detection error for the sampling cycle in the speed. Therefore, a parameter is provided so that you can select the method of correction by using a moving average based on the results of multiple detections in the past.<br />
+One of the unique starting characteristics of Hall sensor vector control is the phenomenon of sudden speed change at start-up. Since no speed signal can be obtained for a certain period of time between a standstill and the first input of Hall sensor output pulse, the integrator of the speed regulator may be saturated, and the speed may fluctuate due to excessive torque current commands.<br />
+To reduce speed fluctuations, use the static friction compensation described later and make adjustments according to the motor and load. Please note that even if it is compensated, it will be difficult in principle to eliminate speed fluctuations completely.</p>
+<p><img alt="" src="../../../_images/image_hallfoc_startup.png" /></p>
+<div style="text-align: center;"> Figure 1 Speed fluctuation during startup </div>
+</section>
+<section id="hall-sensor-signals-and-hall-pattern-numbers">
+<h2>Hall Sensor Signals and Hall Pattern Numbers<a class="headerlink" href="#hall-sensor-signals-and-hall-pattern-numbers" title="Link to this heading"></a></h2>
+<p>The Hall sensor consists of three sensors as shown in Figure 2, and they are placed every 120 degrees to correspond to the UVW windings. These Hall sensors are defined as HU, HV, and HW, respectively.<br />
+The Hall sensor signals consist of three signals: HU, HV, and HW. By using the difference between High/Low of these signals, one rotation of 360 degrees can be represented by the six magnetic pole positions. In other words, it can be regarded as an encoder with six pulses in one rotation of the electric angle.</p>
+<p><img alt="" src="../../../_images/image_hallfoc_hallpattern.png" /></p>
+<div style="text-align: center;"> Figure 2 Hall Sensor Placement and Hall Sensor Signal </div>
+<br>
+<p>The unique Hall signal value is expressed from the 1-bit signal of HU, HV, and HW by the equation as follows.</p>
+<p><strong>Hall signal value</strong> = <span class="math notranslate nohighlight">\(\mathrm{HW} + 2\,\mathrm{HV} + 4\,\mathrm{HU}\)</span></p>
+<p>The relation between HU, HV, and HW signals and the Hall signal values is shown in the table as follows.</p>
+<div align="center">
+Table 1 Relationship of Hall Sensor Signal Values
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>HU</p></th>
+<th class="head text-center"><p>HV</p></th>
+<th class="head text-center"><p>HW</p></th>
+<th class="head text-center"><p>Hall signal value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>5</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following table shows the relation between the above signal values and the Hall pattern numbers expressing 360 degrees as 1 to 6.</p>
+<div align="center">
+Table 2 Relationship Between Hall Sensor Signal and Pattern Number
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Hall pattern number</p></th>
+<th class="head text-center"><p>Hall signal value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>5</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-center"><p>6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-center"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-center"><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Based on the Hall pattern numbers, speed detection and angle detection processing are performed.</p>
+</section>
+<section id="speed-detection-method">
+<h2>Speed Detection Method<a class="headerlink" href="#speed-detection-method" title="Link to this heading"></a></h2>
+<p>The rotation speed is detected by checking the change in Hall sensor signals at a current control interval via GPIO, counting the number of the cycles during the change in the Hall sensor signal, and measuring the period <span class="math notranslate nohighlight">\(T_{60\mathrm{deg}}\)</span> for an electrical angle of <span class="math notranslate nohighlight">\(2\pi/6\)</span> [rad] (one interval of Hall signal change). When the current control interval (50 μs) is <span class="math notranslate nohighlight">\(T_s\)</span>, <span class="math notranslate nohighlight">\(T_{60\mathrm{deg}}\)</span> can be expressed by the following equation.</p>
+<div class="math notranslate nohighlight">
+\[T_{60\mathrm{deg}} = \text{Number of current control cycle } k \times T_s\]</div>
+<p>Thereby, the electric angular speed <span class="math notranslate nohighlight">\(\omega_e\)</span> [rad / s] can be obtained from the following equation.</p>
+<div class="math notranslate nohighlight">
+\[\omega_e = \frac{2\pi}{6} \times \frac{1}{T_{60\mathrm{deg}}}\]</div>
+<p>However, when estimating with one period of Hall sensor signal change, the effect of error due to jitter in the current control interval (50us) is included. In addition, the installation error of the three Hall sensors may appear as a disturbance in the detection speed. Therefore, you can also calculate based on the moving average to reduce the effect of jitter. In this sample program, you can select three detection methods: the past one period, the last six periods (one rotation), and auto-switching.
+For example, if using a moving average of the last 6 periods, the electric angular speed <span class="math notranslate nohighlight">\(\omega_{e6}\)</span>, which is the average of six periods, can be obtained by the following equation.</p>
+<div class="math notranslate nohighlight">
+\[\omega_{e6} = \frac{2\pi}{6} \times \frac{6}{T_{360\mathrm{deg}}} = \frac{2\pi}{T_{360\mathrm{deg}}}\]</div>
+<p>To simplify the angle calculation in the software implementation, the following equation is used for the equivalent calculation.</p>
+<div class="math notranslate nohighlight">
+\[\text{Electrical angle change in 1 carrier cycle [rad]} = 2\pi\,[\mathrm{rad}] \div \text{number of carrier interrupts (}2\pi\text{period)}\]</div>
+<div class="math notranslate nohighlight">
+\[\text{Electrical angular speed [rad/sec]} = \text{electrical angle change in 1 carrier cycle [rad]} \times \text{carrier frequency [Hz]}\]</div>
+<p><img alt="" src="../../../_images/image_hallfoc_speed_estimation_diagram.png" /></p>
+<div style="text-align: center;"> Figure 3 Conceptual diagram of speed estimation </div>
+</section>
+<section id="angle-detection-methods">
+<h2>Angle Detection Methods<a class="headerlink" href="#angle-detection-methods" title="Link to this heading"></a></h2>
+<p>In angle detection, the electric angle is estimated from two pieces of information: the direction of rotation and the estimated rotation speed.
+The direction of rotation is detected by the Hall sensor signal pattern. The Hall sensor signal pattern is determined by the motor used, therefore, when the signal changes, the direction of rotation can be detected by comparison between the current and last Hall signal pattern.</p>
+<p><img alt="" src="../../../_images/image_hallfoc_electrical_angle_estimation_cw.png" /></p>
+<div style="text-align: center;"> Figure 4 Electrical angle estimation (CW rotation) </div>
+<br>
+<p><img alt="" src="../../../_images/image_hallfoc_electrical_angle_estimation_ccw.png" /></p>
+<div style="text-align: center;"> Figure 5 Electrical angle estimation (CCW rotation) </div>
+<br>
+At point A in Figure 5, the Hall signal changes from 1 to 5. Therefore, the direction of rotation of the motor can be judged as clockwise. At this point A, the electric angle is set as below.
+<p>Point A (at clockwise rotation)</p>
+<div class="math notranslate nohighlight">
+\[\text{Electrical angle [rad]} = 2\pi\,[\mathrm{rad}] \times \text{reference angle adjustment value (1/6)} + \text{internal angle in same Hall signal [rad]} + \text{offset value [rad]}\]</div>
+<p>At the boundary of the Hall signal change, the electric angle is estimated with the reference angle <span class="math notranslate nohighlight">\(2\pi/6\)</span> [rad].  The reference angle adjustment value is set depending on the Hall signal as shown in the following Table.</p>
+<div align="center">
+Table 3 Reference Angle Adjustment Values List
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Hall Signal</p></th>
+<th class="head text-center"><p>Reference angle adjustment value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0 (0/6)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>5</p></td>
+<td class="text-center"><p>1/6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>4</p></td>
+<td class="text-center"><p>2/6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-center"><p>3/6</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>4/6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>5/6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At point A in Figure 4, the Hall signal changes from 1 to 5, so the reference angle adjustment value is set to 1/6, which corresponds to the Hall signal 5.</p>
+<p><img alt="" src="../../../_images/image_hallfoc_internal_angle_estimation.png" /></p>
+<div style="text-align: center;"> Figure 6 Conceptual diagram of Hall sensor internal angle estimation (at CW rotation) </div>
+<br>
+At the boundary of Hall signal change, the internal angle is set to $-2\pi/12$ [rad] at clockwise rotation and $2\pi/12$ [rad] at counterclockwise rotation as the initial value. At each carrier interrupt, the difference is added based on the estimated speed information. However, the difference is limited between $-2\pi/12$ and $2\pi/12$ [rad] with consideration about signal errors and speed fluctuations. Any calculated angle is rounded if it exceeds the range of $-2\pi/12$ to $2\pi/12$.
+<div align="center">
+Table 4 Calculation formula for directional angles within the Hall signal
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Internal angle in Hall signal [rad]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Clockwise</p></td>
+<td><p>Initial value (<span class="math notranslate nohighlight">\(-2\pi/12\)</span>) + [estimated speed (rad/s) × <span class="math notranslate nohighlight">\(T_s\)</span> × number of carrier interrupts]</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>or</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Initial value (<span class="math notranslate nohighlight">\(-2\pi/12\)</span>) + electrical angle change in one carrier cycle [rad]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Counterclockwise</p></td>
+<td><p>Initial value (<span class="math notranslate nohighlight">\(2\pi/12\)</span>) - [estimated speed (rad/s) × <span class="math notranslate nohighlight">\(T_s\)</span> × number of carrier interrupts]</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>or</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Initial value (<span class="math notranslate nohighlight">\(2\pi/12\)</span>) - electrical angle change in one carrier cycle [rad]</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="friction-compensation">
+<h2>Friction Compensation<a class="headerlink" href="#friction-compensation" title="Link to this heading"></a></h2>
+<p>To accelerate smoothly from a standstill at start-up, it is important to detect signals of the speed and position sensors in a short time. However, low-resolution Hall sensors have a characteristic that the sensor signal changes in long intervals, making it difficult to increase the sensitivity of speed detection for control at high sampling cycle, and the speed regulator may not be able to output an appropriate torque, resulting in excessive torque output and sudden changes in speed.<br />
+Therefore, this sample program provides a function to preset parameters related to static friction when accelerating at start-up according to the characteristics of the load and motor and to provide feed-forward compensation to the q-axis current command value so as not to generate excessive torque at start-up. Note that if it is a load or motor with excessive static friction, or if the load changes rapidly, it may not be possible to suppress the sudden change in speed to the desired level.<br />
+An example of friction compensation is shown in Figure 7, where the horizontal axis is the speed <span class="math notranslate nohighlight">\(\omega\)</span>[rad/s], and the vertical axis is the compensation current value <span class="math notranslate nohighlight">\(I_{comp}\)</span>[A]. This compensation is configured with four parameters: the static friction velocity threshold value <span class="math notranslate nohighlight">\(V_s\)</span> [rad/s], the static friction compensation value <span class="math notranslate nohighlight">\(F_s\)</span> [A], the viscous friction coefficient <span class="math notranslate nohighlight">\(F_v\)</span> [A], and the Coulomb friction compensation value <span class="math notranslate nohighlight">\(F_c\)</span> [A]. The unit of compensation value is amperes and is used to compensate for the speed regulator.<br />
+The static friction velocity threshold <span class="math notranslate nohighlight">\(V_s\)</span> is a parameter that determines up to which speed the compensation value <span class="math notranslate nohighlight">\(F_s\)</span> is applied when the motor starts to rotate from a standstill. Static friction compensation presets the current for the static friction required to start rotation.<br />
+The viscous friction coefficient <span class="math notranslate nohighlight">\(F_v\)</span> is a parameter that compensates for the friction that increases according to speed. If you are unsure, set it to 0. If 0 is set, the integrator of the speed regulator performs control instead of this parameter.
+The Coulomb friction compensation value is a parameter that compensates for the friction that is always applied to the axis of the motor during rotation. For example, it compensates for frictions caused by bearings or some contact objects.<br />
+If the direction of rotation is reversed, the software automatically processes these compensations by reversing positive and negative.</p>
+<p><img alt="" src="../../../_images/image_hallfoc_friction_compensation.png" /></p>
+<div style="text-align: center;"> Figure 7 Conceptual diagram of friction compensation </div>
+<br>
+<p>The compensation current value <span class="math notranslate nohighlight">\(I_{comp}\)</span> that is output by the friction compensation process can be expressed as follows. The input is the speed command value <span class="math notranslate nohighlight">\(\omega_{ref}\)</span>[rad/s] and the speed detection value <span class="math notranslate nohighlight">\(\omega\)</span> [rad/s], and the output is the current compensation value [A].</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+I_{\mathrm{comp}}(\omega, \omega_{\mathrm{ref}})=
+\begin{cases}
+0,
+&amp; |\omega_{\mathrm{ref}}| &lt; V_s
+\\[6pt]
+\operatorname{sgn}(\omega)\, F_s,
+&amp; |\omega_{\mathrm{ref}}| \ge V_s,\ |\omega| &lt; V_s
+\\[6pt]
+\operatorname{sgn}(\omega)\, F_C + F_V\,\omega,
+&amp; \text{else}
+\end{cases}
+\end{split}\]</div>
+<p>The following is a list of parameters described above, a guide on how to set them, and setting examples. Since it is assumed that they are applied to the environment where theoretical calculation is difficult, they are methods for parameter calculation assumed to be calculated by experiments using actual equipment.</p>
+<div align="center">
+Table 5 Calculation Method for Friction Compensation Parameters  
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Setting Guide</p></th>
+<th class="head"><p>Setting Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static friction compensation Fs</p></td>
+<td><p>When starting without compensation, set <span class="math notranslate nohighlight">\(F_s\)</span> to approximately 80% of the torque command (q-axis current).</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_s = 0.8 \times I_{q\_ref}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Coulomb friction compensation Fc</p></td>
+<td><p>Set <span class="math notranslate nohighlight">\(F_c\)</span> to the <span class="math notranslate nohighlight">\(I_q\)</span> command value at 40% of rated speed in actual operating conditions.</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_c = I_{q\_ref}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Viscous friction coefficient Fv</p></td>
+<td><p>Set <span class="math notranslate nohighlight">\(F_v\)</span> to 0 for gradual load changes, dominant PI speed control, or unknown conditions.</p></td>
+<td><p><span class="math notranslate nohighlight">\(F_v = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Static friction velocity Vs</p></td>
+<td><p>Set <span class="math notranslate nohighlight">\(V_s\)</span> as the threshold for static friction. Typically, choose a small value (e.g. 1.0 [rad/s]) considering speed detection accuracy at standstill.</p></td>
+<td><p><span class="math notranslate nohighlight">\(V_s = 1.0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_SampleDelay_Compensation.html" class="btn btn-neutral float-left" title="Sample Delay Compensation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../parameter_reference.html" class="btn btn-neutral float-right" title="RAMP Parameter and Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

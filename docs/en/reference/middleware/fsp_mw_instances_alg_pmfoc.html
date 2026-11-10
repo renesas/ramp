@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor PM FOC Middleware &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Control Middleware" href="fsp_mw_instances_control.html" />
+    <link rel="prev" title="RAMP Middleware Instances" href="../middleware_instances.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor PM FOC Middleware</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-pm-foc-middleware">
+<h1>Motor PM FOC Middleware<a class="headerlink" href="#motor-pm-foc-middleware" title="Link to this heading"></a></h1>
+<p>The <strong>Motor PM FOC middleware</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) is the RAMP Motor Algorithm instance for field-oriented control of permanent-magnet motors. It contains the PM FOC inner and outer control loops and works with separate Sensor and HAL Driver instances for rotor feedback and hardware access.</p>
+<p>Use this page to:</p>
+<ul class="simple">
+<li><p>understand how to integrate and configure the Motor PM FOC middleware in an FSP project; and</p></li>
+<li><p>learn how the PM FOC inner and outer control loops and related motor-control functions operate.</p></li>
+</ul>
+<section id="integration-and-api-reference">
+<h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
+<p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code> in an FSP project or when you need API-level details.</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">Motor PM FOC middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) in the FSP documentation</a></p>
+<p>Use that page as the authoritative API reference. The remainder of this page explains the control functions from a motor-control perspective.</p>
+</section>
+<section id="interaction-with-other-ramp-middleware">
+<h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<section id="control">
+<h3>Control<a class="headerlink" href="#control" title="Link to this heading"></a></h3>
+<p>The RAMP Control instance manages high-level motor operation and invokes the selected Motor Algorithm through the common Motor Algorithm interface. The application normally sends run, stop, reset, and target commands through the Control instance rather than calling PM FOC directly.</p>
+</section>
+<section id="trajectory">
+<h3>Trajectory<a class="headerlink" href="#trajectory" title="Link to this heading"></a></h3>
+<p>When a Trajectory instance is configured (optional), the target command is converted into the setpoint consumed by PM FOC. This separates command-profile generation from the motor-control loops.</p>
+</section>
+<section id="sensor">
+<h3>Sensor<a class="headerlink" href="#sensor" title="Link to this heading"></a></h3>
+<p>The selected Sensor instance provides the rotor angle, position, and speed information required by PM FOC. The Sensor can implement a physical feedback method, such as Hall sensors, or a sensorless estimation method, such as a back-EMF observer.</p>
+</section>
+<section id="hal-driver">
+<h3>HAL Driver<a class="headerlink" href="#hal-driver" title="Link to this heading"></a></h3>
+<p>The HAL Driver supplies phase-current and DC-bus-voltage measurements and applies the PM FOC voltage or duty commands through the configured FSP ADC and timer peripherals.</p>
+</section>
+<section id="tuner">
+<h3>Tuner<a class="headerlink" href="#tuner" title="Link to this heading"></a></h3>
+<p>The optional PM Tuner identifies motor and inverter parameters used by PM FOC. During parameter identification, the Tuner temporarily controls the processing required for the tuning sequence.</p>
+</section>
+</section>
+<section id="control-functions-and-algorithms">
+<h2>Control functions and algorithms<a class="headerlink" href="#control-functions-and-algorithms" title="Link to this heading"></a></h2>
+<p>PM FOC controls the motor in a rotating d-q reference frame. This separates the current into a flux-producing d-axis component and a torque-producing q-axis component, allowing the two components to be controlled independently.</p>
+<p>The middleware is organized around two control rates:</p>
+<ul class="simple">
+<li><p>the <strong>outer loop</strong>, which generates current references from the control objective and related functions; and</p></li>
+<li><p>the <strong>inner loop</strong>, which controls motor current and produces the voltage commands used for PWM generation.</p></li>
+</ul>
+<p>Position and speed feedback are provided by the selected RAMP Sensor instance. Current and voltage measurements, together with PWM output handling, are provided through the RAMP HAL Driver.</p>
+<figure class="align-center" id="id1">
+<img alt="High-level PM FOC outer loop, inner loop, Sensor, and HAL Driver interfaces" src="../../../_images/pm_foc_overall_block_diagram.png" />
+<figcaption>
+<p><span class="caption-text">High-level PM FOC control structure and its interfaces with the Sensor and HAL Driver instances.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="outer-loop">
+<h2>Outer loop<a class="headerlink" href="#outer-loop" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id2">
+<img alt="PM FOC outer loop structure" src="../../../_images/outer_loop.png" />
+<figcaption>
+<p><span class="caption-text">High-level PM FOC outer loop control structure and its interfaces.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The outer loop processes the selected control objective and generates the current references used by the inner loop. In speed-control mode, it compares the speed reference with the measured or estimated speed supplied by the selected Sensor instance.</p>
+<p>The outer loop also hosts control functions that adjust the current references for the operating condition, including Maximum Torque per Ampere (MTPA) and flux-weakening control when those functions are enabled and supported by the selected configuration.</p>
+<p>The outer loop executes more slowly than the inner loop because the mechanical response of the motor is slower than the electrical current response.</p>
+</section>
+<section id="inner-loop">
+<h2>Inner loop<a class="headerlink" href="#inner-loop" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id3">
+<img alt="PM FOC inner loop structure" src="../../../_images/inner_loop.png" />
+<figcaption>
+<p><span class="caption-text">High-level PM FOC inner loop control structure and its interfaces.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The inner loop is the fastest PM FOC control loop and executes at the PWM control rate or at a configured decimated rate.</p>
+<p>The inner loop is responsible for:</p>
+<ul class="simple">
+<li><p>transforming the measured phase currents into d-axis and q-axis currents;</p></li>
+<li><p>regulating the d-axis and q-axis currents;</p></li>
+<li><p>applying compensation functions required by the selected configuration;</p></li>
+<li><p>transforming the voltage commands back to the phase quantities; and</p></li>
+<li><p>generating the voltage commands used by the modulation and PWM stages.</p></li>
+</ul>
+<p>The selected Sensor instance is called in coordination with the inner-loop processing when position- or speed-dependent calculations are required.</p>
+</section>
+<section id="implemented-features">
+<h2>Implemented features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
+<p>The following sections describe the main control functions implemented by the Motor PM FOC middleware. Use the links to learn how each function operates and how it contributes to PM FOC.</p>
+<section id="control-loops">
+<h3>Control loops<a class="headerlink" href="#control-loops" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_CurrentControl.html"><span class="std std-doc">Current control</span></a><br />
+Describes the d-axis and q-axis PI current controllers in the inner loop and the relationship between current references, measured currents, and voltage commands.</p></li>
+<li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_SpeedControl.html"><span class="std std-doc">Speed control</span></a><br />
+Describes the outer-loop PI speed controller, which converts speed error into the torque-producing current reference.</p></li>
+</ul>
+</section>
+<section id="current-control-compensation">
+<h3>Current-control compensation<a class="headerlink" href="#current-control-compensation" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_DecouplingControl.html"><span class="std std-doc">Decoupling control</span></a><br />
+Describes the feedforward voltage terms used to reduce d-axis and q-axis interaction and improve current-control response.</p></li>
+<li><p><a class="reference internal" href="../algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">Sample-delay compensation</span></a><br />
+Describes the angle advancement used to compensate for the delay between measurement, command calculation, and PWM output.</p></li>
+<li><p><a class="reference internal" href="../algorithms/Algorithm_Deadtime_Compensation.html"><span class="std std-doc">Voltage-error compensation</span></a><br />
+Describes compensation for the voltage error introduced by inverter dead time and switching-device characteristics.</p></li>
+</ul>
+</section>
+<section id="current-reference-generation-and-optimization">
+<h3>Current-reference generation and optimization<a class="headerlink" href="#current-reference-generation-and-optimization" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_MTPA.html"><span class="std std-doc">Maximum Torque per Ampere control</span></a><br />
+Describes the generation of the d-axis current reference for salient PM motors to maximize torque per unit current.</p></li>
+<li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_FluxWeakening.html"><span class="std std-doc">Flux-weakening</span></a>
+Describes how the d-axis current reference is adjusted when the requested operating point cannot be achieved within the available inverter voltage.</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration-and-parameters">
+<h2>Configuration and parameters<a class="headerlink" href="#configuration-and-parameters" title="Link to this heading"></a></h2>
+<p>For the PM FOC configuration see the <a class="reference internal" href="../parameters/param_setting_pm_foc.html"><span class="std std-doc">PM FOC Parameter Reference</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../middleware_instances.html" class="btn btn-neutral float-left" title="RAMP Middleware Instances" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_control.html" class="btn btn-neutral float-right" title="Motor Control Middleware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

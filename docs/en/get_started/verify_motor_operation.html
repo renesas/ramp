@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify motor operation &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="RAMP Sample Projects" href="../sample_projects/index.html" />
+    <link rel="prev" title="Configure, build, and program the project" href="configure_build_program.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Get started</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="index.html#before-you-begin">Before you begin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#what-you-will-achieve">What you will achieve</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#workflow">Workflow</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="installation.html">Set up the development environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="prepare_hardware.html">Prepare Hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_download_import.html">Obtain a RAMP sample project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configure_build_program.html">Configure, build, and program the project</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Verify motor operation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#documentation-boundaries">Documentation boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#next-steps">Next steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#advanced-users">Advanced users</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMP Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Get started</a></li>
+      <li class="breadcrumb-item active">Verify motor operation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="verify-motor-operation">
+<h1>Verify motor operation<a class="headerlink" href="#verify-motor-operation" title="Link to this heading"></a></h1>
+<p>Use Motor Control Studio to establish communication with the programmed target, observe the application state, and perform an initial motor-operation check.</p>
+<p>This first verification is intended to confirm that the downloaded sample project, hardware, and communication path operate together correctly. Detailed motor tuning is covered separately.</p>
+<section id="before-you-begin">
+<h2>Before you begin<a class="headerlink" href="#before-you-begin" title="Link to this heading"></a></h2>
+<p>Confirm that:</p>
+<ul class="simple">
+<li><p>the RAMP application is programmed to the target;</p></li>
+<li><p>the Motor Control Studio communication path is connected;</p></li>
+<li><p>the motor and inverter are connected according to the hardware documentation;</p></li>
+<li><p>the motor is mechanically secured;</p></li>
+<li><p>the configured voltage and current limits are appropriate;</p></li>
+<li><p>the power supply is correctly configured;</p></li>
+<li><p>emergency stop or power isolation is readily available.</p></li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>Motor operation can produce unexpected rotation, torque, current, and speed.</p>
+<p>Keep clear of rotating components and disconnect power before changing the hardware connections.</p>
+</div>
+</section>
+<section id="start-motor-control-studio">
+<h2>Start Motor Control Studio<a class="headerlink" href="#start-motor-control-studio" title="Link to this heading"></a></h2>
+<p>Open Motor Control Studio and select the connection and project information required by the RAMP sample.</p>
+<p>The exact connection workflow depends on the Motor Control Studio release</p>
+<p>For tool-specific connection instructions, see <a class="reference internal" href="../external/mcs.html"><span class="std std-doc">Motor Control Studio</span></a>.</p>
+</section>
+<section id="connect-to-the-target">
+<h2>Connect to the target<a class="headerlink" href="#connect-to-the-target" title="Link to this heading"></a></h2>
+<p>Configure the connection using the settings specified by the sample project.</p>
+<p>Start the connection and confirm that Motor Control Studio can communicate with the target.</p>
+<p>If the connection fails, verify:</p>
+<ul class="simple">
+<li><p>the target connection and cable;</p></li>
+<li><p>the communication settings;</p></li>
+<li><p>that the target is powered and running;</p></li>
+<li><p>that another application is not using the same communication interface.</p></li>
+</ul>
+</section>
+<section id="check-the-initial-state">
+<h2>Check the initial state<a class="headerlink" href="#check-the-initial-state" title="Link to this heading"></a></h2>
+<p>Before commanding motor operation, monitor the available status and diagnostic information.</p>
+<p>Confirm that:</p>
+<ul class="simple">
+<li><p>communication remains active;</p></li>
+<li><p>the motor-control state is valid;</p></li>
+<li><p>no unexpected error is reported;</p></li>
+<li><p>measured bus voltage is plausible for the connected system;</p></li>
+<li><p>measured current is near the expected standstill value;</p></li>
+<li><p>speed feedback is zero or near zero while the motor is stopped.</p></li>
+</ul>
+</section>
+<section id="start-the-motor">
+<h2>Start the motor<a class="headerlink" href="#start-the-motor" title="Link to this heading"></a></h2>
+<p>Use the control provided by Motor Control Studio to place the application into the required operating state and issue a low-speed command.</p>
+<p>Observe:</p>
+<ul class="simple">
+<li><p>motor-control state;</p></li>
+<li><p>commanded speed;</p></li>
+<li><p>measured or estimated speed;</p></li>
+<li><p>current feedback;</p></li>
+<li><p>bus voltage;</p></li>
+<li><p>active warnings or errors.</p></li>
+</ul>
+<p>Stop the motor immediately if:</p>
+<ul class="simple">
+<li><p>rotation is unstable;</p></li>
+<li><p>the direction is unexpected;</p></li>
+<li><p>current rises unexpectedly;</p></li>
+<li><p>an overcurrent or undervoltage condition occurs;</p></li>
+<li><p>the measured speed is inconsistent with the command;</p></li>
+<li><p>abnormal mechanical or electrical behavior is observed.</p></li>
+</ul>
+</section>
+<section id="change-the-speed-command">
+<h2>Change the speed command<a class="headerlink" href="#change-the-speed-command" title="Link to this heading"></a></h2>
+<p>If the initial run is stable:</p>
+<ol class="arabic simple">
+<li><p>Change the speed command by a small amount.</p></li>
+<li><p>Confirm that the speed follows the command.</p></li>
+<li><p>Return the command to the initial value.</p></li>
+<li><p>Command the motor to stop.</p></li>
+<li><p>Confirm that the application returns to the expected stopped state.</p></li>
+</ol>
+<p>This check confirms basic command execution and feedback behavior. It does not replace formal tuning or performance validation.</p>
+</section>
+<section id="completion-checklist">
+<h2>Completion checklist<a class="headerlink" href="#completion-checklist" title="Link to this heading"></a></h2>
+<p>The Get Started workflow is complete when:</p>
+<ul class="simple">
+<li><p>Motor Control Studio connects to the target;</p></li>
+<li><p>the application reports an expected operating state;</p></li>
+<li><p>no unexpected protection error is active;</p></li>
+<li><p>the motor starts and stops under command;</p></li>
+<li><p>the motor follows a basic speed-command change;</p></li>
+<li><p>key variables can be monitored;</p></li>
+<li><p>the target returns safely to the stopped state.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p>Refer to troubleshooting guide.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="configure_build_program.html" class="btn btn-neutral float-left" title="Configure, build, and program the project" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sample_projects/index.html" class="btn btn-neutral float-right" title="RAMP Sample Projects" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Control Middleware &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor BEMF Middleware" href="fsp_mw_instances_sensor_bemf.html" />
+    <link rel="prev" title="Motor PM FOC Middleware" href="fsp_mw_instances_alg_pmfoc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Control Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor Control Middleware</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-control-middleware">
+<h1>Motor Control Middleware<a class="headerlink" href="#motor-control-middleware" title="Link to this heading"></a></h1>
+<p>The <strong>Motor Control middleware</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>) is the RAMP Control instance used by the application to operate a motor. It provides a common interface for starting, stopping, resetting, commanding, and monitoring motor operation independently of the selected Motor Algorithm.</p>
+<p>Use this page to:</p>
+<ul class="simple">
+<li><p>understand how to integrate the Motor Control middleware in an FSP project; and</p></li>
+<li><p>understand how the module coordinates motor commands, operating states, errors, callbacks, the Motor Algorithm, and the optional Trajectory instance.</p></li>
+</ul>
+<section id="integration-and-api-reference">
+<h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
+<p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code> in an FSP project or when you need API-level details.</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___c_o_n_t_r_o_l.html">Motor Control middleware (rm_motor_control) in the FSP documentation</a></p>
+<p>The FSP page provides the complete API and configuration reference
+Use that page as the authoritative API reference. The remainder of this page explains how the Motor Control middleware fits into a RAMP application.</p>
+</section>
+<section id="interaction-with-other-ramp-middleware">
+<h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<section id="application-on-top-of-ramp-middleware">
+<h3>Application (on top of RAMP middleware)<a class="headerlink" href="#application-on-top-of-ramp-middleware" title="Link to this heading"></a></h3>
+<p>The application normally operates the motor through the Motor Control instance. This keeps application commands independent of the selected Motor Algorithm and its internal implementation.</p>
+<p>The application can use the Motor Control interface to:</p>
+<ul class="simple">
+<li><p>initialize and close the control instance;</p></li>
+<li><p>start and stop motor operation;</p></li>
+<li><p>reset the motor after an error;</p></li>
+<li><p>set a direct speed reference;</p></li>
+<li><p>submit a target to the configured Trajectory instance;</p></li>
+<li><p>read the current operating state and actual speed; and</p></li>
+<li><p>check motor status including motor-related errors.</p></li>
+</ul>
+</section>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>The Motor Algorithm instance performs the selected target-control functions. The Motor Control instance invokes the configured Motor Algorithm through the common Motor Algorithm interface and receives control-cycle and error events from it.</p>
+<p>The Motor Algorithm instance is required.</p>
+</section>
+<section id="trajectory">
+<h3>Trajectory<a class="headerlink" href="#trajectory" title="Link to this heading"></a></h3>
+<p>The Trajectory instance is optional.</p>
+<p>When a Trajectory instance is configured, the application submits a target through <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_TargetSet()</span></code>. The Trajectory instance converts the target into the setpoint used by the Motor Algorithm.</p>
+<p>When no Trajectory instance is configured, the speed reference set through <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedSet()</span></code> is used directly.</p>
+</section>
+</section>
+<section id="motor-control-operation">
+<h2>Motor-control operation<a class="headerlink" href="#motor-control-operation" title="Link to this heading"></a></h2>
+<p>The Motor Control middleware coordinates the high-level motor lifecycle. The application issues commands through the Motor Control API, while the configured Motor Algorithm performs the control calculations.</p>
+</section>
+<section id="operating-states">
+<h2>Operating states<a class="headerlink" href="#operating-states" title="Link to this heading"></a></h2>
+<p>The Motor Control instance uses three operating states.</p>
+<section id="stop">
+<h3>STOP<a class="headerlink" href="#stop" title="Link to this heading"></a></h3>
+<p>The motor is not running. From this state, the application can start motor operation by issuing a run command.</p>
+</section>
+<section id="run">
+<h3>RUN<a class="headerlink" href="#run" title="Link to this heading"></a></h3>
+<p>The motor is operating under the configured Motor Algorithm. The application can update the applicable speed or trajectory target and monitor status, and errors.</p>
+</section>
+<section id="error">
+<h3>ERROR<a class="headerlink" href="#error" title="Link to this heading"></a></h3>
+<p>A motor-related error has been detected. The Motor Control instance stores the error information and moves the motor to the error state.</p>
+<p>After the error condition has been removed, reset the Motor Control instance to return to STOP before starting the motor again.</p>
+<figure class="align-center" id="id1">
+<img alt="Motor Control STOP, RUN, and ERROR state transitions" src="../../../_images/motor_control_state_machine.png" />
+<figcaption>
+<p><span class="caption-text">Motor Control operating states and the commands or events that cause transitions.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="command-flow">
+<h2>Command flow<a class="headerlink" href="#command-flow" title="Link to this heading"></a></h2>
+<section id="start-motor-operation">
+<h3>Start motor operation<a class="headerlink" href="#start-motor-operation" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Run()</span></code> to change the Motor Control instance from STOP to RUN and activate the configured Motor Algorithm.</p>
+</section>
+<section id="set-a-direct-speed-reference">
+<h3>Set a direct speed reference<a class="headerlink" href="#set-a-direct-speed-reference" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedSet()</span></code> when a Trajectory instance is not being used. Set the speed reference after the Motor Control instance enters RUN.</p>
+</section>
+<section id="submit-a-trajectory-target">
+<h3>Submit a trajectory target<a class="headerlink" href="#submit-a-trajectory-target" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_TargetSet()</span></code> when a Trajectory instance is configured. The target is passed to the Trajectory instance, which updates the setpoint consumed by the Motor Algorithm.</p>
+</section>
+<section id="stop-motor-operation">
+<h3>Stop motor operation<a class="headerlink" href="#stop-motor-operation" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Stop()</span></code> to stop motor operation and return the control instance to STOP.</p>
+</section>
+<section id="reset-after-an-error">
+<h3>Reset after an error<a class="headerlink" href="#reset-after-an-error" title="Link to this heading"></a></h3>
+<p>After removing the error condition, use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Reset()</span></code> to clear the error state and return the Motor Control instance to STOP. Motor operation can then be started again.</p>
+</section>
+</section>
+<section id="monitoring-motor-operation">
+<h2>Monitoring motor operation<a class="headerlink" href="#monitoring-motor-operation" title="Link to this heading"></a></h2>
+<p>The application should monitor motor operation through the Motor Control instance.</p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_StatusGet()</span></code> to read the current STOP, RUN, or ERROR state.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedGet()</span></code> to read the current rotational speed.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_ErrorCheck()</span></code> to read motor-related error information.</p></li>
+</ul>
+<p>The application can use these values to update the user interface, report operating status, and decide when recovery action is required.</p>
+</section>
+<section id="callback-events">
+<h2>Callback events<a class="headerlink" href="#callback-events" title="Link to this heading"></a></h2>
+<p>Configure a callback when application-specific processing is required at RAMP control events.</p>
+<p>The Motor Control callback can notify the application when:</p>
+<ul class="simple">
+<li><p>an outer control cycle completes;</p></li>
+<li><p>an inner control cycle completes; or</p></li>
+<li><p>an error is detected.</p></li>
+</ul>
+<p>Because inner and outer callbacks execute in the corresponding control context, keep callback processing short and deterministic. Defer non-time-critical processing to the main application context.</p>
+</section>
+<section id="error-handling-and-recovery">
+<h2>Error handling and recovery<a class="headerlink" href="#error-handling-and-recovery" title="Link to this heading"></a></h2>
+<p>Errors reported by the Motor Algorithm are propagated to the Motor Control instance. The application can also set an error through the Motor Control API when an application-level condition requires motor operation to stop.</p>
+<p>Motor errors are reported as bit flags. More than one error can therefore be active at the same time. Check every active flag rather than treating the returned value as a single error code.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error name</p></th>
+<th class="head text-right"><p>Hex code</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hardware Overcurrent Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0001</span></code></p></td>
+<td><p>Hardware overcurrent protection was triggered.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overvoltage Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0002</span></code></p></td>
+<td><p>DC bus voltage exceeded the configured upper threshold.</p></td>
+</tr>
+<tr class="row-even"><td><p>Overspeed Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0004</span></code></p></td>
+<td><p>Motor speed exceeded the configured threshold.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hall Sensor Timeout</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0008</span></code></p></td>
+<td><p>No valid Hall sensor signal was received within the expected time.</p></td>
+</tr>
+<tr class="row-even"><td><p>BEMF Detection Timeout</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0010</span></code></p></td>
+<td><p>Back-EMF signal was not detected within the expected time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid Hall Sensor Pattern</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0020</span></code></p></td>
+<td><p>Hall sensor pattern is invalid.</p></td>
+</tr>
+<tr class="row-even"><td><p>Invalid BEMF Pattern</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0040</span></code></p></td>
+<td><p>The detected back-EMF pattern does not match the expected motor sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undervoltage Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0080</span></code></p></td>
+<td><p>DC bus voltage dropped below the configured lower threshold.</p></td>
+</tr>
+<tr class="row-even"><td><p>Software Overcurrent Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0100</span></code></p></td>
+<td><p>Phase current exceeded the configured software limit.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid Inductance Setting</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0200</span></code></p></td>
+<td><p>Motor inductance value is invalid.</p></td>
+</tr>
+<tr class="row-even"><td><p>Current Offset Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0400</span></code></p></td>
+<td><p>The measured current offset value is outside the allowed range.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phase Connection Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0800</span></code></p></td>
+<td><p>The detected current is inconsistent with the commanded phase duty.</p></td>
+</tr>
+<tr class="row-even"><td><p>Motor Phase Disconnection</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x1000</span></code></p></td>
+<td><p>No phase current was detected while PWM duty was being applied.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid MTPA Parameters</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x2000</span></code></p></td>
+<td><p>MTPA parameters are invalid.</p></td>
+</tr>
+<tr class="row-even"><td><p>Flux Weakening Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x4000</span></code></p></td>
+<td><p>Flux-weakening control detected an invalid operating condition.</p></td>
+</tr>
+</tbody>
+</table>
+<p>When no error flag is active, motor operation has no active motor fault.</p>
+<p>When an error is detected, the Motor Control instance:</p>
+<ol class="arabic simple">
+<li><p>stores the error information;</p></li>
+<li><p>enters the ERROR state;</p></li>
+<li><p>resets the Motor Algorithm; and</p></li>
+<li><p>invokes the configured error callback.</p></li>
+</ol>
+<p>To resume operation:</p>
+<ol class="arabic simple">
+<li><p>remove the condition that caused the error;</p></li>
+<li><p>reset the Motor Control instance to return to STOP; and</p></li>
+<li><p>issue a run command to restart motor operation.</p></li>
+</ol>
+<p>Use <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_ErrorCheck()</span></code> to identify the reported error before resetting the instance.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>In the FSP Configurator, connect the Motor Control instance to:</p>
+<ul class="simple">
+<li><p>one required Motor Algorithm instance; and</p></li>
+<li><p>one optional Trajectory instance.</p></li>
+</ul>
+<p>A callback can also be configured when the application needs notifications from the control cycles or error handling.</p>
+<p>For the complete list of FSP properties and configuration options, see the external <a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___c_o_n_t_r_o_l.html">Motor Control middleware API documentation</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_alg_pmfoc.html" class="btn btn-neutral float-left" title="Motor PM FOC Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_bemf.html" class="btn btn-neutral float-right" title="Motor Sensor BEMF Middleware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

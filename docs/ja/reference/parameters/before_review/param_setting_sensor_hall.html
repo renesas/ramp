@@ -1,0 +1,388 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensor Hallモジュールの設定 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Trajectoryモジュールの設定" href="param_setting_trajectory_linear.html" />
+    <link rel="prev" title="Sensor BEMF+HFIモジュールの設定" href="param_setting_sensor_bemf_hfi.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../param_setting_sensor_bemf.html">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">モータ制御モジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">HAL Driverモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">PM FOCモジュールの設定項目と初期値</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Sensor AFOモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Sensor BEMFモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf_hfi.html">Sensor BEMF+HFIモジュールの設定</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Sensor Hallモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Trajectoryモジュールの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">Sensor Hallモジュールの設定</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="sensor-hall">
+<h1>Sensor Hallモジュールの設定<a class="headerlink" href="#sensor-hall" title="Link to this heading"></a></h1>
+<p>Hall Sensorモジュールで変更できる制御パラメータと初期値を以下に示します。</p>
+<p><strong>表1 設定項目 (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>)</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>カテゴリー</p></th>
+<th class="head"><p>サブカテゴリー</p></th>
+<th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>U phase input port</p></td>
+<td><p>HallセンサU相ポート</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>V phase input port</p></td>
+<td><p>HallセンサV相ポート</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>W phase input port</p></td>
+<td><p>HallセンサW相ポート</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #1～#6</p></td>
+<td><p>Hallセンサパターンの順序</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Compensation angle [rad]</p></td>
+<td><p>回転子角度補償値</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Default counts</p></td>
+<td><p>Hall信号周期の初期カウント値</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Maximum counts</p></td>
+<td><p>Hall信号周期の最大カウント値</p></td>
+</tr>
+<tr class="row-odd"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed calculation method</p></td>
+<td><p>速度計算方式</p></td>
+</tr>
+<tr class="row-even"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed mixing deviation threshold</p></td>
+<td><p>自動方式で高速側推定の重みを増やす偏差しきい値 (0～1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed mixing threshold [rad/s]</p></td>
+<td><p>自動方式で高精度側推定の重みを急増させる速度しきい値</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表2 設定項目の初期値 (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>)</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>カテゴリー</p></th>
+<th class="head"><p>サブカテゴリー</p></th>
+<th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>U phase input port</p></td>
+<td><p>表3参照</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>V phase input port</p></td>
+<td><p>表3参照</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Port</p></td>
+<td><p>W phase input port</p></td>
+<td><p>表3参照</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #1</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #2</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #3</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #4</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #5</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor configuration</p></td>
+<td><p>Hall sensor pattern</p></td>
+<td><p>Pattern #6</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Compensation angle [rad]</p></td>
+<td><p>0.0F</p></td>
+</tr>
+<tr class="row-even"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Default counts</p></td>
+<td><p>300U</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimator configuration</p></td>
+<td><p>-</p></td>
+<td><p>Maximum counts</p></td>
+<td><p>500U</p></td>
+</tr>
+<tr class="row-even"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed calculation method</p></td>
+<td><p>Select Auto</p></td>
+</tr>
+<tr class="row-odd"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed mixing deviation threshold</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>Speed calculation</p></td>
+<td><p>-</p></td>
+<td><p>Speed mixing threshold [rad/s]</p></td>
+<td><p>100.0</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表3 Hallセンサ信号入力ポート</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Hall入力</p></th>
+<th class="head"><p>RA4T1 / RA6T3</p></th>
+<th class="head"><p>RA6T2</p></th>
+<th class="head"><p>RA8T1</p></th>
+<th class="head"><p>RA8T2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>U相入力ポート</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_00_PIN_08</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_11_PIN_02</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_09_PIN_07</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_10_PIN_08</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>V相入力ポート</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_00_PIN_06</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_12_PIN_00</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_09_PIN_05</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_10_PIN_10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>W相入力ポート</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_00_PIN_15</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_11_PIN_10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_09_PIN_06</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_10_PIN_09</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id1">
+<h2>パラメータ設定<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><strong>Sensor configuration</strong>ではハードウェア環境に関する項目を設定します。Hall信号を使った速度計算方式は3種類あり、<strong>Speed calculation method</strong>で選択します。<strong>Estimator configuration</strong>では速度推定に関するパラメータを設定します。</p>
+<section id="sensor-configuration">
+<h3>Sensor configuration<a class="headerlink" href="#sensor-configuration" title="Link to this heading"></a></h3>
+<p>これらはハードウェア環境によって決まる初期設定です。</p>
+<section id="port-u-v-w-phase-input-port">
+<h4>Port U/V/W phase input port<a class="headerlink" href="#port-u-v-w-phase-input-port" title="Link to this heading"></a></h4>
+<p>Hall信号入力に使用するGPIOポートを設定します。</p>
+</section>
+<section id="hall-sensor-pattern-pattern-1-6">
+<h4>Hall sensor pattern: Pattern #1～#6<a class="headerlink" href="#hall-sensor-pattern-pattern-1-6" title="Link to this heading"></a></h4>
+<p>Hallセンサのパターン番号を設定します。検出回路のHigh/Low定義、Hall信号の配置、電気角との関係に基づいて設定してください。</p>
+</section>
+</section>
+<section id="estimator-configuration">
+<h3>Estimator configuration<a class="headerlink" href="#estimator-configuration" title="Link to this heading"></a></h3>
+<p>Hall信号から速度を推定するためのパラメータです。</p>
+<section id="compensation-angle-rad">
+<h4>Compensation angle [rad]<a class="headerlink" href="#compensation-angle-rad" title="Link to this heading"></a></h4>
+<p>Hallセンサの取り付け位置（機械角オフセット）を補正する角度オフセット値です。</p>
+</section>
+<section id="default-counts">
+<h4>Default counts<a class="headerlink" href="#default-counts" title="Link to this heading"></a></h4>
+<p><strong>Maximum counts</strong>の80～100%の値を設定します。</p>
+</section>
+<section id="maximum-counts">
+<h4>Maximum counts<a class="headerlink" href="#maximum-counts" title="Link to this heading"></a></h4>
+<p>速度を0（停止）と判定するカウント数です。カウント周波数に依存するため、0.25秒に相当するカウント数を設定します。</p>
+</section>
+</section>
+<section id="speed-calculation">
+<h3>Speed calculation<a class="headerlink" href="#speed-calculation" title="Link to this heading"></a></h3>
+<p>速度計算方式は3種類から選択できます。<strong>Speed mixing deviation threshold</strong>と<strong>Speed mixing threshold</strong>は、<strong>Speed calculation method</strong>が<strong>Select Auto</strong>の場合に使用します。</p>
+<section id="speed-calculation-method">
+<h4>Speed calculation method<a class="headerlink" href="#speed-calculation-method" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Select Auto</strong>: 下記2方式の速度推定値を動的な重みで合成します。</p></li>
+<li><p><strong>Moving Average</strong>: 直近6回のHallエッジ間隔を用いた移動平均で速度を計算します。</p></li>
+<li><p><strong>Last Pulse</strong>: 直近のHallエッジ間隔から速度を計算します。</p></li>
+</ul>
+</section>
+<section id="speed-mixing-deviation-threshold">
+<h4>Speed mixing deviation threshold<a class="headerlink" href="#speed-mixing-deviation-threshold" title="Link to this heading"></a></h4>
+<p>自動切り替え時に許容するHall速度検出のリップル比です（0.0～1.0）。定格速度での速度リップル比を参考にし、0から調整を始めます。</p>
+</section>
+<section id="speed-mixing-threshold-rad-s">
+<h4>Speed mixing threshold [rad/s]<a class="headerlink" href="#speed-mixing-threshold-rad-s" title="Link to this heading"></a></h4>
+<p>自動切り替え時に高精度側の速度推定へ切り替える速度しきい値です。この速度における実際のサンプリング周波数が速度制御帯域から十分に離れるよう設定してください。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_sensor_bemf_hfi.html" class="btn btn-neutral float-left" title="Sensor BEMF+HFIモジュールの設定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_trajectory_linear.html" class="btn btn-neutral float-right" title="Trajectoryモジュールの設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

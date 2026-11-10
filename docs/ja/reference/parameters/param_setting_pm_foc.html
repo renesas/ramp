@@ -1,0 +1,371 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor PM FOCのパラメータ設定指針 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="モータ制御モジュールの設定" href="before_review/param_setting_control.html" />
+    <link rel="prev" title="センサレスオープンループのパラメータ設定指針" href="param_setting_sensor_ol.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_control.html">モータ制御モジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_hal_driver.html">HAL Driverモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_pm_foc.html">PM FOCモジュールの設定項目と初期値</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_afo.html">Sensor AFOモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf.html">Sensor BEMFモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf_hfi.html">Sensor BEMF+HFIモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_hall.html">Sensor Hallモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_trajectory_linear.html">Trajectoryモジュールの設定</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">Motor PM FOCのパラメータ設定指針</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-pm-foc">
+<h1>Motor PM FOCのパラメータ設定指針<a class="headerlink" href="#motor-pm-foc" title="Link to this heading"></a></h1>
+<p>このページでは、Motor PM FOCミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) の設定パラメータと、各パラメータがモータ制御に与える影響を説明します。</p>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">FSPドキュメントのMotor PM FOCミドルウェア</a>を参照してください。</p>
+<p>対象システムの設定には、該当するRAMPサンプルプロジェクトに含まれる構成を出発点として使用してください。</p>
+<section id="id1">
+<h2>インバータパラメータ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="pwm-carrier-period-microsecond">
+<h3>PWM Carrier Period [microsecond]<a class="headerlink" href="#pwm-carrier-period-microsecond" title="Link to this heading"></a></h3>
+<p>インバータのPWMキャリア周期を指定します。</p>
+<p>インバータがサポートするスイッチング周波数に合わせて設定してください。キャリア周期を変更すると電流制御周波数も変わるため、変更後は電流PIループの固有周波数とサンプリング関連のパラメータを再確認してください。</p>
+<p>PWM Carrier Periodの変更手順は<a class="reference internal" href="../../how_to/customize_hardware.html"><span class="std std-doc">ハードウェア適応ガイド</span></a>を参照してください。</p>
+</section>
+<section id="dead-time-microsecond">
+<h3>Dead Time [microsecond]<a class="headerlink" href="#dead-time-microsecond" title="Link to this heading"></a></h3>
+<p>短絡を防ぐため、上下アームのスイッチング素子を両方オフにする時間を指定します。インバータ設計とスイッチング素子の要件に定められた値を使用してください。</p>
+</section>
+</section>
+<section id="id2">
+<h2>設計パラメータ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="current-pi-loop-natural-frequency-hz">
+<h3>Current PI Loop Natural Frequency [Hz]<a class="headerlink" href="#current-pi-loop-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>d軸およびq軸電流PI制御器の目標応答を定義します。推奨関係は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[
+f_{current} &lt; 0.1 f_{inner}
+\]</div>
+<p><span class="math notranslate nohighlight">\(f_{inner}\)</span> は内側ループの実行周波数です。位置検出や電流検出のノイズを考慮し、余裕を持たせるために、これより低い値を設定する場合もあります。値を高くすると電流応答は速くなりますが、パラメータ誤差や測定ノイズの影響を受けやすくなります。</p>
+</section>
+<section id="current-pi-loop-damping-ratio">
+<h3>Current PI Loop Damping Ratio<a class="headerlink" href="#current-pi-loop-damping-ratio" title="Link to this heading"></a></h3>
+<p>電流制御応答の減衰を定義します。</p>
+<p>推奨範囲:</p>
+<div class="math notranslate nohighlight">
+\[
+0.7 \leq \zeta_{current} \leq 1.0
+\]</div>
+<p>1.0に近づけると、より安定した穏やかな応答になります。</p>
+</section>
+<section id="speed-pi-loop-natural-frequency-hz">
+<h3>Speed PI Loop Natural Frequency [Hz]<a class="headerlink" href="#speed-pi-loop-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>速度PI制御器の目標応答を定義します。推奨関係は次のとおりです。</p>
+<div class="math notranslate nohighlight">
+\[f_{speed} &lt; 0.33 f_{current}\]</div>
+<p>該当するセンサレス方式を使用する場合は、次の関係も満たしてください。</p>
+<div class="math notranslate nohighlight">
+\[f_{speed} &lt; f_{PLL}\]</div>
+<p><span class="math notranslate nohighlight">\(f_{PLL}\)</span> は選択したBEMFまたはHFI SensorインスタンスのPLL固有周波数です。</p>
+</section>
+<section id="speed-pi-loop-damping-ratio">
+<h3>Speed PI Loop Damping Ratio<a class="headerlink" href="#speed-pi-loop-damping-ratio" title="Link to this heading"></a></h3>
+<p>速度制御応答の減衰を定義します。</p>
+<p>推奨範囲:</p>
+<div class="math notranslate nohighlight">
+\[0.7 \leq \zeta_{speed} \leq 1.0\]</div>
+<p>1.0に近づけると、より安定した穏やかな応答になります。</p>
+</section>
+<section id="speed-observer-natural-frequency-hz">
+<h3>Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>Speed Observerフィードバック処理で使用するPI制御器の応答周波数を定義します。</p>
+<p><strong>Speed Feedback Process</strong>で<strong>Speed Observer</strong>を選択した場合のみ使用します。値を大きくするとオブザーバー応答が速くなり、小さくすると滑らかになります。速度変化や負荷外乱の条件で動作を確認してください。</p>
+</section>
+<section id="speed-observer-damping-ratio">
+<h3>Speed Observer Damping Ratio<a class="headerlink" href="#speed-observer-damping-ratio" title="Link to this heading"></a></h3>
+<p>Speed Observerフィードバック処理で使用するPI制御器の減衰比を定義します。<strong>Speed Observer</strong>選択時のみ使用します。</p>
+</section>
+<section id="speed-lpf-natural-frequency-hz">
+<h3>Speed LPF Natural Frequency [Hz]<a class="headerlink" href="#speed-lpf-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>検出速度に適用するローパスフィルターのカットオフ特性を定義します。</p>
+<p><strong>Speed Feedback Process</strong>で<strong>LPF</strong>を選択した場合のみ使用します。値を下げるとフィルタリングが強くなりますが、速度応答は低下します。必要な速度変化や負荷変化にモータが追従できなくなるほど低く設定しないでください。</p>
+</section>
+<section id="disturbance-speed-observer-natural-frequency-hz">
+<h3>Disturbance Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#disturbance-speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
+<p>外乱トルク・速度オブザーバーの応答周波数を定義します。</p>
+</section>
+</section>
+<section id="motor-sensor">
+<h2>Motor Sensor<a class="headerlink" href="#motor-sensor" title="Link to this heading"></a></h2>
+<section id="selected-slot-for-control">
+<h3>Selected Slot for Control<a class="headerlink" href="#selected-slot-for-control" title="Link to this heading"></a></h3>
+<p>PM FOCが使用する位置・速度情報を供給するSensorインスタンスを選択します。</p>
+<p>特別な構成をサンプルプロジェクトが定義していない限り、制御用のSensorにはSlot 1を使用してください。Slot 2は、プロジェクトがサポートする場合に補助用途で使用します。</p>
+</section>
+</section>
+<section id="id3">
+<h2>一般パラメータ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="inner-control-period-microsecond">
+<h3>Inner Control Period [microsecond]<a class="headerlink" href="#inner-control-period-microsecond" title="Link to this heading"></a></h3>
+<p>PM FOC内側ループの実行周期を定義します。</p>
+<p>該当するサンプルプロジェクトの値を使用してください。適切な値はPWMキャリア周期、電流検出方式、対象デバイス、実行方式によって異なります。</p>
+</section>
+<section id="speed-control-period-sec">
+<h3>Speed Control Period [sec]<a class="headerlink" href="#speed-control-period-sec" title="Link to this heading"></a></h3>
+<p>PM FOC外側ループの実行周期を定義します。この値を変更する場合は、外側ループ周期を生成するタイマーも同じ周期に設定してください。</p>
+</section>
+<section id="acceleration-to-target-speed-rpm-s">
+<h3>Acceleration to Target Speed [rpm/s]<a class="headerlink" href="#acceleration-to-target-speed-rpm-s" title="Link to this heading"></a></h3>
+<p>速度指令が目標速度に近づく最大変化率を定義します。値は0より大きくしてください。値を大きくすると指令遷移が速く、小さくすると滑らかになります。q軸電流制限の範囲内で必要なトルクを出せる加速度であることを確認してください。</p>
+</section>
+<section id="current-pi-output-limit-v">
+<h3>Current PI Output Limit [V]<a class="headerlink" href="#current-pi-output-limit-v" title="Link to this heading"></a></h3>
+<p>電流PI制御器が生成する電圧指令を制限します。通常は基準母線電圧と同じ値に設定します。値を低くすると早期に電圧飽和し、加速や高速運転が制限される場合があります。</p>
+</section>
+<section id="limit-of-q-axis-current-a">
+<h3>Limit of Q-axis Current [A]<a class="headerlink" href="#limit-of-q-axis-current-a" title="Link to this heading"></a></h3>
+<p>トルクを発生するq軸電流指令の上限を定義します。値は0より大きく、ソフトウェア過電流しきい値未満にしてください。</p>
+</section>
+<section id="decimation-for-inner-loop-control">
+<h3>Decimation for Inner Loop Control<a class="headerlink" href="#decimation-for-inner-loop-control" title="Link to this heading"></a></h3>
+<p>PM FOC処理を基本内側ループトリガに対して間引いて実行するかを定義します。</p>
+</section>
+</section>
+<section id="id4">
+<h2>保護パラメータ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="maximum-speed-rpm">
+<h3>Maximum Speed [rpm]<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h3>
+<p>通常動作で許容する最高速度を定義します。値は0より大きく、<strong>Limit of Over Speed</strong>未満にしてください。通常の速度リップルやオーバーシュートで保護しきい値に達しないよう、十分な余裕を確保してください。</p>
+</section>
+<section id="limit-of-over-current-a">
+<h3>Limit of Over Current [A]<a class="headerlink" href="#limit-of-over-current-a" title="Link to this heading"></a></h3>
+<p>ソフトウェア過電流検出しきい値を定義します。値は0より大きくしてください。必要な設計マージンを確保したうえで、インバータと電流検出経路がサポートする最大電流より低く設定します。q軸電流制限はこの値未満にしてください。</p>
+</section>
+<section id="limit-of-over-voltage-v">
+<h3>Limit of Over Voltage [V]<a class="headerlink" href="#limit-of-over-voltage-v" title="Link to this heading"></a></h3>
+<p>PM FOCが過電圧エラーを報告するDC母線電圧を定義します。電源変動や回生による電圧上昇を考慮し、インバータおよび接続部品の許容最大電圧より低く設定してください。</p>
+</section>
+<section id="limit-of-over-speed-rpm">
+<h3>Limit of Over Speed [rpm]<a class="headerlink" href="#limit-of-over-speed-rpm" title="Link to this heading"></a></h3>
+<p>PM FOCが過速度エラーを報告する機械速度を定義します。通常の最大動作速度より高くし、モータ、インバータ、負荷、機械系のうち最も低い速度制限未満にしてください。</p>
+</section>
+<section id="limit-of-low-voltage-v">
+<h3>Limit of Low Voltage [V]<a class="headerlink" href="#limit-of-low-voltage-v" title="Link to this heading"></a></h3>
+<p>PM FOCが低電圧エラーを報告するDC母線電圧を定義します。電源変動を考慮しながら、インバータと制御が正常に動作する最低電圧より高く設定してください。</p>
+</section>
+</section>
+<section id="id5">
+<h2>サンプル遅延補償<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="status">
+<h3>Status<a class="headerlink" href="#status" title="Link to this heading"></a></h3>
+<p>サンプル遅延補償の有効/無効を設定します。</p>
+</section>
+<section id="period-magnification-value">
+<h3>Period Magnification Value<a class="headerlink" href="#period-magnification-value" title="Link to this heading"></a></h3>
+<p>電流サンプリングからPWM出力までの遅延を補償する角度進み量を定義します。</p>
+</section>
+</section>
+<section id="id6">
+<h2>電圧誤差補償<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>Status<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>電圧誤差補償の有効/無効を設定します。選択したインバータと動作条件に適合する有効な補償テーブルがある場合のみ有効にしてください。</p>
+</section>
+<section id="reference-voltage-v">
+<h3>Reference Voltage [V]<a class="headerlink" href="#reference-voltage-v" title="Link to this heading"></a></h3>
+<p>補償テーブル作成時のDC母線電圧を定義します。実際の母線電圧の変動を補正計算で考慮できるよう、テーブルの基準電圧を設定してください。</p>
+</section>
+<section id="table-of-voltage-1-to-5-v">
+<h3>Table of Voltage 1 to 5 [V]<a class="headerlink" href="#table-of-voltage-1-to-5-v" title="Link to this heading"></a></h3>
+<p>各電流点に対応する電圧誤差値を定義します。特に電流のゼロクロス付近を含む補償曲線を表します。対象インバータで検証済みの計算または測定から値を決定してください。</p>
+</section>
+<section id="table-of-current-1-to-5-a">
+<h3>Table of Current 1 to 5 [A]<a class="headerlink" href="#table-of-current-1-to-5-a" title="Link to this heading"></a></h3>
+<p>電圧誤差値に対応する電流点を定義します。各電流点は、同じ動作点で得られた電圧誤差値と対にしてください。検証せずに別のインバータ用テーブルを流用しないでください。</p>
+</section>
+</section>
+<section id="id8">
+<h2>モータパラメータ<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="pole-pairs">
+<h3>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h3>
+<p>モータの極対数を定義します。モータメーカーが指定する総極数の1/2を設定してください。</p>
+</section>
+<section id="resistance-ohm">
+<h3>Resistance [ohm]<a class="headerlink" href="#resistance-ohm" title="Link to this heading"></a></h3>
+<p>モータ1相分の抵抗を定義します。2相間の直流抵抗を測定した場合は、その測定値を2で割って1相分の抵抗を求めます。</p>
+</section>
+<section id="inductance-of-d-axis-h">
+<h3>Inductance of D-axis [H]<a class="headerlink" href="#inductance-of-d-axis-h" title="Link to this heading"></a></h3>
+<p>1相分のd軸インダクタンスを定義します。LCRメーターで線間インダクタンスを測定しながらシャフトをゆっくり回し、測定最小値の1/2を <span class="math notranslate nohighlight">\(L_d\)</span> とします。</p>
+</section>
+<section id="inductance-of-q-axis-h">
+<h3>Inductance of Q-axis [H]<a class="headerlink" href="#inductance-of-q-axis-h" title="Link to this heading"></a></h3>
+<p>1相分のq軸インダクタンスを定義します。同じ方法で測定した線間インダクタンスの最大値の1/2を <span class="math notranslate nohighlight">\(L_q\)</span> とします。</p>
+</section>
+<section id="permanent-magnetic-flux-wb">
+<h3>Permanent Magnetic Flux [Wb]<a class="headerlink" href="#permanent-magnetic-flux-wb" title="Link to this heading"></a></h3>
+<p>PMモータモデルで使用する永久磁石磁束鎖交数を定義します。モータメーカーの値、または検証済みの測定・同定手順で得た値を使用してください。</p>
+</section>
+<section id="rotor-inertia-kgm2">
+<h3>Rotor Inertia [kgm²]<a class="headerlink" href="#rotor-inertia-kgm2" title="Link to this heading"></a></h3>
+<p>速度制御設計で使用する慣性を定義します。回転子とシャフトの慣性、および必要に応じて負荷側の換算慣性も含めてください。</p>
+</section>
+<section id="rated-current-a">
+<h3>Rated Current [A]<a class="headerlink" href="#rated-current-a" title="Link to this heading"></a></h3>
+<p>モータの定格実効電流を定義します。銘板またはモータ仕様書の値を使用してください。適切なq軸電流制限を評価する際にも使用します。</p>
+</section>
+</section>
+<section id="id9">
+<h2>拡張機能<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="mtpa">
+<h3>MTPA<a class="headerlink" href="#mtpa" title="Link to this heading"></a></h3>
+<p>Maximum Torque per Ampere制御の有効/無効を設定します。<span class="math notranslate nohighlight">\(L_q&gt;L_d\)</span> となる突極性PMモータで、モータパラメータが有効な場合に有効にしてください。<span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が等しいか、ほぼ等しい場合は無効にしてください。</p>
+</section>
+<section id="flux-weakening">
+<h3>Flux-Weakening<a class="headerlink" href="#flux-weakening" title="Link to this heading"></a></h3>
+<p>弱め界磁制御の有効/無効を設定します。電圧制限に達する速度域を超えて運転する必要がある場合に有効にします。動作条件に応じて、PM FOCが負のd軸電流を自動的に適用して電圧余裕を確保します。</p>
+</section>
+<section id="speed-feedback-process">
+<h3>Speed Feedback Process<a class="headerlink" href="#speed-feedback-process" title="Link to this heading"></a></h3>
+<p>検出または推定した速度を速度制御器に渡す方法を選択します。</p>
+<ul class="simple">
+<li><p><strong>Direct</strong>: 検出速度をそのまま速度制御に渡します。通常の構成に使用します。</p></li>
+<li><p><strong>LPF</strong>: ローパスフィルターを適用します。速度リップルやノイズを減衰させる場合に使用しますが、応答低下を考慮してください。</p></li>
+<li><p><strong>Speed Observer</strong>: モータモデルに基づくオブザーバーで速度を推定・補間します。必要なパラメータが有効で、対象システムで動作を検証済みの場合のみ使用してください。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_sensor_ol.html" class="btn btn-neutral float-left" title="センサレスオープンループのパラメータ設定指針" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="before_review/param_setting_control.html" class="btn btn-neutral float-right" title="モータ制御モジュールの設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

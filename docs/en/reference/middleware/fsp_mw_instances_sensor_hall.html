@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor Hall Middleware &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Trajectory Linear Middleware Design" href="fsp_mw_instances_trajectory_linear.html" />
+    <link rel="prev" title="Motor Sensor BEMF Middleware" href="fsp_mw_instances_sensor_bemf.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor Sensor Hall Middleware</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-hall-middleware">
+<h1>Motor Sensor Hall Middleware<a class="headerlink" href="#motor-sensor-hall-middleware" title="Link to this heading"></a></h1>
+<p>The <strong>Motor Sensor Hall middleware</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) is a RAMP Sensor instance that provides rotor position and speed feedback using three Hall sensors.</p>
+<p>Use this page to:</p>
+<ul class="simple">
+<li><p>understand how to integrate and configure the Motor Sensor Hall middleware in an FSP project; and</p></li>
+<li><p>learn how Hall sensor signals are converted into the continuous angle and speed information required by field-oriented control (FOC).</p></li>
+</ul>
+<section id="integration-and-api-reference">
+<h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
+<p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code> in an FSP project or when you need API-level details.</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html">Motor Sensor Hall middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) in the FSP documentation</a></p>
+<p>Use that page as the authoritative API reference. The remainder of this page explains the Hall-based feedback concept and its role within the RAMP architecture.</p>
+</section>
+<section id="interaction-with-other-ramp-middleware">
+<h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>The Motor Sensor Hall instance is connected to a Motor Algorithm instance, the Motor PM FOC middleware. The Motor Algorithm uses the angle and speed information generated by the Hall Sensor instance in its control calculations.</p>
+</section>
+<section id="fsp-hal-driver">
+<h3>FSP HAL Driver<a class="headerlink" href="#fsp-hal-driver" title="Link to this heading"></a></h3>
+<p>The Hall Sensor instance receives the Hall sensor states through GPIO inputs.</p>
+</section>
+</section>
+<section id="hall-based-operation">
+<h2>Hall-based operation<a class="headerlink" href="#hall-based-operation" title="Link to this heading"></a></h2>
+<p>Hall sensors provide six position transitions per electrical revolution. This information is sufficient for motor commutation, but its resolution is too low for direct field-oriented control.</p>
+<p>The Hall Sensor middleware therefore:</p>
+<ul class="simple">
+<li><p>detects Hall signal transitions;</p></li>
+<li><p>determines the rotor direction of rotation;</p></li>
+<li><p>calculates speed from the time between Hall transitions; and</p></li>
+<li><p>estimates a continuous electrical angle between Hall transitions.</p></li>
+</ul>
+<p>This interpolated angle allows the Motor PM FOC middleware to perform vector control using low-cost Hall sensors.</p>
+<figure class="align-center" id="id1">
+<img alt="Hall sensor operation and angle interpolation" src="../../../_images/sensor_hall_operation.png" />
+<figcaption>
+<p><span class="caption-text">High-level operating flow of the Motor Sensor Hall middleware.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Unlike sensorless solutions, Hall FOC does not require motor-parameter-dependent observer tuning. Rotor position information is obtained directly from the Hall sensors, making the solution easier to configure and less sensitive to motor-parameter variation.</p>
+</section>
+<section id="speed-and-angle-estimation">
+<h2>Speed and angle estimation<a class="headerlink" href="#speed-and-angle-estimation" title="Link to this heading"></a></h2>
+<p>Hall sensors provide a new position value only every 60 electrical degrees. To achieve smoother control:</p>
+<ul class="simple">
+<li><p>speed is calculated from the time between Hall transitions;</p></li>
+<li><p>rotor direction is determined from the Hall pattern sequence; and</p></li>
+<li><p>the electrical angle is interpolated between Hall transitions.</p></li>
+</ul>
+<p>This approach provides a continuous angle estimate that can be used by FOC algorithms while retaining the simplicity and robustness of Hall-sensor feedback.</p>
+</section>
+<section id="implemented-features">
+<h2>Implemented features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
+<section id="hall-foc">
+<h3>Hall FOC<a class="headerlink" href="#hall-foc" title="Link to this heading"></a></h3>
+<p>Hall FOC combines Hall-sensor-based position feedback with field-oriented control.</p>
+<p>The Hall Sensor middleware:</p>
+<ul class="simple">
+<li><p>acquires the Hall sensor states;</p></li>
+<li><p>converts Hall patterns into rotor position information;</p></li>
+<li><p>estimates speed from Hall-transition timing; and</p></li>
+<li><p>interpolates the electrical angle between Hall transitions.</p></li>
+</ul>
+<p>For a detailed explanation of Hall-sensor-based vector control, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../algorithms/Algorithm_Sensor_HallFOC.html"><span class="std std-doc">Hall FOC</span></a></p></li>
+</ul>
+</section>
+</section>
+<section id="typical-applications-and-general-considerations">
+<h2>Typical applications and general considerations<a class="headerlink" href="#typical-applications-and-general-considerations" title="Link to this heading"></a></h2>
+<p>Hall-sensor-based control is often preferred when:</p>
+<ul class="simple">
+<li><p>a sensored low-cost solution is required;</p></li>
+<li><p>upgrading from a conventional Hall-based 120deg conduction (trapezoidal) BLDC drive;</p></li>
+<li><p>startup torque requirement is stringent;</p></li>
+<li><p>motor parameters are not accurately known or may significantly change during operation; or</p></li>
+<li><p>robustness is preferred over maximum low-speed precision.</p></li>
+</ul>
+<p>Because Hall sensors provide direct position feedback, Hall FOC is generally less sensitive to motor-parameter mismatch than sensorless control methods.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<p>Hall sensors provide limited position resolution. As a result:</p>
+<ul class="simple">
+<li><p>angle estimation accuracy is lower than that of high-resolution encoders;</p></li>
+<li><p>speed estimation quality depends on the Hall transition frequency;</p></li>
+<li><p>torque ripple and speed variation may be more visible at very low speed; and</p></li>
+<li><p>startup speed fluctuations may occur because speed information is not available until the first Hall transitions are detected.</p></li>
+</ul>
+<p>These are inherent characteristics of Hall-sensor-based feedback and not limitations of the middleware implementation.</p>
+</section>
+<section id="configuration-and-parameters">
+<h2>Configuration and parameters<a class="headerlink" href="#configuration-and-parameters" title="Link to this heading"></a></h2>
+<p>For parameter descriptions and setting guidance, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_hall.html"><span class="std std-doc">Motor Sensor Hall Parameter Reference</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_sensor_bemf.html" class="btn btn-neutral float-left" title="Motor Sensor BEMF Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-right" title="Motor Trajectory Linear Middleware Design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

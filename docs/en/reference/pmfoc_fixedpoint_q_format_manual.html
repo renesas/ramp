@@ -1,0 +1,640 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMFOC Fixed-Point Q-Format Configuration Manual &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Troubleshooting Guide" href="../troubleshooting/index.html" />
+    <link rel="prev" title="Signal Conventions" href="signal_conventions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">PMFOC Fixed-Point Q-Format Configuration Manual</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#purpose">1. Purpose</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scope">2. Scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#system-context">3. System Context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#terminology-recap">4. Terminology Recap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fsp-property-catalogue">5. FSP Property Catalogue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fsp-property-hal-data-c-generation-flow-worked-example">6. FSP Property → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> Generation Flow (worked example)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#runtime-consumption-of-q-format-values">7. Runtime Consumption of Q-Format Values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-to-select-the-best-q-format-for-variable-q-quantities">8. How to Select the Best Q-Format for Variable-Q Quantities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#worked-example-acr-kidt-selection-q42-q35-saturation-case-study">9. Worked Example: ACR Ki·dt Selection (Q42 → Q35 saturation case study)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#verification-checklist">10. Verification Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#version-history">11. Version History</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">RAMP Reference</a></li>
+      <li class="breadcrumb-item active">PMFOC Fixed-Point Q-Format Configuration Manual</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pmfoc-fixed-point-q-format-configuration-manual">
+<h1>PMFOC Fixed-Point Q-Format Configuration Manual<a class="headerlink" href="#pmfoc-fixed-point-q-format-configuration-manual" title="Link to this heading"></a></h1>
+<section id="purpose">
+<h2>1. Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h2>
+<p>This manual documents how the <strong>PMFOC Fixed-Point</strong> middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code>, <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>) turns FSP Property values into the
+Q-format fixed-point data consumed by the control loop at run time, and it defines the procedure
+for selecting a Q-format for parameters whose Q value is <strong>user-configurable</strong> (variable Q-format),
+as opposed to the parameters whose Q value is fixed at compile time.</p>
+<p>This document achieves the following:</p>
+<ul class="simple">
+<li><p>Make the <strong>FSP Property → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code>/<code class="docutils literal notranslate"><span class="pre">hal_data.h</span></code> → run time</strong> data flow traceable, so that a
+change in a property value can be followed all the way to the CCAL shift computed in the inner
+loop.</p></li>
+<li><p>Give a repeatable procedure to answer “<strong>which Q value should I set for this property?</strong>” for
+parameters that support a variable Q-format (currently the ACR/ASR/PLL PI gains).</p></li>
+<li><p>Record the current state of the <strong>user-experience (QE for Motor tuner) support</strong> for this
+workflow, which is <strong>TBC</strong> (to be confirmed) at the time of writing.</p></li>
+</ul>
+</section>
+<section id="scope">
+<h2>2. Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
+<p>Target:</p>
+<ul class="simple">
+<li><p>FSP Properties under the <strong>“Fixed-point Configuration”</strong> category of <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>
+and <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>.</p></li>
+<li><p>Generated artifacts: <code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code> (property values) → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> / <code class="docutils literal notranslate"><span class="pre">hal_data.h</span></code>
+(generated structures and macros) → <code class="docutils literal notranslate"><span class="pre">st_pi_ctrl_t</span></code> / <code class="docutils literal notranslate"><span class="pre">q_param</span></code> fields consumed at run time.</p></li>
+<li><p>The Q-format selection procedure for <strong>variable-Q</strong> parameters (ACR Kp, ACR Ki·dt, ASR Kp,
+ASR Ki·dt, PLL Kp, PLL Ki·dt).</p></li>
+</ul>
+<p>Out of scope:</p>
+<ul class="simple">
+<li><p>Derivation of the Float-version PM FOC algorithm (see <code class="docutils literal notranslate"><span class="pre">EBD7YA250216</span></code>).</p></li>
+<li><p>Design of the HAL Driver layer and Motor Control layer.</p></li>
+<li><p>Full DSP module (<code class="docutils literal notranslate"><span class="pre">RM_DSP_RA2_GCC_32BIT</span></code>) internals — only its fixed Q28 input/output contract
+is referenced here where relevant.</p></li>
+</ul>
+<p>Reference example project used throughout this manual: <code class="docutils literal notranslate"><span class="pre">projects/sensorless_foc_ra2t1</span></code> /
+<code class="docutils literal notranslate"><span class="pre">projects/hall_foc_ra2t1</span></code> (RA2T1, FPU-less, <code class="docutils literal notranslate"><span class="pre">CCAL_QINT</span></code> build).</p>
+</section>
+<section id="system-context">
+<h2>3. System Context<a class="headerlink" href="#system-context" title="Link to this heading"></a></h2>
+<p>The Q-format configuration path spans three tools/artifacts: the FSP Configurator (e2studio),
+the Module Description File (MDF/<code class="docutils literal notranslate"><span class="pre">module.xml</span></code>) that defines each property and its code-generation
+template, and the generated <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> consumed by the middleware at <code class="docutils literal notranslate"><span class="pre">Open()</span></code>/<code class="docutils literal notranslate"><span class="pre">ParameterUpdate()</span></code>
+time.</p>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    UI[FSP Configurator UI&lt;br/&gt;Fixed-point Configuration category]
+    XML[configuration.xml&lt;br/&gt;property id/value pairs]
+    MDF[Module Description File&lt;br/&gt;rm_motor_pm_foc_fixed !dsn/module.xml]
+    GEN[Code generator&lt;br/&gt;e2studio / smc_gen]
+    HALC[hal_data.c / hal_data.h&lt;br/&gt;q_param, pu_param, MOTOR_PU_*_Q macros]
+    OPEN[Open&amp;#40;&amp;#41; / ParameterUpdate&amp;#40;&amp;#41;&lt;br/&gt;rm_motor_pm_foc_inner_fixed.c]
+    RUNTIME[Inner-loop PI control&lt;br/&gt;rm_motor_pi_control.c / CCAL_MUL]
+
+    UI --&gt;|user sets Q value / PU base| XML
+    XML --&gt;|property values| GEN
+    MDF --&gt;|export/header templates| GEN
+    GEN --&gt;|generates| HALC
+    HALC --&gt;|q_param.u1_q_acr_kp etc.| OPEN
+    OPEN --&gt;|copies into st_pi_ctrl_t.u1_q_kp/u1_q_ki| RUNTIME
+</pre></div>
+</div>
+<p>Design intent (consistent with the Fixed-Point Architecture document, §”Q/PU parameter
+configuration strategy”):</p>
+<ul class="simple">
+<li><p><strong>Layer 1 — Compile-time constants (ROM only):</strong> <code class="docutils literal notranslate"><span class="pre">MTR_Q_CURRENT</span></code>, <code class="docutils literal notranslate"><span class="pre">MTR_Q_VOLTAGE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MTR_Q_ANGLE</span></code>, <code class="docutils literal notranslate"><span class="pre">MTR_Q_SPEED_MECH</span></code>, … <code class="docutils literal notranslate"><span class="pre">#define</span></code> macros. Not user-configurable, zero RAM.</p></li>
+<li><p><strong>Layer 2 — FSP Property (ROM, startup copy to RAM):</strong> the <em>variable-Q</em> PI gains
+(<code class="docutils literal notranslate"><span class="pre">u1_q_acr_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_asr_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_asr_ki</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_pll_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_pll_kidt</span></code>)
+and the four PU base quantities (<code class="docutils literal notranslate"><span class="pre">pu_current</span></code>, <code class="docutils literal notranslate"><span class="pre">pu_voltage</span></code>, <code class="docutils literal notranslate"><span class="pre">pu_mech_frequency</span></code>,
+<code class="docutils literal notranslate"><span class="pre">pu_elec_frequency</span></code>). Stored in <code class="docutils literal notranslate"><span class="pre">..._fixed_data_cfg</span></code> / <code class="docutils literal notranslate"><span class="pre">..._fixed_extended_cfg</span></code>, read once at
+<code class="docutils literal notranslate"><span class="pre">Open()</span></code>.</p></li>
+<li><p><strong>Layer 3 — Derived at start-up (RAM):</strong> the actual fixed-point gain values (<code class="docutils literal notranslate"><span class="pre">ccal_kp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ccal_ki</span></code>, …) computed from the SI motor parameters and the Layer-2 Q value, via
+<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_gain_calc()</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_gain_calc()</span></code>.</p></li>
+</ul>
+</section>
+<section id="terminology-recap">
+<h2>4. Terminology Recap<a class="headerlink" href="#terminology-recap" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PU (Per-Unit)</p></td>
+<td><p>Dimensionless value normalizing a physical quantity to a reference (base) quantity. Rated current peak = 1.0 PU.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Q Format (Qn)</p></td>
+<td><p>Fixed-point notation: <code class="docutils literal notranslate"><span class="pre">n</span></code> fractional bits in a 32-bit signed integer (<code class="docutils literal notranslate"><span class="pre">1</span></code> sign bit + <code class="docutils literal notranslate"><span class="pre">31-n</span></code> integer bits + <code class="docutils literal notranslate"><span class="pre">n</span></code> fractional bits).</p></td>
+</tr>
+<tr class="row-even"><td><p>Base Q value</p></td>
+<td><p>The compile-time-fixed Q used for the four base physical quantities: current, voltage, angle, electrical/mechanical frequency. Always <strong>Q28</strong> in this platform.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Variable Q-format</p></td>
+<td><p>A Q value that is <strong>not fixed</strong> by the base-quantity convention, individually tuned per gain/coefficient, and exposed as an FSP Property so it can be changed without recompiling the library.</p></td>
+</tr>
+<tr class="row-even"><td><p>CCAL</p></td>
+<td><p>Common Calculation Abstraction Layer — shared Float/Fixed-point operational macros (<code class="docutils literal notranslate"><span class="pre">CCAL_MUL</span></code>, <code class="docutils literal notranslate"><span class="pre">CCAL_DIV</span></code>, <code class="docutils literal notranslate"><span class="pre">CCAL_fromFloat</span></code>, …).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fsp-property-catalogue">
+<h2>5. FSP Property Catalogue<a class="headerlink" href="#fsp-property-catalogue" title="Link to this heading"></a></h2>
+<section id="per-unit-pu-base-quantity-properties">
+<h3>5.1 Per-Unit (PU) base-quantity properties<a class="headerlink" href="#per-unit-pu-base-quantity-properties" title="Link to this heading"></a></h3>
+<p>These four properties anchor <strong>all</strong> derived PU scale factors (resistance, inductance, flux,
+inertia, …); see the Fixed-Point Architecture document §”Per-Unit (PU) System” for the derived-SF
+table. They are generated in <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>’s MDF and propagated by <code class="docutils literal notranslate"><span class="pre">&lt;override&gt;</span></code> to the
+HAL driver and sensor MDFs so a single source of truth exists.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property (display path)</p></th>
+<th class="head"><p>Internal name</p></th>
+<th class="head"><p>Generation formula</p></th>
+<th class="head"><p>Example (<code class="docutils literal notranslate"><span class="pre">sensorless_foc_ra2t1</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fixed-point Configuration | PU Base Quantities | Current scale factor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pu_current</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">&lt;rated</span> <span class="pre">current</span> <span class="pre">peak,</span> <span class="pre">A&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">1.13F</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-point Configuration | PU Base Quantities | Voltage scale factor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pu_voltage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">&lt;Vdc</span> <span class="pre">reference,</span> <span class="pre">V&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">24.0F</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fixed-point Configuration | PU Base Quantities | Mechanical frequency scale factor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pu_mech_frequency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">(2π</span> <span class="pre">·</span> <span class="pre">&lt;base</span> <span class="pre">speed,</span> <span class="pre">rpm&gt;</span> <span class="pre">/</span> <span class="pre">60)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">(2π</span> <span class="pre">·</span> <span class="pre">2400</span> <span class="pre">/</span> <span class="pre">60)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-point Configuration | PU Base Quantities | Electrical frequency scale factor</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pu_elec_frequency</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">(2π</span> <span class="pre">·</span> <span class="pre">&lt;max</span> <span class="pre">speed,</span> <span class="pre">rpm&gt;</span> <span class="pre">·</span> <span class="pre">&lt;pole</span> <span class="pre">pairs&gt;</span> <span class="pre">/</span> <span class="pre">60)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0F</span> <span class="pre">/</span> <span class="pre">(2π</span> <span class="pre">·</span> <span class="pre">2400</span> <span class="pre">·</span> <span class="pre">4</span> <span class="pre">/</span> <span class="pre">60)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Note:</strong> all four are stored as <strong>reciprocals</strong> (<code class="docutils literal notranslate"><span class="pre">PU_SF_*</span></code>) for computational efficiency —
+a run-time PU conversion is then a single multiply instead of a divide (see the Fixed-Point
+Architecture document §”Per‑Unit (PU) System”).</p>
+</div></blockquote>
+</section>
+<section id="q-format-settings-properties-variable-q-format">
+<h3>5.2 Q-Format Settings properties (variable Q-format)<a class="headerlink" href="#q-format-settings-properties-variable-q-format" title="Link to this heading"></a></h3>
+<p>These are the parameters this manual is primarily about: their Q value is <strong>not derivable purely
+from the base-quantity convention</strong> because their numeric range depends on the motor’s electrical
+parameters (R, L, Ke, J) and on the tuned natural frequency/damping of each PI loop. They are
+therefore exposed as FSP Properties so an integrator can retune them per motor without touching
+library source.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property (display path)</p></th>
+<th class="head"><p>Internal name</p></th>
+<th class="head"><p>Consumer instance</p></th>
+<th class="head"><p>MDF default</p></th>
+<th class="head"><p>Constraint</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fixed-point Configuration | Q-Format Settings | ACR Kp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_acr_kp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-point Configuration | Q-Format Settings | ACR Ki·dt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">35</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fixed-point Configuration | Q-Format Settings | ASR Kp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_asr_kp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">21</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-point Configuration | Q-Format Settings | ASR Ki·dt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_asr_ki</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">33</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fixed-point Configuration | Q-Format Settings | PLL Kp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_pll_kp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">23</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed-point Configuration | Q-Format Settings | PLL Ki·dt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u1_q_pll_kidt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">19</span></code></p></td>
+<td><p>integer, <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p><strong>Discrepancy note:</strong> the architecture document’s illustrative Q-value table (§”PI gain
+(variable Q value)”) lists <code class="docutils literal notranslate"><span class="pre">ACR</span> <span class="pre">Kp</span> <span class="pre">=</span> <span class="pre">Q38</span></code>, <code class="docutils literal notranslate"><span class="pre">ACR</span> <span class="pre">Ki·dt</span> <span class="pre">=</span> <span class="pre">Q42</span></code>, <code class="docutils literal notranslate"><span class="pre">ASR</span> <span class="pre">Kp</span> <span class="pre">=</span> <span class="pre">Q41</span></code>, <code class="docutils literal notranslate"><span class="pre">ASR</span> <span class="pre">Ki·dt</span> <span class="pre">=</span> <span class="pre">Q40</span></code>
+as first-draft defaults. The values actually checked into the MDF/<code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code>
+(<code class="docutils literal notranslate"><span class="pre">Q32</span></code>/<code class="docutils literal notranslate"><span class="pre">Q35</span></code>/<code class="docutils literal notranslate"><span class="pre">Q21</span></code>/<code class="docutils literal notranslate"><span class="pre">Q33</span></code>, shown above) are lower and reflect the outcome of the saturation
+analysis in §9 of this manual (see also <code class="docutils literal notranslate"><span class="pre">motor_q_settings.md</span></code>). <strong>Treat the MDF/<code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code> in the
+repository as the source of truth</strong>, not the architecture document’s worked example, since Q
+values are expected to be re-tuned per motor and per finding.</p>
+</div></blockquote>
+</section>
+<section id="base-physical-quantity-q-values-fixed-non-configurable-for-reference">
+<h3>5.3 Base physical-quantity Q values (fixed, non-configurable, for reference)<a class="headerlink" href="#base-physical-quantity-q-values-fixed-non-configurable-for-reference" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Physical quantity</p></th>
+<th class="head"><p>Q value</p></th>
+<th class="head"><p>Macro</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Angle (rotation)</p></td>
+<td><p>Q28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_Q_ANGLE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Current</p></td>
+<td><p>Q28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_Q_CURRENT</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Voltage</p></td>
+<td><p>Q28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_Q_VOLTAGE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Mechanical angular speed</p></td>
+<td><p>Q28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_Q_SPEED_MECH</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Electrical angular frequency</p></td>
+<td><p>Q28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_Q_AFREQ_ELEC</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>These are compile-time only (Layer 1) and are <strong>not</strong> exposed as FSP Properties; they define the
+fixed reference against which all PU quantities and PI error/integrator terms are expressed
+(e.g. <code class="docutils literal notranslate"><span class="pre">u1_q_err</span> <span class="pre">=</span> <span class="pre">MTR_Q_CURRENT</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_intg</span> <span class="pre">=</span> <span class="pre">MTR_Q_VOLTAGE</span></code> for the ACR loop — see §7).</p>
+</section>
+</section>
+<section id="fsp-property-hal-data-c-generation-flow-worked-example">
+<h2>6. FSP Property → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> Generation Flow (worked example)<a class="headerlink" href="#fsp-property-hal-data-c-generation-flow-worked-example" title="Link to this heading"></a></h2>
+<p>The example below is taken verbatim (trimmed) from <code class="docutils literal notranslate"><span class="pre">projects/sensorless_foc_ra2t1</span></code>.</p>
+<p><strong>Step 1 — <code class="docutils literal notranslate"><span class="pre">FSP</span> <span class="pre">configuration</span></code> (user-visible property values, shown here by their FSP
+Configurator display name):</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Q</span><span class="o">-</span><span class="n">Format</span><span class="w"> </span><span class="n">Settings</span><span class="o">:</span>
+<span class="w">    </span><span class="n">ACR</span><span class="w"> </span><span class="n">Kp</span>
+<span class="w">    </span><span class="n">ACR</span><span class="w"> </span><span class="n">Ki</span><span class="err">·</span><span class="n">dt</span>
+<span class="w">    </span><span class="n">ASR</span><span class="w"> </span><span class="n">Kp</span>
+<span class="w">    </span><span class="n">ASR</span><span class="w"> </span><span class="n">Ki</span><span class="err">·</span><span class="n">dt</span>
+</pre></div>
+</div>
+<p><strong>Step 2 — generated <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> (Layer 2 storage — <code class="docutils literal notranslate"><span class="pre">q_param</span></code>):</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Fixed-point configuration */</span>
+<span class="n">motor_pm_foc_fixed_cfg_t</span><span class="w"> </span><span class="n">g_motor0_pm_foc_fixed_fixed_data_cfg</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="n">pu_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pu_current</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0F</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.13F</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pu_voltage</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0F</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">24.0F</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pu_mech_frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0F</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_FUNDLIB_TWOPI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2400.0F</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">),</span>
+<span class="w">    </span><span class="p">.</span><span class="n">pu_elec_frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0F</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_FUNDLIB_TWOPI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2400.0F</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">),</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">.</span><span class="n">q_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">u1_q_acr_kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">u1_q_acr_ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">u1_q_asr_kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">u1_q_asr_ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>Step 3 — generated <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> PU→Q compile-time conversion macros</strong> (Layer 1/2 boundary,
+generated in the MDF <code class="docutils literal notranslate"><span class="pre">&lt;header&gt;</span></code> section, used for every other fixed-Q parameter such as protection
+thresholds):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define MOTOR_PU_BASE_CURRENT_A        (1.0F / (1.0F / 1.13F))</span>
+<span class="cp">#define MOTOR_PU_BASE_VOLTAGE_V        (1.0F / (1.0F / 24.0F))</span>
+<span class="cp">#define MOTOR_PU_CURR_Q(x)   FIX_CONST((x) / MOTOR_PU_BASE_CURRENT_A, MTR_Q_CURRENT)</span>
+<span class="cp">#define MOTOR_PU_VOLT_Q(x)   FIX_CONST((x) / MOTOR_PU_BASE_VOLTAGE_V, MTR_Q_VOLTAGE)</span>
+<span class="p">...</span>
+<span class="p">.</span><span class="n">overcurrent_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_PU_CURR_Q</span><span class="p">(</span><span class="mf">3.2F</span><span class="p">),</span>
+<span class="p">.</span><span class="n">overvoltage_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_PU_VOLT_Q</span><span class="p">(</span><span class="mf">28.0F</span><span class="p">),</span>
+</pre></div>
+</div>
+</section>
+<section id="runtime-consumption-of-q-format-values">
+<h2>7. Runtime Consumption of Q-Format Values<a class="headerlink" href="#runtime-consumption-of-q-format-values" title="Link to this heading"></a></h2>
+<p><strong>Step 5 — <code class="docutils literal notranslate"><span class="pre">Open()</span></code> copies Layer-2 Q values into the PI control block</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_inner_fixed.c</span></code>):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_kp</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">p_motor_fixed_data_cfg</span><span class="o">-&gt;</span><span class="n">q_param</span><span class="p">.</span><span class="n">u1_q_acr_kp</span><span class="p">;</span>
+<span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_ki</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">p_motor_fixed_data_cfg</span><span class="o">-&gt;</span><span class="n">q_param</span><span class="p">.</span><span class="n">u1_q_acr_ki</span><span class="p">;</span>
+<span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_err</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">MTR_Q_CURRENT</span><span class="p">;</span><span class="w">   </span><span class="cm">/* fixed base Q, not configurable */</span>
+<span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_intg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MTR_Q_VOLTAGE</span><span class="p">;</span><span class="w">   </span><span class="cm">/* fixed base Q, not configurable */</span>
+</pre></div>
+</div>
+<p>Note the asymmetry that motivates this manual: <code class="docutils literal notranslate"><span class="pre">u1_q_kp</span></code>/<code class="docutils literal notranslate"><span class="pre">u1_q_ki</span></code> come from the FSP Property
+(variable Q-format), while <code class="docutils literal notranslate"><span class="pre">u1_q_err</span></code>/<code class="docutils literal notranslate"><span class="pre">u1_q_intg</span></code> are hard-wired to the fixed base Q of the
+physical quantity the term represents (current error, voltage integrator).</p>
+<p><strong>Step 6 — gain computation quantizes the SI design value at the configured Q</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_gain_calc.c</span></code>):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="nf">rm_motor_pi_fromfloat_gain_calc</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">f4_value</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_q_target</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_scaled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ldexpf</span><span class="p">(</span><span class="n">f4_value</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">u1_q_target</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f4_scaled</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">INT32_MAX</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">INT32_MAX</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="cm">/* saturates silently */</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f4_scaled</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">INT32_MIN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">INT32_MIN</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">ccal_num_t</span><span class="p">)</span><span class="w"> </span><span class="n">f4_scaled</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">...</span>
+<span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">kp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rm_motor_pi_fromfloat_gain_calc</span><span class="p">(((</span><span class="n">f4_temp0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f4_mtr_ld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">f4_mtr_r</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">pu_sf_kp</span><span class="p">,</span><span class="w"> </span><span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">u1_q_kp</span><span class="p">);</span>
+<span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">ki</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rm_motor_pi_fromfloat_gain_calc</span><span class="p">((</span><span class="n">f4_temp1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">f4_mtr_ld</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">pu_sf_kidt</span><span class="p">,</span><span class="w"> </span><span class="n">st_pi_id</span><span class="o">-&gt;</span><span class="n">u1_q_ki</span><span class="p">);</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>This clamp is the single most important fact for Q-format selection</strong>: if the configured
+<code class="docutils literal notranslate"><span class="pre">u1_q_ki</span></code>/<code class="docutils literal notranslate"><span class="pre">u1_q_kp</span></code> is too large for the SI design value, <code class="docutils literal notranslate"><span class="pre">ldexpf()</span></code> overflows <code class="docutils literal notranslate"><span class="pre">int32_t</span></code> and the
+result <strong>silently saturates</strong> to <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code>/<code class="docutils literal notranslate"><span class="pre">INT32_MIN</span></code> instead of raising a build or run-time
+error. See §9 for a worked case where this happened.</p>
+</div></blockquote>
+<p><strong>Step 7 — the inner-loop PI update derives the CCAL shift amount from the four Q values every
+cycle</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_control.c</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[
+n = Q_{\mathrm{err}} + Q_{\mathrm{kp}} - Q_{\mathrm{intg}}
+\qquad\text{(proportional term)}
+\qquad\qquad
+n = Q_{\mathrm{err}} + Q_{\mathrm{ki}} - Q_{\mathrm{intg}}
+\qquad\text{(integral term)}
+\]</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">refp</span><span class="w">  </span><span class="o">=</span><span class="w">  </span><span class="n">CCAL_MUL</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">kp</span><span class="p">,</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_err</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_kp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_intg</span><span class="p">);</span>
+<span class="n">refi</span><span class="w"> </span><span class="o">+=</span><span class="w">  </span><span class="n">CCAL_MUL</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">ki</span><span class="p">,</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_err</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_ki</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_intg</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>This is the general <code class="docutils literal notranslate"><span class="pre">CCAL_MUL(x,</span> <span class="pre">y,</span> <span class="pre">n)</span></code> rule from the Fixed-Point Architecture document:
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">Qx</span> <span class="pre">+</span> <span class="pre">Qy</span> <span class="pre">-</span> <span class="pre">Qresult</span></code>. Any change to a variable-Q property therefore changes the shift amount
+computed <strong>every inner-loop cycle</strong>, not just the gain value itself — a wrong Q value degrades
+resolution (shift too large) or overflows the 32-bit product (shift too small), it does not merely
+scale the gain.</p>
+</section>
+<section id="how-to-select-the-best-q-format-for-variable-q-quantities">
+<h2>8. How to Select the Best Q-Format for Variable-Q Quantities<a class="headerlink" href="#how-to-select-the-best-q-format-for-variable-q-quantities" title="Link to this heading"></a></h2>
+<p>Use this procedure whenever a variable-Q property (<code class="docutils literal notranslate"><span class="pre">u1_q_acr_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_asr_kp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">u1_q_asr_ki</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_pll_kp</span></code>, <code class="docutils literal notranslate"><span class="pre">u1_q_pll_kidt</span></code>) needs to be set or re-tuned for a new motor/inverter
+combination.</p>
+<section id="step-1-compute-the-si-design-value-across-the-motor-s-operating-range">
+<h3>Step 1 — Compute the SI design value across the motor’s operating range<a class="headerlink" href="#step-1-compute-the-si-design-value-across-the-motor-s-operating-range" title="Link to this heading"></a></h3>
+<p>Compute the gain with the Float/SI design formula (the same formula used in
+<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_gain_calc()</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_gain_calc()</span></code>), across the full parameter tolerance you intend
+to support (e.g. ±20% inductance tolerance, full speed range for ASR), not just the nominal motor.
+Record the <strong>maximum absolute value</strong> <code class="docutils literal notranslate"><span class="pre">x_max</span></code> reached by the PU-scaled gain (<code class="docutils literal notranslate"><span class="pre">kp</span> <span class="pre">·</span> <span class="pre">pu_sf_kp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ki·dt</span> <span class="pre">·</span> <span class="pre">pu_sf_kidt</span></code>, …).</p>
+</section>
+<section id="step-2-apply-the-maximum-resolution-rule-ra2t1-heritage-method">
+<h3>Step 2 — Apply the maximum-resolution rule (RA2T1 heritage method)<a class="headerlink" href="#step-2-apply-the-maximum-resolution-rule-ra2t1-heritage-method" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+Q_x =
+\begin{cases}
+\left\lfloor 31 - \log_2(x_{max}) \right\rfloor - 1 &amp; (x_{max} = 2^n) \\[4pt]
+\left\lfloor 31 - \log_2(x_{max}) \right\rfloor &amp; (x_{max} \neq 2^n)
+\end{cases}
+\end{split}\]</div>
+<p>This maximizes the number of fractional bits while guaranteeing <code class="docutils literal notranslate"><span class="pre">x_max</span></code> fits in the remaining
+integer bits of a signed 32-bit word, with one bit of margin.</p>
+</section>
+<section id="step-3-verify-multiplication-headroom-for-every-ccal-mul-the-value-feeds">
+<h3>Step 3 — Verify multiplication headroom for every <code class="docutils literal notranslate"><span class="pre">CCAL_MUL</span></code> the value feeds<a class="headerlink" href="#step-3-verify-multiplication-headroom-for-every-ccal-mul-the-value-feeds" title="Link to this heading"></a></h3>
+<p>For every multiplication <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">X</span> <span class="pre">×</span> <span class="pre">Y</span></code> that consumes the value (proportional term, integral term,
+any gain-design intermediate), the Fixed-Point Architecture document’s constraint must hold:</p>
+<div class="math notranslate nohighlight">
+\[
+n = Q_x + Q_y - Q_z \geq 31
+\]</div>
+<p>i.e. the right-shift amount computed at run time (§7) must not be negative and must leave the
+32-bit product representable. If it does not hold for the Q value from Step 2, follow the
+architecture document’s adjustment rule:</p>
+<ul class="simple">
+<li><p>If the multiplication involves <strong>one</strong> fixed base Q (<code class="docutils literal notranslate"><span class="pre">Q_i</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_v</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_f</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_θ</span></code>): adjust the
+<em>other</em>, non-fixed Q so the inequality holds (e.g. for the ACR loop, adjust <code class="docutils literal notranslate"><span class="pre">Q_kp</span></code>/<code class="docutils literal notranslate"><span class="pre">Q_ki</span></code> against
+the fixed <code class="docutils literal notranslate"><span class="pre">Q_err</span> <span class="pre">=</span> <span class="pre">MTR_Q_CURRENT</span></code> / <code class="docutils literal notranslate"><span class="pre">Q_intg</span> <span class="pre">=</span> <span class="pre">MTR_Q_VOLTAGE</span></code>).</p></li>
+<li><p>If the multiplication involves <strong>two</strong> fixed base Qs: replace the derived Q with
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">·</span> <span class="pre">Q_derived</span> <span class="pre">−</span> <span class="pre">31</span></code> (accepting a resolution trade-off), per the architecture document’s
+worked BEMF-constant example.</p></li>
+</ul>
+</section>
+<section id="step-4-verify-against-int32-t-saturation-with-margin-not-just-nominal-value">
+<h3>Step 4 — Verify against <code class="docutils literal notranslate"><span class="pre">int32_t</span></code> saturation with margin, not just nominal value<a class="headerlink" href="#step-4-verify-against-int32-t-saturation-with-margin-not-just-nominal-value" title="Link to this heading"></a></h3>
+<p>Because <code class="docutils literal notranslate"><span class="pre">rm_motor_pi_fromfloat_gain_calc()</span></code> (§7) <strong>silently clamps</strong> to <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code>/<code class="docutils literal notranslate"><span class="pre">INT32_MIN</span></code>
+on overflow, verify explicitly that:</p>
+<div class="math notranslate nohighlight">
+\[
+x_{max} \times 2^{Q_x} \leq \mathrm{INT32\_MAX} = 2{,}147{,}483{,}647
+\]</div>
+<p>using the <strong>worst-case</strong> <code class="docutils literal notranslate"><span class="pre">x_max</span></code> from Step 1 (parameter tolerance, not just the nominal design
+point), because a Q value that is safe for the nominal motor can silently saturate for a motor at
+the edge of its parameter tolerance. See §9 for the numeric case that motivated this step.</p>
+</section>
+<section id="step-5-regression-check-on-sil-and-or-hardware">
+<h3>Step 5 — Regression-check on SIL and/or hardware<a class="headerlink" href="#step-5-regression-check-on-sil-and-or-hardware" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Confirm in a debugger/trace (or a SIL run) that the quantized gain
+(<code class="docutils literal notranslate"><span class="pre">ccal_kp</span></code>/<code class="docutils literal notranslate"><span class="pre">ccal_ki</span></code>) is <strong>not</strong> pinned at <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code>/<code class="docutils literal notranslate"><span class="pre">INT32_MIN</span></code>.</p></li>
+<li><p>Confirm the steady-state current/speed error is within the accuracy budget (Design Goal:
+“steady-state deviation of the PI integrator minimized by Q-value management” — Fixed-Point
+Architecture document §”Design Goals”).</p></li>
+<li><p>Re-run the check whenever the motor’s rated current/voltage/speed (i.e. the PU base
+quantities in §5.1) or the tuned natural frequency/damping (design parameters) change, since
+both directly change <code class="docutils literal notranslate"><span class="pre">x_max</span></code> in Step 1.</p></li>
+</ul>
+</section>
+</section>
+<section id="worked-example-acr-kidt-selection-q42-q35-saturation-case-study">
+<h2>9. Worked Example: ACR Ki·dt Selection (Q42 → Q35 saturation case study)<a class="headerlink" href="#worked-example-acr-kidt-selection-q42-q35-saturation-case-study" title="Link to this heading"></a></h2>
+<p>This is the concrete numeric case (from <code class="docutils literal notranslate"><span class="pre">motor_q_settings.md</span></code>) that shows Step 4 failing, and
+explains why the shipped default in §5.2 (<code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span> <span class="pre">=</span> <span class="pre">35</span></code>) is lower than the architecture
+document’s first-draft illustrative value (<code class="docutils literal notranslate"><span class="pre">Q42</span></code>).</p>
+<p>With inner-loop period <code class="docutils literal notranslate"><span class="pre">125</span> <span class="pre">µs</span></code> and a current-PI bandwidth of <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">Hz</span></code>, the SI design value of the
+d/q integral gain is:</p>
+<div class="math notranslate nohighlight">
+\[
+K_i = (2\pi \cdot 300)^2 \cdot 125\,\mu s \cdot 0.0013 = 0.5773719\ \mathrm{V/A/cycle}
+\]</div>
+<p>After PU conversion (<code class="docutils literal notranslate"><span class="pre">pu_sf_kidt</span> <span class="pre">=</span> <span class="pre">1.67</span> <span class="pre">/</span> <span class="pre">24</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[
+K_{i,PU} = 0.5773719 \times \frac{1.67}{24} = 0.04017546
+\]</div>
+<p>At <code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span> <span class="pre">=</span> <span class="pre">42</span></code>, the raw quantized value would need to be:</p>
+<div class="math notranslate nohighlight">
+\[
+0.04017546 \times 2^{42} = 176{,}693{,}534{,}715
+\]</div>
+<p>which exceeds <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span> <span class="pre">=</span> <span class="pre">2{,}147{,}483{,}647</span></code> by a factor of <strong>≈82</strong>. Per §7 Step 6, this
+overflow is <strong>not diagnosed</strong>: <code class="docutils literal notranslate"><span class="pre">rm_motor_pi_fromfloat_gain_calc()</span></code> silently clamps the stored gain
+to <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code>, which — reinterpreted at <code class="docutils literal notranslate"><span class="pre">Q42</span></code> — is actually:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{2{,}147{,}483{,}647}{2^{42}} \approx 0.00048828
+\]</div>
+<p>i.e. only <strong>≈1/82</strong> of the intended gain, with no build error, no assertion, and no run-time flag.
+The control loop still runs, but with a current-loop bandwidth far below the design intent — a
+defect that is easy to miss without the explicit check in Step 4.</p>
+<p><strong>Result:</strong> the largest Q value that does not saturate for this motor/design point is <strong>Q35</strong>,
+which matches the value shipped in <code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code>/<code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> (§5.2, §6). This is the
+canonical example to reproduce when validating a new motor’s ACR Ki·dt setting.</p>
+</section>
+<section id="verification-checklist">
+<h2>10. Verification Checklist<a class="headerlink" href="#verification-checklist" title="Link to this heading"></a></h2>
+<p>Use this checklist before submitting a change to any variable-Q property or to the motor
+parameters/design parameters that feed its SI design value:</p>
+<ul class="simple">
+<li><p>[ ] SI design value recomputed across the full parameter tolerance (§8 Step 1), not just the
+nominal motor.</p></li>
+<li><p>[ ] Candidate Q value derived with formula (1) in §8 Step 2.</p></li>
+<li><p>[ ] Multiplication headroom <code class="docutils literal notranslate"><span class="pre">Q_x</span> <span class="pre">+</span> <span class="pre">Q_y</span> <span class="pre">-</span> <span class="pre">Q_z</span> <span class="pre">≥</span> <span class="pre">31</span></code> checked for every <code class="docutils literal notranslate"><span class="pre">CCAL_MUL</span></code> site that
+consumes the value (§8 Step 3), including both the proportional and the integral term.</p></li>
+<li><p>[ ] Worst-case <code class="docutils literal notranslate"><span class="pre">x_max</span> <span class="pre">×</span> <span class="pre">2^{Q_x}</span> <span class="pre">≤</span> <span class="pre">INT32_MAX</span></code> checked explicitly (§8 Step 4) — do not rely on
+“it worked in simulation with the nominal motor”.</p></li>
+<li><p>[ ] SIL/hardware regression confirms the quantized gain is not pinned at
+<code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code>/<code class="docutils literal notranslate"><span class="pre">INT32_MIN</span></code> (§8 Step 5).</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code> and the MDF default (§5.2) are both updated consistently, and the
+discrepancy note in §5.2 is updated if the MDF default changes.</p></li>
+<li><p>[ ] If the change originates from a saturation finding (as in §9), the finding is recorded in
+<code class="docutils literal notranslate"><span class="pre">motor_q_settings.md</span></code> so future motors benefit from the same evidence.</p></li>
+</ul>
+</section>
+<section id="version-history">
+<h2>11. Version History<a class="headerlink" href="#version-history" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Version</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Author</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v0.1</p></td>
+<td><p>2026-09-23</p></td>
+<td><p>Initial manual: FSP property → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> flow, variable Q-format selection procedure, Q42→Q35 case study, QE for Motor UX outlook (TBC).</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="signal_conventions.html" class="btn btn-neutral float-left" title="Signal Conventions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../troubleshooting/index.html" class="btn btn-neutral float-right" title="Troubleshooting Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

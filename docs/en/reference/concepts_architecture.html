@@ -1,0 +1,281 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMP Concepts and Architecture &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="RAMP Middleware Instances" href="middleware_instances.html" />
+    <link rel="prev" title="RAMP Reference" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">RAMP Concepts and Architecture</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#architecture-overview">Architecture overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-interaction">Module interaction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-flow">Data flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#control-layer">Control layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#trajectory-layer">Trajectory layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#motor-algorithm-layer">Motor Algorithm layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sensor-layer">Sensor layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tuner-layer">Tuner layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hal-driver-layer">HAL Driver layer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interface-based-composition">Interface-based composition</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="index.html">RAMP Reference</a></li>
+      <li class="breadcrumb-item active">RAMP Concepts and Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ramp-concepts-and-architecture">
+<h1>RAMP Concepts and Architecture<a class="headerlink" href="#ramp-concepts-and-architecture" title="Link to this heading"></a></h1>
+<p>The <strong>Rapidly Adaptable Motor Control Platform (RAMP)</strong> is modular motor-control middleware integrated with the Renesas Flexible Software Package (FSP). RAMP separates application control, motion-command generation, motor-control algorithms, feedback processing, parameter identification, and hardware access into cooperating layers.</p>
+<p>This architecture allows a RAMP project to combine the modules required by the selected motor-control solution while keeping application behavior and hardware-specific details separated from the core control algorithms.</p>
+<section id="architecture-overview">
+<h2>Architecture overview<a class="headerlink" href="#architecture-overview" title="Link to this heading"></a></h2>
+<p>A RAMP-based application is organized into three main areas:</p>
+<ol class="arabic simple">
+<li><p><strong>Application layer</strong><br />
+Implements product-specific behavior and interacts with RAMP through the Control layer or, when required, directly with optional modules such as the Tuner.</p></li>
+<li><p><strong>RAMP middleware</strong><br />
+Coordinates motor operation and provides the Trajectory, Motor Algorithm, Sensor, Tuner, and HAL Driver functions.</p></li>
+<li><p><strong>FSP drivers</strong><br />
+Control the MCU peripherals used for motor operation, such as ADC, GPT, GPIO, and related hardware functions.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<img alt="RAMP layered architecture" src="../../_images/ramp_architecture_overview.png" />
+<figcaption>
+<p><span class="caption-text">RAMP middleware between the application layer and FSP peripheral drivers.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>Each RAMP layer has a defined interface. A project selects concrete module instances that implement those interfaces. This structure allows compatible instances to be combined or replaced without requiring the application to manage their internal implementation.</p>
+</section>
+<section id="module-interaction">
+<h2>Module interaction<a class="headerlink" href="#module-interaction" title="Link to this heading"></a></h2>
+<p>The <strong>Control</strong> layer is the main entry point from the application. It coordinates the selected Trajectory and Motor Algorithm instances and manages high-level motor operation.</p>
+<p>The <strong>Trajectory</strong> layer is an optional layer that generates reference trajectories for the Motor Algorithm through specific trajectory instances. Each instance processes a target command according to the required trajectory behavior.</p>
+<p>The <strong>Motor Algorithm</strong> executes the selected motor-control strategy. When the algorithm requires rotor position or speed feedback, it exchanges data with a <strong>Sensor</strong> instance. The Motor Algorithm also exchanges measurements and output commands with the <strong>HAL Driver</strong>.</p>
+<p>The <strong>Sensor</strong> layer provides position and speed information using either physical sensors or sensorless estimation. Selecting a different Sensor instance changes how feedback is obtained and processed, while the Motor Algorithm continues to use the same sensor-independent feedback interface.</p>
+<p>The <strong>Tuner</strong> is optional. When used, it identifies motor and inverter parameters required by the control system. During tuning, the application interacts with the Tuner directly and the Tuner temporarily performs the required excitation or motion instead of normal motor control.</p>
+<p>The <strong>HAL Driver</strong> connects the motor-control middleware to the FSP peripheral drivers. It converts between control-oriented data and the PWM, ADC, timer, and other MCU resources used by the target hardware.</p>
+</section>
+<section id="data-flow">
+<h2>Data flow<a class="headerlink" href="#data-flow" title="Link to this heading"></a></h2>
+<p>During normal motor operation, information flows through the architecture as follows:</p>
+<ol class="arabic simple">
+<li><p>The application sends commands such as run, stop, reset, target speed, or any other supported target to the Control layer.</p></li>
+<li><p>If a Trajectory instance is configured, the Control layer passes the target to the Trajectory layer.</p></li>
+<li><p>The Trajectory layer generates the setpoint consumed by the Motor Algorithm.</p></li>
+<li><p>The HAL Driver supplies measured values, such as phase currents and DC-bus voltage, to the Motor Algorithm.</p></li>
+<li><p>The Sensor layer evaluates physical-sensor signals or sensorless-control data and supplies position and speed information to the Motor Algorithm.</p></li>
+<li><p>The Motor Algorithm executes the control loops and sends voltage or duty commands to the HAL Driver.</p></li>
+<li><p>The HAL Driver uses the FSP drivers to update the PWM outputs and acquire the next measurements.</p></li>
+<li><p>Status and error information propagate through the Control layer to the application.</p></li>
+</ol>
+<p>The exact signals, execution periods, and selected instances depend on the project configuration. Project pages describe the configuration used by each released RAMP sample project.</p>
+</section>
+<section id="control-layer">
+<h2>Control layer<a class="headerlink" href="#control-layer" title="Link to this heading"></a></h2>
+<p>The Control layer provides the main interface between the application and RAMP. It is independent of the selected motor-control algorithm and is common to RAMP projects.</p>
+<p>The Control layer is responsible for:</p>
+<ul class="simple">
+<li><p>managing high-level motor states;</p></li>
+<li><p>processing run, stop, and reset requests;</p></li>
+<li><p>accepting target commands;</p></li>
+<li><p>coordinating the Trajectory and Motor Algorithm instances;</p></li>
+<li><p>reporting motor status; and</p></li>
+<li><p>coordinating error handling and recovery.</p></li>
+</ul>
+<p>The Control layer allows the application to use a consistent operating model without directly managing the details of the selected motor-control implementation.</p>
+</section>
+<section id="trajectory-layer">
+<h2>Trajectory layer<a class="headerlink" href="#trajectory-layer" title="Link to this heading"></a></h2>
+<p>The Trajectory layer converts an application target into the setpoint used by the Motor Algorithm.</p>
+<p>The Trajectory layer is responsible for:</p>
+<ul class="simple">
+<li><p>generating controlled command profiles;</p></li>
+<li><p>applying configured rates of change to a target;</p></li>
+<li><p>preventing abrupt command transitions; and</p></li>
+<li><p>reporting trajectory status to the Control layer.</p></li>
+</ul>
+<p>The available trajectory behavior depends on the selected Trajectory instance. A Trajectory instance is optional when the application or selected solution provides setpoints directly.</p>
+</section>
+<section id="motor-algorithm-layer">
+<h2>Motor Algorithm layer<a class="headerlink" href="#motor-algorithm-layer" title="Link to this heading"></a></h2>
+<p>The Motor Algorithm layer contains the core motor-control functions. The selected instance defines the control strategy used by the project, such as field-oriented control or another supported method.</p>
+<p>The Motor Algorithm layer is responsible for:</p>
+<ul class="simple">
+<li><p>executing the current, speed, voltage, or other supported control loops;</p></li>
+<li><p>consuming the setpoint supplied by the Control or Trajectory layer;</p></li>
+<li><p>using position and speed information supplied by the Sensor layer;</p></li>
+<li><p>processing current and voltage measurements received through the HAL Driver;</p></li>
+<li><p>producing voltage or PWM-duty commands; and</p></li>
+<li><p>detecting and reporting algorithm-related errors.</p></li>
+</ul>
+</section>
+<section id="sensor-layer">
+<h2>Sensor layer<a class="headerlink" href="#sensor-layer" title="Link to this heading"></a></h2>
+<p>The Sensor layer provides rotor position and speed information to the Motor Algorithm. A Sensor instance can represent a physical feedback device or a sensorless estimation method.</p>
+<p>The Sensor layer is responsible for:</p>
+<ul class="simple">
+<li><p>acquiring or processing the information required for rotor feedback;</p></li>
+<li><p>estimating position and speed when a sensorless method is used;</p></li>
+<li><p>providing position, speed, and angle information through a common interface; and</p></li>
+<li><p>reporting sensor-related status or errors.</p></li>
+</ul>
+<p>Because the Sensor layer has a common interface, the feedback method can be selected independently from the main Motor Algorithm where the supported combination allows it.</p>
+</section>
+<section id="tuner-layer">
+<h2>Tuner layer<a class="headerlink" href="#tuner-layer" title="Link to this heading"></a></h2>
+<p>The Tuner layer supports motor and inverter parameter identification. It is an optional module and can be omitted when parameter identification is not required in the deployed project.</p>
+<p>The Tuner layer is responsible for:</p>
+<ul class="simple">
+<li><p>executing the configured identification process;</p></li>
+<li><p>applying the excitation or motion required for measurement;</p></li>
+<li><p>estimating supported motor and inverter parameters;</p></li>
+<li><p>reporting tuning status and errors; and</p></li>
+<li><p>making the identified parameters available to the application.</p></li>
+</ul>
+<p>The application invokes the Tuner directly. While tuning is active, the Tuner temporarily takes control of motor control processing required for parameter identification.</p>
+</section>
+<section id="hal-driver-layer">
+<h2>HAL Driver layer<a class="headerlink" href="#hal-driver-layer" title="Link to this heading"></a></h2>
+<p>The HAL Driver layer provides the hardware-facing interface used by the Motor Algorithm and Tuner. It separates motor-control processing from MCU-specific peripheral configuration.</p>
+<p>The HAL Driver layer is responsible for:</p>
+<ul class="simple">
+<li><p>acquiring phase-current and voltage measurements;</p></li>
+<li><p>converting raw measurements into control-oriented values;</p></li>
+<li><p>applying voltage or duty commands to the PWM hardware;</p></li>
+<li><p>coordinating ADC sampling and PWM timing;</p></li>
+<li><p>supporting the configured current-sensing method; and</p></li>
+<li><p>controlling hardware-dependent startup and shutdown behavior.</p></li>
+</ul>
+<p>The HAL Driver uses FSP peripheral instances, such as ADC and GPT, to access the target hardware. Target-specific peripheral assignments and scaling values are configured for each project without changing the higher-level RAMP interfaces.</p>
+</section>
+<section id="interface-based-composition">
+<h2>Interface-based composition<a class="headerlink" href="#interface-based-composition" title="Link to this heading"></a></h2>
+<p>RAMP modules are implemented as FSP instances that conform to the interface defined for each layer. The project configuration connects the selected instances and their dependencies.</p>
+<p>This interface-based composition provides the following benefits:</p>
+<ul class="simple">
+<li><p>application code can use the Control interface without depending on a specific algorithm implementation;</p></li>
+<li><p>feedback methods can be provided by separate Sensor instances;</p></li>
+<li><p>hardware access is isolated in the HAL Driver;</p></li>
+<li><p>the Tuner can be included only when required; and</p></li>
+<li><p>shared concepts and interfaces can be reused across supported projects and target devices.</p></li>
+</ul>
+<p>Only combinations supported by the selected RAMP release and project should be used. Refer to the <a class="reference internal" href="../sample_projects/index.html"><span class="std std-doc">applicable sample-project page</span></a> for the configured modules, enabled features, target-specific settings, and minimum supported FSP version.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="RAMP Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="middleware_instances.html" class="btn btn-neutral float-right" title="RAMP Middleware Instances" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

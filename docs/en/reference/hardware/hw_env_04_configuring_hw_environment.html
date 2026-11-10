@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuring a Hardware Environment &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Configuring a Hardware Environment</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="configuring-a-hardware-environment">
+<h1>Configuring a Hardware Environment<a class="headerlink" href="#configuring-a-hardware-environment" title="Link to this heading"></a></h1>
+<section id="overview-of-hardware-environment">
+<h2>Overview of Hardware Environment<a class="headerlink" href="#overview-of-hardware-environment" title="Link to this heading"></a></h2>
+<p>This section describes the hardware environment in which a PM motor is operated by using this sample program. Figure below shows an example of the hardware configuration.</p>
+<p><img alt="" src="../../../_images/image_hw_configuration.png" /></p>
+<div style="text-align: center;">Figure 1 Example of a HW configuration</div>
+<br>
+<p>In the following paragraphs, the power supply, the motor and load system and the inverter, are described in detail. The CPU board is described in another section.</p>
+</section>
+<section id="preparing-a-power-supply">
+<h2>Preparing a Power Supply<a class="headerlink" href="#preparing-a-power-supply" title="Link to this heading"></a></h2>
+<p>In this sample program, DC stabilized power supply/AC adapter/a control power supply (capable of output of 24V, 2.5A or more) is used to supply a voltage of 24 VDC to the 3-phase inverter MCI-LV-1.</p>
+<p>The voltage supplied to the inverter varies depending on the inductive voltage, rating conditions, maximum load conditions of the motor to be used. Please select an appropriate type of power supply based on your experimental environment and restrictions and conditions of AC power supply to be used.</p>
+<p>The inverter introduced here has an output current of 10A max. Please note that if the motor is changed, the rated operation may not be possible due to the rating of the new motor.</p>
+</section>
+<section id="preparing-a-motor">
+<h2>Preparing a Motor<a class="headerlink" href="#preparing-a-motor" title="Link to this heading"></a></h2>
+<p>Before connecting the inverter to a motor, obtain the parameters and constants of the PM motor that are required to drive the motor with sensorless vector control by using a measuring instrument such as an LCR meter. In addition, contact the manufacturer of the PM motor to obtain the parameter information as required.</p>
+<p>If motor parameters are changed, the following parameters for the current regulator, speed regulator, and sensorless control should be changed accordingly.</p>
+<ul class="simple">
+<li><p>Rated values (current, voltage, speed, and number of pole pairs)</p></li>
+<li><p>Ld, Lq, and resistance values</p></li>
+<li><p>Inductive voltage and magnetic flux linkage</p></li>
+<li><p>Moment of inertia of the motor and the load system connected to the
+motor shaft</p></li>
+</ul>
+<p>Table below shows the parameters of the R42BLD30L3 motor from MOONS’, which we investigated. Some of the parameters are based on our own measurements and may vary between individual motors and depending on the measurement conditions. The accuracy of these parameters or performance of the motor is not guaranteed. Note that the magnetic saturation caused by the load current may change the motor parameter values during operation, thus affecting the position estimation accuracy or operational performance.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value (unit)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Primary resistance <span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td><p>1.3 Ω</p></td>
+</tr>
+<tr class="row-odd"><td><p>d-axis inductance</p></td>
+<td><p>1.3 mH</p></td>
+</tr>
+<tr class="row-even"><td><p>q-axis inductance</p></td>
+<td><p>1.3 mH</p></td>
+</tr>
+<tr class="row-odd"><td><p>Moment of inertia</p></td>
+<td><p>0.000003666 kgm<sup>2</sup></p></td>
+</tr>
+<tr class="row-even"><td><p>Magnetic flux linkage <span class="math notranslate nohighlight">\(\Psi\)</span></p></td>
+<td><p>0.01119 Wb (rms)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of pole pairs</p></td>
+<td><p>4 (8 poles)</p></td>
+</tr>
+<tr class="row-even"><td><p>Rated speed</p></td>
+<td><p>4000 rpm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maximum speed</p></td>
+<td><p>4500 rpm</p></td>
+</tr>
+<tr class="row-even"><td><p>Rated torque and maximum torque</p></td>
+<td><p>0.08 Nm and 0.16 Nm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rated frequency</p></td>
+<td><p>266.67 Hz (electrical angle) <br/>66.67 Hz (mechanical angle)</p></td>
+</tr>
+<tr class="row-even"><td><p>Rated voltage</p></td>
+<td><p>36 V</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rated current</p></td>
+<td><p>1.67 Arms</p></td>
+</tr>
+<tr class="row-even"><td><p>Rated output power</p></td>
+<td><p>30 W</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="preparing-a-load-system">
+<h2>Preparing a Load System<a class="headerlink" href="#preparing-a-load-system" title="Link to this heading"></a></h2>
+<p>Evaluation of the control of the inverter and motor requires acquisition of the output characteristics and a load system is required. The user should prepare the load system. Select a load system that can be connected to the target motor for evaluation and couple it to the motor. In addition, connect a torque and speed meter that can measure the torque and speed between the load system and motor so that accurate torque and speed characteristics can be obtained.</p>
+<p>For continuous testing, using a regenerative load tester is recommended to enable feedback to the inverter under testing. Before using a load tester that uses a particle brake or a hysteresis brake, check the restrictions on continuous operation.</p>
+</section>
+<section id="preparing-an-inverter">
+<h2>Preparing an Inverter<a class="headerlink" href="#preparing-an-inverter" title="Link to this heading"></a></h2>
+<p>Note the following information when preparing an inverter. This sample program is configured for the MCI-LV-1 inverter board and must be changed if you use another inverter.</p>
+<p>In sensorless vector control, the magnetic pole position is estimated by using the current detection value input from the current sensor. Therefore, the control performance is greatly influenced by the performance of the sensor itself and the accuracy and variations of the circuits that serve as paths for the signals output from the sensor. When selecting an inverter, careful consideration must be given to the design of the inverter:</p>
+<ul class="simple">
+<li><p>Rated capacity (kVA)</p></li>
+<li><p>Dead time value (μs)</p></li>
+<li><p>Type, characteristics, and signal specifications of the current sensor</p></li>
+<li><p>Characteristics data of the current sensor including gain and offset values, relationship between the current and voltage, and linearity of the signals</p></li>
+<li><p>Characteristics data of the voltage sensor including gain and offset values and linearity of the signals</p></li>
+</ul>
+<p>In addition, MCI-LV-1 has a board user interface (board UI) that allows the user to operate motor control commands. Table below shows the list of components and functions of the board UI.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Interface components</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rotational position/ speed</p></td>
+<td><p>Volume (VR1)</p></td>
+<td><p>Rotation speed command value input (analog value)</p></td>
+</tr>
+<tr class="row-odd"><td><p>START / STOP</p></td>
+<td><p>Toggle switch (SW1)</p></td>
+<td><p>Motor rotation start/ stop command</p></td>
+</tr>
+<tr class="row-even"><td><p>ERROR RESET</p></td>
+<td><p>Puch switch (SW2)</p></td>
+<td><p>Command to recover from an error status (when an error occurs)</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED1</p></td>
+<td><p>Orange LED</p></td>
+<td><p><ul><li>At the time of motor rotation : ON</li><li>At the time of stop : OFF</li></ul></p></td>
+</tr>
+<tr class="row-even"><td><p>LED2</p></td>
+<td><p>Orange LED</p></td>
+<td><p><ul><li>At the time of error detection : ON</li><li>At the time of normal operation : OFF</li></ul></p></td>
+</tr>
+<tr class="row-odd"><td><p>RESET</p></td>
+<td><p>Push switch (RESET1)</p></td>
+<td><p>System reset</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

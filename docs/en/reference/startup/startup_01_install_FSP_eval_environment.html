@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Introduction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction">
+<h1>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h1>
+<p>The purpose of this guide is to help user setup e<sup>2</sup> studio with Renesas RA Flexible Software Package (FSP) and to prepare an environment to start and to evaluate Motor Control projects using the Renesas RA series MCU.</p>
+<section id="installing-fsp">
+<h2>Installing FSP<a class="headerlink" href="#installing-fsp" title="Link to this heading"></a></h2>
+<p>Refer to the landing page <a class="reference external" href="https://www.renesas.com/en/software-tool/ra-flexible-software-package-fsp#overview">RA Flexible Software Package overview</a> for installer resources.</p>
+<p>User can find resources to:</p>
+<ol class="arabic simple">
+<li><p>Install a new development environment with Renesas FSP or</p></li>
+<li><p>Update FSP only</p></li>
+</ol>
+<section id="installing-new-fsp-development-environment">
+<h3>1. Installing new FSP development environment<a class="headerlink" href="#installing-new-fsp-development-environment" title="Link to this heading"></a></h3>
+<p>Download and execute the <strong>FSP PLatform Installer</strong> to install e<sup>2</sup> studio IDE, toolchain and FSP packs in a single seamless installation.</p>
+</section>
+<section id="updating-fsp-only">
+<h3>2. Updating FSP only<a class="headerlink" href="#updating-fsp-only" title="Link to this heading"></a></h3>
+<p>If user has the e<sup>2</sup> studio IDE with FSP installed and wants to update to a new FSP version, download the desired FSP releases from <a class="reference external" href="https://github.com/renesas/fsp/releases">Github</a>.</p>
+</section>
+</section>
+<section id="fsp-motor-modules">
+<h2>FSP Motor Modules<a class="headerlink" href="#fsp-motor-modules" title="Link to this heading"></a></h2>
+<p>Motor modules can be found in the latest FSP releases. More information about Motor modules can be found in the <a class="reference external" href="https://renesas.github.io/fsp/group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Renesas FSP Documentation</a> page.</p>
+<p>After successful installation of e<sup>2</sup> studio with FSP, user can <a class="reference external" href="https://www.youtube.com/watch?v=ZMruqez3SA8">start a new RA project</a> and visually confirm the Motor modules in the FSP configuration as shown in the figure below by invoking ① configuration.xml file, ② New stack and selecting ③ Motor.</p>
+<div align="center">
+    <img src="../../../assets/startup/Motor_stack_in_e2s_FSP.png" Alt="Motor stack in FSP"><br>
+    <figurecaption> Motor modules in FSP </figurecaption>
+</div>
+</section>
+<section id="replacing-fsp-pack-to-enable-modules-under-development">
+<h2>Replacing FSP Pack to enable modules under development<a class="headerlink" href="#replacing-fsp-pack-to-enable-modules-under-development" title="Link to this heading"></a></h2>
+<p>If you have received unofficial pack (file with *.pack extension) from Renesas for early development or for evaluation purposes, you can replace the pack into your existing environment. This pack is usually targeted to modify a specific FSP modules, for example, adding new modules (that are still under-development) to the existing Motor modules. Enabling these modification requires user to manually manipulate file system of the installed e<sup>2</sup> studio.</p>
+<p>If the pack that you received is with modules already added, then it is necessary to extract the modules. The following steps use the FSP vx.x.0 as example and assumes the unofficial pack is named Renesas.RA.x.x.0.x.pack</p>
+<section id="navigate-to-the-working-folder-where-e2-studio-is-installed">
+<h3>1. Navigate to the working folder where e<sup>2</sup> studio is installed<a class="headerlink" href="#navigate-to-the-working-folder-where-e2-studio-is-installed" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Select Help &gt; CMSIS Packs Management &gt; Renesas RA. The following screen will be displayed.</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/CMSIS_Pack_management.png" Alt="CMSIS Pack management" width="400"><br>
+    <figurecaption> CMSIS Pack Management </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Select “Show in System Explorer …” and the following “packs” folder is displayed.</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Pack_folder.png" Alt="packs folder"><br>
+    <figurecaption> packs folder </figurecaption>
+</div>
+</section>
+<section id="overwrite-renesas-ra-x-x-0-pack">
+<h3>2. Overwrite Renesas.RA.x.x.0.pack<a class="headerlink" href="#overwrite-renesas-ra-x-x-0-pack" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Copy Renesas.RA.x.x.0.pack to a different location as a backup</p></li>
+<li><p>Rename the pack that you have received (Renesas.RA.x.x.0.x.pack) to Renesas.RA.x.x.0.pack</p></li>
+<li><p>Copy the renamed file to the “packs” folder by overwriting</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Overwrite_pack.png" Alt="Overwrite pack" width="400"><br>
+    <figurecaption> Replacing pack file </figurecaption>
+</div>
+</section>
+<section id="extracting-modules">
+<h3>3. Extracting modules<a class="headerlink" href="#extracting-modules" title="Link to this heading"></a></h3>
+<p>The motor-related modules in XML files are contained within the “Renesas.RA.x.x.0.pack” in “.module_descriptions” folder. User is required to manually copy the motor-related XML files in “.module_descriptions” to the “modules” folder one level up (normally, e<sup>2</sup> studio extracts and copies them). The steps are described in the following.</p>
+<ul class="simple">
+<li><p>Copy the pack file received “Renesas.RA.x.x.0.x.pack” to the same folder, change extension to .zip and extract it</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Extract_XML_files.png" Alt="Extract XML files" width="600"><br>
+    <figurecaption> Renamed pack file to zip file extension for extraction </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Copy the motor-related XML files located in “.module_descriptions” folder of the extracted file</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/module_description_folder.png" Alt="module_descriptions folder" width="600"><br>
+    <figurecaption> module_descriptions folder </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Copy the following XML files to the “modules” folder one level up (normally, e<sup>2</sup> studio extracts and copies them)</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Copy_XML_files.png" Alt="Copy XML files" width="800"><br>
+    <figurecaption> Copy XML files to modules folder </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>delete Renesas.RA.x.x.0.x.zip file and Renesas.RA.x.x.0.x folder</p></li>
+</ul>
+</section>
+<section id="modify-toolingsupport-xml">
+<h3>4. Modify toolingSupport.xml<a class="headerlink" href="#modify-toolingsupport-xml" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>change Renesas.RA.x.x.0.pack to Renesas.RA.x.x.0.zip</p></li>
+<li><p>extract Renesas.RA.x.x.0.zip with directories.</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Extracted_zip.png" Alt="Extracted folder" width="800"><br>
+    <figurecaption> Extracted folder </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>edit toolingSupport.xml file with editor like Notepad++ to add the modules as shown in figure below</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Modify_toolingSupport_xml.png" Alt="Adding modules to toolingSupport.xml"><br>
+    <figurecaption> Add modules to toolingSupport.xml </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>save toolingSupport.xml file</p></li>
+<li><p>compress to .zip without directories and change the .zip extension to Renesas.x.x.0.pack. To compress without directories using 7zip, do the following</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Compress_to_zip.png" Alt="Compress to zip"><br>
+    <figurecaption> Compress to .zip </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>cut and paste the renamed .pack file to the working folder (.packs folder), which should be one level up if user was operating on the extracted “Renesas.RA.x.x.0” folder</p></li>
+<li><p>delete the “Renesas.RA.x.x.0” folder and “Renesas.RA.x.x.0.zip” file</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Delete_zip_and_its_expanded_folder.png" Alt="Delete ZIP" width="600"><br>
+    <figurecaption> Delete .zip file and its extracted folder </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Restart e<sup>2</sup> studio</p></li>
+</ul>
+</section>
+<section id="verify-that-the-installation-is-successful">
+<h3>5. Verify that the installation is successful<a class="headerlink" href="#verify-that-the-installation-is-successful" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Inspect the Motor module in FSP Configuration and visually confirm that the new modules were added</p></li>
+</ul>
+<div align="center">
+    <img src="../../../assets/startup/Successful_Module_added.png" Alt="Successfully added modules"><br>
+    <figurecaption> Modules added successfully </figurecaption>
+</div><br>
+<p><em>End of Document</em></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

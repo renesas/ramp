@@ -1,0 +1,613 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMモータチューニング &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="サンプル遅延補償" href="Algorithm_SampleDelay_Compensation.html" />
+    <link rel="prev" title="トルク振動抑制" href="Algorithm_PMSM_TorqueVibrationSuppression.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">PMモータチューニング</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="pm">
+<h1>PMモータチューニング<a class="headerlink" href="#pm" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>1. PMモータのパラメータ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>PMモータを制御するためには以下のパラメータ（モータ定数）が必要。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PM Motor Parameter</p></th>
+<th class="head"><p>記号</p></th>
+<th class="head"><p>単位</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>抵抗</p></td>
+<td><p>Ra (R)</p></td>
+<td><p>Ω</p></td>
+<td><p>巻線の抵抗値</p></td>
+</tr>
+<tr class="row-odd"><td><p>d軸インダクタンス</p></td>
+<td><p>Ld</p></td>
+<td><p>H</p></td>
+<td><p>巻線・磁石間の電流の流れやすさ（d軸）</p></td>
+</tr>
+<tr class="row-even"><td><p>q軸インダクタンス</p></td>
+<td><p>Lq</p></td>
+<td><p>H</p></td>
+<td><p>巻線・磁石間の電流の流れやすさ（q軸）</p></td>
+</tr>
+<tr class="row-odd"><td><p>鎖交磁束/誘起電圧定数</p></td>
+<td><p>Ke, Ψ(Φf)</p></td>
+<td><p>Wb</p></td>
+<td><p>磁石回転により生じる誘起電圧の大きさ</p></td>
+</tr>
+<tr class="row-even"><td><p>慣性モーメント</p></td>
+<td><p>J</p></td>
+<td><p>kg·m²</p></td>
+<td><p>機械的慣性</p></td>
+</tr>
+<tr class="row-odd"><td><p>粘性摩擦係数</p></td>
+<td><p>D</p></td>
+<td><p>Nm·s/rad</p></td>
+<td><p>機械的摩擦</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>2. パラメータを求める方法<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>説明</p></th>
+<th class="head"><p>RMW対応</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>モータメーカーに問い合わせ</p></td>
+<td><p>最も確実・正確</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>LCRメータ/オシロスコープ</p></td>
+<td><p>電気測定器で測定（機械パラメータ不可）</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RMW Tuner</strong></p></td>
+<td><p>RMW提供のTuner機能で測定</p></td>
+<td><p><strong>対応</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>パラメータ測定機能付き測定器</p></td>
+<td><p>HIOKI製パワーメータなど専用計測器</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p>モータ自己設計</p></td>
+<td><p>電磁界解析・機械設計</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>3. チューニング手法<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>手法</p></th>
+<th class="head"><p>説明</p></th>
+<th class="head"><p>RMW対応</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LCRメータ/オシロスコープ</p></td>
+<td><p>電気測定器で測定</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>オフラインチューニング</strong></p></td>
+<td><p>静止状態でパラメータ測定</p></td>
+<td><p><strong>RMW</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>回転チューニング</strong></p></td>
+<td><p>回転させて機械パラメータ測定</p></td>
+<td><p><strong>RMW</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>オンラインチューニング</p></td>
+<td><p>実運転中に推定（本書説明なし）</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>4. 電気計測器による測定方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="lcr-r-ld-lq">
+<h3>4.1 LCRメータによる R, Ld, Lq 測定<a class="headerlink" href="#lcr-r-ld-lq" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>LCRメータは校正済みのものを使用し、Open/Short調整を実施</p></li>
+<li><p>Rs（直列抵抗）、Ls（直列インダクタンス）を測定対象とする</p></li>
+<li><p>測定周波数: <strong>100Hz付近</strong>（モータ実使用の基本波周波数付近）</p></li>
+</ul>
+<p><strong>測定手順:</strong></p>
+<ol class="arabic simple">
+<li><p>プローブをU-V間（V-W, W-U）に接触させる</p></li>
+<li><p>Rsを読み取り、<strong>1/2</strong> → モータ抵抗 <strong>Ra</strong></p></li>
+<li><p>回転子をゆっくり回転させてLsの最小値（Ls-min）と最大値（Ls-max）を記録</p>
+<ul class="simple">
+<li><p>Ls-min = 2Ld → <strong>Ld = Ls-min / 2</strong></p></li>
+<li><p>Ls-max = 2Lq → <strong>Lq = Ls-max / 2</strong></p></li>
+</ul>
+</li>
+<li><p>他の相でも確認</p></li>
+</ol>
+</section>
+<section id="f">
+<h3>4.2 オシロスコープによる鎖交磁束 Ψ（Φf）の測定<a class="headerlink" href="#f" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>電動工具などでモータを一定速度で回転させ誘起電圧波形を観測</p></li>
+<li><p>周波数fと電圧ピークVpを計測</p></li>
+<li><p><strong>注意</strong>: 線間電圧観測の場合は電圧値が√3倍、位相は30°遅れ</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\Phi_f = \frac{V_p}{\sqrt{2} \cdot \omega} = \frac{V_p}{\sqrt{2} \cdot 2\pi f}\]</div>
+<p>得られたΨは FSPプロパティのPMFOCモジュールのモータパラメータのmagnetic fluxに設定。</p>
+</section>
+<section id="j">
+<h3>4.3 イナーシャ J の求め方<a class="headerlink" href="#j" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>モータのデータシート・UMに記載があることが多い（なければメーカーに問い合わせ）</p></li>
+<li><p>負荷がつながっている場合は以下を合算:</p>
+<ul>
+<li><p>モータのイナーシャ</p></li>
+<li><p>カップリング</p></li>
+<li><p>シャフト（モータ以外の部分）</p></li>
+<li><p>負荷側のイナーシャ</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="id5">
+<h2>5. パラメータ取得アルゴリズムと流れ<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<section id="id6">
+<h3>5.1 概要<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head"><p>アルゴリズム</p></th>
+<th class="head"><p>測定方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R</p></td>
+<td><p>2点間差分法 / 逐次最小二乗法 / フーリエ積分法</p></td>
+<td><p>直流電圧印加→電流から推定</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ld, Lq</p></td>
+<td><p>逐次最小二乗法 / フーリエ積分法</p></td>
+<td><p>200Hz交流電圧印加→電流から推定</p></td>
+</tr>
+<tr class="row-even"><td><p>Ψ(Emf, Ke)</p></td>
+<td><p>誘起電圧オブザーバ</p></td>
+<td><p>電源電圧25%まで加速→最大速度50%で再測定</p></td>
+</tr>
+<tr class="row-odd"><td><p>J, D</p></td>
+<td><p>逐次最小二乗法 / フーリエ積分法</p></td>
+<td><p>最大速度50%±15%の速度変動時のトルクから推定</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id7">
+<h3>5.2 測定の流れ<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>直流電圧印加 → 電流測定 → <strong>R推定</strong></p></li>
+<li><p>交流電圧印加 → 電流測定 → <strong>Ld推定</strong></p></li>
+<li><p>交流電圧印加 → 電流測定 → <strong>Lq推定</strong></p></li>
+<li><p>モータ駆動・誘起電圧オブザーバ → <strong>Ψ(Ke)推定</strong></p></li>
+<li><p>モータ駆動・速度変動時電流測定 → <strong>J, D推定</strong></p></li>
+</ol>
+</section>
+</section>
+<section id="pmsm">
+<h2>6. PMSMモータパラメータ同定アルゴリズム<a class="headerlink" href="#pmsm" title="Link to this heading"></a></h2>
+<section id="dq-1">
+<h3>6.1 dq軸等価回路（図1）<a class="headerlink" href="#dq-1" title="Link to this heading"></a></h3>
+<p><strong>(a) d軸等価回路:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>vd → [Ra] → [Ld] → (電流源: ωLqIq) → id
+</pre></div>
+</div>
+<p><strong>(b) q軸等価回路:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>vq → [Ra] → [Lq] → (電圧源: ωLdId + Φf) → iq
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>6.2 機械系出力等価モデル（図2）<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>τ（トルク）→ [1/(JS+D)] → ωm → [1/s] → θm
+         ↑TL（負荷トルク）
+</pre></div>
+</div>
+<p>機械系方程式:
+$<span class="math notranslate nohighlight">\(J\frac{d\omega_m}{dt} + D\omega_m = T_e - T_L\)</span>$</p>
+<ul class="simple">
+<li><p>J: 慣性モーメント [kg·m²]</p></li>
+<li><p>D: 粘性摩擦係数 [Nm·s/rad]</p></li>
+<li><p>Pn: 極対数</p></li>
+<li><p>Φf: 誘起電圧定数 [Wb]</p></li>
+</ul>
+</section>
+</section>
+<section id="ra-ld-lq">
+<h2>7. フーリエ積分法による Ra, Ld, Lq 測定（固定法）<a class="headerlink" href="#ra-ld-lq" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>7.1 原理<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>回転子のd軸をU相軸に固定（ω=0）した状態でd軸に交流電圧を印加:</p>
+<div class="math notranslate nohighlight">
+\[V_{dref} = E\sin\omega t \quad \cdots (1)\]</div>
+<p>このときの等価回路はRL直列（誘起電圧ゼロ）となり、電流は:</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac{E}{\sqrt{R_a^2 + (\omega L_d)^2}} \left\{ \sin(\omega t - \varphi) + e^{-\frac{R_a}{L_d}t} \sin\varphi \right\} \quad \cdots (2)\]</div>
+<p>ここで <span class="math notranslate nohighlight">\(\varphi = \tan^{-1}\dfrac{\omega L_d}{R_a}\)</span></p>
+</section>
+<section id="id10">
+<h3>7.2 フーリエ積分の展開<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p><strong>i·sinωt の展開:</strong></p>
+<div class="math notranslate nohighlight">
+\[i \cdot \sin\omega t = \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}}\{-\cos(2\omega t-\varphi)+\cos\varphi\}\]</div>
+<div class="math notranslate nohighlight">
+\[+ \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}} e^{-\frac{R_a}{L_d}t}\{-\cos(\omega t+\varphi)+\cos(\omega t-\varphi)\} \quad \cdots (3)\]</div>
+<p><strong>i·cosωt の展開:</strong></p>
+<div class="math notranslate nohighlight">
+\[i \cdot \cos\omega t = \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}}\{\sin(2\omega t-\varphi)-\sin\varphi\}\]</div>
+<div class="math notranslate nohighlight">
+\[+ \frac{E}{2\sqrt{R_a^2+(\omega L_d)^2}} e^{-\frac{R_a}{L_d}t}\{\sin(\omega t+\varphi)-\sin(\omega t-\varphi)\}\]</div>
+</section>
+<section id="id11">
+<h3>7.3 積分平均による直流成分抽出<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>時間t十分後（過渡減衰項=0）から交流周波数ωの数周期分積算・平均を取ると、交流項がキャンセルされ直流成分のみ残る:</p>
+<div class="math notranslate nohighlight">
+\[A_{sin} = \frac{E R_a / 2}{R_a^2 + (\omega L_d)^2} \quad \cdots (4)\]</div>
+<div class="math notranslate nohighlight">
+\[A_{cos} = \frac{-E \omega L_d / 2}{R_a^2 + (\omega L_d)^2} \quad \cdots (6)\]</div>
+</section>
+<section id="ra-ld">
+<h3>7.4 Ra, Ld の算出<a class="headerlink" href="#ra-ld" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[R_a = \frac{E A_{sin}}{2(A_{sin}^2 + A_{cos}^2)}\]</div>
+<div class="math notranslate nohighlight">
+\[L_d = \frac{E A_{cos}}{2(A_{sin}^2 + A_{cos}^2)}\]</div>
+<p>Lq についても同様にq軸に交流電圧を印加して同じ手法で求める。</p>
+</section>
+</section>
+<section id="rls-ra-ld-lq">
+<h2>8. 逐次最小二乗法（RLS）による Ra, Ld, Lq 測定<a class="headerlink" href="#rls-ra-ld-lq" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>8.1 差分方程式の導出<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>d軸等価回路のRL直列:</p>
+<div class="math notranslate nohighlight">
+\[i_d = \frac{1}{L_d S + R_a} v_d \quad \cdots (1)\]</div>
+<p>微分をサンプリング差分で展開すると:</p>
+<div class="math notranslate nohighlight">
+\[i_d(k) = \frac{L_d/T_s}{L_d/T_s + R_a} i_d(k-1) + \frac{1}{L_d/T_s + R_a} v_d(k-1) \quad \cdots (2)\]</div>
+<div class="math notranslate nohighlight">
+\[i_d(k) = A\, i_d(k-1) + B\, v_d(k-1) \quad \cdots (3)\]</div>
+<p>行列表現:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}i_d(k) = [A, B] \begin{bmatrix} i_d(k-1) \\ v_d(k-1) \end{bmatrix} \quad \cdots (4)\end{split}\]</div>
+</section>
+<section id="id13">
+<h3>8.2 最小二乗法のモデル化<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[Y(k) = \theta^T \varphi(k)\]</div>
+<ul class="simple">
+<li><p>Y(k): 出力信号 = <span class="math notranslate nohighlight">\(i_d(k)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\theta^T = [A, B]\)</span>: パラメータベクトル</p></li>
+<li><p><span class="math notranslate nohighlight">\(\varphi(k) = [i_d(k-1),\; v_d(k-1)]^T\)</span>: 回帰ベクトル</p></li>
+</ul>
+<p>1段先予測値: <span class="math notranslate nohighlight">\(\hat{Y}(k|\theta) = \theta^T \varphi(k)\)</span></p>
+<p>予測誤差: <span class="math notranslate nohighlight">\(\varepsilon(k,\theta) = Y(k) - \hat{Y}(k|\theta) = Y(k) - \theta^T\varphi(k)\)</span></p>
+</section>
+<section id="id14">
+<h3>8.3 評価関数と最小化<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[J_N(\theta) = \frac{1}{N}\sum_{k=1}^{N} \varepsilon^2(k,\theta) = \frac{1}{N}\sum_{k=1}^{N}\{Y(k)-\theta^T\varphi(k)\}^2\]</div>
+<p>展開すると:</p>
+<div class="math notranslate nohighlight">
+\[J_N(\theta) = \theta^T R(N)\theta - 2\theta^T f(N) + C(N)\]</div>
+<p>ここで:</p>
+<div class="math notranslate nohighlight">
+\[R(N) = \frac{1}{N}\sum_{k=1}^{N}\varphi(k)\varphi^T(k), \quad f(N) = \frac{1}{N}\sum_{k=1}^{N}\varphi(k)Y(k), \quad C(N) = \frac{1}{N}\sum_{k=1}^{N}Y^2(k)\]</div>
+<p><span class="math notranslate nohighlight">\(J_N(\theta)\)</span> をθで微分して零とおく:</p>
+<div class="math notranslate nohighlight">
+\[2R(N)\theta(N) - 2f(N) = 0\]</div>
+<p>推定パラメータ（バッチ最小二乗解）:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N) = R(N)^{-1} f(N)\]</div>
+</section>
+<section id="rls">
+<h3>8.4 逐次形式（RLS）の導出<a class="headerlink" href="#rls" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[P(N) = \left[\sum_{k=1}^{N}\varphi(k)\varphi^T(k)\right]^{-1}\]</div>
+<p>逆行列補題を適用:</p>
+<div class="math notranslate nohighlight">
+\[P(N) = P(N-1) - \frac{P(N-1)\varphi(N)\varphi^T(N)P(N-1)}{1 + \varphi^T(N)P(N-1)\varphi(N)} \quad \cdots (20)\]</div>
+<p>パラメータ更新式（式22, 23）:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N) = \hat{\theta}(N-1) + \frac{P(N-1)\varphi(N)}{1+\varphi^T(N)P(N-1)\varphi(N)}\varepsilon(N) \quad \cdots (23)\]</div>
+<div class="math notranslate nohighlight">
+\[\varepsilon(N) = Y(N) - \varphi^T(N)\hat{\theta}(N-1)\]</div>
+<p><strong>初期値設定:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\hat{\theta}(0) = \begin{bmatrix}0\\0\end{bmatrix}, \quad P(0) = \begin{bmatrix}\gamma &amp; 0\\ 0 &amp; \gamma\end{bmatrix}, \quad \gamma &gt; 1000 \sim 10000\end{split}\]</div>
+</section>
+<section id="id15">
+<h3>8.5 忘却係数付きRLS（時変システム対応）<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>評価関数を指数忘却形に変更（λ = 0.97～0.995）:</p>
+<div class="math notranslate nohighlight">
+\[I_N(\theta) = \sum_{k=1}^{N}\lambda^{N-k}\varepsilon^2(k) \quad \cdots (24)\]</div>
+<p>更新式（式25〜27）:</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta}(N) = \hat{\theta}(N-1) + \frac{P(N-1)\varphi(N)}{\lambda + \varphi^T(N)P(N-1)\varphi(N)}\varepsilon(N) \quad \cdots (25)\]</div>
+<div class="math notranslate nohighlight">
+\[P(N) = \frac{1}{\lambda}\left\{P(N-1) - \frac{P(N-1)\varphi(N)\varphi^T(N)P(N-1)}{\lambda + \varphi^T(N)P(N-1)\varphi(N)}\right\} \quad \cdots (26)\]</div>
+</section>
+<section id="id16">
+<h3>8.6 Ra, Ld の復元<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>RLSで推定されたA, Bから:</p>
+<div class="math notranslate nohighlight">
+\[L_d = \frac{A}{B}T_s, \quad R_a = \frac{1-A}{B}\]</div>
+<p>q軸の場合（パラメータC, D）:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}i_q(k) = [C, D] \begin{bmatrix} i_q(k-1) \\ v_q(k-1) \end{bmatrix}\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[i_q(k) = \frac{L_q/T_s}{L_q/T_s + R_a} i_q(k-1) + \frac{1}{L_q/T_s + R_a} v_q(k-1)\]</div>
+<div class="math notranslate nohighlight">
+\[L_q = \frac{C}{D}T_s, \quad R_a = \frac{1-C}{D}\]</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h2>9. 鎖交磁束 Ψ（Φf）の測定（誘起電圧オブザーバ）<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<section id="id18">
+<h3>9.1 誘起電圧オブザーバ制御ブロック図<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p><strong>d軸誘起電圧オブザーバ:</strong></p>
+<ul class="simple">
+<li><p>入力: <span class="math notranslate nohighlight">\(v_d^*\)</span></p></li>
+<li><p>モデル: <span class="math notranslate nohighlight">\(\frac{1}{L_d s}\)</span>（電流推定 <span class="math notranslate nohighlight">\(\hat{i}_d\)</span>）</p></li>
+<li><p>フィードバック: R（抵抗補償）、<span class="math notranslate nohighlight">\(L_d K_{Ed1}\)</span>（電流誤差補償）</p></li>
+<li><p>積分器: <span class="math notranslate nohighlight">\(\frac{K_{Ed2}}{s}\)</span> → 外乱推定 <span class="math notranslate nohighlight">\(\hat{d}_d = \omega^* L_q i_q - e_d\)</span></p></li>
+</ul>
+<p><strong>q軸誘起電圧オブザーバ:</strong></p>
+<ul class="simple">
+<li><p>入力: <span class="math notranslate nohighlight">\(v_q^*\)</span></p></li>
+<li><p>モデル: <span class="math notranslate nohighlight">\(\frac{1}{L_q s}\)</span>（電流推定 <span class="math notranslate nohighlight">\(\hat{i}_q\)</span>）</p></li>
+<li><p>フィードバック: R、<span class="math notranslate nohighlight">\(L_q K_{Eq1}\)</span></p></li>
+<li><p>積分器: <span class="math notranslate nohighlight">\(\frac{K_{Eq2}}{s}\)</span> → 外乱推定 <span class="math notranslate nohighlight">\(\hat{d}_q = -\omega^* L_d i_d + e_q\)</span></p></li>
+</ul>
+</section>
+<section id="id19">
+<h3>9.2 誘起電圧の算出<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[E_d = -\hat{d}_d + \omega L_q i_q \cong \omega\Phi_f\sin\Delta\theta \quad \cdots (22)\]</div>
+<div class="math notranslate nohighlight">
+\[E_q = -\hat{d}_q - \omega L_d i_d \cong \omega\Phi_f\cos\Delta\theta\]</div>
+</section>
+<section id="id20">
+<h3>9.3 鎖交磁束（誘起電圧定数）の算出<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<div class="math notranslate nohighlight">
+\[\Phi_f = \frac{E}{\omega} = \frac{\sqrt{E_d^2 + E_q^2}}{\omega} \quad \cdots (23)\]</div>
+</section>
+</section>
+<section id="j-d">
+<h2>10. J, D 測定（逐次最小二乗法・回転法）<a class="headerlink" href="#j-d" title="Link to this heading"></a></h2>
+<section id="id21">
+<h3>10.1 機械系差分方程式<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p>無負荷（TL=0）条件で:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\omega_m(k) = [E, F] \begin{bmatrix}\omega_m(k-1)\\P_n\Phi_f i_q(k-1)\end{bmatrix}\end{split}\]</div>
+<p>展開すると:</p>
+<div class="math notranslate nohighlight">
+\[\omega_m(k) = \frac{J/T_s}{J/T_s + D}\omega_m(k-1) + \frac{1}{J/T_s + D}P_n\Phi_f i_q(k-1)\]</div>
+</section>
+<section id="id22">
+<h3>10.2 J, D の復元<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
+<p>RLSでE, Fを推定後:</p>
+<div class="math notranslate nohighlight">
+\[J = \frac{E}{F}T_s P_n\Phi_f, \quad D = \frac{1-E}{F}P_n\Phi_f\]</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id23">
+<h2>11. 制御系ブロック図<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
+<section id="id24">
+<h3>11.1 Ra, Ld 測定時<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>正弦波励振 → dq変換 → PWM → モータ
+                 ↑
+           DFT or RLS → Ra_est, Ld_est
+（Vq_ref = 0 に固定）
+</pre></div>
+</div>
+</section>
+<section id="lq">
+<h3>11.2 Lq 測定時<a class="headerlink" href="#lq" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>正弦波励振(Vd_ref=V0_REF) → dq変換 → PWM → モータ
+                                ↑
+                         DFT or RLS → Lq_est
+</pre></div>
+</div>
+</section>
+<section id="id25">
+<h3>11.3 Φf 簡易測定<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Id_ref = ID_REF, Iq_ref = 0
+→ ACR × 2 → dq変換 → PWM → モータ
+                ↑         ↓
+           BEMF OBSERVER → 速度推定(PI)
+                           → 1/(Pn × OMEGA_REF) → Φf_est
+</pre></div>
+</div>
+</section>
+<section id="fjd">
+<h3>11.4 Φf・J・D 測定<a class="headerlink" href="#fjd" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>OMEGA_REF → ASR → Iq_ref → ACR × 2 → dq変換 → PWM → モータ
+Id_ref = ID_REF ↗                                    ↓
+                    BEMF OBSERVER ← dq変換 ←────────┘
+                         ↓
+                       速度推定(PI) → ω_est
+                    RLS Method → J_est, D_est
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_TorqueVibrationSuppression.html" class="btn btn-neutral float-left" title="トルク振動抑制" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_SampleDelay_Compensation.html" class="btn btn-neutral float-right" title="サンプル遅延補償" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

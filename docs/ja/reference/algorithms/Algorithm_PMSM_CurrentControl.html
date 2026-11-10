@@ -1,0 +1,223 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Current Control (Inner-loop) &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="PMSM FOCデカップリング制御" href="Algorithm_PMSM_DecouplingControl.html" />
+    <link rel="prev" title="BEMFオブザーバー" href="Algorithm_PMSM_BEMFObserver.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">Current Control (Inner-loop)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="current-control-inner-loop">
+<h1>Current Control (Inner-loop)<a class="headerlink" href="#current-control-inner-loop" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>電流制御（Inner Loop）は、モータ制御システムにおける最内層の制御ループであり、モータに流れる電流を高精度かつ高速に制御することを目的としています。この制御ループは、上位の速度制御ループ(outer-loop)からトルク指令（電流指令）を受け取り、インバータのスイッチング素子を制御して所望の電流をモータに流す役割を担っています。</p>
+<p><img alt="" src="../../../_images/image_inner_blockdiagram.png" /></p>
+<div style="text-align: center;">図1 電流制御の機能ブロック図</div>
+<section id="id1">
+<h3>特徴<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>主にPI（比例・積分）制御を採用</p></li>
+<li><p>応答性を上げたり、高速運転時の干渉を抑制するため、並列にフィードフォワード補償や非干渉化制御を追加</p></li>
+<li><p>永久磁石同期モータ（PMSM）では、d軸（磁束）とq軸（トルク）の2つの電流成分を独立して制御</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>入出力関係<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p><strong>入力</strong>：d軸・q軸電流指令値と検出電流値の差（電流偏差）<br />
+<strong>出力</strong>：インバータへの電圧指令値（PWM変調信号）</p>
+</section>
+<section id="id3">
+<h3>周期<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>PWM制御周期に同期します。電流検出の方式によって、周期が異なる。シャント方式の場合にはキャリアの谷、インライン検出の場合にはキャリアの山谷の両方で制御をおこなうことができます。</p>
+<p>たとえば、20kHzの場合、谷割込みのみの場合、50us周期の電流制御となります。</p>
+</section>
+</section>
+<section id="current-pi">
+<h2>Current PI<a class="headerlink" href="#current-pi" title="Link to this heading"></a></h2>
+<p>電流PI（比例・積分）制御は、モータ制御システムにおける電流制御ループの中核を成す制御手法です。この制御方式は、指令電流値と実測電流値の偏差を入力とし、モータに印加する電圧指令値を出力として生成します。特にモータ制御では、d軸（磁束）とq軸（トルク）の二つの直交する電流成分に対して、それぞれ独立したPI制御器が適用されます。</p>
+<p>電流PI制御器は以下の数式で表現されます：</p>
+<p>u(t) = Kp・e(t) + Ki・∫e(t)dt</p>
+<p>u(t)：制御出力（電圧指令値）
+e(t)：偏差信号（指令電流 - 検出電流）
+Kp：比例ゲイン
+Ki：積分ゲイン</p>
+<p>電流PI制御の構成要素は以下の通りです。
+永久磁石同期モータ（PMSM）などの交流モータ制御では、回転座標系（d-q軸）での電流制御が一般的です。</p>
+<section id="p-i">
+<h3>比例（P）制御と積分(I)制御<a class="headerlink" href="#p-i" title="Link to this heading"></a></h3>
+<p>比例制御は、以下のような役割、特性を持ちます。</p>
+<p><strong>役割</strong>：現在の偏差に比例した制御出力を生成<br />
+<strong>特性</strong>：応答性の向上に寄与するが、定常偏差を完全には除去できない<br />
+<strong>ゲイン設定</strong>：高すぎると振動や不安定化、低すぎると応答性低下</p>
+<p>積分制御は、以下のような役割、特性を持ちます。</p>
+<p><strong>役割</strong>：偏差の累積値に比例した制御出力を生成し、定常偏差を除去<br />
+<strong>特性</strong>：システムの次数を上げるため、過渡応答特性に影響<br />
+<strong>ゲイン設定</strong>：高すぎるとオーバーシュートや振動増大、低すぎると定常偏差の収束が遅延</p>
+</section>
+<section id="d-q">
+<h3>d軸電流制御（磁束制御）とq軸電流制御（トルク制御）<a class="headerlink" href="#d-q" title="Link to this heading"></a></h3>
+<p>d軸（磁束）とq軸（トルク）に対して、電流制御を行います。以下に目的や特性を示す。</p>
+<p>d軸電流制御（磁束制御）<br />
+<strong>目的</strong>：磁束の制御（通常は0または弱め磁束制御時に負値）<br />
+<strong>特性</strong>：磁石の働きを強めたり弱めたりする。始動時の電流引き込み制御や、MTPA、弱め磁束制御等に使用される。<br />
+<strong>ゲイン設定</strong>：q軸と同じにする</p>
+<p>q軸電流制御（トルク制御）<br />
+<strong>目的</strong>：トルク生成の直接制御<br />
+<strong>特性</strong>：モータの応答性に直結するため高速応答が要求される<br />
+<strong>ゲイン設定</strong>：応答性重視で比較的高めに設定。なお、高すぎると発振する。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_BEMFObserver.html" class="btn btn-neutral float-left" title="BEMFオブザーバー" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_DecouplingControl.html" class="btn btn-neutral float-right" title="PMSM FOCデカップリング制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

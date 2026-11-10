@@ -1,0 +1,168 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Importing Motor Control Project &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Importing Motor Control Project</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="importing-motor-control-project">
+<h1>Importing Motor Control Project<a class="headerlink" href="#importing-motor-control-project" title="Link to this heading"></a></h1>
+<p>Sample motor control project downloaded from Renesas website is typically in compressed .zip format. The following steps assume that</p>
+<ul class="simple">
+<li><p>users have received or downloaded the sample motor control project in compressed .zip format</p></li>
+<li><p>the sample motor control project is a Motor control FSP project for RA MCU</p></li>
+<li><p>the FSP version used in the sample project was installed and enabled in user’s e<sup>2</sup> studio development environment; otherwise please install the matching FSP version in e<sup>2</sup> studio before importing the project for seamless operations</p></li>
+</ul>
+<section id="decompress-sample-project-zip-file">
+<h2>1. Decompress sample project .zip file<a class="headerlink" href="#decompress-sample-project-zip-file" title="Link to this heading"></a></h2>
+<p>Extract the project folder contained in the .zip file to e<sup>2</sup> studio Workspace.</p>
+<div align=center>
+    <img src="../../../assets/startup/Extract_sample_project_zip.png" Alt="Extract sample project" width="600"><br>
+    <figurecaption> Extract sample project to workspace </figurecaption>
+</div><br>
+</section>
+<section id="import-project-in-e2-studio">
+<h2>2. Import project in e<sup>2</sup> studio<a class="headerlink" href="#import-project-in-e2-studio" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>In e<sup>2</sup> studio, select “File” → “Import”</p></li>
+<li><p>Select “General” → “Existing Projects into Workspace” as shown in figure below</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Import_existing_project.png" Alt="Import existing project to workspace" Width="400"><br>
+    <figurecaption> Import existing projects into workspace </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Browse and select the project folder in workspace</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Select_project_folder.png" Alt="Select project in workspace" width="400"><br>
+    <figurecaption> Select project folder in workspace </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Click “Finish” to proceed</p></li>
+</ul>
+</section>
+<section id="verify-that-the-fsp-motor-control-project-was-imported-correctly">
+<h2>3. Verify that the FSP Motor control project was imported correctly<a class="headerlink" href="#verify-that-the-fsp-motor-control-project-was-imported-correctly" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Confirm that the project folder is visible in the Project Explorer pane of e<sup>2</sup> studio</p></li>
+<li><p>Dropdown the project folder to view the folder structure</p></li>
+<li><p>Double-click on “configuration.xml” located in the project root to launch FSP Configuration window</p></li>
+<li><p>Inspect the FSP Configuration window and confirm the “Project Summary” content under the “Summary” tab</p></li>
+<li><p>An example is shown in the figure below</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Successful_project_import.png" Alt="Imported project successfully" width="600"><br>
+    <figurecaption> Project imported into workspace successfully </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Click on the “Stack” tab and inspect the populated stacks</p></li>
+</ul>
+<div align=center>
+    <img src="../../../assets/startup/Motor_stack_in_project.png" Alt="Motor stacks in project" Width="600"><br>
+    <figurecaption> Motor stacks in project </figurecaption>
+</div><br>
+<ul class="simple">
+<li><p>Observe that motor control stacks have been added</p></li>
+</ul>
+<p><em>End of document</em></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

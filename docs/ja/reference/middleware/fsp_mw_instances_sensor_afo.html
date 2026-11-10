@@ -1,0 +1,868 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_sensor_afo モジュール設計書 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="rm_motor_sensor_bemf モジュール設計書" href="fsp_mw_instances_sensor_bemf.html" />
+    <link rel="prev" title="rm_motor_hal_driver モジュール設計書" href="fsp_mw_instances_haldriver.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_sensor_afo モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+      <li class="breadcrumb-item active">rm_motor_sensor_afo モジュール設計書</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-sensor-afo">
+<h1>rm_motor_sensor_afo モジュール設計書<a class="headerlink" href="#rm-motor-sensor-afo" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>1. 概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3>1.1 目的<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo モジュールは、永久磁石同期モータ（PMSM）の制御において、エンコーダやホールセンサなどの物理的な位置センサを使用せずに、ロータ位置と回転速度を推定するためのモジュールである。本モジュールは、高速域では適応磁束オブザーバー（Adaptive Flux Observer: AFO）、低速域では高周波重畳（High Frequency Injection: HFI）またはオープンループ駆動、停止時にはパルス注入による初期位置推定（Initial Position Detection: IPD）を使用する。このモジュールにより、センサレスモータ制御が可能となり、システムのコスト削減、信頼性向上、およびセンサ取り付けスペースの削減が実現できる。</p>
+</section>
+<section id="id3">
+<h3>1.2 スコープ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>本設計書は、rm_motor_sensor_afo モジュールの内部構造、動作原理、設定パラメータ、およびAPIインターフェースについて説明する。このモジュールは、RAMPモータミドルウェアにおいて、センサレスベクトル制御（FOC: Field Oriented Control）を実現するためのコンポーネントとして使用される。</p>
+</section>
+<section id="id4">
+<h3>1.3 関連文書<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Renesas FSP (Flexible Software Package) ユーザーマニュアル</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>1.4 用語と略語<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>AFO</strong>: Adaptive Flux Observer（適応磁束オブザーバー）</p></li>
+<li><p><strong>HFI</strong>: High Frequency Injection（高周波重畳）</p></li>
+<li><p><strong>IPD</strong>: Initial Position Detection（初期位置推定）</p></li>
+<li><p><strong>FOC</strong>: Field Oriented Control（ベクトル制御）</p></li>
+<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor（永久磁石同期モータ）</p></li>
+<li><p><strong>PLL</strong>: Phase Locked Loop（位相同期ループ）</p></li>
+<li><p><strong>dq軸</strong>: 回転座標系における直交座標（d軸: 直軸、q軸: 横軸）</p></li>
+<li><p><strong>αβ軸</strong>: 固定座標系（静止座標系）における直交座標（α軸／β軸）</p></li>
+<li><p><strong>OL</strong>: Open Loop（オープンループ）</p></li>
+<li><p><strong>API</strong>: Application Programming Interface</p></li>
+</ul>
+</section>
+</section>
+<section id="id6">
+<h2>2. アーキテクチャ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>2.1 モジュール構成<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo モジュールは、以下の主要コンポーネントから構成される：</p>
+<ol class="arabic simple">
+<li><p><strong>AFO</strong>: 高速域で適応磁束オブザーバーによりロータ角度と速度を推定する</p></li>
+<li><p><strong>HFI</strong>: 低速域で差分電流応答からロータ角度を推定する</p></li>
+<li><p><strong>PLL推定器</strong>: HFIの位相誤差から速度を計算する</p></li>
+<li><p><strong>IPD</strong>: 停止時にパルス注入により初期ロータ位置を検出する</p></li>
+<li><p><strong>オープンループ制御</strong>: HFIの代替として低速域での制御を担当</p></li>
+<li><p><strong>モード切替制御</strong>: 低速モード（オープンループまたはHFI）と高速AFOの切り替えを管理</p></li>
+</ol>
+<p>これらのコンポーネントは、モータセンサAPIを実装し、上位のモータ制御モジュールと連携して動作する。</p>
+</section>
+<section id="id8">
+<h3>2.2 ファイル構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo モジュールは、以下のファイルから構成される：</p>
+<p><strong>コアファイル</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo.c</span></code>: モジュールの主要実装</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo.h</span></code>: モジュールのヘッダファイル（インスタンス定義）</p></li>
+</ul>
+<p><strong>依存ライブラリファイル</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_afobserver.h</span></code>: AFOのヘッダファイル</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_afobserver.c</span></code>: AFOの実装</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi.h</span></code>: HFIのヘッダファイル</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi.c</span></code>: HFIの実装</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_ipd.h</span></code>: IPDのヘッダファイル</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_ipd.c</span></code>: IPDの実装</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_api.h</span></code>: モータ制御のAPI定義</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_api.h</span></code>: モータセンサのAPI定義</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code>: モータ制御ライブラリのヘッダファイル</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>2.3 依存関係<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo モジュールは、以下のモジュールに依存している：</p>
+<ol class="arabic simple">
+<li><p><strong>rm_motor_api</strong>: モータ制御の共通インターフェース</p></li>
+<li><p><strong>rm_motor_mc_lib</strong>: モータ制御の基本ライブラリ関数</p></li>
+<li><p><strong>rm_motor_afobserver</strong>: AFOの実装</p></li>
+<li><p><strong>rm_motor_hfi</strong>: HFIの実装</p></li>
+<li><p><strong>rm_motor_ipd</strong>: IPDの実装</p></li>
+</ol>
+<p>また、以下のハードウェア機能を利用する：</p>
+<ul class="simple">
+<li><p>ADC: 電流・電圧測定</p></li>
+<li><p>タイマー: 制御周期の管理</p></li>
+<li><p>PWM出力: モータ駆動信号の生成</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>2.4 インターフェース概要<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>rm_motor_sensor_afo モジュールは、<code class="docutils literal notranslate"><span class="pre">motor_sensor_api_t</span></code>インターフェースを実装し、以下の主要APIを提供する：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_api_t</span><span class="w"> </span><span class="n">g_motor_sensor_on_motor_sensor_afo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Open</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Close</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_Reset</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_ParameterUpdate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedInit</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_AngleSpeedInit</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedCalc</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_AngleSpeedCalc</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">positionSpeedGet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_AFO_PositionSpeedGet</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>これらの関数を通じて、上位モジュールはAFOセンサの初期化、設定、角度・速度の計算を行うことができる。</p>
+</section>
+</section>
+<section id="id11">
+<h2>3. モジュール詳細<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="afo">
+<h3>3.1 AFO<a class="headerlink" href="#afo" title="Link to this heading"></a></h3>
+<p>AFOは、高速域で適応磁束オブザーバーによりロータ角度と速度を推定する機能を提供する。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>固定軸（αβ軸）上での電圧と電流からの回転子磁束の推定</p></li>
+<li><p>適応機構による適応速度推定</p></li>
+<li><p>推定回転子磁束ベクトルからの推定角度・速度の計算</p></li>
+</ul>
+<p><strong>実装関数</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_observer()</span></code>: オブザーバーの実行</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_gain_calc()</span></code>: オブザーバーゲインの計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_calc_adaptive_speed()</span></code>: 適応速度の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_calc_est_angle()</span></code>: 推定角度の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_calc_est_speed()</span></code>: 推定速度の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_af_obs_reset()</span></code>: オブザーバー状態のリセット</p></li>
+</ul>
+<p><strong>制御構造体</strong>: <code class="docutils literal notranslate"><span class="pre">motor_af_observer_t</span> <span class="pre">af_obs_ctrl</span></code></p>
+<p><strong>データ構造</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_af_observer</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_dt</span><span class="p">;</span><span class="w">                           </span><span class="c1">// 制御周期</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// a軸推定電流 [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// b軸推定電流 [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ra_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// a軸回転子磁束 [Wb]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_rb_est</span><span class="p">;</span><span class="w">                       </span><span class="c1">// b軸回転子磁束 [Wb]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_est_speed</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 推定速度 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_adaptive_speed</span><span class="p">;</span><span class="w">               </span><span class="c1">// 適応速度 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ki_term</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 適応機構の積分項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_acceleration</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 適応加速度 [rad/s^2]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_err</span><span class="p">;</span><span class="w">                       </span><span class="c1">// a軸推定電流の誤差 [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_err</span><span class="p">;</span><span class="w">                       </span><span class="c1">// b軸推定電流の誤差 [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e1</span><span class="p">;</span><span class="w">                           </span><span class="c1">// a軸推定電流の補正項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e2</span><span class="p">;</span><span class="w">                           </span><span class="c1">// b軸推定電流の補正項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e3</span><span class="p">;</span><span class="w">                           </span><span class="c1">// a軸推定回転子磁束の補正項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_e4</span><span class="p">;</span><span class="w">                           </span><span class="c1">// b軸推定回転子磁束の補正項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ia_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// a軸電流の積分項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ib_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// b軸電流の積分項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ra_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// a軸回転子磁束の積分項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_rb_integral_term</span><span class="p">;</span><span class="w">             </span><span class="c1">// b軸回転子磁束の積分項</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_model_err</span><span class="p">;</span><span class="w">                    </span><span class="c1">// オブザーバー出力のモデル誤差</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k</span><span class="p">;</span><span class="w">                            </span><span class="c1">// 平行軸のオブザーバーゲインパラメータ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k0</span><span class="p">;</span><span class="w">                           </span><span class="c1">// 直交軸のオブザーバーゲインパラメータ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_k0_base</span><span class="p">;</span><span class="w">                      </span><span class="c1">// オブザーバーゲイン計算用のk0入力パラメータ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_cpeff_lpf_omega</span><span class="p">;</span><span class="w"> </span><span class="c1">// k0用LPFのカットオフ周波数 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_wac</span><span class="p">;</span><span class="w">                          </span><span class="c1">// 適応機構のカットオフ周波数 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g1</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバーゲイン g1</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g2</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバーゲイン g2</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g3</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバーゲイン g3</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_g4</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバーゲイン g4</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_va</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバー入力a軸電圧 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_vb</span><span class="p">;</span><span class="w">                           </span><span class="c1">// オブザーバー入力b軸電圧 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_angle_est</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 推定角度 [rad]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_angle_table</span><span class="p">[</span><span class="n">ANGLE_ARY_SIZE</span><span class="p">];</span><span class="w">  </span><span class="c1">// 推定速度計算用の角度テーブル</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_ref_speed_rad</span><span class="p">;</span><span class="w">                </span><span class="c1">// 参照速度（電気角）[rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_limit_for_gain</span><span class="p">;</span><span class="w">  </span><span class="c1">// 安定なk0 = kとなる速度リミット [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_af_obs_speed_limit_for_model</span><span class="p">;</span><span class="w"> </span><span class="c1">// ゲイン計算に用いる適応速度の速度リミット [rad/s]</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_speed_table_full_flag</span><span class="p">;</span><span class="w">        </span><span class="c1">// テーブルが満杯かを示すフラグ</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_angle_table_index</span><span class="p">;</span><span class="w">            </span><span class="c1">// 角度テーブルのインデックス</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_fc_div_fs</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 電流制御周波数 / 速度制御周波数</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ctrl_on</span><span class="p">;</span><span class="w">                      </span><span class="c1">// AFO制御フラグ（ON/OFF）</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_af_observer_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hfi">
+<h3>3.2 HFI<a class="headerlink" href="#hfi" title="Link to this heading"></a></h3>
+<p>HFIは、低速域で高周波電圧を重畳し、差分電流応答からロータ角度を推定する。
+本機能は、突極性を持ったPMモータ(IPMSM)のみ、適用可能である。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>高周波電圧パルスの重畳</p></li>
+<li><p>差分電流の計算</p></li>
+<li><p>初期位置推定のための磁極極性判別（位置フラグPFの評価）</p></li>
+<li><p>角度誤差の計算</p></li>
+</ul>
+<p><strong>実装関数</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_vd_pulse_injection()</span></code>: 高周波電圧パルスの重畳</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_calc_current()</span></code>: 差分電流の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_calc_pf()</span></code>: 位置フラグ（PF）の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_calc_dtheta()</span></code>: 角度誤差の計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_reset()</span></code>: HFI状態のリセット</p></li>
+</ul>
+<p><strong>制御構造体</strong>: <code class="docutils literal notranslate"><span class="pre">motor_hfi_est_t</span> <span class="pre">hfi_ctrl</span></code></p>
+<p><strong>データ構造</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hfi_est</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_ang_est_count</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 初期位置推定中のサイクルカウント</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_estmode_state_chg_cnt</span><span class="p">;</span><span class="w">            </span><span class="c1">// 低速・高速遷移中の待ちカウント</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_div_ang_cnt</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 初期位置推定中の角度収束カウント</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pf_calculated</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 極性判別計算の完了フラグ</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_posest_calculated</span><span class="p">;</span><span class="w">                </span><span class="c1">// 角度推定収束の完了フラグ</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_freq</span><span class="p">;</span><span class="w">                       </span><span class="c1">// HFI周波数の比</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_cur_chg_cnt</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 低速・高速遷移のカウント</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_cnt</span><span class="p">;</span><span class="w">                        </span><span class="c1">// 1サイクルあたりの同方向電圧印加回数</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pulse_sign</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 重畳電圧の方向（0: マイナス, 1: プラス）</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_pf_start_cnt</span><span class="p">;</span><span class="w">                     </span><span class="c1">// PF計算開始前の待ちカウント</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_div_ang</span><span class="p">;</span><span class="w">                          </span><span class="c1">// HFIによる新旧角度の差分</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_last_ang</span><span class="p">;</span><span class="w">                         </span><span class="c1">// 前回の推定角度</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf</span><span class="p">;</span><span class="w">                               </span><span class="c1">// 磁気飽和による電流応答変化を表す極性フラグ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_volt_pulse_inj</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 重畳電圧の大きさ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_id_p</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// 正パルス時の検出d軸電流テーブル</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_id_n</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// 負パルス時の検出d軸電流テーブル</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_iq_p</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// 正パルス時の検出q軸電流テーブル</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_array_iq_n</span><span class="p">[</span><span class="n">MOTOR_HFI_TABLE_SIZE</span><span class="p">];</span><span class="w"> </span><span class="c1">// 負パルス時の検出q軸電流テーブル</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_id</span><span class="p">;</span><span class="w">                         </span><span class="c1">// d軸電流の差分</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_iq</span><span class="p">;</span><span class="w">                         </span><span class="c1">// q軸電流の差分</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_delta_ang</span><span class="p">;</span><span class="w">                        </span><span class="c1">// HFIで用いる角度の推定誤差</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_ref_pulse_inj</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 重畳電圧の参照値</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_ad_ave</span><span class="p">;</span><span class="w">                        </span><span class="c1">// d軸電流の平均</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_iq_ad_ave</span><span class="p">;</span><span class="w">                        </span><span class="c1">// q軸電流の平均</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_peak_p</span><span class="p">;</span><span class="w">                        </span><span class="c1">// 正パルス時のd軸電流ピーク</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_id_peak_n</span><span class="p">;</span><span class="w">                        </span><span class="c1">// 負パルス時のd軸電流ピーク</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf_last_idc_plus</span><span class="p">;</span><span class="w">                 </span><span class="c1">// PF用のd軸電流ピークの前回正値</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_pf_last_idc_minus</span><span class="p">;</span><span class="w">                </span><span class="c1">// PF用のd軸電流ピークの前回負値</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_ctrl_period</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 制御周期</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_boot_pulse_vd_inj</span><span class="p">;</span><span class="w">                </span><span class="c1">// ブート時の重畳電圧の大きさ</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">f4_drive_pulse_vd_inj</span><span class="p">;</span><span class="w">               </span><span class="c1">// ドライブ時の重畳電圧の大きさ</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_boot_pulse_freq</span><span class="p">;</span><span class="w">                  </span><span class="c1">// ブート時のHFI周波数の比</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">u1_drive_pulse_freq</span><span class="p">;</span><span class="w">                 </span><span class="c1">// ドライブ時のHFI周波数の比</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hfi_est_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="pll">
+<h3>3.3 PLL推定器<a class="headerlink" href="#pll" title="Link to this heading"></a></h3>
+<p>PLL推定器は、HFIの位相誤差からロータ速度を計算する。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>位相誤差の計算</p></li>
+<li><p>PI制御による速度推定</p></li>
+<li><p>角度の積分による位置推定</p></li>
+</ul>
+<p><strong>実装関数</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_pll()</span></code>: PLLによる速度推定</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_pll_gain_calc()</span></code>: PLLゲインの計算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hfi_pll_reset()</span></code>: PLL状態のリセット</p></li>
+</ul>
+<p><strong>制御構造体</strong>: <code class="docutils literal notranslate"><span class="pre">motor_hfi_pll_est_t</span> <span class="pre">hfi_pll_est_ctrl</span></code></p>
+<p><strong>データ構造</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hfi_pll_est</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_kp_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// PLLの比例ゲイン</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ki_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// PLLの積分ゲイン</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_i_est_speed</span><span class="p">;</span><span class="w">   </span><span class="c1">// PLLの積分器</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_hfi_pll_est_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="ipd">
+<h3>3.4 IPD（初期位置推定）<a class="headerlink" href="#ipd" title="Link to this heading"></a></h3>
+<p>IPDは、停止時に短い電圧パルスを注入し、得られる電流応答を比較することで初期ロータ位置を推定する。
+モータの通常の仕様には記載のない項目となるが、本機能で使用する磁気飽和特性が小さいモータでは、初期ロータ位置の推定が困難である。推定困難なモータの場合には、オープンループ制御を使用すること。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>複数方向への電圧パルス注入</p></li>
+<li><p>最大電流の比較</p></li>
+<li><p>初期電気角の推定</p></li>
+</ul>
+<p><strong>実装関数</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_ipd_init()</span></code>: IPDインスタンスの初期化</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_ipd_run()</span></code>: IPDシーケンスの実行</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_ipd_reset()</span></code>: IPD状態のリセット</p></li>
+</ul>
+<p><strong>制御構造体</strong>: <code class="docutils literal notranslate"><span class="pre">motor_ipd_ctrl_t</span> <span class="pre">ipd_ctrl</span></code></p>
+<p><strong>データ構造</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_ipd</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_count</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 内部カウンタ</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_inj_status</span><span class="p">;</span><span class="w">              </span><span class="c1">// 電圧注入ステータス</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_ipd_wait_status</span><span class="p">;</span><span class="w">             </span><span class="c1">// 待ちステータス</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_flag_ipd_end</span><span class="p">;</span><span class="w">                </span><span class="c1">// 角度推定完了時に1</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vu_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// U相電圧参照値 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vv_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// V相電圧参照値 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_vw_ref</span><span class="p">;</span><span class="w">                        </span><span class="c1">// W相電圧参照値 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuvw_max</span><span class="p">[</span><span class="n">MOTOR_IPD_INDEX_NUM</span><span class="p">];</span><span class="w"> </span><span class="c1">// 電流の最大値を格納 [A]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuv_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Iuv - Ivu|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iuw_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Iuw - Iwu|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ivw_dif</span><span class="p">;</span><span class="w">                       </span><span class="c1">// |Ivw - Iwv|</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_idif_max</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 上記差分の最大値</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ipd_angle_rad</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 推定電気角 [rad]</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_ipd_ctrl_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>3.5 オープンループ制御<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>オープンループ制御は、低速域でIPDやHFIの代替として使用される制御方式であり、低速モード設定により選択される。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>強制的な角度生成</p></li>
+<li><p>速度ランプアップ制御</p></li>
+<li><p>Id/Iq参照値の設定</p></li>
+<li><p>振動抑制のためのオープンループダンピング（オプション）</p></li>
+</ul>
+<p><strong>制御構造体</strong>: <code class="docutils literal notranslate"><span class="pre">motor_oldamp_sub_t</span> <span class="pre">openloop_ctrl</span></code></p>
+<p><strong>データ構造</strong>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_oldamp_sub</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_common_lpf_t</span><span class="w"> </span><span class="n">st_ed_lpf</span><span class="p">;</span><span class="w">             </span><span class="c1">// Ed LPF構造体</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">              </span><span class="n">f_damp_comp_gain</span><span class="p">;</span><span class="w">      </span><span class="c1">// オープンループダンピングのゲイン</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">              </span><span class="n">f_fb_speed_limit_rate</span><span class="p">;</span><span class="w"> </span><span class="c1">// 速度フィードバック率のリミット</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_oldamp_sub_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>3.6 モード切り替え<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>本モジュールは、低速運転時のオープンループまたはHFIのモードと中高速運転時のAFOモードの切り替えを管理する。</p>
+<p><strong>主要機能</strong>:</p>
+<ul class="simple">
+<li><p>速度閾値に基づく切り替え判断</p></li>
+<li><p>滑らかな遷移制御</p></li>
+<li><p>切り替え時のId/Iq参照値の調整</p></li>
+</ul>
+</section>
+</section>
+<section id="id14">
+<h2>4. 設定パラメータ<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<section id="id15">
+<h3>4.1 概要<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>AFO固有の拡張パラメータは、<code class="docutils literal notranslate"><span class="pre">motor_sensor_afo_extended_cfg_t</span></code>構造体で定義される。
+<code class="docutils literal notranslate"><span class="pre">motor_sensor_afo_extended_cfg_t</span></code> 構造体は、rm_motor_sensor_afo モジュールの動作を詳細に設定するための拡張パラメータを定義します。この構造体は、オープンループ制御パラメータ、AFOの特性、HFIパラメータ、IPDパラメータ、およびモード選択設定を含んでいます。</p>
+</section>
+<section id="id16">
+<h3>4.2 構造体定義<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_afo_extended_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w">                     </span><span class="n">ol_param</span><span class="p">;</span><span class="w">         </span><span class="c1">// オープンループダンピングパラメータ</span>
+<span class="w">    </span><span class="n">motor_oldamp_sub_t</span><span class="w">                 </span><span class="n">ol_sub_param</span><span class="p">;</span><span class="w">     </span><span class="c1">// オープンループダンピングサブパラメータ</span>
+<span class="w">    </span><span class="n">motor_mcsensor_design_params_afo_t</span><span class="w"> </span><span class="n">d_param</span><span class="p">;</span><span class="w">          </span><span class="c1">// 速度制御用の設計パラメータ</span>
+<span class="w">    </span><span class="n">motor_openloop_damping_t</span><span class="w">           </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w"> </span><span class="c1">// オープンループダンピング有効フラグ</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_res_coeff</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 抵抗に関するオブザーバーゲイン係数 [-]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_speed_coeff</span><span class="p">;</span><span class="w">               </span><span class="c1">// 速度に関するオブザーバーゲイン係数 [-]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_mech_speed_limit_for_gain</span><span class="p">;</span><span class="w"> </span><span class="c1">// 速度係数用の速度リミット [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_mech_speed_limit_for_model</span><span class="p">;</span><span class="c1">// モデル内速度の速度リミット [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_adaptive_omega</span><span class="p">;</span><span class="w">            </span><span class="c1">// 適応速度のカットオフ周波数 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">afo_speed_coeff_lpf_omega</span><span class="p">;</span><span class="w">     </span><span class="c1">// 速度係数LPFのカットオフ周波数 [rad/s]</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">afo_fc_div_fs</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 電流制御周波数を速度制御周波数で除した値 [-]</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pll_est_omega</span><span class="p">;</span><span class="w">             </span><span class="c1">// HFI用PLL速度推定ループの自然周波数 [Hz]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pll_est_zeta</span><span class="p">;</span><span class="w">              </span><span class="c1">// HFI用PLL速度推定ループの減衰比</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">hfi_posest_time</span><span class="p">;</span><span class="w">               </span><span class="c1">// 最小初期位置推定時間 [cycle]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pf_threshold</span><span class="p">;</span><span class="w">              </span><span class="c1">// 初期位置推定完了判定のPF閾値</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hfi_pulsefreq_boot</span><span class="p">;</span><span class="w">            </span><span class="c1">// ブート時のHFI周波数と電流制御周波数の比</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hfi_pulsefreq_drive</span><span class="p">;</span><span class="w">           </span><span class="c1">// ドライブ時のHFI周波数と電流制御周波数の比</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">u2_est_timeout_cnt</span><span class="p">;</span><span class="w">            </span><span class="c1">// HFI推定のタイムアウトカウント</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pulsevolt_boot</span><span class="p">;</span><span class="w">            </span><span class="c1">// ブート時の重畳電圧の大きさ [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_pulsevolt_drive</span><span class="p">;</span><span class="w">           </span><span class="c1">// ドライブ時の重畳電圧の大きさ [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_mech_speed_slow_to_high</span><span class="p">;</span><span class="w">   </span><span class="c1">// 低速から高速への機械速度閾値 [rad/s]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">    </span><span class="n">hfi_mech_speed_high_to_slow</span><span class="p">;</span><span class="w">   </span><span class="c1">// 高速から低速への機械速度閾値 [rad/s]</span>
+
+<span class="w">    </span><span class="n">motor_sensor_afo_slow_mode_t</span><span class="w">       </span><span class="n">afo_slow_mode</span><span class="p">;</span><span class="w">       </span><span class="c1">// AFO低速モード選択</span>
+<span class="w">    </span><span class="n">motor_sensor_afo_standstill_mode_t</span><span class="w"> </span><span class="n">afo_standstill_mode</span><span class="p">;</span><span class="w"> </span><span class="c1">// AFO停止モード選択</span>
+<span class="w">    </span><span class="n">motor_ipd_cfg_t</span><span class="w">                    </span><span class="n">ipd_cfg</span><span class="p">;</span><span class="w">             </span><span class="c1">// IPD設定パラメータ</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_extended_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3>4.3 制御モード設定<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>afo_slow_mode</strong>: 低速モード選択</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_sensor_afo_slow_mode</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_WITH_OPENLOOP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// AFO + オープンループ</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_WITH_HFI</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// AFO + HFI</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_slow_mode_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>低速域で使用する制御方式（オープンループまたはHFI）を選択</p></li>
+</ul>
+</li>
+<li><p><strong>afo_standstill_mode</strong>: 停止モード選択</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_sensor_afo_standstill_mode</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_FROM_DEFAULT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// 低速モードに基づくデフォルト</span>
+<span class="w">    </span><span class="n">MOTOR_MCSENSOR_AFO_FROM_IPD</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// IPD</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_afo_standstill_mode_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>停止時の制御方式（デフォルトまたはIPD）を選択</p></li>
+</ul>
+</li>
+<li><p><strong>openloop_damping</strong>: オープンループダンピング有効フラグ</p>
+<ul class="simple">
+<li><p>オープンループ制御時のダンピング機能の有効/無効を設定し、振動を抑制</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id18">
+<h3>4.4 AFO設計パラメータ<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>afo_res_coeff</strong>: 抵抗に関するオブザーバーゲイン係数 [-]</p>
+<ul>
+<li><p>抵抗成分に対するオブザーバーゲインの重みを決定</p></li>
+<li><p>初期値: 1.1</p></li>
+</ul>
+</li>
+<li><p><strong>afo_speed_coeff</strong>: 速度に関するオブザーバーゲイン係数 [-]</p>
+<ul>
+<li><p>速度成分に対するオブザーバーゲインの重みを決定</p></li>
+<li><p>初期値: 1.1</p></li>
+</ul>
+</li>
+<li><p><strong>afo_mech_speed_limit_for_gain</strong>: 速度係数用の速度リミット [rad/s]</p>
+<ul>
+<li><p>この速度を境に、<strong>afo_speed_coeff</strong> で設定したゲインが <strong>afo_speed_coeff_lpf_omega</strong> のローパスフィルタを通して適用される</p></li>
+<li><p>初期値: 700.0 rpm 相当</p></li>
+</ul>
+</li>
+<li><p><strong>afo_mech_speed_limit_for_model</strong>: モデル内速度の速度リミット [rad/s]</p>
+<ul>
+<li><p>この速度を超えると、計算された適応速度がオブザーバモデル内で使用される</p></li>
+<li><p>初期値: 700.0 rpm 相当</p></li>
+</ul>
+</li>
+<li><p><strong>afo_adaptive_omega</strong>: 適応速度のカットオフ周波数 [rad/s]</p>
+<ul>
+<li><p>適応機構（速度推定）の応答性を決定</p></li>
+<li><p>初期値: 25.0 Hz 相当</p></li>
+</ul>
+</li>
+<li><p><strong>afo_speed_coeff_lpf_omega</strong>: 速度係数LPFのカットオフ周波数 [rad/s]</p>
+<ul>
+<li><p>速度係数のローパスフィルタの応答性を決定</p></li>
+<li><p>初期値: 3.18 Hz 相当</p></li>
+</ul>
+</li>
+<li><p><strong>afo_fc_div_fs</strong>: 電流制御周波数を速度制御周波数で除した値 [-]</p>
+<ul>
+<li><p>電流制御周期に対する速度制御周期の比</p></li>
+<li><p>初期値: 10</p></li>
+</ul>
+</li>
+</ul>
+<p>これらのパラメータは、AFOおよび適応速度推定のゲインと応答性を決定します。</p>
+</section>
+<section id="id19">
+<h3>4.5 HFIパラメータ<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>hfi_pll_est_omega</strong>: HFI用PLL速度推定ループの自然周波数 [Hz]</p>
+<ul>
+<li><p>HFIのPLL速度推定の応答性を決定</p></li>
+<li><p>初期値: 50.0 Hz</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pll_est_zeta</strong>: HFI用PLL速度推定ループの減衰比</p>
+<ul>
+<li><p>HFIのPLL速度推定の安定性を決定</p></li>
+<li><p>初期値: 1.0（臨界減衰）</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_posest_time</strong>: 最小初期位置推定時間 [cycle]</p>
+<ul>
+<li><p>初期位置推定を実行する最小サイクル数</p></li>
+<li><p>初期値: 4000</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pf_threshold</strong>: 初期位置推定完了判定のPF閾値</p>
+<ul>
+<li><p>極性判別値（PF）がこの閾値に達したとき推定完了とみなす</p></li>
+<li><p>初期値: 10.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsefreq_boot</strong>: ブート時のHFI周波数と電流制御周波数の比</p>
+<ul>
+<li><p>始動（初期位置推定）時のパルス印加周波数比</p></li>
+<li><p>初期値: 3</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsefreq_drive</strong>: ドライブ時のHFI周波数と電流制御周波数の比</p>
+<ul>
+<li><p>通常駆動時のパルス印加周波数比</p></li>
+<li><p>初期値: 2</p></li>
+</ul>
+</li>
+<li><p><strong>u2_est_timeout_cnt</strong>: HFI推定のタイムアウトカウント</p>
+<ul>
+<li><p>推定が完了しない場合にタイムアウトとするカウント数</p></li>
+<li><p>初期値: 6000</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsevolt_boot</strong>: ブート時の重畳電圧の大きさ [V]</p>
+<ul>
+<li><p>始動時に磁気飽和を発生させるための重畳電圧</p></li>
+<li><p>初期値: 8.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_pulsevolt_drive</strong>: ドライブ時の重畳電圧の大きさ [V]</p>
+<ul>
+<li><p>通常駆動時の重畳電圧</p></li>
+<li><p>初期値: 8.0</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_mech_speed_slow_to_high</strong>: 低速から高速への機械速度閾値 [rad/s]</p>
+<ul>
+<li><p>この速度を超えるとHFIからAFOへ切り替え</p></li>
+<li><p>初期値: 275.0 rpm 相当</p></li>
+</ul>
+</li>
+<li><p><strong>hfi_mech_speed_high_to_slow</strong>: 高速から低速への機械速度閾値 [rad/s]</p>
+<ul>
+<li><p>この速度を下回るとAFOからHFIへ復帰</p></li>
+<li><p>初期値: 205.0 rpm 相当</p></li>
+</ul>
+</li>
+</ul>
+<p>これらのパラメータは、高周波重畳とHFI-AFO間の遷移を制御します。</p>
+</section>
+<section id="ipd-motor-ipd-cfg-t">
+<h3>4.6 IPDパラメータ (motor_ipd_cfg_t)<a class="headerlink" href="#ipd-motor-ipd-cfg-t" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_ipd_cfg</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_input_count</span><span class="p">;</span><span class="w">   </span><span class="c1">// パルス注入の期間</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">u1_wait_count</span><span class="p">;</span><span class="w">    </span><span class="c1">// 電流降下の待ち時間</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_inj_voltage</span><span class="p">;</span><span class="w">   </span><span class="c1">// 注入電圧振幅 [V]</span>
+<span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">f4_iq_ref_const</span><span class="p">;</span><span class="w">  </span><span class="c1">// IPD用の一定Iq参照値 [A]</span>
+<span class="p">}</span><span class="w"> </span><span class="n">motor_ipd_cfg_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>u1_input_count</strong>: パルス注入の期間 [steps]</p>
+<ul>
+<li><p>パルス電圧を印加するステップ数</p></li>
+<li><p>初期値: 6</p></li>
+</ul>
+</li>
+<li><p><strong>u1_wait_count</strong>: 電流降下の待ち時間 [steps]</p>
+<ul>
+<li><p>パルス印加後、電流が減衰するのを待つステップ数</p></li>
+<li><p>初期値: 100</p></li>
+</ul>
+</li>
+<li><p><strong>f4_inj_voltage</strong>: 注入電圧振幅 [V]</p>
+<ul>
+<li><p>初期位置推定に用いるパルス電圧の振幅</p></li>
+<li><p>初期値: 3.0</p></li>
+</ul>
+</li>
+<li><p><strong>f4_iq_ref_const</strong>: IPD用の一定Iq参照値 [A]</p>
+<ul>
+<li><p>IPD時に与える一定のq軸電流参照値</p></li>
+<li><p>初期値: 1.0</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id20">
+<h3>4.7 パラメータチューニングのガイドライン<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>AFOのチューニング</strong>:</p>
+<ul class="simple">
+<li><p>初期値として <code class="docutils literal notranslate"><span class="pre">afo_res_coeff</span> <span class="pre">=</span> <span class="pre">1.1f</span></code>, <code class="docutils literal notranslate"><span class="pre">afo_speed_coeff</span> <span class="pre">=</span> <span class="pre">1.1f</span></code> を設定</p></li>
+<li><p>オブザーバーが不安定な場合は、これらの係数を下げる</p></li>
+<li><p>適応速度推定の応答性は <code class="docutils literal notranslate"><span class="pre">afo_adaptive_omega</span></code> で調整（高い値ほど応答が速いが、ノイズの影響を受けやすい）</p></li>
+<li><p>速度係数の遷移を滑らかにするには <code class="docutils literal notranslate"><span class="pre">afo_speed_coeff_lpf_omega</span></code> を用いる</p></li>
+</ul>
+</li>
+<li><p><strong>HFI用PLL推定器のチューニング</strong>:</p>
+<ul class="simple">
+<li><p>初期値として <code class="docutils literal notranslate"><span class="pre">hfi_pll_est_omega</span> <span class="pre">=</span> <span class="pre">50.0f</span></code>, <code class="docutils literal notranslate"><span class="pre">hfi_pll_est_zeta</span> <span class="pre">=</span> <span class="pre">1.0f</span></code> を設定</p></li>
+<li><p>速度推定がノイズの影響を受ける場合は、<code class="docutils literal notranslate"><span class="pre">hfi_pll_est_omega</span></code> を下げる</p></li>
+<li><p>速度推定にオーバーシュートがある場合は、<code class="docutils literal notranslate"><span class="pre">hfi_pll_est_zeta</span></code> を上げる</p></li>
+</ul>
+</li>
+<li><p><strong>HFI重畳パラメータのチューニング</strong>:</p>
+<ul class="simple">
+<li><p>HFIの重畳電圧は、計測可能な差分電流を生成するのに十分な大きさで、かつ可聴ノイズを避けるために十分小さく設定</p></li>
+<li><p>始動時は磁気飽和による極性判別のため、<code class="docutils literal notranslate"><span class="pre">hfi_pulsevolt_boot</span></code> を高めに設定</p></li>
+<li><p>安定した切り替えのため、<code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_slow_to_high</span></code> と <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_high_to_slow</span></code> を調整して十分なヒステリシスを確保</p></li>
+</ul>
+</li>
+<li><p><strong>IPDパラメータのチューニング</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">f4_inj_voltage</span></code> は、磁気飽和による電流差を検出するのに十分な大きさで、かつ過大電流を避けるために十分小さく調整</p></li>
+<li><p>パルス間で電流が十分に減衰しない場合は、<code class="docutils literal notranslate"><span class="pre">u1_wait_count</span></code> を増やす</p></li>
+</ul>
+</li>
+<li><p><strong>制御モード設定</strong>:</p>
+<ul class="simple">
+<li><p>低速域でHFIとオープンループ駆動のどちらを使用するかに応じて <code class="docutils literal notranslate"><span class="pre">afo_slow_mode</span></code> を選択</p></li>
+<li><p>起動時の逆回転を防止するため初期位置推定が必要な場合は、<code class="docutils literal notranslate"><span class="pre">afo_standstill_mode</span></code> をIPDに設定</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="id21">
+<h3>4.8 rm_motor_sensor_afo モジュールとの連携<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_sensor_afo_extended_cfg_t</span></code> 構造体は、<code class="docutils literal notranslate"><span class="pre">motor_sensor_cfg_t</span></code> 構造体の <code class="docutils literal notranslate"><span class="pre">p_extend</span></code> メンバーを通じて rm_motor_sensor_afo モジュールに渡されます：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="n">g_motor0_sensor_afo_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_extend</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_instance_t</span><span class="w"> </span><span class="n">g_motor0_sensor_afo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_ctrl</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_afo_cfg</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">p_api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_sensor_on_motor_sensor_afo</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>モジュールの初期化時に、これらのパラメータが読み込まれ、AFOとPLL推定器のゲインが計算されます。</p>
+</section>
+</section>
+<section id="id22">
+<h2>5. 動作モード<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
+<section id="id23">
+<h3>5.1 停止モード<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
+<p>停止モードは、モータ起動前に使用される。<code class="docutils literal notranslate"><span class="pre">afo_standstill_mode</span></code> がIPDに設定されている場合、パルス注入（IPD）により初期ロータ位置を推定する。それ以外の場合は、低速モードに基づくデフォルトの起動を使用する。</p>
+<p><strong>特徴</strong>:</p>
+<ul class="simple">
+<li><p>パルス注入による初期磁極位置の推定（IPD選択時）</p></li>
+<li><p>磁気飽和を利用した磁極位置検出</p></li>
+<li><p>起動直後の逆回転を防止</p></li>
+</ul>
+<p><strong>動作シーケンス</strong>:</p>
+<ol class="arabic simple">
+<li><p>停止状態でIPDまたはデフォルト起動を選択</p></li>
+<li><p>IPD選択時はパルス電圧を印加して初期磁極位置を推定</p></li>
+<li><p>推定完了後、低速モードへ移行</p></li>
+</ol>
+</section>
+<section id="id24">
+<h3>5.2 低速モード（オープンループ／HFI）<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<p>低速モードは、逆起電力が小さくAFOでは角度を推定できない低速域で使用され、<code class="docutils literal notranslate"><span class="pre">afo_slow_mode</span></code> により制御方式を選択する。</p>
+<p><strong>特徴</strong>:</p>
+<ul class="simple">
+<li><p>オープンループ：強制的な角度生成と速度ランプアップ、オプションのダンピングによる振動抑制</p></li>
+<li><p>HFI：高周波電圧の重畳と差分電流応答からの角度推定</p></li>
+<li><p>低速域での安定した起動と駆動</p></li>
+</ul>
+<p><strong>動作シーケンス</strong>:</p>
+<ol class="arabic simple">
+<li><p>停止モードまたはIPD後に低速モードで開始</p></li>
+<li><p>オープンループまたはHFIによりロータ角度を生成・推定</p></li>
+<li><p>速度が切替閾値（HFI時は <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_slow_to_high</span></code>）を超えたら高速モードへ切り替え</p></li>
+</ol>
+</section>
+<section id="id25">
+<h3>5.3 高速モード（AFO）<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
+<p>高速モードは、逆起電力が十分に検出できる中高速域で使用される。AFOと適応機構によりロータの角度と速度を推定し、それに基づいて制御する。</p>
+<p><strong>特徴</strong>:</p>
+<ul class="simple">
+<li><p>適応磁束オブザーバーによる角度・速度推定</p></li>
+<li><p>適応機構による実速度への継続的な調整</p></li>
+<li><p>速度フィードバック制御</p></li>
+</ul>
+<p><strong>動作シーケンス</strong>:</p>
+<ol class="arabic simple">
+<li><p>低速モードから切替閾値を超えて高速モードに移行</p></li>
+<li><p>AFOと適応機構による連続的な角度・速度推定</p></li>
+<li><p>速度が <code class="docutils literal notranslate"><span class="pre">hfi_mech_speed_high_to_slow</span></code> を下回ったら低速モードへ復帰</p></li>
+</ol>
+</section>
+</section>
+<section id="id26">
+<h2>6. エラーハンドリング<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<p>本モジュールはエラーハンドリングを定義していない。</p>
+</section>
+<section id="id27">
+<h2>7. 付録<a class="headerlink" href="#id27" title="Link to this heading"></a></h2>
+<section id="id28">
+<h3>7.1 関連理論<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p><strong>適応磁束オブザーバー（AFO）</strong>:
+AFOは、電圧方程式から回転子磁束を推定する磁束オブザーバと、オブザーバモデルに含まれる速度を調節する適応機構で構成される。固定軸（<span class="math notranslate nohighlight">\(\alpha\beta\)</span>軸）における回転子磁束 <span class="math notranslate nohighlight">\(\lambda = [\lambda_\alpha, \lambda_\beta]^\top\)</span> を状態量、電圧 <span class="math notranslate nohighlight">\(v\)</span> を入力、電流 <span class="math notranslate nohighlight">\(i\)</span> を出力とすると、状態方程式は次式となる。</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\lambda}{dt} = A(\omega)\,\lambda + B\,v, \qquad i = C\,\lambda\]</div>
+<p>オブザーバはこのモデルを模擬し、検出電流 <span class="math notranslate nohighlight">\(i\)</span> と推定電流 <span class="math notranslate nohighlight">\(\hat{i}\)</span> の偏差に比例するフィードバック項を加える。</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\hat{\lambda}}{dt} = A(\hat{\omega})\,\hat{\lambda} + B\,v + K\left(i - \hat{i}\right), \qquad \hat{i} = C\,\hat{\lambda}\]</div>
+<p>磁極位置は推定回転子磁束ベクトルから求める。</p>
+<div class="math notranslate nohighlight">
+\[\hat{\theta} = \operatorname{atan2}\!\left(\hat{\lambda}_\beta,\ \hat{\lambda}_\alpha\right)\]</div>
+<p>適応機構は、電流偏差と推定磁束から交代行列 <span class="math notranslate nohighlight">\(J\)</span> を用いてモデル化誤差 <span class="math notranslate nohighlight">\(\varepsilon\)</span> を演算し、これが減少するようPI制御で適応速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> を出力する。</p>
+<div class="math notranslate nohighlight">
+\[\varepsilon = \hat{\lambda}_\alpha\left(i_\beta - \hat{i}_\beta\right) - \hat{\lambda}_\beta\left(i_\alpha - \hat{i}_\alpha\right), \qquad \hat{\omega} = K_p\,\varepsilon + K_i \int \varepsilon \, dt\]</div>
+<p>適応速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> は磁束オブザーバへフィードバックされ、オブザーバモデルが実速度へ継続的に調整される。</p>
+<p><strong>高周波重畳（HFI）</strong>:
+低速域では誘起電圧が発生しないため、モータの突極性を利用して磁極位置を推定する。高周波パルス電圧はd軸電圧指令に重畳される。基準軸をdc-qc軸と定義し、dc軸のみにパルス電圧 <span class="math notranslate nohighlight">\(v_{dc}\)</span> を印加したときのq軸電流微分値から角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> を求める。</p>
+<div class="math notranslate nohighlight">
+\[\Delta\theta = \frac{L_{dc}L_{qc}}{L_{qc}-L_{dc}} \cdot \frac{v_{dc}}{\dfrac{d}{dt}i_{qc}}\]</div>
+<p>角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> をPLL（PI制御）で0になるよう制御し、推定角速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> と推定角度 <span class="math notranslate nohighlight">\(\hat{\theta}\)</span> を得る。</p>
+<div class="math notranslate nohighlight">
+\[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
+<p>始動時は、角度誤差が <span class="math notranslate nohighlight">\(\sin 2\Delta\theta\)</span> に依存し <span class="math notranslate nohighlight">\(\pm 90^\circ\)</span> の範囲でしか極性を判別できないため、通常より高いパルス電圧を印加して磁気飽和を発生させる。正負パルスのd軸リプル電流の差を積算した極性判別値 <span class="math notranslate nohighlight">\(PF\)</span> の符号から極性を判別し、<span class="math notranslate nohighlight">\(|PF| \ge PF_{th}\)</span> で判別完了とする。</p>
+<div class="math notranslate nohighlight">
+\[PF = \sum \left( \Delta i_{dc}^{+} - \Delta i_{dc}^{-} \right)\]</div>
+<p><strong>初期位置推定（IPD）</strong>:
+IPDは、停止時にパルス電圧を印加し、鉄心の磁気飽和を利用して初期磁極位置を推定する。電流生成磁束が永久磁石磁束と同方向のとき磁気飽和によりインダクタンスが低下し、RL直列回路の過渡応答に従って電流の立ち上がり速度が変化する。</p>
+<div class="math notranslate nohighlight">
+\[i(t) = \frac{V}{R}\left(1 - e^{-\frac{R}{L}t}\right)\]</div>
+<p>相間ペアに正負のパルス電圧を印加してピーク応答電流を検出し、逆方向ペアのピーク電流差 <span class="math notranslate nohighlight">\(\Delta I_{UV}\)</span>、<span class="math notranslate nohighlight">\(\Delta I_{UW}\)</span>、<span class="math notranslate nohighlight">\(\Delta I_{VW}\)</span> を求める。これらの大小関係とピーク電流の方向から初期磁極位置を推定する。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_haldriver.html" class="btn btn-neutral float-left" title="rm_motor_hal_driver モジュール設計書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_bemf.html" class="btn btn-neutral float-right" title="rm_motor_sensor_bemf モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

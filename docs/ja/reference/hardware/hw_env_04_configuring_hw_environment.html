@@ -1,0 +1,286 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ハードウェア環境の設定 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RA4T1 CPUボードのセットアップ" href="hw_env_05_ra4t1_cpu_board_setup.html" />
+    <link rel="prev" title="ソフトウェアツール" href="hw_env_03_software_tools.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">ハードウェアリファレンス</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">共通ハードウェア機器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_03_software_tools.html">ソフトウェアツール</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">ハードウェア環境の設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_06_connection_example.html">キットの接続例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">オンボードデバッガー、配線、測定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_08_tuner_function.html">Tuner機能によるモータパラメータのチューニング</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="index.html">ハードウェアリファレンス</a></li>
+      <li class="breadcrumb-item active">ハードウェア環境の設定</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>ハードウェア環境の設定<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>ハードウェア環境の概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>このセクションでは、サンプルプログラムを使用してPMモータを動作させるハードウェア環境について説明します。下図に構成例を示します。</p>
+<p><img alt="ハードウェア構成例" src="../../../_images/image_hw_configuration.png" /></p>
+<p><em>図1 ハードウェア構成例</em></p>
+<p>以降では電源、モータと負荷システム、インバータについて説明します。CPUボードについては別のセクションを参照してください。</p>
+</section>
+<section id="id3">
+<h2>電源の準備<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>このサンプルプログラムでは、三相インバータMCI-LV-1に24 VDCを供給するため、24 V・2.5 A以上を出力できる安定化DC電源、ACアダプター、または制御電源を使用します。</p>
+<p>インバータに供給する電圧は、使用するモータの誘起電圧、定格条件、最大負荷条件によって異なります。実験環境と使用するAC電源の制約・条件に基づいて、適切な電源を選択してください。</p>
+<p>ここで紹介するインバータの最大出力電流は10 Aです。モータを変更すると、新しいモータの定格によっては定格動作できない場合があります。</p>
+</section>
+<section id="id4">
+<h2>モータの準備<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>インバータをモータに接続する前に、LCRメーターなどの測定器で、センサレスベクトル制御に必要なPMモータのパラメータや定数を取得してください。必要に応じて、モータメーカーにもパラメータ情報を確認してください。</p>
+<p>モータのパラメータを変更する場合は、電流調節器、速度調節器、センサレス制御に関する次の設定も変更してください。</p>
+<ul class="simple">
+<li><p>定格値（電流、電圧、速度、極対数）</p></li>
+<li><p><span class="math notranslate nohighlight">\(L_d\)</span>、<span class="math notranslate nohighlight">\(L_q\)</span>、抵抗値</p></li>
+<li><p>誘起電圧および鎖交磁束</p></li>
+<li><p>モータおよびモータ軸に接続する負荷システムの慣性モーメント</p></li>
+</ul>
+<p>以下の表に、調査したMOONS’製R42BLD30L3モータのパラメータを示します。一部は独自に測定した値であり、個体差や測定条件によって異なる場合があります。これらの値の精度やモータ性能を保証するものではありません。また、負荷電流による磁気飽和で運転中にモータパラメータが変化し、位置推定精度や動作性能に影響する場合があります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head"><p>値（単位）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一次抵抗 <span class="math notranslate nohighlight">\(R\)</span></p></td>
+<td><p>1.3 Ω</p></td>
+</tr>
+<tr class="row-odd"><td><p>d軸インダクタンス</p></td>
+<td><p>1.3 mH</p></td>
+</tr>
+<tr class="row-even"><td><p>q軸インダクタンス</p></td>
+<td><p>1.3 mH</p></td>
+</tr>
+<tr class="row-odd"><td><p>慣性モーメント</p></td>
+<td><p>0.000003666 kgm<sup>2</sup></p></td>
+</tr>
+<tr class="row-even"><td><p>鎖交磁束 <span class="math notranslate nohighlight">\(\Psi\)</span></p></td>
+<td><p>0.01119 Wb (rms)</p></td>
+</tr>
+<tr class="row-odd"><td><p>極対数</p></td>
+<td><p>4 (8極)</p></td>
+</tr>
+<tr class="row-even"><td><p>定格速度</p></td>
+<td><p>4000 rpm</p></td>
+</tr>
+<tr class="row-odd"><td><p>最大速度</p></td>
+<td><p>4500 rpm</p></td>
+</tr>
+<tr class="row-even"><td><p>定格トルク、最大トルク</p></td>
+<td><p>0.08 Nm、0.16 Nm</p></td>
+</tr>
+<tr class="row-odd"><td><p>定格周波数</p></td>
+<td><p>266.67 Hz（電気角）<br>66.67 Hz（機械角）</p></td>
+</tr>
+<tr class="row-even"><td><p>定格電圧</p></td>
+<td><p>36 V</p></td>
+</tr>
+<tr class="row-odd"><td><p>定格電流</p></td>
+<td><p>1.67 Arms</p></td>
+</tr>
+<tr class="row-even"><td><p>定格出力</p></td>
+<td><p>30 W</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>負荷システムの準備<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>インバータとモータの制御を評価するには、出力特性の取得が必要であり、負荷システムを用意してください。評価対象のモータに接続できる負荷システムを選び、モータに結合します。正確なトルク特性と速度特性を取得できるよう、負荷システムとモータの間にトルク・速度計を接続してください。</p>
+<p>連続試験では、試験対象のインバータへ電力をフィードバックできる回生負荷試験機の使用を推奨します。パウダーブレーキやヒステリシスブレーキを使用する負荷試験機では、連続運転の制限を事前に確認してください。</p>
+</section>
+<section id="id6">
+<h2>インバータの準備<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>インバータを準備する際は、次の点に注意してください。このサンプルプログラムはMCI-LV-1用に設定されているため、別のインバータを使用する場合は設定を変更する必要があります。</p>
+<p>センサレスベクトル制御では、電流センサから入力される電流検出値を使って磁極位置を推定します。そのため、センサ自体の性能や、センサ出力信号の経路となる回路の精度・ばらつきが制御性能に大きく影響します。インバータを選択する際は、次の設計項目を慎重に検討してください。</p>
+<ul class="simple">
+<li><p>定格容量 (kVA)</p></li>
+<li><p>デッドタイム (µs)</p></li>
+<li><p>電流センサの種類、特性、信号仕様</p></li>
+<li><p>電流センサ信号のゲイン、オフセット、電流と電圧の関係、直線性</p></li>
+<li><p>電圧センサ信号のゲイン、オフセット、直線性</p></li>
+</ul>
+<p>また、MCI-LV-1にはモータ制御指令を操作するためのボードユーザーインターフェース (ボードUI) があります。構成部品と機能を以下に示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>インターフェース部品</p></th>
+<th class="head"><p>機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>回転位置/速度</p></td>
+<td><p>ボリューム (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></td>
+<td><p>回転速度指令値（アナログ値）の入力</p></td>
+</tr>
+<tr class="row-odd"><td><p>START/STOP</p></td>
+<td><p>トグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>)</p></td>
+<td><p>モータ回転の開始/停止指令</p></td>
+</tr>
+<tr class="row-even"><td><p>ERROR RESET</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">SW2</span></code>)</p></td>
+<td><p>エラー発生時にエラー状態を解除</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED1</p></td>
+<td><p>オレンジLED</p></td>
+<td><p>モータ回転中: 点灯、停止中: 消灯</p></td>
+</tr>
+<tr class="row-even"><td><p>LED2</p></td>
+<td><p>オレンジLED</p></td>
+<td><p>エラー検出時: 点灯、正常動作時: 消灯</p></td>
+</tr>
+<tr class="row-odd"><td><p>RESET</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">RESET1</span></code>)</p></td>
+<td><p>システムリセット</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hw_env_03_software_tools.html" class="btn btn-neutral float-left" title="ソフトウェアツール" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hw_env_05_ra4t1_cpu_board_setup.html" class="btn btn-neutral float-right" title="RA4T1 CPUボードのセットアップ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
