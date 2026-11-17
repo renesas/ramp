@@ -1,0 +1,615 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_120deg_hall_fixed モジュール設計書 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="rm_motor_120deg_sensorless_fixed モジュール設計書" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" />
+    <link rel="prev" title="rm_motor_hal_driver モジュール設計書" href="fsp_mw_instances_haldriver.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+      <li class="breadcrumb-item active">rm_motor_120deg_hall_fixed モジュール設計書</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-120deg-hall-fixed">
+<h1>rm_motor_120deg_hall_fixed モジュール設計書<a class="headerlink" href="#rm-motor-120deg-hall-fixed" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>1. 概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="id2">
+<h3>1.1 目的<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> モジュールは、3相永久磁石同期モータ（PMSM）のU/V/W相ホールセンサ信号に基づき、120度通電パターンの選択とモータ速度制御を行う。ホールエッジごとに通電相を切り替え、速度周期処理で速度指令を更新する。起動時は一定電圧で加速し、最小速度に達した後は速度PI制御に移行する。120度通電制御は一般にBLDC制御とも呼ばれるが、本書では関連アルゴリズム資料に合わせてPMSMと表記する。</p>
+</section>
+<section id="id3">
+<h3>1.2 スコープ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>本設計書では、モジュールの構成、公開API、ホールセンサ信号処理、速度演算、制御状態、設定パラメータおよびエラー処理を説明する。対象はRAMP/FSP内の固定小数点演算のホールセンサ120度通電制御モジュールであり、モータHALドライバ内部や上位アプリケーションのUI・通信処理は対象外とする。</p>
+</section>
+<section id="id4">
+<h3>1.3 関連文書<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#../doc_alg/Algorithm_PMSM_120degree_Hall_jp.md"><span class="xref myst">ホールセンサを使用した120度通電制御</span></a>: ホール位置検出、速度演算、速度PI制御、PWMおよび始動方式</p></li>
+<li><p><a class="reference internal" href="#../../hall_120deg_architecture.md"><span class="xref myst">120deg ホール制御モジュール アーキテクチャ設計書</span></a>: モジュール構成、状態遷移、割込み処理および設定パラメータ</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>1.4 用語と略語<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>ホールセンサ</strong>: ロータ磁極位置に応じたデジタル信号を出力する位置センサ</p></li>
+<li><p><strong>120度通電</strong>: 3相のうち2相を通電し、電気角60度ごとに通電相を切り替える駆動方式</p></li>
+<li><p><strong>PWM</strong>: Pulse Width Modulation（パルス幅変調）</p></li>
+<li><p><strong>ADC</strong>: Analog-to-Digital Converter（アナログ-デジタル変換器）</p></li>
+<li><p><strong>FSP</strong>: Flexible Software Package（ルネサスのソフトウェアパッケージ）</p></li>
+<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor（永久磁石同期モータ）</p></li>
+<li><p><strong>PI</strong>: Proportional-Integral（比例-積分）制御</p></li>
+<li><p><strong>Q15 / Q28</strong>: 固定小数点表現。Q15は速度のpu表現、Q28は電流・電圧・PI演算のpu表現に使用する</p></li>
+<li><p><strong>pu</strong>: 基準値に対する比率（per-unit）</p></li>
+</ul>
+</section>
+</section>
+<section id="id6">
+<h2>2. アーキテクチャ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h3>2.1 モジュール構成<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> モジュールは、以下の主要コンポーネントで構成されています。</p>
+<ol class="arabic simple">
+<li><p><strong>モータアルゴリズムAPI</strong>: 上位モータ制御にOpen、Run、Stop、Reset、状態取得、設定更新、エラー取得のインターフェースを提供する。</p></li>
+<li><p><strong>ホール位置検出・通電パターン生成</strong>: U/V/Wのホール信号をホールセンサ割り込みで読み取り、回転方向と通電方式に応じた120度通電パターンを選択してモータHALドライバへ設定する。</p></li>
+<li><p><strong>速度検出</strong>: フリーランタイマでホールエッジ間の時間を計測し、6区間分の合算値からモータ速度を算出する。</p></li>
+<li><p><strong>起動・運転状態管理</strong>: INIT、BOOT、DRIVEの状態を管理する。電流オフセット補正後に一定電圧で起動し、速度が最小速度に達した後に速度PI制御へ移行する。</p></li>
+<li><p><strong>速度PI制御・電圧指令</strong>: 速度周期処理で速度参照とPI出力を更新し、起動電圧またはPI電圧指令をモータHALドライバへ渡す。</p></li>
+<li><p><strong>保護・コールバック通知</strong>: ADC完了コールバックで相電流、DC電圧、ホールタイムアウトおよびホール通電パターンを監視し、上位へINNER、OUTER、ERRORイベントを通知する。</p></li>
+</ol>
+</section>
+<section id="id8">
+<h3>2.2 ファイル構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><strong>コアファイル</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed.c</span></code>: API、IRQコールバック、速度演算、通電パターン生成、PI制御およびエラー判定</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed.h</span></code>: 公開API、制御構造体、拡張設定構造体、状態・エラー列挙型</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed_cfg.h</span></code>: パラメータチェック有効化設定（FSP生成ファイル）</p></li>
+</ul>
+<p><strong>依存ライブラリファイル</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_algorithm_api.h</span></code>: モータアルゴリズム共通API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_api.h</span></code>: モータHALドライバAPI</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code>（fixed32 / fpu32）: モータ制御共通ライブラリ</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_shared_qmacros.h</span></code>: 固定小数点演算マクロ</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_control.h</span></code>: 上位モータ制御との連携定義</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_api.h</span></code>: BSP共通API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_three_phase_api.h</span></code>: 3相PWM関連API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_external_irq_api.h</span></code>: 外部割込みAPI</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>2.3 依存関係<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_algorithm_api</span></code>: モータアルゴリズム共通API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_api</span></code>: 相電圧、通電パターン、電流取得およびモータHALドライバ状態操作</p></li>
+<li><p>FSP GPIO API: U/V/W ホール信号入力の読み取り</p></li>
+<li><p>FSP External IRQ API: ホールセンサ割込み</p></li>
+<li><p>FSP Timer API: 制御周期と速度計測</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_shared_qmacros</span></code>: モータ制御共通定義と固定小数点演算</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>2.4 インターフェース概要<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> モジュールは <code class="docutils literal notranslate"><span class="pre">motor_algorithm_api_t</span></code> インターフェースを実装し、以下の主要APIを提供する。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_algorithm_api_t</span><span class="w"> </span><span class="n">g_motor_algorithm_on_motor_120deg_hall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Open</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Close</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Reset</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">run</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Run</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">stop</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Stop</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">controlModeGet</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ControlModeGet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">controlModeSet</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ControlModeSet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">statusGet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_StatusGet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ParameterUpdate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">errorGet</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ErrorGet</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>ヘッダーには <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_120DEG_HALL_FIXED_WaitStopFlagGet</span></code> も宣言されているが、現在の <code class="docutils literal notranslate"><span class="pre">g_motor_algorithm_on_motor_120deg_hall</span></code> 初期化子には <code class="docutils literal notranslate"><span class="pre">waitStopFlagGet</span></code> の割り当てがない。関数ポインター経由での利用可否は、使用する <code class="docutils literal notranslate"><span class="pre">motor_algorithm_api_t</span></code> と上位側の呼び出し方法を確認すること。</p>
+</section>
+</section>
+<section id="id11">
+<h2>3. モジュール詳細<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>3.1 制御データ<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>制御ブロック <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_instance_ctrl_t</span></code> は、APIのopen状態、設定ポインター、モータ状態、速度計算用タイマ情報および <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_signals_ctrl_t</span></code> を保持する。</p>
+<p>主な内部状態:</p>
+<ul class="simple">
+<li><p>実行状態: <code class="docutils literal notranslate"><span class="pre">active</span></code>、<code class="docutils literal notranslate"><span class="pre">run_mode</span></code>、<code class="docutils literal notranslate"><span class="pre">flag_wait_stop</span></code></p></li>
+<li><p>速度: 速度参照 <code class="docutils literal notranslate"><span class="pre">speed_mech_ref</span></code>、計測速度 <code class="docutils literal notranslate"><span class="pre">speed_mech</span></code>、PI用参照 <code class="docutils literal notranslate"><span class="pre">ref_speed_ctrl</span></code></p></li>
+<li><p>PI演算: <code class="docutils literal notranslate"><span class="pre">pi_speed_err</span></code>、積分項 <code class="docutils literal notranslate"><span class="pre">pi_i_term</span></code>、出力電圧 <code class="docutils literal notranslate"><span class="pre">v_ref</span></code></p></li>
+<li><p>ホール・速度計測: <code class="docutils literal notranslate"><span class="pre">v_pattern</span></code>、ホールセンサ割り込みカウント、タイマカウント、6要素のカウントバッファ</p></li>
+<li><p>保護: エラー情報、ホールタイムアウトフラグ、ホールパターン異常フラグ</p></li>
+</ul>
+</section>
+<section id="id13">
+<h3>3.2 拡張設定<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_extended_cfg_t</span></code> は、モータ・制御パラメータと周辺インスタンスを集約する。</p>
+<ul class="simple">
+<li><p>モータ極対数、通電方式</p></li>
+<li><p>U/V/W ホール入力ポート、ホール速度演算開始待ち数、ホールセンサ割り込みマスク値</p></li>
+<li><p>起動電圧、停止判定時間、タイムアウト判定時間</p></li>
+<li><p>速度PIの出力上限・下限、最大速度、起動から通常制御への移行速度</p></li>
+<li><p>速度参照変化量、PI更新間引き、速度計測タイマ周波数</p></li>
+<li><p>PIゲインと積分上限</p></li>
+<li><p>過電流・過電圧・低電圧・過速度の各しきい値</p></li>
+<li><p>U/V/W ホールセンサ割り込み IRQ、速度計測タイマ、モータHALドライバ、上位コールバック</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>3.3 ホール信号と通電パターン<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>ホールセンサは電気角1周期を6つの60度セクタに分けて検出する。ホール信号は <code class="docutils literal notranslate"><span class="pre">pattern_set</span></code> で読み取り、<code class="docutils literal notranslate"><span class="pre">U</span></code> をbit 2、<code class="docutils literal notranslate"><span class="pre">V</span></code> をbit 1、<code class="docutils literal notranslate"><span class="pre">W</span></code> をbit 0とする3bit値にまとめる。回転方向と <code class="docutils literal notranslate"><span class="pre">conduction_type</span></code> に基づき、6つの有効ホールパターンをモータHALドライバの相通電パターンへ変換する。次表はアルゴリズム資料に示されるCW時の正相・負相の対応であり、実装内のCW ホール入力値・相方向と一致する。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>ホールパターン</p></th>
+<th class="head text-center"><p>U</p></th>
+<th class="head text-center"><p>V</p></th>
+<th class="head text-center"><p>W</p></th>
+<th class="head"><p>正相</p></th>
+<th class="head"><p>負相</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>U相</p></td>
+<td><p>V相</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>U相</p></td>
+<td><p>W相</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>V相</p></td>
+<td><p>W相</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>V相</p></td>
+<td><p>U相</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>W相</p></td>
+<td><p>U相</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>W相</p></td>
+<td><p>V相</p></td>
+</tr>
+</tbody>
+</table>
+<p>ホール信号と相通電の対応はホールセンサ配置、モータ配線、回転方向に依存する。上表はCW例であり、実機の配線・センサ配置に対して確認すること。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_FIRST60</span></code>: First 60 degree PWM</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_COMPLEMENTARY</span></code>: Complementary first 60 degree PWM</p></li>
+</ul>
+<p>変換できないホール入力パターンは <code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_PATTERN_ERROR</span></code> とし、ホールパターン異常フラグを設定する。ホール信号読み取りから通電パターンの更新まではクリティカルセクションで保護される。</p>
+</section>
+<section id="id15">
+<h3>3.4 速度演算<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p>ホールエッジごとにフリーランタイマのカウント差分を取得する。6つのホール区間は電気角1回転（<span class="math notranslate nohighlight">\(2\pi\)</span> rad）に相当するため、6要素の循環バッファで合算したカウントから電気角速度を算出する。タイマのカウント方向とオーバーフローを考慮し、回転方向に応じて速度の符号を付ける。</p>
+<p>速度演算は、run_mode状態がINITモード以外で、かつホールセンサ割り込みカウントが <code class="docutils literal notranslate"><span class="pre">hall_wait_cnt</span></code> を超えてから開始する。起動時に速度PI制御を待たせるのは、速度演算に電気角1周期分のタイマデータが必要なためである。電気角速度を極対数で除して機械角速度に換算し、<code class="docutils literal notranslate"><span class="pre">max_speed</span></code> を基準とするQ15 pu値として保持する。速度計測タイマの周波数は <code class="docutils literal notranslate"><span class="pre">free_run_timer_freq</span></code> から設定される。</p>
+</section>
+<section id="id16">
+<h3>3.5 制御状態<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>主状態 <code class="docutils literal notranslate"><span class="pre">run_mode</span></code> は <code class="docutils literal notranslate"><span class="pre">INIT</span></code>、<code class="docutils literal notranslate"><span class="pre">BOOT</span></code>、<code class="docutils literal notranslate"><span class="pre">DRIVE</span></code> の3状態である。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状態</p></th>
+<th class="head"><p>処理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INIT</span></code></p></td>
+<td><p>モータHALドライバの電流オフセット補正完了と停止待ち解除を待つ。条件成立後、起動電圧と通電パターンを設定して <code class="docutils literal notranslate"><span class="pre">BOOT</span></code> へ遷移</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BOOT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">start_v_ref</span></code> による一定電圧で駆動する。計測速度の絶対値が <code class="docutils literal notranslate"><span class="pre">min_speed</span></code> 以上になると <code class="docutils literal notranslate"><span class="pre">DRIVE</span></code> へ遷移</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRIVE</span></code></p></td>
+<td><p>速度参照を制限付きで変化させ、速度PI出力を電圧指令に使用</p></td>
+</tr>
+</tbody>
+</table>
+<p>速度参照は <code class="docutils literal notranslate"><span class="pre">ZERO_CONST</span></code> から <code class="docutils literal notranslate"><span class="pre">CHANGE</span></code> へ移行する。<code class="docutils literal notranslate"><span class="pre">DRIVE</span></code> 移行時に現在速度をPI初期参照とし、その後 <code class="docutils literal notranslate"><span class="pre">speed_mech_change_limit</span></code> で1周期あたりの参照変化を制限する。電圧参照は起動時の <code class="docutils literal notranslate"><span class="pre">CONST</span></code> から、<code class="docutils literal notranslate"><span class="pre">DRIVE</span></code> 移行時にPI積分項を起動電圧で初期化して <code class="docutils literal notranslate"><span class="pre">PI_OUTPUT</span></code> へ移行する。</p>
+</section>
+<section id="id17">
+<h3>3.6 割込み・コールバック処理<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<section id="rm-motor-120deg-hall-interrupt">
+<h4>ホールセンサ割り込み: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_interrupt</span></code><a class="headerlink" href="#rm-motor-120deg-hall-interrupt" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>ホールパターンと速度計測を更新する</p></li>
+<li><p>ホールセンサ割り込み回数を数え、速度演算開始条件に使用する</p></li>
+<li><p>運転中かつINITモード以外の場合、タイムアウトカウンタをクリアする</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">adc_interrupt_cnt</span></code> が0の場合に処理し、ホールセンサ割り込みマスク値を設定して過剰な割込み処理を抑制する</p></li>
+<li><p>停止待ち中は通電パターンを更新せず、停止判定カウンタを再設定する</p></li>
+</ul>
+</section>
+<section id="rm-motor-120deg-hall-speed-cyclic">
+<h4>速度周期割り込み: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_speed_cyclic</span></code><a class="headerlink" href="#rm-motor-120deg-hall-speed-cyclic" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>上位の軌道コールバックを呼び出し、速度参照を更新する</p></li>
+<li><p>速度参照の符号から回転方向を決める</p></li>
+<li><p>INIT/BOOT/DRIVEの状態遷移を管理する</p></li>
+<li><p>起動電圧または速度PI電圧をモータHALドライバへ設定する</p></li>
+<li><p>運転中のタイムアウトカウンタを更新する</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_OUTER</span></code> を上位へ通知する</p></li>
+</ul>
+</section>
+<section id="adc-rm-motor-120deg-hall-driver-callback">
+<h4>ADC完了コールバック: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_driver_callback</span></code><a class="headerlink" href="#adc-rm-motor-120deg-hall-driver-callback" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>停止待ちカウンタを更新する</p></li>
+<li><p>ホールタイムアウト状態を更新する</p></li>
+<li><p>モータHALドライバから相電流とDC電圧を取得し、保護条件を判定する</p></li>
+<li><p>エラー検出時は <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_ERROR</span></code> を通知して当該処理を終了する</p></li>
+<li><p>正常時はホールセンサ割り込みマスク用カウンタを減算し、<code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_INNER</span></code> を通知する</p></li>
+</ul>
+</section>
+</section>
+<section id="pi">
+<h3>3.7 速度PI制御<a class="headerlink" href="#pi" title="Link to this heading"></a></h3>
+<p>アルゴリズムの一般形では、速度指令値 <span class="math notranslate nohighlight">\(\omega^*\)</span> と計測速度 <span class="math notranslate nohighlight">\(\omega\)</span> の偏差からPI制御で電圧指令値 <span class="math notranslate nohighlight">\(v^*\)</span> を生成する。</p>
+<div class="math notranslate nohighlight">
+\[
+v^* = \left(K_{P\omega} + \frac{K_{I\omega}}{s}\right)(\omega^* - \omega)
+\]</div>
+<p>本実装では速度偏差を参照速度と計測速度の絶対値の差から求め、Q15の速度偏差をQ28演算用に変換してPI演算する。回転方向はホール通電パターンの選択に反映し、PI出力は電圧指令の大きさとして扱う。積分項は <code class="docutils literal notranslate"><span class="pre">pi_ctrl_ilimit</span></code> で制限し、PI出力は <code class="docutils literal notranslate"><span class="pre">drive_v_ref_min</span></code> から <code class="docutils literal notranslate"><span class="pre">drive_v_ref_max</span></code> の範囲に制限する。積分項およびPI出力計算では飽和処理を行い、PI出力の制限時は積分項を更新しない。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>e = |speed_ref| - |speed_measured|
+P = Kp * e
+I = clamp(I + Ki * e, -I_limit, I_limit)
+V_ref = clamp(P + I, V_min, V_max)
+</pre></div>
+</div>
+<p>PI演算の実行頻度は <code class="docutils literal notranslate"><span class="pre">speed_pi_decimation</span></code> で設定する。設定値が0の場合、実装条件上、毎回の速度周期処理でPI演算が実行される。</p>
+</section>
+<section id="pwm">
+<h3>3.8 PWMによる電圧制御<a class="headerlink" href="#pwm" title="Link to this heading"></a></h3>
+<p>速度PIの出力はモータHALドライバの <code class="docutils literal notranslate"><span class="pre">phaseVoltageSet</span></code> に渡され、モータHALドライバ側でPWMデューティに反映される。PWMの平均出力電圧はスイッチングのデューティ比で調整される。オン時間を <span class="math notranslate nohighlight">\(T_{ON}\)</span>、オフ時間を <span class="math notranslate nohighlight">\(T_{OFF}\)</span> とすると、デューティ比は次式で表される。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{Duty} = \frac{T_{ON}}{T_{ON} + T_{OFF}} \times 100\%
+\]</div>
+<p>アルゴリズム資料では電圧指令値 <span class="math notranslate nohighlight">\(V\)</span> とインバータ母線電圧 <span class="math notranslate nohighlight">\(E\)</span> に対する変調率を <span class="math notranslate nohighlight">\(m = V/E\)</span> と定義する。実装では通電パターンを <code class="docutils literal notranslate"><span class="pre">phasePatternSet</span></code>、電圧指令を <code class="docutils literal notranslate"><span class="pre">phaseVoltageSet</span></code> でモータHALドライバへ渡すため、PWM波形生成の詳細はモータHALドライバ側の責務となる。設定可能な通電方式はFirst 60度PWMと相補First 60度PWMである。</p>
+</section>
+</section>
+<section id="id18">
+<h2>4. 設定パラメータ<a class="headerlink" href="#id18" title="Link to this heading"></a></h2>
+<section id="id19">
+<h3>4.1 概要<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>設定値は <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_extended_cfg_t</span></code> の <code class="docutils literal notranslate"><span class="pre">data</span></code> に指定する。下表の初期設定値は <code class="docutils literal notranslate"><span class="pre">hall_120deg_ra4t1</span></code> の生成設定例に基づくもので、全モータ・全プロジェクト共通の既定値ではない。単位・スケーリングは各メンバーの定義に従う。特に <code class="docutils literal notranslate"><span class="pre">min_speed</span></code>、PI入出力および各保護しきい値は固定小数点pu表現を使用するため、実数値と混同しないこと。</p>
+</section>
+<section id="id20">
+<h3>4.2 主なパラメータ<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>初期設定値（<code class="docutils literal notranslate"><span class="pre">hall_120deg_ra4t1</span></code>）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motor_pole_pairs</span></code></p></td>
+<td><p>モータの極対数。Open時に0でないことを確認</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conduction_type</span></code></p></td>
+<td><p>First 60度PWMまたは相補PWMの選択</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_COMPLEMENTARY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hall_wait_cnt</span></code></p></td>
+<td><p>速度演算開始前に必要なホールセンサ割り込み回数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hall_interrupt_mask_value</span></code></p></td>
+<td><p>ADC完了処理でデクリメントするホールセンサ割り込みマスクカウント</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">15</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_v_ref</span></code></p></td>
+<td><p>BOOT時の一定電圧参照（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.8F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">22.0F)</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stop_judge_time</span></code></p></td>
+<td><p>停止待ち判定カウンタの初期値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timeout_cnt</span></code></p></td>
+<td><p>ホールエッジ未検出のタイムアウト判定値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">200</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drive_v_ref_max</span></code></p></td>
+<td><p>DRIVE時のPI出力電圧上限（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(22.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drive_v_ref_min</span></code></p></td>
+<td><p>DRIVE時のPI出力電圧下限（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_speed</span></code></p></td>
+<td><p>速度pu換算の基準となる最大速度（rpm）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_speed</span></code></p></td>
+<td><p>最小速度、BOOTからDRIVEへの移行しきい値（Q15 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(550</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech_change_limit</span></code></p></td>
+<td><p>速度参照の1周期あたりの変化量（Q15 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(0.75F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_pi_decimation</span></code></p></td>
+<td><p>速度PI演算の実行間隔を決めるカウンタ値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">free_run_timer_freq</span></code></p></td>
+<td><p>速度計測用フリーランタイマ周波数（MHz）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">MHz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_kp</span></code></p></td>
+<td><p>PI比例ゲイン（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(0.0125F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_ki</span></code></p></td>
+<td><p>PI積分ゲイン（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(0.005F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_ilimit</span></code></p></td>
+<td><p>PI積分制限値（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(24.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overcurrent_limit</span></code></p></td>
+<td><p>相電流のソフトウェア過電流しきい値（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.54F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">1.67F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overvoltage_limit</span></code></p></td>
+<td><p>DC電圧の上限しきい値（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(28.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lowvoltage_limit</span></code></p></td>
+<td><p>DC電圧の下限しきい値（Q28 pu）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(8.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overspeed_limit</span></code></p></td>
+<td><p>過速度しきい値（Q15 pu）。PI出力状態で判定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(4500</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id21">
+<h3>4.3 設定例<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">projects/hall_120deg_ra4t1/ra_gen/hal_data.c</span></code> の <code class="docutils literal notranslate"><span class="pre">g_motor0_120deg_hall_extend</span></code> では、極対数4、相補PWM、速度計測タイマ周波数50 MHz、最大速度3000 rpmなどが設定されている。電圧・電流しきい値は同ファイル上で物理値を基準値によりpuへ換算している。これらは当該ボードの生成設定例であり、他のモータや基板にそのまま適用する値ではない。</p>
+</section>
+</section>
+<section id="id22">
+<h2>5. 動作シーケンス<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
+<section id="id23">
+<h3>5.1 初期化と起動<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Open</span></code> で設定を保持し、モータHALドライバ、速度周期タイマ、速度計測タイマをオープンする。</p></li>
+<li><p>U/V/Wのホールセンサ割り込み IRQをオープンし、共通コールバックと制御ブロックを関連付けて有効化する。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Run</span></code> で制御をactiveにし、モータHALドライバをactivateする。</p></li>
+<li><p>INITモードで電流オフセット補正と停止待ち解除を確認後、起動電圧を設定してBOOTモードへ進む。</p></li>
+<li><p>速度が最小速度に達するとDRIVEへ進み、速度PI制御を開始する。</p></li>
+</ol>
+</section>
+<section id="id24">
+<h3>5.2 停止と再起動<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Stop</span></code> は内部制御状態を初期化し、モータHALドライバをdeactivateした後、停止待ちフラグを設定する。ADC完了コールバックごとに停止判定カウンタを減らし、ホールセンサ割り込み発生時にはカウンタを再設定する。カウンタが0になると停止待ちフラグを解除する。再起動時はINITモードでこの解除状態を確認する。</p>
+</section>
+</section>
+<section id="id25">
+<h2>6. エラーハンドリング<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
+<p>現在の <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_error_check</span></code> で判定するエラーは次のとおり。</p>
+<ul class="simple">
+<li><p><strong>ソフト過電流</strong>: U/V/Wいずれかの相電流絶対値が <code class="docutils literal notranslate"><span class="pre">overcurrent_limit</span></code> を超過</p></li>
+<li><p><strong>過電圧 / 低電圧</strong>: DC電圧が <code class="docutils literal notranslate"><span class="pre">overvoltage_limit</span></code> を超過、または <code class="docutils literal notranslate"><span class="pre">lowvoltage_limit</span></code> を下回る</p></li>
+<li><p><strong>過速度</strong>: 電圧参照がPI出力状態のとき、速度絶対値が <code class="docutils literal notranslate"><span class="pre">overspeed_limit</span></code> を超過</p></li>
+<li><p><strong>ホールタイムアウト</strong>: ホールエッジ未検出カウントが <code class="docutils literal notranslate"><span class="pre">timeout_cnt</span></code> を超過</p></li>
+<li><p><strong>ホールパターン異常</strong>: 有効な通電パターンに変換できないホール入力</p></li>
+</ul>
+<p>ADC完了コールバックでエラーを検出すると、<code class="docutils literal notranslate"><span class="pre">signals.error_info</span></code> にエラーフラグを設定し、登録済みコールバックへ <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_ERROR</span></code> とエラー情報を通知する。ヘッダーには他のエラー列挙値も定義されているが、上記の判定関数で実際に設定されるのは該当するエラーに限られる。</p>
+</section>
+<section id="id26">
+<h2>7. 設計上の注意点<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Open</span></code> は極対数が0でないことを確認する。速度換算には <code class="docutils literal notranslate"><span class="pre">max_speed</span></code> と速度計測タイマ設定も必要となる。</p></li>
+<li><p>ホールパターン表は回転方向と通電方式に依存する。ホールセンサ配線、相順、回転方向の変更時は組み合わせを再検証する。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hall_interrupt_mask_value</span></code> はホールセンサ割り込み側で設定され、ADC完了コールバックで減算される。両方の割込み周期・優先度を含めて設定を確認する。</p></li>
+<li><p>速度と電圧の設定値は固定小数点形式を含むため、物理単位への換算とpu基準値を明確にする。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaitStopFlagGet</span></code> は関数宣言がある一方、APIテーブルには紐づけされていない。APIテーブル経由で使用する場合は、関連する実装・上位インターフェースの整合を確認する。</p></li>
+</ul>
+</section>
+<section id="id27">
+<h2>8. 付録<a class="headerlink" href="#id27" title="Link to this heading"></a></h2>
+<section id="id28">
+<h3>8.1 ホール速度演算の考え方<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
+<p>ホールエッジは電気角60度ごとに発生する。6エッジ分のタイマカウント合計を <span class="math notranslate nohighlight">\(\Delta C\)</span>、タイマカウント周波数を <span class="math notranslate nohighlight">\(f_{cnt}\)</span>、極対数を <span class="math notranslate nohighlight">\(p\)</span> とすると、アルゴリズム資料の電気角速度は次式で表される。</p>
+<div class="math notranslate nohighlight">
+\[
+\omega_e = \frac{2\pi f_{cnt}}{\Delta C}
+\]</div>
+<p>機械角速度は極対数で除して <span class="math notranslate nohighlight">\(\omega_m = \omega_e/p\)</span> とするため、機械回転数は次式となる。</p>
+<div class="math notranslate nohighlight">
+\[
+n_{rpm} = \frac{60 f_{cnt}}{\Delta C p}
+\]</div>
+<p>実装では機械角速度を <code class="docutils literal notranslate"><span class="pre">max_speed</span></code> 基準のQ15 pu値に変換し、回転方向に応じて符号を付与する。実際の固定小数点演算順序・丸めは実装コードに従う。</p>
+</section>
+<section id="id29">
+<h3>8.2 速度PI制御<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
+<p>速度制御では、PI出力を電圧参照として使用する。積分飽和と電圧上下限により指令範囲を制限する。</p>
+<div class="math notranslate nohighlight">
+\[
+e = |\omega_{ref}| - |\omega_{meas}|, \qquad
+V_{ref} = \operatorname{clamp}\left(K_p e + I, V_{min}, V_{max}\right)
+\]</div>
+<p>ここで積分状態は <span class="math notranslate nohighlight">\(I \leftarrow \operatorname{clamp}(I + K_i e, -I_{limit}, I_{limit})\)</span> として更新する。BOOTモードからPI制御モードへの切替時には、積分状態を起動電圧参照で初期化する。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_haldriver.html" class="btn btn-neutral float-left" title="rm_motor_hal_driver モジュール設計書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" class="btn btn-neutral float-right" title="rm_motor_120deg_sensorless_fixed モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensorless 120-Degree Conduction Control &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Adaptive Flux Observer (AFO)" href="Algorithm_PMSM_AFO.html" />
+    <link rel="prev" title="120-Degree Hall-Sensor Commutation Control" href="Algorithm_PMSM_120degree_Hall.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">120-Degree Hall-Sensor Commutation Control</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Sensorless 120-Degree Conduction Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+      <li class="breadcrumb-item active">Sensorless 120-Degree Conduction Control</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="sensorless-120-degree-conduction-control">
+<h1>Sensorless 120-Degree Conduction Control<a class="headerlink" href="#sensorless-120-degree-conduction-control" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>This method drives a permanent magnet synchronous motor (PMSM) without a rotor position sensor. Rotor position is estimated from zero-crossings of the induced voltage in the non-conducting phase. Two of the three phases are energized, and a virtual Hall sensor pattern is generated from the zero-crossings to switch the conduction pattern every 60 degrees. Speed is controlled by a PI controller, and PWM uses first 60-degree chopping.</p>
+</section>
+<section id="rotor-position-estimation-from-induced-voltage">
+<h2>Rotor Position Estimation from Induced Voltage<a class="headerlink" href="#rotor-position-estimation-from-induced-voltage" title="Link to this heading"></a></h2>
+<p>As the permanent magnet rotates, the flux linkage of each phase coil changes and induced voltage is generated. Let <span class="math notranslate nohighlight">\(\theta=0\)</span> be the electrical angle at which the N pole faces the U-phase coil. The flux linkages of the three phases are expressed as follows, where <span class="math notranslate nohighlight">\(\psi_m\)</span> is the permanent magnet flux.</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_u = \psi_m\cos\theta, \qquad
+\psi_v = \psi_m\cos\left(\theta-\frac{2\pi}{3}\right), \qquad
+\psi_w = \psi_m\cos\left(\theta+\frac{2\pi}{3}\right)
+\]</div>
+<p>For angular velocity <span class="math notranslate nohighlight">\(\omega\)</span>, the induced voltages are expressed as follows using the voltage polarity in the reference. The induced voltage leads the flux linkage by <span class="math notranslate nohighlight">\(\pi/2\)</span> in phase.</p>
+<div class="math notranslate nohighlight">
+\[
+e_u=\frac{d\psi_u}{dt}=-\omega\psi_m\sin\theta, \qquad
+e_v=\frac{d\psi_v}{dt}=-\omega\psi_m\sin\left(\theta-\frac{2\pi}{3}\right), \qquad
+e_w=\frac{d\psi_w}{dt}=-\omega\psi_m\sin\left(\theta+\frac{2\pi}{3}\right)
+\]</div>
+<p>During 120-degree conduction, the induced voltage is detected only in the non-conducting phase. The zero-crossing is detected by comparing that phase voltage with the pseudo motor center point voltage. There are six zero-crossings in one electrical revolution, providing rotor position information at 60-degree intervals.</p>
+<p><img alt="Phase relationship between induced voltage and flux linkage, and zero-crossings" src="../../../_images/sensorless120_bemf_zero_cross.png" /></p>
+<p>Figure 1. Zero-crossing of the induced voltage.</p>
+<p>The controller compares each phase voltage with the pseudo motor center point voltage and creates a binary pattern based on their relative levels. The phase of this pattern is shifted by <span class="math notranslate nohighlight">\(\pi/6\)</span> to create a virtual (pseudo) Hall effect sensor pattern. This phase correction is calculated from the estimated rotational speed. The virtual Hall pattern determines which phases conduct.</p>
+<p><img alt="Virtual Hall sensor pattern generated from induced voltage" src="../../../_images/sensorless120_virtual_hall.png" /></p>
+<p>Figure 2. Virtual Hall patterns and 120-degree conduction intervals.</p>
+</section>
+<section id="speed-detection">
+<h2>Speed Detection<a class="headerlink" href="#speed-detection" title="Link to this heading"></a></h2>
+<p>The timer runs freely, and its counter value is captured at each induced-voltage zero-crossing. The interval between zero-crossings one electrical revolution (<span class="math notranslate nohighlight">\(2\pi\)</span> radians) apart is used to calculate speed. Let <span class="math notranslate nohighlight">\(f_{cnt}\)</span> be the timer count frequency and <span class="math notranslate nohighlight">\(\Delta C\)</span> the counter difference over one electrical revolution. The rotational speed <span class="math notranslate nohighlight">\(\omega\)</span> is calculated as follows.</p>
+<div class="math notranslate nohighlight">
+\[\omega = \frac{2\pi f_{cnt}}{\Delta C}\]</div>
+<p><img alt="Timer capture at zero-crossings and counter difference" src="../../../_images/sensorless120_speed_measurement.png" /></p>
+<p>Figure 3. Rotational speed calculation from the counter difference between zero-crossings.</p>
+</section>
+<section id="speed-pi-control">
+<h2>Speed PI Control<a class="headerlink" href="#speed-pi-control" title="Link to this heading"></a></h2>
+<p>The PI controller uses the difference between the speed reference <span class="math notranslate nohighlight">\(\omega^*\)</span> and the detected rotational speed <span class="math notranslate nohighlight">\(\omega\)</span> to generate the voltage command <span class="math notranslate nohighlight">\(V^*\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[V^* = K_{P\omega}(\omega^*-\omega) + K_{I\omega}\int(\omega^*-\omega)\,dt\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(K_{P\omega}\)</span> is the proportional gain and <span class="math notranslate nohighlight">\(K_{I\omega}\)</span> is the integral gain.</p>
+</section>
+<section id="voltage-control-by-pwm">
+<h2>Voltage Control by PWM<a class="headerlink" href="#voltage-control-by-pwm" title="Link to this heading"></a></h2>
+<p>PWM adjusts the average voltage applied to the motor by varying the duty ratio. For an ON time <span class="math notranslate nohighlight">\(T_{ON}\)</span> and an OFF time <span class="math notranslate nohighlight">\(T_{OFF}\)</span>, the duty ratio is:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Duty}=\frac{T_{ON}}{T_{ON}+T_{OFF}}\times100\%\]</div>
+<p><img alt="Average voltage adjustment by PWM duty" src="../../../_images/sensorless120_pwm_control.png" /></p>
+<p>Figure 4. PWM duty and average voltage.</p>
+<p>The modulation factor <span class="math notranslate nohighlight">\(m\)</span> is defined using the voltage command <span class="math notranslate nohighlight">\(V^*\)</span> and the inverter bus voltage <span class="math notranslate nohighlight">\(E\)</span>. It is applied to the PWM duty setting.</p>
+<div class="math notranslate nohighlight">
+\[m=\frac{V^*}{E}\]</div>
+<p>The sample software uses first 60-degree chopping to control the output voltage and speed. PWM is applied during the first 60 degrees of each conduction interval. The output waveforms below show the non-complementary and complementary methods.</p>
+<p><img alt="Non-complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_non_complementary.png" /></p>
+<p>Figure 5. Output waveform for non-complementary first 60-degree chopping.</p>
+<p><img alt="Complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_complementary.png" /></p>
+<p>Figure 6. Output waveform for complementary first 60-degree chopping.</p>
+</section>
+<section id="start-up-method-for-sensorless-control">
+<h2>Start-Up Method for Sensorless Control<a class="headerlink" href="#start-up-method-for-sensorless-control" title="Link to this heading"></a></h2>
+<p>At standstill, rotation does not generate induced voltage, so rotor position cannot be estimated from zero-crossings. During start-up, the conduction pattern is forcibly switched regardless of rotor position to generate a rotating magnetic field and pull the motor into synchronism. This is an open-loop start-up method.</p>
+<p>In the sample software, the motor is first driven with the start-up voltage, then the open-loop speed reference is ramped up. When the motor reaches a speed at which induced voltage can be detected, control transitions to speed PI control.</p>
+<p><img alt="Transition from open-loop start-up to speed PI control" src="../../../_images/sensorless120_startup.png" /></p>
+<p>Figure 7. Example sensorless start-up sequence.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_120degree_Hall.html" class="btn btn-neutral float-left" title="120-Degree Hall-Sensor Commutation Control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_AFO.html" class="btn btn-neutral float-right" title="Adaptive Flux Observer (AFO)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

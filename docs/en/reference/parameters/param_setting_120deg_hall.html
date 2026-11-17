@@ -1,0 +1,228 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor 120-deg Conduction Control Sensorless" href="param_setting_120deg_sensorless.html" />
+    <link rel="prev" title="RAMP Parameter and Configuration" href="../parameter_reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-deg Conduction Control Sensorless</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-120-deg-conduction-control-with-hall-sensors-parameter-guidance">
+<h1>Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance<a class="headerlink" href="#motor-120-deg-conduction-control-with-hall-sensors-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor PM FOC middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>) and how each parameter affects motor-control behavior.</p>
+<section id="setting-parameters">
+<h2>Setting Parameters<a class="headerlink" href="#setting-parameters" title="Link to this heading"></a></h2>
+<p>The 120-degree Hall module uses Hall signal edges to select the commutation pattern and estimate motor speed. The parameters are grouped into motor and Hall sensor configuration, startup and stop handling, voltage and speed control, and protection.</p>
+<section id="general">
+<h3>General<a class="headerlink" href="#general" title="Link to this heading"></a></h3>
+<section id="conduction-type">
+<h4>Conduction Type<a class="headerlink" href="#conduction-type" title="Link to this heading"></a></h4>
+<p>Select the 120-degree conduction pattern: <code class="docutils literal notranslate"><span class="pre">First</span> <span class="pre">60</span></code> or <code class="docutils literal notranslate"><span class="pre">Complementary</span></code>. The selection must match the inverter and motor-drive configuration.</p>
+</section>
+<section id="timeout-counts">
+<h4>Timeout Counts<a class="headerlink" href="#timeout-counts" title="Link to this heading"></a></h4>
+<p>Specify the threshold used to detect missing Hall activity. A value that is too small can cause nuisance timeout errors; a value that is too large delays detection.</p>
+</section>
+<section id="maximum-and-minimum-voltage-v">
+<h4>Maximum and Minimum Voltage (V)<a class="headerlink" href="#maximum-and-minimum-voltage-v" title="Link to this heading"></a></h4>
+<p>Set the upper and lower bounds of the drive voltage reference. Choose values appropriate for the DC bus voltage and motor current limits.</p>
+</section>
+<section id="speed-pi-decimation">
+<h4>Speed PI Decimation<a class="headerlink" href="#speed-pi-decimation" title="Link to this heading"></a></h4>
+<p>Specify how often the speed PI controller is calculated. Set to <code class="docutils literal notranslate"><span class="pre">0</span></code> to calculate it every control period.</p>
+</section>
+<section id="freerun-timer-frequency-mhz">
+<h4>Freerun Timer Frequency (MHz)<a class="headerlink" href="#freerun-timer-frequency-mhz" title="Link to this heading"></a></h4>
+<p>Specify the frequency of the free-running timer used to measure Hall edge intervals. This value must match the timer configuration.</p>
+</section>
+<section id="start-reference-voltage-v">
+<h4>Start Reference Voltage (V)<a class="headerlink" href="#start-reference-voltage-v" title="Link to this heading"></a></h4>
+<p>Specify the voltage reference applied during startup before Hall-based speed control takes over.</p>
+</section>
+<section id="hall-wait-counts">
+<h4>Hall Wait Counts<a class="headerlink" href="#hall-wait-counts" title="Link to this heading"></a></h4>
+<p>Specify how many Hall events are required before speed calculation starts. The value can affect speed-estimation startup behavior.</p>
+</section>
+<section id="stop-judge-time">
+<h4>Stop Judge Time<a class="headerlink" href="#stop-judge-time" title="Link to this heading"></a></h4>
+<p>Specify the time/count used by the module when judging whether the motor has stopped. Its interpretation depends on the control timing configured for the project.</p>
+</section>
+<section id="minimum-limit-speed-rpm">
+<h4>Minimum Limit Speed (rpm)<a class="headerlink" href="#minimum-limit-speed-rpm" title="Link to this heading"></a></h4>
+<p>Specify the minimum speed threshold for switching from startup to closed-loop Hall speed control.</p>
+</section>
+<section id="maximum-speed-rpm">
+<h4>Maximum Speed (rpm)<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h4>
+<p>Specify the speed scaling base used by the module. Other speed values are represented relative to this value internally.</p>
+</section>
+<section id="step-of-speed-reference-change">
+<h4>Step of Speed Reference Change<a class="headerlink" href="#step-of-speed-reference-change" title="Link to this heading"></a></h4>
+<p>Specify the maximum change step in the speed reference. A lower value makes acceleration and deceleration commands smoother.</p>
+</section>
+<section id="pi-control-kp-pi-control-ki-and-pi-control-limit">
+<h4>PI Control KP, PI Control KI, and PI Control Limit<a class="headerlink" href="#pi-control-kp-pi-control-ki-and-pi-control-limit" title="Link to this heading"></a></h4>
+<p>Set the speed PI gains and the limit on its integral term. Tune the gains for the motor and load while monitoring speed response and current.</p>
+</section>
+<section id="hall-interrupt-mask-value">
+<h4>Hall Interrupt Mask Value<a class="headerlink" href="#hall-interrupt-mask-value" title="Link to this heading"></a></h4>
+<p>Specify the Hall interrupt mask setting used by the module. Keep it consistent with the Hall interrupt configuration for the target board.</p>
+</section>
+</section>
+<section id="protection">
+<h3>Protection<a class="headerlink" href="#protection" title="Link to this heading"></a></h3>
+<section id="limit-of-over-current-a">
+<h4>Limit of over current (A)<a class="headerlink" href="#limit-of-over-current-a" title="Link to this heading"></a></h4>
+<p>Specify the software overcurrent threshold. Set it according to the motor and power-stage ratings.</p>
+</section>
+<section id="limit-of-over-voltage-v-and-limit-of-low-voltage-v">
+<h4>Limit of over voltage (V) and Limit of low voltage (V)<a class="headerlink" href="#limit-of-over-voltage-v-and-limit-of-low-voltage-v" title="Link to this heading"></a></h4>
+<p>Specify the DC bus voltage thresholds for overvoltage and low-voltage detection.</p>
+</section>
+<section id="limit-of-over-speed-rpm">
+<h4>Limit of over speed (rpm)<a class="headerlink" href="#limit-of-over-speed-rpm" title="Link to this heading"></a></h4>
+<p>Specify the maximum allowed mechanical speed. The module reports an overspeed error when the limit is exceeded.</p>
+</section>
+</section>
+<section id="motor-parameter">
+<h3>Motor Parameter<a class="headerlink" href="#motor-parameter" title="Link to this heading"></a></h3>
+<section id="pole-pairs">
+<h4>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h4>
+<p>Specify the number of pole pairs of the motor. This value is used to convert the measured electrical Hall period to mechanical speed.</p>
+</section>
+</section>
+<section id="hall-sensor-port-u-v-w">
+<h3>Hall sensor port U/V/W<a class="headerlink" href="#hall-sensor-port-u-v-w" title="Link to this heading"></a></h3>
+<p>Specify the GPIO port connected to each Hall signal. Set these ports to match the board wiring and the configured external interrupt inputs.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../parameter_reference.html" class="btn btn-neutral float-left" title="RAMP Parameter and Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_120deg_sensorless.html" class="btn btn-neutral float-right" title="Motor 120-deg Conduction Control Sensorless" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

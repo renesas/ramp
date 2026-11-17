@@ -66,6 +66,8 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">120-Degree Hall-Sensor Commutation Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">Sensorless 120-Degree Conduction Control</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
@@ -132,22 +134,22 @@
 <p>In a compressor, the rotation of a motor is used to compress refrigerant gas or air and the load fluctuates according to the progress in the compression, exhaust, expansion, and intake processes. Such fluctuations in load (= torque vibration) cause fluctuations in the motor’s speed of rotation. This can make the output from a compressor unstable or generate the vibration of devices, which leads to noise or failures.
 Using the torque vibration suppression function reduces fluctuations in the motor’s speed of rotation due to torque vibration and effects such as stabilization of the output from the compressor and reduction of the vibration of devices can be expected. Note that the algorithm for this function uses the speed estimated by sensorless control and performs feedforward control to estimate and cancel the torque vibration.
 Therefore, suppression of vibration may in some cases not be fully effective due to the parameter settings or the configuration of the compressor or equipment.</p>
-<div align="center">
-<figure>
-<img src="../../../assets/algorithms/pmsm_trqsup_overview.png" />
-<figurecaption><p>Figure 1 Functional Block Diagram of Torque Vibration Suppression</p></figurecaption>
+<figure class="align-center" id="id1">
+<img alt="../../../_images/pmsm_trqsup_overview.png" src="../../../_images/pmsm_trqsup_overview.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Functional Block Diagram of Torque Vibration Suppression</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
 </figure>
-</div>
 <section id="principles-of-control">
 <h3>Principles of Control<a class="headerlink" href="#principles-of-control" title="Link to this heading"></a></h3>
 <p>This section gives an overview of the algorithm used to suppress torque vibration that is implemented in this sample program. Figure.2 shows an outline of the torque vibration suppression function. The torque vibration of a single-rotary or reciprocating compressor is proportional to the speed of rotation and depends on the mechanical angle, so its periodicity is related to the rotation frequency (hereafter, the value of the motor rotation speed command converted from mechanical degrees to frequency is referred to as the rotation frequency). To reduce the effect of the torque vibration of a compressor, a compensating signal for cancelling the torque vibration is generated according to the mechanical angle and added to the q-axis current command values (for torque current) in a feedforward manner. The sample software uses a tracking filter and repetitive control to generate the compensating signal. In repetitive control, the compensating signal for the one-cycle earlier vibration component of the input signal is added to the current vibration component and the result is output (hereafter, the controller of this process is referred to as the repetitive controller). As the vibration component is damped through suppression control, the input is also attenuated and a stationary compensating signal can be learned.</p>
 <p>Here, the vibration component contained in the speed fluctuations is the target for suppression. The load characteristic of a compressor is generated at integer multiples of the rotation frequency and the first-order component, second-order component, and the like of the rotation frequency are the relevant vibration components. Therefore, a tracking filter (TF) is used to divide the speed fluctuation component into vibration components, repetitive control is applied to each of these, and compensating signals for the individual components are generated to obtain a final compensating signal for negating the load fluctuations in a compressor. For details of the repetitive control and tracking filter, refer to technical documents on those topics.</p>
-<div align="center">
-<figure>
-<img src="../../../assets/algorithms/pmsm_trqsup_image13.png" />
-<figurecaption><p>Figure 2 Outline of Torque Vibration Suppression by Using a Tracking Filter and Repetitive Control</p></figurecaption>
+<figure class="align-center" id="id2">
+<img alt="../../../_images/pmsm_trqsup_image13.png" src="../../../_images/pmsm_trqsup_image13.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Outline of Torque Vibration Suppression by Using a Tracking Filter and Repetitive Control</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
 </figure>
-</div>
 </section>
 <section id="implementing-a-repetitive-controller-in-the-mcu">
 <h3>Implementing a Repetitive Controller in the MCU<a class="headerlink" href="#implementing-a-repetitive-controller-in-the-mcu" title="Link to this heading"></a></h3>
