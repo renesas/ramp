@@ -1,0 +1,587 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rm_motor_120deg_hall_fixed Module Design &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="rm_motor_120deg_sensorless_fixed Module Design" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" />
+    <link rel="prev" title="Motor Control Middleware" href="fsp_mw_instances_control.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_120deg_hall_fixed Module Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed Module Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">rm_motor_120deg_hall_fixed Module Design</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-120deg-hall-fixed-module-design">
+<h1>rm_motor_120deg_hall_fixed Module Design<a class="headerlink" href="#rm-motor-120deg-hall-fixed-module-design" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>1.1 Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> module selects 120-degree commutation patterns and controls the speed of a three-phase permanent magnet synchronous motor (PMSM) based on its U/V/W Hall-sensor signals. It changes the conducting phases at each Hall edge and updates the speed command during the speed-control cycle. At start-up, the motor is accelerated with a constant voltage; after it reaches the minimum speed, control switches to speed PI control. Although 120-degree commutation is also commonly called BLDC control, this document uses PMSM to match the related algorithm document.</p>
+</section>
+<section id="scope">
+<h3>1.2 Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h3>
+<p>This document describes the module configuration, public API, Hall-sensor signal processing, speed calculation, control states, configuration parameters, and error handling. It covers the fixed-point 120-degree Hall-sensor commutation module in RAMP/FSP. The internals of the motor HAL driver and the UI and communication processing of the upper-layer application are out of scope.</p>
+</section>
+<section id="related-documents">
+<h3>1.3 Related Documents<a class="headerlink" href="#related-documents" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#../doc_alg/Algorithm_PMSM_120degree_Hall.md"><span class="xref myst">120-Degree Hall-Sensor Commutation Control</span></a>: Hall position detection, speed calculation, speed PI control, PWM, and the start-up method</p></li>
+<li><p><a class="reference internal" href="#../../hall_120deg_architecture.md"><span class="xref myst">120-Degree Hall Control Module Architecture Design</span></a>: Module configuration, state transitions, interrupt processing, and configuration parameters</p></li>
+</ul>
+</section>
+<section id="terms-and-abbreviations">
+<h3>1.4 Terms and Abbreviations<a class="headerlink" href="#terms-and-abbreviations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Hall sensor</strong>: A position sensor that outputs digital signals according to the rotor magnetic-pole position</p></li>
+<li><p><strong>120-degree commutation</strong>: A drive method in which two of the three phases are energized, with the conducting phases changing every 60 electrical degrees</p></li>
+<li><p><strong>PWM</strong>: Pulse-width modulation</p></li>
+<li><p><strong>ADC</strong>: Analog-to-digital converter</p></li>
+<li><p><strong>FSP</strong>: Flexible Software Package (Renesas software package)</p></li>
+<li><p><strong>PMSM</strong>: Permanent magnet synchronous motor</p></li>
+<li><p><strong>PI</strong>: Proportional-integral control</p></li>
+<li><p><strong>Q15 / Q28</strong>: Fixed-point formats. Q15 is used for speed in per-unit (pu), and Q28 is used for current, voltage, and PI calculations in pu</p></li>
+<li><p><strong>pu</strong>: Per-unit ratio relative to a base value</p></li>
+</ul>
+</section>
+</section>
+<section id="architecture">
+<h2>2. Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="module-configuration">
+<h3>2.1 Module Configuration<a class="headerlink" href="#module-configuration" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> module consists of the following main components:</p>
+<ol class="arabic simple">
+<li><p><strong>Motor algorithm API</strong>: Provides the upper-layer motor control with interfaces for Open, Run, Stop, Reset, status retrieval, parameter updates, and error retrieval.</p></li>
+<li><p><strong>Hall position detection and commutation-pattern generation</strong>: Reads the U/V/W Hall signals on Hall-sensor interrupts, selects a 120-degree commutation pattern according to the rotation direction and conduction type, and sets it in the motor HAL driver.</p></li>
+<li><p><strong>Speed detection</strong>: Measures the time between Hall edges with a free-running timer and calculates motor speed from the total count across six intervals.</p></li>
+<li><p><strong>Start-up and operating-state management</strong>: Manages the INIT, BOOT, and DRIVE states. After current-offset correction, the module starts with a constant voltage and switches to speed PI control when the speed reaches the minimum threshold.</p></li>
+<li><p><strong>Speed PI control and voltage command</strong>: Updates the speed reference and PI output during the speed-control cycle, then passes either the start-up voltage or PI voltage command to the motor HAL driver.</p></li>
+<li><p><strong>Protection and callback notification</strong>: Monitors phase current, DC voltage, Hall timeout, and Hall patterns in the ADC completion callback, and notifies the upper layer of INNER, OUTER, and ERROR events.</p></li>
+</ol>
+</section>
+<section id="file-structure">
+<h3>2.2 File Structure<a class="headerlink" href="#file-structure" title="Link to this heading"></a></h3>
+<p><strong>Core files</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed.c</span></code>: API, IRQ callbacks, speed calculation, commutation-pattern generation, PI control, and error detection</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed.h</span></code>: Public API, control structure, extended configuration structure, and state and error enumerations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed_cfg.h</span></code>: Parameter-check enablement settings (FSP-generated file)</p></li>
+</ul>
+<p><strong>Dependency library files</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_algorithm_api.h</span></code>: Common motor algorithm API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_api.h</span></code>: Motor HAL driver API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code> (fixed32 / fpu32): Common motor-control library</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_shared_qmacros.h</span></code>: Fixed-point operation macros</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_control.h</span></code>: Definitions for integration with upper-layer motor control</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bsp_api.h</span></code>: Common BSP API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_three_phase_api.h</span></code>: Three-phase PWM API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_external_irq_api.h</span></code>: External interrupt API</p></li>
+</ul>
+</section>
+<section id="dependencies">
+<h3>2.3 Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_algorithm_api</span></code>: Common motor algorithm API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_api</span></code>: Phase voltage, commutation pattern, current retrieval, and motor HAL driver state control</p></li>
+<li><p>FSP GPIO API: Reads the U/V/W Hall-sensor inputs</p></li>
+<li><p>FSP External IRQ API: Hall-sensor interrupts</p></li>
+<li><p>FSP Timer API: Control cycle and speed measurement</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_shared_qmacros</span></code>: Common motor-control definitions and fixed-point operations</p></li>
+</ul>
+</section>
+<section id="interface-overview">
+<h3>2.4 Interface Overview<a class="headerlink" href="#interface-overview" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> module implements the <code class="docutils literal notranslate"><span class="pre">motor_algorithm_api_t</span></code> interface and provides the following main API:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_algorithm_api_t</span><span class="w"> </span><span class="n">g_motor_algorithm_on_motor_120deg_hall</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Open</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Close</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Reset</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">run</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Run</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">stop</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_Stop</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">controlModeGet</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ControlModeGet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">controlModeSet</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ControlModeSet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">statusGet</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_StatusGet</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ParameterUpdate</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">errorGet</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_120DEG_HALL_FIXED_ErrorGet</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The header also declares <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_120DEG_HALL_FIXED_WaitStopFlagGet</span></code>, but the current <code class="docutils literal notranslate"><span class="pre">g_motor_algorithm_on_motor_120deg_hall</span></code> initializer does not assign <code class="docutils literal notranslate"><span class="pre">waitStopFlagGet</span></code>. Check the <code class="docutils literal notranslate"><span class="pre">motor_algorithm_api_t</span></code> in use and the upper-layer call path to determine whether the function can be used through a function pointer.</p>
+</section>
+</section>
+<section id="module-details">
+<h2>3. Module Details<a class="headerlink" href="#module-details" title="Link to this heading"></a></h2>
+<section id="control-data">
+<h3>3.1 Control Data<a class="headerlink" href="#control-data" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_instance_ctrl_t</span></code> control block holds the API open state, configuration pointer, motor state, timer information for speed calculation, and <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_signals_ctrl_t</span></code>.</p>
+<p>Main internal state:</p>
+<ul class="simple">
+<li><p>Run state: <code class="docutils literal notranslate"><span class="pre">active</span></code>, <code class="docutils literal notranslate"><span class="pre">run_mode</span></code>, and <code class="docutils literal notranslate"><span class="pre">flag_wait_stop</span></code></p></li>
+<li><p>Speed: speed reference <code class="docutils literal notranslate"><span class="pre">speed_mech_ref</span></code>, measured speed <code class="docutils literal notranslate"><span class="pre">speed_mech</span></code>, and PI reference <code class="docutils literal notranslate"><span class="pre">ref_speed_ctrl</span></code></p></li>
+<li><p>PI calculation: <code class="docutils literal notranslate"><span class="pre">pi_speed_err</span></code>, integral term <code class="docutils literal notranslate"><span class="pre">pi_i_term</span></code>, and output voltage <code class="docutils literal notranslate"><span class="pre">v_ref</span></code></p></li>
+<li><p>Hall and speed measurement: <code class="docutils literal notranslate"><span class="pre">v_pattern</span></code>, Hall-sensor interrupt count, timer count, and a six-element count buffer</p></li>
+<li><p>Protection: error information, Hall-timeout flag, and Hall-pattern error flag</p></li>
+</ul>
+</section>
+<section id="extended-configuration">
+<h3>3.2 Extended Configuration<a class="headerlink" href="#extended-configuration" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_extended_cfg_t</span></code> groups the motor and control parameters with peripheral instances.</p>
+<ul class="simple">
+<li><p>Motor pole-pair count and conduction type</p></li>
+<li><p>U/V/W Hall input ports, Hall interrupt count before speed calculation starts, and Hall-sensor interrupt mask value</p></li>
+<li><p>Start-up voltage, stop-judgment time, and timeout threshold</p></li>
+<li><p>Speed PI output limits, maximum speed, and speed threshold for switching from start-up to normal control</p></li>
+<li><p>Speed-reference change limit, PI update decimation, and speed-measurement timer frequency</p></li>
+<li><p>PI gains and integral limit</p></li>
+<li><p>Overcurrent, overvoltage, undervoltage, and overspeed thresholds</p></li>
+<li><p>U/V/W Hall-sensor interrupt IRQs, speed-measurement timer, motor HAL driver, and upper-layer callback</p></li>
+</ul>
+</section>
+<section id="hall-signals-and-commutation-patterns">
+<h3>3.3 Hall Signals and Commutation Patterns<a class="headerlink" href="#hall-signals-and-commutation-patterns" title="Link to this heading"></a></h3>
+<p>The Hall sensors divide one electrical revolution into six 60-degree sectors. The Hall signals are read by <code class="docutils literal notranslate"><span class="pre">pattern_set</span></code> and combined into a 3-bit value, with <code class="docutils literal notranslate"><span class="pre">U</span></code> as bit 2, <code class="docutils literal notranslate"><span class="pre">V</span></code> as bit 1, and <code class="docutils literal notranslate"><span class="pre">W</span></code> as bit 0. The six valid Hall patterns are translated into phase commutation patterns for the motor HAL driver based on the rotation direction and <code class="docutils literal notranslate"><span class="pre">conduction_type</span></code>. The following table shows the CW positive- and negative-phase mapping from the algorithm document; it matches the CW Hall input values and phase directions in the implementation.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Hall pattern</p></th>
+<th class="head text-center"><p>U</p></th>
+<th class="head text-center"><p>V</p></th>
+<th class="head text-center"><p>W</p></th>
+<th class="head"><p>Positive phase</p></th>
+<th class="head"><p>Negative phase</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>U phase</p></td>
+<td><p>V phase</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>U phase</p></td>
+<td><p>W phase</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>V phase</p></td>
+<td><p>W phase</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>1</p></td>
+<td><p>V phase</p></td>
+<td><p>U phase</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>W phase</p></td>
+<td><p>U phase</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1</p></td>
+<td class="text-center"><p>0</p></td>
+<td><p>W phase</p></td>
+<td><p>V phase</p></td>
+</tr>
+</tbody>
+</table>
+<p>The mapping between Hall signals and phase conduction depends on the Hall-sensor placement, motor wiring, and rotation direction. The table above is a CW example; verify it against the wiring and sensor placement of the actual motor.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_FIRST60</span></code>: First-60-degree PWM (chopping)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_COMPLEMENTARY</span></code>: Complementary first-60-degree PWM (chopping)</p></li>
+</ul>
+<p>An invalid Hall input pattern is reported as <code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_PATTERN_ERROR</span></code>, and the Hall-pattern error flag is set. A critical section protects the operation from reading the Hall signals through updating the commutation pattern.</p>
+</section>
+<section id="speed-calculation">
+<h3>3.4 Speed Calculation<a class="headerlink" href="#speed-calculation" title="Link to this heading"></a></h3>
+<p>At each Hall edge, the module obtains the difference in free-running timer counts. Six Hall intervals correspond to one electrical revolution (<span class="math notranslate nohighlight">\(2\pi\)</span> rad). The electrical angular speed is calculated from the sum of the counts in a six-element circular buffer. The calculation accounts for the timer count direction and overflow, and assigns the speed sign according to the rotation direction.</p>
+<p>Speed calculation starts when <code class="docutils literal notranslate"><span class="pre">run_mode</span></code> is not INIT and the Hall-sensor interrupt count exceeds <code class="docutils literal notranslate"><span class="pre">hall_wait_cnt</span></code>. Speed PI control is delayed at start-up because the speed calculation requires timer data for one electrical revolution. The electrical angular speed is divided by the pole-pair count to obtain the mechanical angular speed, which is stored as a Q15 pu value based on <code class="docutils literal notranslate"><span class="pre">max_speed</span></code>. The speed-measurement timer frequency is set by <code class="docutils literal notranslate"><span class="pre">free_run_timer_freq</span></code>.</p>
+</section>
+<section id="control-states">
+<h3>3.5 Control States<a class="headerlink" href="#control-states" title="Link to this heading"></a></h3>
+<p>The main <code class="docutils literal notranslate"><span class="pre">run_mode</span></code> state has three states: <code class="docutils literal notranslate"><span class="pre">INIT</span></code>, <code class="docutils literal notranslate"><span class="pre">BOOT</span></code>, and <code class="docutils literal notranslate"><span class="pre">DRIVE</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Operation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INIT</span></code></p></td>
+<td><p>Waits for current-offset correction by the motor HAL driver to complete and for the stop-wait flag to clear. When both conditions are met, sets the start-up voltage and commutation pattern, then transitions to <code class="docutils literal notranslate"><span class="pre">BOOT</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BOOT</span></code></p></td>
+<td><p>Drives the motor with the constant voltage specified by <code class="docutils literal notranslate"><span class="pre">start_v_ref</span></code>. Transitions to <code class="docutils literal notranslate"><span class="pre">DRIVE</span></code> when the absolute measured speed reaches or exceeds <code class="docutils literal notranslate"><span class="pre">min_speed</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DRIVE</span></code></p></td>
+<td><p>Changes the speed reference with a limit and uses the speed PI output as the voltage command.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The speed reference transitions from <code class="docutils literal notranslate"><span class="pre">ZERO_CONST</span></code> to <code class="docutils literal notranslate"><span class="pre">CHANGE</span></code>. On transition to <code class="docutils literal notranslate"><span class="pre">DRIVE</span></code>, the current speed becomes the initial PI reference. Thereafter, <code class="docutils literal notranslate"><span class="pre">speed_mech_change_limit</span></code> limits the reference change per cycle. The voltage reference transitions from <code class="docutils literal notranslate"><span class="pre">CONST</span></code> during start-up to <code class="docutils literal notranslate"><span class="pre">PI_OUTPUT</span></code> on entry to <code class="docutils literal notranslate"><span class="pre">DRIVE</span></code>, with the PI integral term initialized to the start-up voltage.</p>
+</section>
+<section id="interrupt-and-callback-processing">
+<h3>3.6 Interrupt and Callback Processing<a class="headerlink" href="#interrupt-and-callback-processing" title="Link to this heading"></a></h3>
+<section id="hall-sensor-interrupt-rm-motor-120deg-hall-interrupt">
+<h4>Hall-sensor interrupt: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_interrupt</span></code><a class="headerlink" href="#hall-sensor-interrupt-rm-motor-120deg-hall-interrupt" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Updates the Hall pattern and speed measurement</p></li>
+<li><p>Counts Hall-sensor interrupts and uses the count to determine when speed calculation can start</p></li>
+<li><p>Clears the timeout counter while running and when not in INIT mode</p></li>
+<li><p>Processes the interrupt only when <code class="docutils literal notranslate"><span class="pre">adc_interrupt_cnt</span></code> is 0, and sets the Hall-sensor interrupt mask value to suppress excessive interrupt processing</p></li>
+<li><p>Does not update the commutation pattern while waiting for a stop; resets the stop-judgment counter instead</p></li>
+</ul>
+</section>
+<section id="speed-control-cycle-interrupt-rm-motor-120deg-hall-speed-cyclic">
+<h4>Speed-control cycle interrupt: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_speed_cyclic</span></code><a class="headerlink" href="#speed-control-cycle-interrupt-rm-motor-120deg-hall-speed-cyclic" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Calls the upper-layer trajectory callback to update the speed reference</p></li>
+<li><p>Determines the rotation direction from the sign of the speed reference</p></li>
+<li><p>Manages the INIT/BOOT/DRIVE state transitions</p></li>
+<li><p>Sets the start-up voltage or speed PI voltage in the motor HAL driver</p></li>
+<li><p>Updates the timeout counter while running</p></li>
+<li><p>Notifies the upper layer with <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_OUTER</span></code></p></li>
+</ul>
+</section>
+<section id="adc-completion-callback-rm-motor-120deg-hall-driver-callback">
+<h4>ADC completion callback: <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_driver_callback</span></code><a class="headerlink" href="#adc-completion-callback-rm-motor-120deg-hall-driver-callback" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Updates the stop-wait counter</p></li>
+<li><p>Updates the Hall-timeout state</p></li>
+<li><p>Retrieves phase currents and DC voltage from the motor HAL driver and checks protection conditions</p></li>
+<li><p>On error detection, notifies the upper layer with <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_ERROR</span></code> and exits the current processing</p></li>
+<li><p>On success, decrements the counter used for the Hall-sensor interrupt mask and notifies the upper layer with <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_INNER</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="speed-pi-control">
+<h3>3.7 Speed PI Control<a class="headerlink" href="#speed-pi-control" title="Link to this heading"></a></h3>
+<p>In the general form of the algorithm, the speed PI controller generates voltage command <span class="math notranslate nohighlight">\(v^*\)</span> from the error between the speed command <span class="math notranslate nohighlight">\(\omega^*\)</span> and measured speed <span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+v^* = \left(K_{P\omega} + \frac{K_{I\omega}}{s}\right)(\omega^* - \omega)
+\]</div>
+<p>In this implementation, the speed error is calculated from the difference between the absolute values of the reference and measured speeds. The Q15 speed error is converted for Q28 calculations before the PI operation. Rotation direction is reflected in the selection of the Hall commutation pattern, and the PI output is treated as the magnitude of the voltage command. The integral term is limited by <code class="docutils literal notranslate"><span class="pre">pi_ctrl_ilimit</span></code>, and the PI output is limited to the range from <code class="docutils literal notranslate"><span class="pre">drive_v_ref_min</span></code> to <code class="docutils literal notranslate"><span class="pre">drive_v_ref_max</span></code>. Saturation is applied to both the integral term and PI output; when the PI output is limited, the integral term is not updated.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>e = |speed_ref| - |speed_measured|
+P = Kp * e
+I = clamp(I + Ki * e, -I_limit, I_limit)
+V_ref = clamp(P + I, V_min, V_max)
+</pre></div>
+</div>
+<p>The PI execution frequency is configured by <code class="docutils literal notranslate"><span class="pre">speed_pi_decimation</span></code>. If the setting is 0, the implementation conditions cause the PI operation to run on every speed-control cycle.</p>
+</section>
+<section id="voltage-control-by-pwm">
+<h3>3.8 Voltage Control by PWM<a class="headerlink" href="#voltage-control-by-pwm" title="Link to this heading"></a></h3>
+<p>The speed PI output is passed to the motor HAL driver’s <code class="docutils literal notranslate"><span class="pre">phaseVoltageSet</span></code>, and the motor HAL driver applies it to the PWM duty. The average PWM output voltage is adjusted by the switching duty ratio. For an ON time <span class="math notranslate nohighlight">\(T_{ON}\)</span> and an OFF time <span class="math notranslate nohighlight">\(T_{OFF}\)</span>, the duty ratio is:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{Duty} = \frac{T_{ON}}{T_{ON} + T_{OFF}} \times 100\%
+\]</div>
+<p>The algorithm document defines the modulation factor for voltage command <span class="math notranslate nohighlight">\(V\)</span> and inverter bus voltage <span class="math notranslate nohighlight">\(E\)</span> as <span class="math notranslate nohighlight">\(m = V/E\)</span>. In this implementation, the commutation pattern is passed to the motor HAL driver through <code class="docutils literal notranslate"><span class="pre">phasePatternSet</span></code>, and the voltage command through <code class="docutils literal notranslate"><span class="pre">phaseVoltageSet</span></code>; PWM waveform generation is the responsibility of the motor HAL driver. The available conduction types are first-60-degree PWM (chopping) and complementary first-60-degree PWM (chopping).</p>
+</section>
+</section>
+<section id="configuration-parameters">
+<h2>4. Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>4.1 Overview<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Configuration values are specified in <code class="docutils literal notranslate"><span class="pre">data</span></code> in <code class="docutils literal notranslate"><span class="pre">motor_120deg_hall_fixed_extended_cfg_t</span></code>. The initial values in the following table are based on the generated configuration example for <code class="docutils literal notranslate"><span class="pre">hall_120deg_ra4t1</span></code>; they are not defaults shared by all motors and projects. Units and scaling follow each member definition. In particular, <code class="docutils literal notranslate"><span class="pre">min_speed</span></code>, PI inputs and outputs, and protection thresholds use fixed-point pu representations and must not be confused with real-world values.</p>
+</section>
+<section id="main-parameters">
+<h3>4.2 Main Parameters<a class="headerlink" href="#main-parameters" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Initial value (<code class="docutils literal notranslate"><span class="pre">hall_120deg_ra4t1</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motor_pole_pairs</span></code></p></td>
+<td><p>Motor pole-pair count. Checked to be nonzero on Open.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conduction_type</span></code></p></td>
+<td><p>Selects first-60-degree PWM or complementary PWM.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_COMPLEMENTARY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hall_wait_cnt</span></code></p></td>
+<td><p>Number of Hall-sensor interrupts required before speed calculation starts.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hall_interrupt_mask_value</span></code></p></td>
+<td><p>Hall-sensor interrupt mask count decremented by the ADC completion processing.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">15</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_v_ref</span></code></p></td>
+<td><p>Constant voltage reference during BOOT (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.8F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">22.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stop_judge_time</span></code></p></td>
+<td><p>Initial value of the stop-wait judgment counter.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timeout_cnt</span></code></p></td>
+<td><p>Timeout threshold for detecting missing Hall edges.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">200</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drive_v_ref_max</span></code></p></td>
+<td><p>Upper voltage limit for the PI output in DRIVE (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(22.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drive_v_ref_min</span></code></p></td>
+<td><p>Lower voltage limit for the PI output in DRIVE (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_speed</span></code></p></td>
+<td><p>Maximum speed (rpm) used as the speed pu conversion base.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_speed</span></code></p></td>
+<td><p>Minimum speed and transition threshold from BOOT to DRIVE (Q15 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(550</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech_change_limit</span></code></p></td>
+<td><p>Speed-reference change limit per cycle (Q15 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(0.75F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_pi_decimation</span></code></p></td>
+<td><p>Counter value that determines the speed PI execution interval.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">free_run_timer_freq</span></code></p></td>
+<td><p>Free-running timer frequency for speed measurement (MHz).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">MHz</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_kp</span></code></p></td>
+<td><p>PI proportional gain (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(0.0125F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28))</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_ki</span></code></p></td>
+<td><p>PI integral gain (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)</span> <span class="pre">(0.005F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28))</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pi_ctrl_ilimit</span></code></p></td>
+<td><p>PI integral limit (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(24.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overcurrent_limit</span></code></p></td>
+<td><p>Software overcurrent threshold for phase current (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(3.54F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">1.67F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overvoltage_limit</span></code></p></td>
+<td><p>Upper threshold for DC voltage (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(28.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lowvoltage_limit</span></code></p></td>
+<td><p>Lower threshold for DC voltage (Q28 pu).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(8.0F</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">28)</span> <span class="pre">/</span> <span class="pre">24.0F)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overspeed_limit</span></code></p></td>
+<td><p>Overspeed threshold (Q15 pu), checked in PI-output state.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(int32_t)(4500</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">&lt;&lt;</span> <span class="pre">15)</span> <span class="pre">/</span> <span class="pre">3000)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configuration-example">
+<h3>4.3 Configuration Example<a class="headerlink" href="#configuration-example" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">g_motor0_120deg_hall_extend</span></code> in <code class="docutils literal notranslate"><span class="pre">projects/hall_120deg_ra4t1/ra_gen/hal_data.c</span></code> sets, among other values, a pole-pair count of 4, complementary PWM, a speed-measurement timer frequency of 50 MHz, and a maximum speed of 3000 rpm. The voltage and current thresholds in that file are converted from physical values to pu using their respective base values. These settings are a generated configuration example for that board and should not be applied unchanged to other motors or boards.</p>
+</section>
+</section>
+<section id="operating-sequence">
+<h2>5. Operating Sequence<a class="headerlink" href="#operating-sequence" title="Link to this heading"></a></h2>
+<section id="initialization-and-start-up">
+<h3>5.1 Initialization and Start-Up<a class="headerlink" href="#initialization-and-start-up" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Open</span></code> stores the configuration and opens the motor HAL driver, speed-control cycle timer, and speed-measurement timer.</p></li>
+<li><p>Opens the U/V/W Hall-sensor interrupt IRQs, associates the common callback with the control block, and enables the interrupts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Run</span></code> activates control and activates the motor HAL driver.</p></li>
+<li><p>In INIT mode, after confirming current-offset correction and release of the stop-wait state, sets the start-up voltage and transitions to BOOT mode.</p></li>
+<li><p>When the speed reaches the minimum threshold, transitions to DRIVE and starts speed PI control.</p></li>
+</ol>
+</section>
+<section id="stop-and-restart">
+<h3>5.2 Stop and Restart<a class="headerlink" href="#stop-and-restart" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Stop</span></code> initializes the internal control state, deactivates the motor HAL driver, and then sets the stop-wait flag. The ADC completion callback decrements the stop-judgment counter each time it runs; a Hall-sensor interrupt resets the counter. When the counter reaches 0, the stop-wait flag is cleared. On restart, INIT mode checks that the flag has been cleared.</p>
+</section>
+</section>
+<section id="error-handling">
+<h2>6. Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>The current <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_error_check</span></code> function checks for the following errors:</p>
+<ul class="simple">
+<li><p><strong>Software overcurrent</strong>: The absolute value of any U/V/W phase current exceeds <code class="docutils literal notranslate"><span class="pre">overcurrent_limit</span></code>.</p></li>
+<li><p><strong>Overvoltage / undervoltage</strong>: DC voltage exceeds <code class="docutils literal notranslate"><span class="pre">overvoltage_limit</span></code> or falls below <code class="docutils literal notranslate"><span class="pre">lowvoltage_limit</span></code>.</p></li>
+<li><p><strong>Overspeed</strong>: The absolute speed exceeds <code class="docutils literal notranslate"><span class="pre">overspeed_limit</span></code> while the voltage reference is in PI-output state.</p></li>
+<li><p><strong>Hall timeout</strong>: The count of consecutive missing Hall edges exceeds <code class="docutils literal notranslate"><span class="pre">timeout_cnt</span></code>.</p></li>
+<li><p><strong>Hall-pattern error</strong>: A Hall input cannot be converted to a valid commutation pattern.</p></li>
+</ul>
+<p>When the ADC completion callback detects an error, it sets the error flag in <code class="docutils literal notranslate"><span class="pre">signals.error_info</span></code> and notifies the registered callback of <code class="docutils literal notranslate"><span class="pre">MOTOR_ALGORITHM_EVENT_ERROR</span></code> and the error information. The header defines other error enumeration values, but the check function only sets the errors listed above when their respective conditions occur.</p>
+</section>
+<section id="design-considerations">
+<h2>7. Design Considerations<a class="headerlink" href="#design-considerations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Open</span></code> checks that the pole-pair count is nonzero. <code class="docutils literal notranslate"><span class="pre">max_speed</span></code> and the speed-measurement timer configuration are also required for speed conversion.</p></li>
+<li><p>The Hall-pattern table depends on rotation direction and conduction type. Revalidate the combination if the Hall-sensor wiring, phase sequence, or rotation direction changes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hall_interrupt_mask_value</span></code> is set on the Hall-sensor interrupt side and decremented by the ADC completion callback. Verify the setting together with the periods and priorities of both interrupts.</p></li>
+<li><p>Speed and voltage settings use fixed-point formats. Make the conversion to physical units and the pu base values explicit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WaitStopFlagGet</span></code> is declared in the header but is not connected to the API table. If it is to be used through the API table, verify consistency between the implementation and the upper-layer interface.</p></li>
+</ul>
+</section>
+<section id="appendix">
+<h2>8. Appendix<a class="headerlink" href="#appendix" title="Link to this heading"></a></h2>
+<section id="hall-based-speed-calculation">
+<h3>8.1 Hall-Based Speed Calculation<a class="headerlink" href="#hall-based-speed-calculation" title="Link to this heading"></a></h3>
+<p>A Hall edge occurs every 60 electrical degrees. Let <span class="math notranslate nohighlight">\(\Delta C\)</span> be the sum of the timer counts over six Hall intervals, <span class="math notranslate nohighlight">\(f_{cnt}\)</span> the timer count frequency, and <span class="math notranslate nohighlight">\(p\)</span> the pole-pair count. The electrical angular speed in the algorithm document is expressed as:</p>
+<div class="math notranslate nohighlight">
+\[
+\omega_e = \frac{2\pi f_{cnt}}{\Delta C}
+\]</div>
+<p>The mechanical angular speed is obtained by dividing by the pole-pair count, <span class="math notranslate nohighlight">\(\omega_m = \omega_e/p\)</span>. The mechanical speed in rpm is therefore:</p>
+<div class="math notranslate nohighlight">
+\[
+n_{rpm} = \frac{60 f_{cnt}}{\Delta C p}
+\]</div>
+<p>The implementation converts mechanical speed to a Q15 pu value based on <code class="docutils literal notranslate"><span class="pre">max_speed</span></code> and assigns its sign according to the rotation direction. The actual fixed-point operation order and rounding behavior are determined by the implementation code.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_control.html" class="btn btn-neutral float-left" title="Motor Control Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" class="btn btn-neutral float-right" title="rm_motor_120deg_sensorless_fixed Module Design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

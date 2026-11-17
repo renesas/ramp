@@ -1,0 +1,478 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&lt;Project Display Name&gt; &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">&lt;Project</span> <span class="pre">Display</span> <span class="pre">Name&gt;</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <!-- markdownlint-configure-file { "MD033": { "allowed_elements": ["a", "br"] } } -->
+<section class="tex2jax_ignore mathjax_ignore" id="project-display-name">
+<h1><code class="docutils literal notranslate"><span class="pre">&lt;Project</span> <span class="pre">Display</span> <span class="pre">Name&gt;</span></code><a class="headerlink" href="#project-display-name" title="Link to this heading"></a></h1>
+<p>このサンプルプロジェクトは、RAMP（Renesas Advanced Motor Control Platform）を使用して、&lt;モータ制御ベースラインと対象用途の簡潔な説明&gt;を提供します。</p>
+<p>既定のバリアントは、&lt;既定の電流検出方式&gt;、&lt;センサ付きまたはセンサレスのフィードバック方式&gt;、&lt;制御モード&gt;を使用します。対応する追加バリアントやオプションは、QE for Motorでプロジェクトをインポートした後に選択できます。</p>
+<section id="id1">
+<h2>プロジェクト識別情報<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>プロジェクト名</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PROJECT_IDENTIFIER&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>最低対応FSPバージョン</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;FSP_VERSION&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>対象ハードウェア</p></td>
+<td><p><strong>キット:</strong> <code class="docutils literal notranslate"><span class="pre">&lt;KIT_NAME&gt;</span></code><br><strong>CPUボード:</strong> <code class="docutils literal notranslate"><span class="pre">&lt;CPU_BOARD_NAME&gt;</span></code>（<code class="docutils literal notranslate"><span class="pre">&lt;CPU_BOARD_PART_NUMBER&gt;</span></code>）<br><strong>インバータボード:</strong> <code class="docutils literal notranslate"><span class="pre">&lt;INVERTER_BOARD_NAME&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>対象モータ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;MOTOR_NAME_OR_PART_NUMBER&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#KIT_PRODUCT_PAGE_URL"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Kit</span> <span class="pre">name&gt;</span></code>の製品ページ</span></a></p>
+</section>
+<section id="id2">
+<h2>ハードウェア仕様<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>ボードのユーザーインターフェース<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>以下の表に、プロジェクトが使用するボードインターフェースと、その機能割り当てを示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>インターフェース</p></th>
+<th class="head"><p>機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;Controlled</span> <span class="pre">quantity&gt;</span></code></p></td>
+<td><p>&lt;可変抵抗、スイッチなど&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>&lt;割り当て機能&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>START/STOP</p></td>
+<td><p>&lt;スイッチの種類&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>モータ動作の始動または停止</p></td>
+</tr>
+<tr class="row-even"><td><p>ERROR RESET</p></td>
+<td><p>&lt;スイッチの種類&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>モータエラー状態のリセット</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;LEDの説明&gt;</span></code>（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>&lt;状態表示&gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>LED2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;LEDの説明&gt;</span></code>（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>&lt;状態表示&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>RESET</p></td>
+<td><p>&lt;スイッチの種類&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;DESIGNATOR&gt;</span></code>）</p></td>
+<td><p>システムのリセット</p></td>
+</tr>
+</tbody>
+</table>
+<!-- 対象ボードに合わせて行を追加、削除、または改名してください。 -->
+</section>
+<section id="mcu">
+<h3>ソフトウェア機能とMCU端子の対応<a class="headerlink" href="#mcu" title="Link to this heading"></a></h3>
+<p>以下の表に、プロジェクトが使用するソフトウェア機能と、割り当てられたMCU端子・周辺信号の対応を示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ソフトウェア機能</p></th>
+<th class="head"><p>MCU端子または周辺信号</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>インバータ母線電圧測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>目標指令入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>START/STOP入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>エラーリセット入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>状態LED出力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>U相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>V相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>W相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力（Up）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力（Un）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力（Vp）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力（Vn）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力（Wp）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力（Wn）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">TIMER_OUTPUT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM緊急停止入力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;PIN</span> <span class="pre">/</span> <span class="pre">POE_OR_POEG_INPUT&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<!-- プロジェクトに実装されている機能だけを残してください。 -->
+</section>
+<section id="id4">
+<h3>周辺機能<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以下の表に、プロジェクトが使用するMCU周辺資源と、その用途を示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>周辺機能</p></th>
+<th class="head"><p>用途</p></th>
+<th class="head"><p>資源</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>U相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>V相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>W相電流測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>インバータ母線電圧測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>目標指令入力測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ADC_CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;Interval</span> <span class="pre">timer&gt;</span></code></p></td>
+<td><p>外側制御周期の生成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;TIMER_INSTANCE&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>U相相補PWM生成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>GPT</p></td>
+<td><p>V相相補PWM生成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>W相相補PWM生成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;CHANNEL&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>POE/POEG</p></td>
+<td><p>ハードウェア保護信号検出時にPWM出力を無効化</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;GROUP_OR_CHANNEL&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="a-d">
+<h4>A/Dコンバータ<a class="headerlink" href="#a-d" title="Link to this heading"></a></h4>
+<p>A/Dコンバータは、次を測定します。</p>
+<ul class="simple">
+<li><p>&lt;測定量&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;signal</span> <span class="pre">name&gt;</span></code>）</p></li>
+<li><p>&lt;測定量&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;signal</span> <span class="pre">name&gt;</span></code>）</p></li>
+<li><p>&lt;測定量&gt;（<code class="docutils literal notranslate"><span class="pre">&lt;signal</span> <span class="pre">name&gt;</span></code>）</p></li>
+</ul>
+<p>&lt;スキャンモード、ハードウェアトリガ、PWM同期点、割り込みの用途を説明&gt;</p>
+</section>
+<section id="outer-control-interval-timer">
+<h4><code class="docutils literal notranslate"><span class="pre">&lt;Outer-control</span> <span class="pre">interval</span> <span class="pre">timer&gt;</span></code><a class="headerlink" href="#outer-control-interval-timer" title="Link to this heading"></a></h4>
+<p>&lt;タイマが外側制御周期割り込みを生成する方法を説明&gt;</p>
+</section>
+<section id="pwm">
+<h4>汎用PWMタイマ<a class="headerlink" href="#pwm" title="Link to this heading"></a></h4>
+<p>汎用PWMタイマ（<code class="docutils literal notranslate"><span class="pre">GPT</span></code>）は、モータ三相の相補PWM出力を生成します。<code class="docutils literal notranslate"><span class="pre">&lt;PWMモードとデッドタイム動作を説明&gt;</span></code></p>
+</section>
+<section id="id5">
+<h4>出力許可制御<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>&lt;ハードウェア故障検出時にPOEまたはPOEGがPWM出力を無効化する方法を説明&gt;</p>
+</section>
+</section>
+</section>
+<section id="id6">
+<h2>ソフトウェア仕様<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>以下の表に、プロジェクトの基本的なソフトウェア仕様を示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>仕様</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>モータ制御方式</p></td>
+<td><p>&lt;制御方式と動作モード&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>モータ制御の始動と停止</p></td>
+<td><p>&lt;ボードインターフェース、ソフトウェア指令、または両方&gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>ロータ位置・速度フィードバック</p></td>
+<td><p>&lt;センサ方式またはセンサレス方式&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>入力電圧</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>メインクロック周波数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWMキャリア周波数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWMモード</p></td>
+<td><p>&lt;対応する変調方式&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>電流検出方式</p></td>
+<td><p>&lt;1-shunt、2-shunt、3-shunt、または対応オプション&gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>デッドタイム</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>電流制御周波数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>外側制御周波数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;VALUE</span> <span class="pre">AND</span> <span class="pre">UNIT&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>目標指令範囲</p></td>
+<td><p>&lt;単位を含む正方向・負方向の範囲&gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>コンパイラ最適化</p></td>
+<td><p>&lt;コンパイラ最適化設定&gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>オプションモジュール</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;RAMPオプションモジュール、またはなし&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id7">
+<h3>保護停止処理<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>次のいずれかの条件を検出すると、モータ制御出力を無効化します。</p>
+<ol class="arabic simple">
+<li><p>&lt;ソフトウェア過電流の条件としきい値&gt;。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;DCバス過電圧の条件としきい値&gt;</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;DCバス低電圧の条件としきい値&gt;</span></code>。</p></li>
+<li><p>&lt;過速度の条件としきい値&gt;。</p></li>
+<li><p>&lt;ハードウェア過電流または緊急停止条件&gt;。</p></li>
+<li><p>&lt;該当する場合、プロジェクト固有の追加保護条件&gt;。</p></li>
+</ol>
+<!-- 未実装の条件は削除し、リリースされたプロジェクト構成の値を使用してください。 -->
+</section>
+</section>
+<section id="id8">
+<h2>ソフトウェア構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<section id="id9">
+<h3>アプリケーション層<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_APPLICATION_PAGE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Application</span> <span class="pre">implementation</span> <span class="pre">or</span> <span class="pre">guide&gt;</span></code></span></a></p></li>
+</ul>
+</section>
+<section id="ramp-control">
+<h3>RAMP Control層<a class="headerlink" href="#ramp-control" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#../../../reference/middleware/fsp_mw_instances_control.md"><span class="xref myst">Motor Controlインスタンス</span></a></p></li>
+</ul>
+</section>
+<section id="ramp-trajectory">
+<h3>RAMP Trajectory層<a class="headerlink" href="#ramp-trajectory" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_TRAJECTORY_INSTANCE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Trajectory</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+</ul>
+<!-- Trajectoryインスタンスが設定されていない場合は、この節を削除してください。 -->
+</section>
+<section id="ramp-motor-algorithm">
+<h3>RAMP Motor Algorithm層<a class="headerlink" href="#ramp-motor-algorithm" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_ALGORITHM_INSTANCE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Motor</span> <span class="pre">Algorithm</span> <span class="pre">instance&gt;</span></code></span></a>、&lt;制御モード設定&gt;</p></li>
+</ul>
+</section>
+<section id="ramp-sensor">
+<h3>RAMP Sensor層<a class="headerlink" href="#ramp-sensor" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_SENSOR_INSTANCE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Primary</span> <span class="pre">Sensor</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_SENSOR_INSTANCE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Optional</span> <span class="pre">Sensor</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+</ul>
+<!-- プロジェクトが対応するSensorインスタンスだけを含めてください。 -->
+</section>
+<section id="ramp-hal-driver">
+<h3>RAMP HAL Driver層<a class="headerlink" href="#ramp-hal-driver" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;HAL</span> <span class="pre">Driverインスタンスと電流検出構成&gt;</span></code></p></li>
+</ul>
+</section>
+<section id="ramp-tuner">
+<h3>RAMP Tuner層<a class="headerlink" href="#ramp-tuner" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#RELATIVE_PATH_TO_TUNER_INSTANCE"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Tuner</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+</ul>
+<!-- Tunerインスタンスが含まれない場合は、この節を削除してください。 -->
+</section>
+</section>
+<section id="id10">
+<h2>対応バリアントとオプション<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>このサンプルプロジェクトでは、QE for Motorで次のオプションを選択できます。</p>
+<ul class="simple">
+<li><p><strong>制御モード:</strong> &lt;対応モード&gt;</p></li>
+<li><p><strong>電流検出:</strong> &lt;対応シャント構成&gt;</p></li>
+<li><p><strong>速度／位置フィードバック:</strong> &lt;対応Sensorインスタンス&gt;</p></li>
+<li><p><strong>Trajectory:</strong> &lt;対応Trajectoryインスタンス、またはなし&gt;</p></li>
+<li><p><strong>Tuner:</strong> &lt;対応Tunerインスタンス、またはなし&gt;</p></li>
+</ul>
+<!-- 新しいバリアントの選択軸が増えた場合は追加してください。 -->
+</section>
+<section id="id11">
+<h2>性能指標<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="cpu">
+<h3>CPU使用率<a class="headerlink" href="#cpu" title="Link to this heading"></a></h3>
+<p>追記予定。</p>
+</section>
+<section id="ram">
+<h3>プログラムサイズとRAM使用量<a class="headerlink" href="#ram" title="Link to this heading"></a></h3>
+<p>追記予定。</p>
+</section>
+</section>
+<section id="id12">
+<h2>関連文書<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="#../../../reference/middleware/fsp_mw_concept.md"><span class="xref myst">RAMPの概念とアーキテクチャ</span></a></p></li>
+<li><p><a class="reference internal" href="#../../../reference/middleware/fsp_mw_instances_control.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Control</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#RELATIVE_PATH"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Motor</span> <span class="pre">Algorithm</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#RELATIVE_PATH"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Sensor</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#RELATIVE_PATH"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;HAL</span> <span class="pre">Driver</span> <span class="pre">instance&gt;</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="#RELATIVE_PATH"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">&lt;Parameter</span> <span class="pre">reference&gt;</span></code></span></a></p></li>
+</ul>
+<!--
+執筆チェックリスト
+
+- 山括弧で囲まれたプレースホルダをすべて置き換える。
+- 概要は、サンプルが提供するものと既定のバリアントに絞る。
+- 正式リリースのプロジェクト識別名と最低対応FSPバージョンを正確に使用する。
+- 対象ハードウェア1項目の下に、キット、CPUボード、インバータボードを記載する。
+- MCU端子、チャネル、周辺インスタンス、周波数、しきい値、部品番号はプロジェクト固有の値を使う。
+- リリースされたプロジェクトに実装されたインターフェース、周辺機能、モジュール、バリアント、保護だけを列挙する。
+- ミドルウェアの概念を重複記述せず、共通のRAMP参照ページへリンクする。
+- 相対リンクと外部製品ページへのリンクをすべて確認する。
+- 検証済みの測定値が得られたら、性能指標のプレースホルダを置き換える。
+
+-->
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

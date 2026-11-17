@@ -1,0 +1,478 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>120度通電ホールセンサモジュールのパラメータ一覧 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">120度通電ホールセンサモジュールのパラメータ一覧</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>120度通電ホールセンサモジュールのパラメータ一覧<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>120度通電ホール制御モジュールで変更できるパラメータと初期値を以下に示します。初期値は、使用するモータやハードウェア構成によって異なる場合があります。</p>
+<p>表1 設定オプション（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>）</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>分類</p></th>
+<th class="head"><p>サブ分類</p></th>
+<th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>通電方式</p></td>
+<td><p>120度通電パターン（First 60またはComplementary）</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>タイムアウトカウント</p></td>
+<td><p>ホール信号検出のタイムアウトしきい値</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>基準電流 [A]</p></td>
+<td><p>Q28変換に使用する基準電流</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最大電圧 [V]</p></td>
+<td><p>駆動電圧指令の上限</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最小電圧 [V]</p></td>
+<td><p>駆動電圧指令の下限</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>速度PI間引き</p></td>
+<td><p>速度PI計算の間に置く制御周期数。0は毎周期の計算を意味します</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>フリーランタイマ周波数 [MHz]</p></td>
+<td><p>ホール速度計算に使用するタイマの周波数</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>起動基準電圧 [V]</p></td>
+<td><p>BOOTモードで使用する基準電圧</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>ホール待機カウント</p></td>
+<td><p>速度計算の開始までに待機するホールイベント数</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>停止判定時間</p></td>
+<td><p>モータが停止したと判定するための時間またはカウント</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最小速度リミット [rpm]</p></td>
+<td><p>起動から駆動制御への移行に使用する最小速度しきい値</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最大速度 [rpm]</p></td>
+<td><p>最大速度しきい値。Q15 pu変換に使用する速度基準</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>速度指令変更ステップ</p></td>
+<td><p>速度指令の最大変更ステップ</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御 KP</p></td>
+<td><p>速度PI制御器の比例ゲイン</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御 KI</p></td>
+<td><p>速度PI制御器の積分ゲイン</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御リミット</p></td>
+<td><p>速度PI積分項に適用する上限</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>ホール割り込みマスク値</p></td>
+<td><p>モジュールが使用するホール割り込みマスク設定</p></td>
+</tr>
+<tr class="row-odd"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過電流リミット [A]</p></td>
+<td><p>過電流リミット</p></td>
+</tr>
+<tr class="row-even"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過電圧リミット [V]</p></td>
+<td><p>過電圧リミット</p></td>
+</tr>
+<tr class="row-odd"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過速度リミット [rpm]</p></td>
+<td><p>過速度リミット</p></td>
+</tr>
+<tr class="row-even"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>低電圧リミット [V]</p></td>
+<td><p>低電圧リミット</p></td>
+</tr>
+<tr class="row-odd"><td><p>モータパラメータ</p></td>
+<td><p>-</p></td>
+<td><p>モータ極対数</p></td>
+<td><p>モータの極対数</p></td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>ホールセンサポート U</p></td>
+<td><p>U相ホール信号に接続されたGPIOポート</p></td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>ホールセンサポート V</p></td>
+<td><p>V相ホール信号に接続されたGPIOポート</p></td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><p>-</p></td>
+<td><p>ホールセンサポート W</p></td>
+<td><p>W相ホール信号に接続されたGPIOポート</p></td>
+</tr>
+</tbody>
+</table>
+<p>表2 設定オプションの初期値（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>）</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>分類</p></th>
+<th class="head"><p>サブ分類</p></th>
+<th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>通電方式</p></td>
+<td><p>MOTOR_120DEG_HALL_FIXED_CONDUCTION_TYPE_COMPLEMENTARY</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>タイムアウトカウント</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>基準電流 [A]</p></td>
+<td><p>1.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最大電圧 [V]</p></td>
+<td><p>22.0</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最小電圧 [V]</p></td>
+<td><p>3.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>速度PI間引き</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>フリーランタイマ周波数 [MHz]</p></td>
+<td><p>RA2T1 : 32 <br> RA4T1 : 50</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>起動基準電圧 [V]</p></td>
+<td><p>3.8</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>ホール待機カウント</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>停止判定時間</p></td>
+<td><p>RA2T1 : 500 <br> RA4T1 : 1000</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最小速度リミット [rpm]</p></td>
+<td><p>550</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>最大速度 [rpm]</p></td>
+<td><p>3000</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>速度指令変更ステップ</p></td>
+<td><p>0.75</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御 KP</p></td>
+<td><p>0.0125</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御 KI</p></td>
+<td><p>0.005</p></td>
+</tr>
+<tr class="row-odd"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>PI制御リミット</p></td>
+<td><p>24.0</p></td>
+</tr>
+<tr class="row-even"><td><p>一般</p></td>
+<td><p>-</p></td>
+<td><p>ホール割り込みマスク値</p></td>
+<td><p>RA2T1 : 7 <br> RA4T1 : 15</p></td>
+</tr>
+<tr class="row-odd"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過電流リミット [A]</p></td>
+<td><p>3.54</p></td>
+</tr>
+<tr class="row-even"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過電圧リミット [V]</p></td>
+<td><p>28.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>過速度リミット [rpm]</p></td>
+<td><p>4500.0</p></td>
+</tr>
+<tr class="row-even"><td><p>保護</p></td>
+<td><p>-</p></td>
+<td><p>低電圧リミット [V]</p></td>
+<td><p>8.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>モータパラメータ</p></td>
+<td><p>-</p></td>
+<td><p>モータ極対数</p></td>
+<td><p>4</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id2">
+<h2>表3 ホールセンサ信号入力ポート<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ホールセンサ入力ポート</p></th>
+<th class="head"><p>RA4T1</p></th>
+<th class="head"><p>RA2T1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>U相入力ポート</p></td>
+<td><p>BSP_IO_PORT_00_PIN_08</p></td>
+<td><p>BSP_IO_PORT_02_PIN_06</p></td>
+</tr>
+<tr class="row-odd"><td><p>V相入力ポート</p></td>
+<td><p>BSP_IO_PORT_00_PIN_06</p></td>
+<td><p>BSP_IO_PORT_04_PIN_09</p></td>
+</tr>
+<tr class="row-even"><td><p>W相入力ポート</p></td>
+<td><p>BSP_IO_PORT_00_PIN_15</p></td>
+<td><p>BSP_IO_PORT_04_PIN_08</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>パラメータの設定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>120度通電ホールモジュールは、ホール信号のエッジを使用して転流パターンを選択し、モータ速度を推定します。パラメータは、モータとホールセンサの設定、起動・停止処理、電圧・速度制御、保護に分類されます。</p>
+<section id="id4">
+<h3>一般<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id5">
+<h4>通電方式<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>120度通電パターンとして<code class="docutils literal notranslate"><span class="pre">First</span> <span class="pre">60</span></code>または<code class="docutils literal notranslate"><span class="pre">Complementary</span></code>を選択します。インバータおよびモータ駆動構成に適合する方式を選択してください。</p>
+</section>
+<section id="id6">
+<h4>タイムアウトカウント<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>ホール信号の活動が失われたことを検出するしきい値を指定します。小さすぎると不要なタイムアウトエラーが発生し、大きすぎると検出が遅れます。</p>
+</section>
+<section id="v">
+<h4>最大電圧と最小電圧 [V]<a class="headerlink" href="#v" title="Link to this heading"></a></h4>
+<p>駆動電圧指令の上限と下限を設定します。DCバス電圧とモータ電流上限に適した値を選択してください。</p>
+</section>
+<section id="pi">
+<h4>速度PI間引き<a class="headerlink" href="#pi" title="Link to this heading"></a></h4>
+<p>速度PI制御器の計算頻度を指定します。<code class="docutils literal notranslate"><span class="pre">0</span></code>にすると、すべての制御周期で計算します。</p>
+</section>
+<section id="mhz">
+<h4>フリーランタイマ周波数 [MHz]<a class="headerlink" href="#mhz" title="Link to this heading"></a></h4>
+<p>ホールエッジ間隔の測定に使用するフリーランタイマの周波数を指定します。タイマ設定と一致させる必要があります。</p>
+</section>
+<section id="id7">
+<h4>起動基準電圧 [V]<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>ホールに基づく速度制御へ移行する前に、起動中に印加する電圧指令を指定します。</p>
+</section>
+<section id="id8">
+<h4>ホール待機カウント<a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<p>速度計算開始までに必要なホールイベント数を指定します。この値は速度推定開始時の動作に影響することがあります。</p>
+</section>
+<section id="id9">
+<h4>停止判定時間<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>モータの停止判定に使用する時間またはカウントを指定します。解釈は、プロジェクトで設定された制御タイミングによって異なります。</p>
+</section>
+<section id="rpm">
+<h4>最小速度リミット [rpm]<a class="headerlink" href="#rpm" title="Link to this heading"></a></h4>
+<p>起動からホール閉ループ速度制御へ切り替える最小速度しきい値を指定します。</p>
+</section>
+<section id="id10">
+<h4>最大速度 [rpm]<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>モジュールが使用する速度スケーリングの基準値を指定します。内部では、他の速度値をこの値に対する相対値として表現します。</p>
+</section>
+<section id="id11">
+<h4>速度指令変更ステップ<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>速度指令の最大変更ステップを指定します。小さくすると加速・減速指令が滑らかになります。</p>
+</section>
+<section id="pi-kppi-kipi">
+<h4>PI制御 KP、PI制御 KI、PI制御リミット<a class="headerlink" href="#pi-kppi-kipi" title="Link to this heading"></a></h4>
+<p>速度PIゲインと積分項の上限を設定します。速度応答と電流を監視しながら、モータと負荷に合わせてゲインを調整してください。</p>
+</section>
+<section id="id12">
+<h4>ホール割り込みマスク値<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>モジュールが使用するホール割り込みマスク設定を指定します。対象ボードのホール割り込み設定と整合させてください。</p>
+</section>
+</section>
+<section id="id13">
+<h3>保護<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<section id="a">
+<h4>過電流リミット [A]<a class="headerlink" href="#a" title="Link to this heading"></a></h4>
+<p>ソフトウェア過電流しきい値を指定します。モータとパワーステージの定格に従って設定してください。</p>
+</section>
+<section id="v-v">
+<h4>過電圧リミット [V]と低電圧リミット [V]<a class="headerlink" href="#v-v" title="Link to this heading"></a></h4>
+<p>過電圧および低電圧検出用のDCバス電圧しきい値を指定します。</p>
+</section>
+<section id="id14">
+<h4>過速度リミット [rpm]<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
+<p>許容する機械速度の最大値を指定します。この上限を超えると、モジュールは過速度エラーを報告します。</p>
+</section>
+</section>
+<section id="id15">
+<h3>モータパラメータ<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<section id="id16">
+<h4>モータ極対数<a class="headerlink" href="#id16" title="Link to this heading"></a></h4>
+<p>モータの極対数を指定します。測定した電気角のホール周期を機械速度へ変換するために使用します。</p>
+</section>
+</section>
+<section id="u-v-w">
+<h3>ホールセンサポート U/V/W<a class="headerlink" href="#u-v-w" title="Link to this heading"></a></h3>
+<p>各ホール信号に接続されたGPIOポートを指定します。ボード配線と、設定した外部割り込み入力に一致させてください。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

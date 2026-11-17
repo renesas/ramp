@@ -1,0 +1,378 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RA8T2 BEMF FOC: 1-Shunt &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="RA8T2 BEMF FOC: 3-shunt Project" href="RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html" />
+    <link rel="prev" title="RA8T1 Hall FOC: 3-shunt Project" href="../MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../index.html">RAMP Sample Projects</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra2t1">MCK_RA2T1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra4t1">MCK_RA4T1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra6t2">MCK_RA6T2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra6t3">MCK_RA6T3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra8t1">MCK_RA8T1</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../index.html#mck-ra8t2">MCK_RA8T2</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">RA8T2 BEMF FOC: 1-Shunt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA8T2 BEMF FOC: 3-shunt Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA8T2 Hall FOC: 1-Shunt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA8T2 Hall FOC: 3-shunt Project</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html">RAMP Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Sample Projects</a></li>
+      <li class="breadcrumb-item active">RA8T2 BEMF FOC: 1-Shunt</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ra8t2-bemf-foc-1-shunt">
+<h1>RA8T2 BEMF FOC: 1-Shunt<a class="headerlink" href="#ra8t2-bemf-foc-1-shunt" title="Link to this heading"></a></h1>
+<p>This RAMP reference project provides sensorless field-oriented control (FOC) using a BEMF observer and single-shunt current reconstruction. It uses the RA8T2 ADC_B driver, not the ADC driver configuration of the RA6T3 or RA8T1 projects.</p>
+<section id="project-identification-card">
+<h2>Project identification card<a class="headerlink" href="#project-identification-card" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Project name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RA8T2_MCILV1_BEMF_1SHUNT_RAMP</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Target hardware</p></td>
+<td><p>MCK-RA8T2 CPU board and MCI-LV-1 inverter</p></td>
+</tr>
+<tr class="row-even"><td><p>FSP board selection</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">board.ra8t2mck</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Recorded FSP version</p></td>
+<td><p>6.7.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Default interface</p></td>
+<td><p>Board switches and VR1</p></td>
+</tr>
+</tbody>
+</table>
+<p>Follow the <a class="reference internal" href="../../../reference/hardware/hw_env_05_ra8t2_cpu_board_setup.html"><span class="std std-doc">RA8T2 board setup</span></a> and <a class="reference internal" href="../../../get_started/prepare_hardware.html"><span class="std std-doc">hardware preparation</span></a>. The motor model and board order code are not inferred from other kits.</p>
+</section>
+<section id="hardware-specifications">
+<h2>Hardware specifications<a class="headerlink" href="#hardware-specifications" title="Link to this heading"></a></h2>
+<section id="board-user-interface">
+<h3>Board user interface<a class="headerlink" href="#board-user-interface" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>MCU pin / input</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VR1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P015</span> <span class="pre">/</span> <span class="pre">AN015</span></code></p></td>
+<td><p>Speed reference</p></td>
+</tr>
+<tr class="row-odd"><td><p>SW1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA00</span></code></p></td>
+<td><p>Start/stop, active high</p></td>
+</tr>
+<tr class="row-even"><td><p>SW2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA07</span></code></p></td>
+<td><p>Error reset, active low</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P614</span></code></p></td>
+<td><p>Operating-status indication, active low</p></td>
+</tr>
+<tr class="row-even"><td><p>LED2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA15</span></code></p></td>
+<td><p>Error indication, active low</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA04</span></code></p></td>
+<td><p>Defined in the application header; no operating function inferred</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software-function-to-mcu-pin-mapping">
+<h3>Software function to MCU pin mapping<a class="headerlink" href="#software-function-to-mcu-pin-mapping" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Software function</p></th>
+<th class="head"><p>MCU pin / peripheral function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HAL U/V/W current channel fields</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P006</span> <span class="pre">/</span> <span class="pre">AN006</span></code>, <code class="docutils literal notranslate"><span class="pre">P008</span> <span class="pre">/</span> <span class="pre">AN008</span></code>, <code class="docutils literal notranslate"><span class="pre">P010</span> <span class="pre">/</span> <span class="pre">AN010</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverter bus voltage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P007</span> <span class="pre">/</span> <span class="pre">AN007</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>U upper / lower PWM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P605</span> <span class="pre">/</span> <span class="pre">GTIOC8A</span></code>, <code class="docutils literal notranslate"><span class="pre">P604</span> <span class="pre">/</span> <span class="pre">GTIOC8B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>V upper / lower PWM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P603</span> <span class="pre">/</span> <span class="pre">GTIOC7A</span></code>, <code class="docutils literal notranslate"><span class="pre">P602</span> <span class="pre">/</span> <span class="pre">GTIOC7B</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>W upper / lower PWM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P612</span> <span class="pre">/</span> <span class="pre">GTIOC9A</span></code>, <code class="docutils literal notranslate"><span class="pre">P613</span> <span class="pre">/</span> <span class="pre">GTIOC9B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>External overcurrent shutdown</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P112</span> <span class="pre">/</span> <span class="pre">GTETRGA</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The HAL selects <strong>1-shunt</strong>. Its U/V/W channel fields are not three independent current measurements in this mode. Check the ADC_B scan sequencing and single-shunt inverter routing; this project does not use a second independent ADC instance in the motor HAL.</p>
+</section>
+<section id="peripheral-functions">
+<h3>Peripheral functions<a class="headerlink" href="#peripheral-functions" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Peripheral</p></th>
+<th class="head"><p>Resource</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ADC_B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">g_adc0</span></code></p></td>
+<td><p>Current-reconstruction samples, DC bus voltage, and VR1</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPT</p></td>
+<td><p>Channels 8, 7, 9 for U, V, W</p></td>
+<td><p>Complementary PWM</p></td>
+</tr>
+<tr class="row-even"><td><p>AGT</p></td>
+<td><p>Channel 0, 1 ms</p></td>
+<td><p>Outer-loop callback <code class="docutils literal notranslate"><span class="pre">rm_motor_outer_cyclic</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>POEG</p></td>
+<td><p>Channel 0 / Group A</p></td>
+<td><p>Active-low external overcurrent shutdown</p></td>
+</tr>
+</tbody>
+</table>
+<p>The motor HAL invokes <code class="docutils literal notranslate"><span class="pre">rm_motor_inner_cyclic</span></code>. The single-shunt trigger phase is U and the ADC-delay adjustment is 1200 timer counts. Do not copy the ADC timing or instance topology from other MCUs.</p>
+</section>
+</section>
+<section id="software-specifications">
+<h2>Software specifications<a class="headerlink" href="#software-specifications" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Supplied generated-code setting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Method / feedback</p></td>
+<td><p>Speed-mode FOC / BEMF observer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Numerical implementation</p></td>
+<td><p>Floating-point PM FOC</p></td>
+</tr>
+<tr class="row-even"><td><p>Nominal DC bus</p></td>
+<td><p>24 V</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU clock / ICLK</p></td>
+<td><p>1 GHz / 250 MHz</p></td>
+</tr>
+<tr class="row-even"><td><p>PWM carrier / inner-period setting</p></td>
+<td><p>10 kHz / 100 us</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modulation / dead time</p></td>
+<td><p>Space-vector PWM / 0.5 us</p></td>
+</tr>
+<tr class="row-even"><td><p>Current sensing</p></td>
+<td><p>1-shunt</p></td>
+</tr>
+<tr class="row-odd"><td><p>Outer-loop / trajectory period</p></td>
+<td><p>1 ms / 1 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>Application speed-reference limit</p></td>
+<td><p>2400 rpm magnitude</p></td>
+</tr>
+<tr class="row-odd"><td><p>Algorithm speed-command limit</p></td>
+<td><p>2650 rpm magnitude</p></td>
+</tr>
+<tr class="row-even"><td><p>Application stop-speed setting</p></td>
+<td><p>400 rpm</p></td>
+</tr>
+<tr class="row-odd"><td><p>Included optional modules</p></td>
+<td><p>PM tuner; linear trajectory</p></td>
+</tr>
+</tbody>
+</table>
+<section id="configuration-consistency">
+<h3>Configuration consistency<a class="headerlink" href="#configuration-consistency" title="Link to this heading"></a></h3>
+<p>The XML HAL period is 50 us, whereas the XML algorithm and supplied generated PWM/HAL use 100 us. The XML three-phase timer period is 15 kHz, and individual XML GPT channel fields differ from generated assignments. Reconcile the FSP settings before regenerating code; the table describes the supplied generated code, not a validated regenerated project.</p>
+</section>
+<section id="protective-stop-processing">
+<h3>Protective stop processing<a class="headerlink" href="#protective-stop-processing" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Detection</p></th>
+<th class="head"><p>Generated setting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Overcurrent</p></td>
+<td><p>3.2 A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bus overvoltage / undervoltage</p></td>
+<td><p>28 V / 6 V</p></td>
+</tr>
+<tr class="row-even"><td><p>Overspeed</p></td>
+<td><p>3000 rpm</p></td>
+</tr>
+<tr class="row-odd"><td><p>External overcurrent</p></td>
+<td><p>Active-low POEG; high-impedance PWM disable setting</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are configured protection values, not hardware ratings. The application limit, algorithm limit, and overspeed trip are distinct.</p>
+</section>
+</section>
+<section id="software-composition">
+<h2>Software composition<a class="headerlink" href="#software-composition" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../reference/application_layer/application_mck_lv.html"><span class="std std-doc">Application layer</span></a>.</p></li>
+<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motor control instance</span></a>: <code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>.</p></li>
+<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">PM FOC algorithm</span></a>: <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>.</p></li>
+<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">BEMF sensor</span></a>: <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>.</p></li>
+<li><p>Motor HAL driver: <code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>, with <code class="docutils literal notranslate"><span class="pre">r_adc_b</span></code>.</p></li>
+<li><p>PM tuner: <code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>.</p></li>
+<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Linear trajectory</span></a>: <code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code>.</p></li>
+</ul>
+</section>
+<section id="supported-variants-and-options">
+<h2>Supported variants and options<a class="headerlink" href="#supported-variants-and-options" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="std std-doc">BEMF 3-shunt project</span></a> and <a class="reference internal" href="RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="std std-doc">Hall 1-shunt project</span></a> are separate references. Their presence does not establish additional QE-selectable combinations, HFI, or AFO in this project.</p>
+<p>After resolving the configuration differences, follow <a class="reference internal" href="../../../get_started/configure_build_program.html"><span class="std std-doc">configure, build, and program</span></a>, <a class="reference internal" href="../../../get_started/verify_motor_operation.html"><span class="std std-doc">verify motor operation</span></a>, and <a class="reference internal" href="../../../troubleshooting/index.html"><span class="std std-doc">troubleshooting</span></a>.</p>
+</section>
+<section id="metrics">
+<h2>Metrics<a class="headerlink" href="#metrics" title="Link to this heading"></a></h2>
+<section id="cpu-utilization">
+<h3>CPU utilization<a class="headerlink" href="#cpu-utilization" title="Link to this heading"></a></h3>
+<p>Not measured for this configuration.</p>
+</section>
+<section id="program-size-and-ram-usage">
+<h3>Program size and RAM usage<a class="headerlink" href="#program-size-and-ram-usage" title="Link to this heading"></a></h3>
+<p>Not established for a reproducible build. Measure with the intended compiler and optimization settings.</p>
+</section>
+</section>
+<section id="configuration-provenance">
+<h2>Configuration provenance<a class="headerlink" href="#configuration-provenance" title="Link to this heading"></a></h2>
+<p>The name comes from <code class="docutils literal notranslate"><span class="pre">.project</span></code>. Settings are taken from <code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">ra_gen/hal_data.c</span></code>, <code class="docutils literal notranslate"><span class="pre">ra_gen/bsp_clock_cfg.h</span></code>, and <code class="docutils literal notranslate"><span class="pre">src/application/main/mtr_main.h</span></code>, relative to the reference project. Supplied generated-code settings are distinguished from conflicting XML settings.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html" class="btn btn-neutral float-left" title="RA8T1 Hall FOC: 3-shunt Project" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html" class="btn btn-neutral float-right" title="RA8T2 BEMF FOC: 3-shunt Project" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

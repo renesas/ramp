@@ -64,6 +64,8 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Voltage Error Compensation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">120-Degree Hall-Sensor Commutation Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">Sensorless 120-Degree Conduction Control</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMF Observer</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
@@ -126,10 +128,12 @@
 <h1>Voltage Error Compensation<a class="headerlink" href="#voltage-error-compensation" title="Link to this heading"></a></h1>
 <p>In the voltage PWM inverter, to prevent the switching elements of the upper and lower sides from creating a short circuit, a dead time during which the two elements are simultaneously turned off is set. Therefore, an error arises between the voltage command value and the voltage that is actually being applied to the motor, degrading the accuracy of control. Voltage error compensation is implemented to reduce this error.</p>
 <p>The voltage error depends on the current (direction and magnitude), dead time, and the switching characteristics of the power elements to be used and this dependency has the characteristics shown below. Voltage error compensation is achieved by applying the inverse voltage pattern of the voltage error (as shown below) to the voltage command value according to the current.</p>
-<div align="center">
-<img src="../../../assets/algorithms/pwm_deadtime_comp.png" Alt="PWM Deadtime Compensation"><br>
-<figurecaption> Figure 1 Example of the Dependency of the Voltage Error on the Current</figurecaption>
-</div>
+<figure class="align-center" id="id1">
+<img alt="PWM Deadtime Compensation" src="../../../_images/pwm_deadtime_comp.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Example of the Dependency of the Voltage Error on the Current</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 
 

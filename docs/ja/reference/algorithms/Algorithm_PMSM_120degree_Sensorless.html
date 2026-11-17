@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>センサレス120度通電制御 &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="適応磁束オブザーバ（AFO）" href="Algorithm_PMSM_AFO.html" />
+    <link rel="prev" title="ホールセンサを使用した120度通電制御" href="Algorithm_PMSM_120degree_Hall.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">センサレス120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+      <li class="breadcrumb-item active">センサレス120度通電制御</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>センサレス120度通電制御<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>永久磁石同期モータ（PMSM）の回転子位置センサを使用せず、誘起電圧のゼロクロスから位置を推定して120度通電制御を行う。120度通電では3相のうち2相を通電し、残る1相の誘起電圧を検出する。各相のゼロクロスから仮想Hallパターンを生成し、60度ごとに通電パターンを切り替える。速度制御はPI制御で行い、PWMには前半60度チョッピングを使用する。</p>
+</section>
+<section id="id3">
+<h2>誘起電圧によるロータ位置推定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>永久磁石が回転すると各相コイルの鎖交磁束が変化し、誘起電圧が発生する。U相コイルにN極が向く位置を電気角 <span class="math notranslate nohighlight">\(\theta=0\)</span> とすると、各相の鎖交磁束は次のように表せる。<span class="math notranslate nohighlight">\(\psi_m\)</span> は永久磁石磁束である。</p>
+<div class="math notranslate nohighlight">
+\[
+\psi_u = \psi_m\cos\theta, \qquad
+\psi_v = \psi_m\cos\left(\theta-\frac{2\pi}{3}\right), \qquad
+\psi_w = \psi_m\cos\left(\theta+\frac{2\pi}{3}\right)
+\]</div>
+<p>回転角速度を <span class="math notranslate nohighlight">\(\omega\)</span> とすると、資料の電圧極性では各相の誘起電圧は次式となる。誘起電圧は鎖交磁束に対して位相が <span class="math notranslate nohighlight">\(\pi/2\)</span> 進む。</p>
+<div class="math notranslate nohighlight">
+\[
+e_u=\frac{d\psi_u}{dt}=-\omega\psi_m\sin\theta, \qquad
+e_v=\frac{d\psi_v}{dt}=-\omega\psi_m\sin\left(\theta-\frac{2\pi}{3}\right), \qquad
+e_w=\frac{d\psi_w}{dt}=-\omega\psi_m\sin\left(\theta+\frac{2\pi}{3}\right)
+\]</div>
+<p>120度通電中は通電していない相の誘起電圧を検出し、仮想モータ中点電圧との比較でゼロクロスを判定する。ゼロクロスは電気角1周期に合計6回発生するため、60度ごとの位置情報が得られる。</p>
+<p><img alt="誘起電圧と鎖交磁束の位相およびゼロクロス" src="../../../_images/sensorless120_bemf_zero_cross.png" /></p>
+<p>図1 誘起電圧のゼロクロス</p>
+<p>各相電圧と仮想モータ中点電圧の大小関係から相ごとのパターンを作成し、その位相を <span class="math notranslate nohighlight">\(\pi/6\)</span> ずらして仮想Hallパターンを生成する。この位相補正量は速度推定値から算出する。仮想Hallパターンに基づいて通電相を切り替える。</p>
+<p><img alt="誘起電圧から生成する仮想Hallパターン" src="../../../_images/sensorless120_virtual_hall.png" /></p>
+<p>図2 仮想Hallパターンと120度通電区間</p>
+</section>
+<section id="id4">
+<h2>速度検出<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>タイマをフリーランニングさせ、誘起電圧のゼロクロスごとにカウンタ値を取り込む。同じ相のゼロクロス間は電気角 <span class="math notranslate nohighlight">\(2\pi\)</span> に相当する。タイマのカウント周波数を <span class="math notranslate nohighlight">\(f_{cnt}\)</span>、電気角1周期に対応するカウンタ差分を <span class="math notranslate nohighlight">\(\Delta C\)</span> とすると、回転速度 <span class="math notranslate nohighlight">\(\omega\)</span> は次式で求める。</p>
+<div class="math notranslate nohighlight">
+\[\omega = \frac{2\pi f_{cnt}}{\Delta C}\]</div>
+<p><img alt="ゼロクロス時のタイマ取り込みとカウンタ差分" src="../../../_images/sensorless120_speed_measurement.png" /></p>
+<p>図3 ゼロクロス間のカウンタ差分による回転速度演算</p>
+</section>
+<section id="pi">
+<h2>速度PI制御<a class="headerlink" href="#pi" title="Link to this heading"></a></h2>
+<p>速度指令値 <span class="math notranslate nohighlight">\(\omega^*\)</span> と検出した回転速度 <span class="math notranslate nohighlight">\(\omega\)</span> の偏差をPI制御し、電圧指令値 <span class="math notranslate nohighlight">\(V^*\)</span> を生成する。</p>
+<div class="math notranslate nohighlight">
+\[V^* = K_{P\omega}(\omega^*-\omega) + K_{I\omega}\int(\omega^*-\omega)\,dt\]</div>
+<p>ここで、<span class="math notranslate nohighlight">\(K_{P\omega}\)</span> は比例ゲイン、<span class="math notranslate nohighlight">\(K_{I\omega}\)</span> は積分ゲインである。</p>
+</section>
+<section id="pwm">
+<h2>PWMによる電圧制御<a class="headerlink" href="#pwm" title="Link to this heading"></a></h2>
+<p>PWMのデューティを変化させてモータへの平均電圧を調整する。オン時間を <span class="math notranslate nohighlight">\(T_{ON}\)</span>、オフ時間を <span class="math notranslate nohighlight">\(T_{OFF}\)</span> とすると、デューティは次式で表される。</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Duty}=\frac{T_{ON}}{T_{ON}+T_{OFF}}\times100\%\]</div>
+<p><img alt="PWMデューティによる平均電圧の調整" src="../../../_images/sensorless120_pwm_control.png" /></p>
+<p>図4 PWMデューティと平均電圧</p>
+<p>変調率 <span class="math notranslate nohighlight">\(m\)</span> は、電圧指令値 <span class="math notranslate nohighlight">\(V^*\)</span> とインバータ母線電圧 <span class="math notranslate nohighlight">\(E\)</span> を用いて次のように定義し、PWMデューティ設定に反映する。</p>
+<div class="math notranslate nohighlight">
+\[m=\frac{V^*}{E}\]</div>
+<p>本サンプルソフトウェアは前半60度チョッピングを使用する。通電期間の前半60度をチョッピングし、非相補方式または相補方式でPWM信号を出力する。</p>
+<p><img alt="非相補前半60度チョッピングの波形" src="../../../_images/sensorless120_pwm_non_complementary.png" /></p>
+<p>図5 非相補前半60度チョッピング時の出力波形</p>
+<p><img alt="相補前半60度チョッピングの波形" src="../../../_images/sensorless120_pwm_complementary.png" /></p>
+<p>図6 相補前半60度チョッピング時の出力波形</p>
+</section>
+<section id="id5">
+<h2>センサレス制御時の始動方法<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>停止中は回転による誘起電圧が発生しないため、ゼロクロスからロータ位置を推定できない。始動時はロータ位置によらず通電パターンを強制的に切り替えて回転磁界を作り、モータを同期速度へ引き込むオープンループ始動を行う。</p>
+<p>サンプルソフトウェアでは、始動用電圧で駆動した後、オープンループで速度指令を立ち上げる。誘起電圧を検出できる速度に達すると、速度PI制御へ移行する。</p>
+<p><img alt="オープンループ始動から速度PI制御への移行" src="../../../_images/sensorless120_startup.png" /></p>
+<p>図7 センサレス制御の始動シーケンス</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Algorithm_PMSM_120degree_Hall.html" class="btn btn-neutral float-left" title="ホールセンサを使用した120度通電制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_AFO.html" class="btn btn-neutral float-right" title="適応磁束オブザーバ（AFO）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

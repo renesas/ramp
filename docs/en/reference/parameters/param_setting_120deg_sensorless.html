@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor 120-deg Conduction Control Sensorless &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor PM FOC Parameter Guidance" href="param_setting_pm_foc.html" />
+    <link rel="prev" title="Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance" href="param_setting_120deg_hall.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch" style="padding: 0.5em 1.618em; border-top: 1px solid #4e4a4a;">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor 120-deg Conduction Control Sensorless</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor 120-deg Conduction Control Sensorless</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-120-deg-conduction-control-sensorless">
+<h1>Motor 120-deg Conduction Control Sensorless<a class="headerlink" href="#motor-120-deg-conduction-control-sensorless" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor PM FOC middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>) and how each parameter affects motor-control behavior.</p>
+<section id="setting-parameters">
+<h2>Setting Parameters<a class="headerlink" href="#setting-parameters" title="Link to this heading"></a></h2>
+<p>The 120-degree sensorless module uses open-loop startup and BEMF pattern changes for commutation and speed estimation. After startup, speed PI control adjusts the drive voltage. The parameters are grouped into startup, BEMF detection, voltage and speed control, and protection.</p>
+<section id="voltage-and-speed-control">
+<h3>Voltage and Speed Control<a class="headerlink" href="#voltage-and-speed-control" title="Link to this heading"></a></h3>
+<section id="conduction-type">
+<h4>Conduction Type<a class="headerlink" href="#conduction-type" title="Link to this heading"></a></h4>
+<p>Select the 120-degree conduction pattern: <code class="docutils literal notranslate"><span class="pre">First</span> <span class="pre">60</span></code> or <code class="docutils literal notranslate"><span class="pre">Complementary</span></code>. The selection must match the inverter and motor-drive configuration.</p>
+</section>
+<section id="timeout-count">
+<h4>Timeout Count<a class="headerlink" href="#timeout-count" title="Link to this heading"></a></h4>
+<p>Specify the threshold for detecting that expected BEMF pattern changes have stopped. A smaller value detects a stall sooner but can cause nuisance errors at low speed.</p>
+</section>
+<section id="maximum-and-minimum-voltage-v">
+<h4>Maximum and Minimum Voltage (V)<a class="headerlink" href="#maximum-and-minimum-voltage-v" title="Link to this heading"></a></h4>
+<p>Set the upper and lower bounds of the drive voltage reference used by speed PI control.</p>
+</section>
+<section id="maximum-speed-rpm">
+<h4>Maximum Speed (rpm)<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h4>
+<p>Specify the speed scaling base used by the module. Other speed values are represented relative to this value internally.</p>
+</section>
+<section id="speed-pi-decimation-and-freerun-timer-frequency-mhz">
+<h4>Speed PI Decimation and Freerun Timer Frequency (MHz)<a class="headerlink" href="#speed-pi-decimation-and-freerun-timer-frequency-mhz" title="Link to this heading"></a></h4>
+<p>Set the speed PI calculation interval and the frequency of the free-running timer used for BEMF period measurement. A decimation value of <code class="docutils literal notranslate"><span class="pre">0</span></code> calculates the PI every control period; the timer frequency must match the hardware configuration.</p>
+</section>
+<section id="step-of-speed-reference-change">
+<h4>Step of Speed Reference Change<a class="headerlink" href="#step-of-speed-reference-change" title="Link to this heading"></a></h4>
+<p>Specify the maximum change in the speed reference per control period. A lower value makes acceleration and deceleration commands smoother.</p>
+</section>
+<section id="pi-control-kp-pi-control-ki-and-pi-control-limit">
+<h4>PI Control KP, PI Control KI, and PI Control Limit<a class="headerlink" href="#pi-control-kp-pi-control-ki-and-pi-control-limit" title="Link to this heading"></a></h4>
+<p>Set the speed PI gains and the limit on its integral term. Tune the gains for the motor and load while monitoring speed response and current.</p>
+</section>
+<section id="stop-bemf-v">
+<h4>Stop BEMF (V)<a class="headerlink" href="#stop-bemf-v" title="Link to this heading"></a></h4>
+<p>Specify the BEMF threshold used by the stop-judgment logic.</p>
+</section>
+<section id="boot-reference-voltage-v-and-maximum-voltage-for-boot-v">
+<h4>Boot reference voltage (V) and Maximum voltage for BOOT (V)<a class="headerlink" href="#boot-reference-voltage-v-and-maximum-voltage-for-boot-v" title="Link to this heading"></a></h4>
+<p>Set the initial voltage reference and the maximum voltage used during boot and rotor draw-in. Higher values can improve startup torque but increase current.</p>
+</section>
+<section id="pwm-carrier-period-microseconds">
+<h4>PWM Carrier Period (Microseconds)<a class="headerlink" href="#pwm-carrier-period-microseconds" title="Link to this heading"></a></h4>
+<p>Specify the PWM carrier period used by the sensorless timing calculations. Keep it synchronized with the PWM configuration.</p>
+</section>
+<section id="adjusting-angle">
+<h4>Adjusting Angle<a class="headerlink" href="#adjusting-angle" title="Link to this heading"></a></h4>
+<p>Specify the timing adjustment between BEMF zero-crossing detection and the next commutation. Adjust it based on measured commutation timing and motor behavior.</p>
+</section>
+<section id="voltage-ramp-up-time-and-voltage-constant-adjust-time-ms">
+<h4>Voltage Ramp-up Time and Voltage Constant Adjust Time [ms]<a class="headerlink" href="#voltage-ramp-up-time-and-voltage-constant-adjust-time-ms" title="Link to this heading"></a></h4>
+<p>Specify the startup voltage ramp and the duration for which each draw-in voltage stage is held. These settings affect startup smoothness and rotor alignment.</p>
+</section>
+<section id="min-commutation-count">
+<h4>Min Commutation Count<a class="headerlink" href="#min-commutation-count" title="Link to this heading"></a></h4>
+<p>Specify the minimum number of carrier interrupts between accepted commutations. This suppresses invalid BEMF transitions immediately after commutation. Recheck this value if the carrier period or maximum motor speed changes.</p>
+</section>
+<section id="reverse-brake-count">
+<h4>Reverse Brake Count<a class="headerlink" href="#reverse-brake-count" title="Link to this heading"></a></h4>
+<p>Specify the additional draw-in hold cycles used when restarting after a direction reversal. The count is based on the speed-control cycle.</p>
+</section>
+<section id="open-loop-start-speed-and-start-voltage">
+<h4>Open-Loop Start Speed and Start Voltage<a class="headerlink" href="#open-loop-start-speed-and-start-voltage" title="Link to this heading"></a></h4>
+<p>Specify the speed and voltage references at the beginning of open-loop acceleration.</p>
+</section>
+<section id="open-loop-mode2-speed-and-mode-3-speed">
+<h4>Open-Loop Mode2 Speed and Mode 3 Speed<a class="headerlink" href="#open-loop-mode2-speed-and-mode-3-speed" title="Link to this heading"></a></h4>
+<p>Specify the speed thresholds at which open-loop acceleration advances to the next mode. Set the thresholds in increasing order.</p>
+</section>
+<section id="open-loop-speed-and-voltage-increase-rates">
+<h4>Open-Loop Speed and Voltage Increase Rates<a class="headerlink" href="#open-loop-speed-and-voltage-increase-rates" title="Link to this heading"></a></h4>
+<p>Set the speed-reference increase rates for modes 1 and 2 and the voltage-reference increase rates for modes 2 and 3. These rates determine the open-loop acceleration profile.</p>
+</section>
+<section id="open-loop-maximum-voltage-v">
+<h4>Open-Loop Maximum Voltage (V)<a class="headerlink" href="#open-loop-maximum-voltage-v" title="Link to this heading"></a></h4>
+<p>Specify the maximum open-loop voltage reference. Reaching this limit causes the module to transition to speed PI control.</p>
+</section>
+</section>
+<section id="protection">
+<h3>Protection<a class="headerlink" href="#protection" title="Link to this heading"></a></h3>
+<section id="limit-of-overcurrent-a">
+<h4>Limit of Overcurrent (A)<a class="headerlink" href="#limit-of-overcurrent-a" title="Link to this heading"></a></h4>
+<p>Specify the software overcurrent threshold. Set it according to the motor and power-stage ratings.</p>
+</section>
+<section id="limit-of-overvoltage-v-and-limit-of-low-voltage-v">
+<h4>Limit of Overvoltage (V) and Limit of Low-Voltage (V)<a class="headerlink" href="#limit-of-overvoltage-v-and-limit-of-low-voltage-v" title="Link to this heading"></a></h4>
+<p>Specify the DC bus voltage thresholds for overvoltage and low-voltage detection.</p>
+</section>
+<section id="limit-of-overspeed-rpm">
+<h4>Limit of Overspeed (rpm)<a class="headerlink" href="#limit-of-overspeed-rpm" title="Link to this heading"></a></h4>
+<p>Specify the maximum allowed mechanical speed. The module reports an overspeed error when the limit is exceeded.</p>
+</section>
+</section>
+<section id="motor-parameter">
+<h3>Motor Parameter<a class="headerlink" href="#motor-parameter" title="Link to this heading"></a></h3>
+<section id="pole-pairs">
+<h4>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h4>
+<p>Specify the number of pole pairs of the motor. This value is used to convert the measured electrical BEMF period to mechanical speed.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_120deg_hall.html" class="btn btn-neutral float-left" title="Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-right" title="Motor PM FOC Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Renesas Electronics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

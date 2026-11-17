@@ -100,10 +100,12 @@
 <h2>FSP Motor Modules<a class="headerlink" href="#fsp-motor-modules" title="Link to this heading"></a></h2>
 <p>Motor modules can be found in the latest FSP releases. More information about Motor modules can be found in the <a class="reference external" href="https://renesas.github.io/fsp/group___r_e_n_e_s_a_s___m_o_t_o_r___m_o_d_u_l_e_s.html">Renesas FSP Documentation</a> page.</p>
 <p>After successful installation of e<sup>2</sup> studio with FSP, user can <a class="reference external" href="https://www.youtube.com/watch?v=ZMruqez3SA8">start a new RA project</a> and visually confirm the Motor modules in the FSP configuration as shown in the figure below by invoking ① configuration.xml file, ② New stack and selecting ③ Motor.</p>
-<div align="center">
-    <img src="../../../assets/startup/Motor_stack_in_e2s_FSP.png" Alt="Motor stack in FSP"><br>
-    <figurecaption> Motor modules in FSP </figurecaption>
-</div>
+<figure class="align-center" id="id1">
+<img alt="Motor stack in FSP" src="../../../_images/Motor_stack_in_e2s_FSP.png" />
+<figcaption>
+<p><span class="caption-text">Motor modules in FSP</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="replacing-fsp-pack-to-enable-modules-under-development">
 <h2>Replacing FSP Pack to enable modules under development<a class="headerlink" href="#replacing-fsp-pack-to-enable-modules-under-development" title="Link to this heading"></a></h2>
@@ -114,17 +116,22 @@
 <ul class="simple">
 <li><p>Select Help &gt; CMSIS Packs Management &gt; Renesas RA. The following screen will be displayed.</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/CMSIS_Pack_management.png" Alt="CMSIS Pack management" width="400"><br>
-    <figurecaption> CMSIS Pack Management </figurecaption>
-</div><br>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../../../_images/CMSIS_Pack_management.png"><img alt="CMSIS Pack management" src="../../../_images/CMSIS_Pack_management.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">CMSIS Pack Management</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>Select “Show in System Explorer …” and the following “packs” folder is displayed.</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Pack_folder.png" Alt="packs folder"><br>
-    <figurecaption> packs folder </figurecaption>
-</div>
+<figure class="align-center" id="id3">
+<img alt="packs folder" src="../../../_images/Pack_folder.png" />
+<figcaption>
+<p><span class="caption-text">packs folder</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="overwrite-renesas-ra-x-x-0-pack">
 <h3>2. Overwrite Renesas.RA.x.x.0.pack<a class="headerlink" href="#overwrite-renesas-ra-x-x-0-pack" title="Link to this heading"></a></h3>
@@ -133,10 +140,13 @@
 <li><p>Rename the pack that you have received (Renesas.RA.x.x.0.x.pack) to Renesas.RA.x.x.0.pack</p></li>
 <li><p>Copy the renamed file to the “packs” folder by overwriting</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Overwrite_pack.png" Alt="Overwrite pack" width="400"><br>
-    <figurecaption> Replacing pack file </figurecaption>
-</div>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../../../_images/Overwrite_pack.png"><img alt="Overwrite pack" src="../../../_images/Overwrite_pack.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Replacing pack file</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="extracting-modules">
 <h3>3. Extracting modules<a class="headerlink" href="#extracting-modules" title="Link to this heading"></a></h3>
@@ -144,24 +154,33 @@
 <ul class="simple">
 <li><p>Copy the pack file received “Renesas.RA.x.x.0.x.pack” to the same folder, change extension to .zip and extract it</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Extract_XML_files.png" Alt="Extract XML files" width="600"><br>
-    <figurecaption> Renamed pack file to zip file extension for extraction </figurecaption>
-</div><br>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../../../_images/Extract_XML_files.png"><img alt="Extract XML files" src="../../../_images/Extract_XML_files.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Renamed pack file to zip file extension for extraction</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>Copy the motor-related XML files located in “.module_descriptions” folder of the extracted file</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/module_description_folder.png" Alt="module_descriptions folder" width="600"><br>
-    <figurecaption> module_descriptions folder </figurecaption>
-</div><br>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../../../_images/module_description_folder.png"><img alt="module_descriptions folder" src="../../../_images/module_description_folder.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">module_descriptions folder</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>Copy the following XML files to the “modules” folder one level up (normally, e<sup>2</sup> studio extracts and copies them)</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Copy_XML_files.png" Alt="Copy XML files" width="800"><br>
-    <figurecaption> Copy XML files to modules folder </figurecaption>
-</div><br>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/Copy_XML_files.png"><img alt="Copy XML files" src="../../../_images/Copy_XML_files.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Copy XML files to modules folder</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>delete Renesas.RA.x.x.0.x.zip file and Renesas.RA.x.x.0.x folder</p></li>
 </ul>
@@ -172,33 +191,43 @@
 <li><p>change Renesas.RA.x.x.0.pack to Renesas.RA.x.x.0.zip</p></li>
 <li><p>extract Renesas.RA.x.x.0.zip with directories.</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Extracted_zip.png" Alt="Extracted folder" width="800"><br>
-    <figurecaption> Extracted folder </figurecaption>
-</div><br>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/Extracted_zip.png"><img alt="Extracted folder" src="../../../_images/Extracted_zip.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Extracted folder</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>edit toolingSupport.xml file with editor like Notepad++ to add the modules as shown in figure below</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Modify_toolingSupport_xml.png" Alt="Adding modules to toolingSupport.xml"><br>
-    <figurecaption> Add modules to toolingSupport.xml </figurecaption>
-</div><br>
+<figure class="align-center" id="id9">
+<img alt="Adding modules to toolingSupport.xml" src="../../../_images/Modify_toolingSupport_xml.png" />
+<figcaption>
+<p><span class="caption-text">Add modules to toolingSupport.xml</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>save toolingSupport.xml file</p></li>
 <li><p>compress to .zip without directories and change the .zip extension to Renesas.x.x.0.pack. To compress without directories using 7zip, do the following</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Compress_to_zip.png" Alt="Compress to zip"><br>
-    <figurecaption> Compress to .zip </figurecaption>
-</div><br>
+<figure class="align-center" id="id10">
+<img alt="Compress to zip" src="../../../_images/Compress_to_zip.png" />
+<figcaption>
+<p><span class="caption-text">Compress to .zip</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>cut and paste the renamed .pack file to the working folder (.packs folder), which should be one level up if user was operating on the extracted “Renesas.RA.x.x.0” folder</p></li>
 <li><p>delete the “Renesas.RA.x.x.0” folder and “Renesas.RA.x.x.0.zip” file</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Delete_zip_and_its_expanded_folder.png" Alt="Delete ZIP" width="600"><br>
-    <figurecaption> Delete .zip file and its extracted folder </figurecaption>
-</div><br>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../../../_images/Delete_zip_and_its_expanded_folder.png"><img alt="Delete ZIP" src="../../../_images/Delete_zip_and_its_expanded_folder.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Delete .zip file and its extracted folder</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <ul class="simple">
 <li><p>Restart e<sup>2</sup> studio</p></li>
 </ul>
@@ -208,10 +237,12 @@
 <ul class="simple">
 <li><p>Inspect the Motor module in FSP Configuration and visually confirm that the new modules were added</p></li>
 </ul>
-<div align="center">
-    <img src="../../../assets/startup/Successful_Module_added.png" Alt="Successfully added modules"><br>
-    <figurecaption> Modules added successfully </figurecaption>
-</div><br>
+<figure class="align-center" id="id12">
+<img alt="Successfully added modules" src="../../../_images/Successful_Module_added.png" />
+<figcaption>
+<p><span class="caption-text">Modules added successfully</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p><em>End of Document</em></p>
 </section>
 </section>
