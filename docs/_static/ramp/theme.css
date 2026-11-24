@@ -1,0 +1,326 @@
+/* RAMP skin for sphinx_rtd_theme.
+ *
+ * Maps the design tokens (tokens.css) onto the classes of the base theme. The
+ * theme package itself is never edited; this file loads after the theme's CSS.
+ * All colors come from var(--ramp-*).
+ */
+
+/* ---- Page and typography ------------------------------------------------ */
+
+body,
+.wy-body-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content {
+  background: var(--ramp-bg);
+  color: var(--ramp-text);
+  font-family: var(--ramp-font);
+}
+
+.wy-nav-content {
+  max-width: 62rem;
+}
+
+h1, h2, h3, h4, h5, h6,
+.rst-content h1, .rst-content h2, .rst-content h3,
+.rst-content h4, .rst-content h5, .rst-content h6,
+legend {
+  font-family: var(--ramp-font);
+  color: var(--ramp-text);
+}
+
+.rst-content h1 {
+  border-bottom: 2px solid var(--ramp-accent);
+  padding-bottom: var(--ramp-space-2);
+}
+
+a,
+.rst-content a {
+  color: var(--ramp-link);
+}
+a:hover,
+.rst-content a:hover {
+  color: var(--ramp-link-hover);
+}
+.rst-content a:visited {
+  color: var(--ramp-link-visited);
+}
+
+/* Footer and breadcrumbs */
+.wy-breadcrumbs li a,
+footer,
+footer p,
+.rst-footer-buttons + hr + div {
+  color: var(--ramp-text-muted);
+}
+.wy-breadcrumbs > li > a {
+  color: var(--ramp-link);
+}
+footer hr,
+.rst-content hr {
+  border-color: var(--ramp-border);
+}
+.rst-footer-buttons .btn {
+  background: var(--ramp-bg-alt) !important;
+  color: var(--ramp-text) !important;
+  border: 1px solid var(--ramp-border) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Sidebar ------------------------------------------------------------ */
+
+.wy-nav-side,
+.wy-side-scroll {
+  background: var(--ramp-side-bg);
+}
+
+.wy-side-nav-search,
+.wy-nav-top {
+  background: var(--ramp-header-bg);
+  color: var(--ramp-on-brand);
+}
+.wy-side-nav-search > a,
+.wy-side-nav-search .wy-dropdown > a,
+.wy-nav-top a {
+  color: var(--ramp-on-brand);
+}
+.wy-side-nav-search input[type="text"] {
+  background: var(--ramp-bg);
+  color: var(--ramp-text);
+  border: 1px solid transparent;
+  border-radius: var(--ramp-radius-sm);
+  box-shadow: none;
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: var(--ramp-accent);
+}
+.wy-menu-vertical a {
+  color: var(--ramp-side-text);
+}
+.wy-menu-vertical a:hover {
+  background: var(--ramp-side-hover);
+  color: #ffffff;
+}
+.wy-menu-vertical li.current {
+  background: var(--ramp-side-current);
+}
+.wy-menu-vertical li.current a {
+  color: var(--ramp-side-text);
+  border-right: 1px solid var(--ramp-side-border);
+}
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on a {
+  background: var(--ramp-side-current);
+  color: #ffffff;
+}
+.wy-menu-vertical li.toctree-l1.current > a {
+  border-top: 1px solid var(--ramp-side-border);
+  border-bottom: 1px solid var(--ramp-side-border);
+}
+.wy-menu-vertical li.current a:hover {
+  background: var(--ramp-side-hover);
+}
+.wy-menu-vertical li ul li a {
+  color: var(--ramp-side-muted);
+}
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a,
+.wy-menu-vertical li.toctree-l4.current > a,
+.wy-menu-vertical li.toctree-l4.current li.toctree-l5 > a {
+  background: var(--ramp-side-hover);
+}
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a {
+  color: var(--ramp-side-text);
+}
+.wy-nav-side .wy-side-nav-search .version,
+.rst-versions {
+  color: var(--ramp-side-muted);
+}
+
+/* ---- Code --------------------------------------------------------------- */
+
+.rst-content code,
+.rst-content tt,
+code {
+  background: var(--ramp-code-bg);
+  border: 1px solid var(--ramp-border);
+  border-radius: var(--ramp-radius-sm);
+  color: var(--ramp-inline-code-text);
+  font-family: var(--ramp-font-mono);
+}
+.rst-content div[class^="highlight"],
+.rst-content pre.literal-block {
+  background: var(--ramp-code-bg);
+  border: 1px solid var(--ramp-border);
+  border-radius: var(--ramp-radius-sm);
+}
+.rst-content div[class^="highlight"] pre,
+.rst-content pre.literal-block,
+.rst-content code.literal,
+.highlight pre {
+  color: var(--ramp-code-text);
+  font-family: var(--ramp-font-mono);
+}
+.rst-content div[class^="highlight"] pre,
+.rst-content pre.literal-block {
+  background: transparent;
+}
+/* inside a code block, `code` must not get the inline-code box */
+.rst-content pre code,
+.rst-content div[class^="highlight"] code {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* ---- Tables ------------------------------------------------------------- */
+
+.rst-content table.docutils,
+.wy-table-bordered-all,
+.rst-content table.docutils td,
+.wy-table-bordered-all td,
+.rst-content table.docutils th,
+.wy-table-bordered-all th {
+  border-color: var(--ramp-border);
+}
+.rst-content table.docutils td,
+.wy-table-backed,
+.wy-table-odd td,
+.wy-table-striped tr:nth-child(2n-1) td,
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td {
+  background: var(--ramp-bg);
+  color: var(--ramp-text);
+}
+.wy-table-odd td,
+.wy-table-striped tr:nth-child(2n-1) td,
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td {
+  background: var(--ramp-table-stripe);
+}
+.wy-table thead,
+.rst-content table.docutils thead,
+.rst-content table.docutils thead th,
+.wy-table-bordered-all thead th {
+  background: var(--ramp-table-head-bg);
+  color: var(--ramp-text);
+}
+.rst-content table.field-list td,
+.rst-content table.field-list th {
+  background: transparent;
+}
+/* Wide tables scroll instead of overflowing the page. */
+.rst-content .wy-table-responsive {
+  max-width: 100%;
+}
+
+/* ---- Admonitions -------------------------------------------------------- */
+
+.rst-content .admonition,
+.rst-content .note,
+.rst-content .seealso,
+.rst-content .important,
+.rst-content .hint,
+.rst-content .tip {
+  color: var(--ramp-text);
+  border-radius: var(--ramp-radius-sm);
+}
+.rst-content .note,
+.rst-content .seealso,
+.rst-content .admonition-todo,
+.rst-content .admonition {
+  background: var(--ramp-note-bg);
+}
+.rst-content .note .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .admonition .admonition-title {
+  background: var(--ramp-note-title);
+  color: #ffffff;
+}
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .important {
+  background: var(--ramp-tip-bg);
+}
+.rst-content .tip .admonition-title,
+.rst-content .hint .admonition-title,
+.rst-content .important .admonition-title {
+  background: var(--ramp-tip-title);
+  color: #ffffff;
+}
+.rst-content .warning,
+.rst-content .attention,
+.rst-content .caution {
+  background: var(--ramp-warn-bg);
+  color: var(--ramp-text);
+}
+.rst-content .warning .admonition-title,
+.rst-content .attention .admonition-title,
+.rst-content .caution .admonition-title {
+  background: var(--ramp-warn-title);
+  color: #ffffff;
+}
+.rst-content .danger,
+.rst-content .error {
+  background: var(--ramp-danger-bg);
+  color: var(--ramp-text);
+}
+.rst-content .danger .admonition-title,
+.rst-content .error .admonition-title {
+  background: var(--ramp-danger-title);
+  color: #ffffff;
+}
+
+/* ---- Images and figures ------------------------------------------------- */
+
+/* Figures and screenshots are drawn for a white page: in dark mode they keep a
+   white panel instead of being recolored. */
+.rst-content img {
+  background: var(--ramp-image-panel);
+  max-width: 100%;
+  height: auto;
+}
+.rst-content .sd-card img,
+.rst-content img.no-panel {
+  background: transparent;
+}
+.rst-content .figure p.caption,
+.rst-content figcaption {
+  color: var(--ramp-text-muted);
+}
+.rst-content .math,
+mjx-container {
+  color: var(--ramp-text);
+}
+.MathJax svg,
+mjx-container svg {
+  max-width: 100%;
+}
+.rst-content div.math,
+.rst-content mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---- Language switch (sidebar) ------------------------------------------ */
+
+.ramp-lang-switch {
+  padding: 0.5em 1.618em;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--ramp-on-brand);
+}
+.ramp-lang-switch a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ---- Focus -------------------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ramp-accent);
+  outline-offset: 2px;
+}

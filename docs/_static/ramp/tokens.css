@@ -1,0 +1,193 @@
+/* RAMP design tokens.
+ *
+ * The only place where colors, radii and spacing are defined. Everything else
+ * (theme.css, components.css) reads these custom properties, so a rebrand is a
+ * change to this file alone.
+ *
+ * Appearance modes (see theme-toggle.js):
+ *   light   html[data-theme="light"]
+ *   dark    html[data-theme="dark"]
+ *   system  no attribute: follows prefers-color-scheme
+ *
+ * The brand palette below is a placeholder in the Renesas blue family; confirm
+ * it with the branding guidelines before publishing.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --ramp-brand: #2a289d;
+  --ramp-brand-strong: #1d1b75;
+  --ramp-on-brand: #ffffff;
+  --ramp-accent: #ffc000;
+  /* Header strip of the sidebar and the mobile top bar */
+  --ramp-header-bg: #2a289d;
+
+  /* Surfaces and text */
+  --ramp-bg: #ffffff;
+  --ramp-bg-alt: #f4f5f9;
+  --ramp-text: #1f2230;
+  --ramp-text-muted: #596075;
+  --ramp-border: #d9dce6;
+
+  /* Links */
+  --ramp-link: #2a289d;
+  --ramp-link-hover: #4b49d1;
+  --ramp-link-visited: #6a3f9c;
+
+  /* Code */
+  --ramp-code-bg: #f4f5f9;
+  --ramp-code-text: #1f2230;
+  --ramp-inline-code-text: #b3261e;
+
+  /* Sidebar (dark in both modes, like the base theme) */
+  --ramp-side-bg: #14134a;
+  --ramp-side-text: #d6d8f0;
+  --ramp-side-muted: #9a9dc8;
+  --ramp-side-hover: #25236f;
+  --ramp-side-current: #33308f;
+  --ramp-side-border: #3a3880;
+
+  /* Tables */
+  --ramp-table-head-bg: #eceef6;
+  --ramp-table-stripe: #f7f8fc;
+
+  /* Admonitions: background / title background / title text */
+  --ramp-note-bg: #eaf1fb;
+  --ramp-note-title: #2f6db5;
+  --ramp-tip-bg: #e6f6ef;
+  --ramp-tip-title: #1f8a5b;
+  --ramp-warn-bg: #fff3dc;
+  --ramp-warn-title: #b86e00;
+  --ramp-danger-bg: #fdeaea;
+  --ramp-danger-title: #c0392b;
+
+  /* Cards */
+  --ramp-card-bg: #ffffff;
+  --ramp-card-border: #d9dce6;
+  --ramp-card-shadow: 0 1px 2px rgba(20, 19, 74, 0.06), 0 2px 8px rgba(20, 19, 74, 0.06);
+  --ramp-card-shadow-hover: 0 2px 4px rgba(20, 19, 74, 0.1), 0 8px 20px rgba(20, 19, 74, 0.12);
+
+  /* Panel behind images that were drawn for a white page */
+  --ramp-image-panel: transparent;
+
+  /* Shape and spacing */
+  --ramp-radius: 8px;
+  --ramp-radius-sm: 4px;
+  --ramp-space-1: 0.25rem;
+  --ramp-space-2: 0.5rem;
+  --ramp-space-3: 1rem;
+  --ramp-space-4: 1.5rem;
+  --ramp-space-5: 2.5rem;
+
+  /* Type */
+  --ramp-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --ramp-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* Dark values, written once as a block and applied twice below (explicit dark
+   and system dark): CSS has no way to share one rule between an attribute
+   selector and a media query. Keep the two blocks identical. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ramp-brand: #6d6ff2;
+  --ramp-brand-strong: #8f91ff;
+  --ramp-on-brand: #ffffff;
+  --ramp-accent: #ffc000;
+  --ramp-header-bg: #1e1f5c;
+
+  --ramp-bg: #14161c;
+  --ramp-bg-alt: #1c1f27;
+  --ramp-text: #e4e6ec;
+  --ramp-text-muted: #a3a8b8;
+  --ramp-border: #323744;
+
+  --ramp-link: #9ea1ff;
+  --ramp-link-hover: #c0c2ff;
+  --ramp-link-visited: #c39df2;
+
+  --ramp-code-bg: #1c1f27;
+  --ramp-code-text: #e4e6ec;
+  --ramp-inline-code-text: #ff9d94;
+
+  --ramp-side-bg: #0d0e18;
+  --ramp-side-text: #d0d3e4;
+  --ramp-side-muted: #8e93ad;
+  --ramp-side-hover: #1b1d33;
+  --ramp-side-current: #272a4d;
+  --ramp-side-border: #2a2d45;
+
+  --ramp-table-head-bg: #232733;
+  --ramp-table-stripe: #191c24;
+
+  --ramp-note-bg: #172338;
+  --ramp-note-title: #3d7cc9;
+  --ramp-tip-bg: #14291f;
+  --ramp-tip-title: #2a9d6c;
+  --ramp-warn-bg: #33270f;
+  --ramp-warn-title: #c27a0c;
+  --ramp-danger-bg: #351a1a;
+  --ramp-danger-title: #cf4a3a;
+
+  --ramp-card-bg: #1c1f27;
+  --ramp-card-border: #323744;
+  --ramp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ramp-card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.45);
+
+  --ramp-image-panel: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+
+    --ramp-brand: #6d6ff2;
+    --ramp-brand-strong: #8f91ff;
+    --ramp-on-brand: #ffffff;
+    --ramp-accent: #ffc000;
+    --ramp-header-bg: #1e1f5c;
+
+    --ramp-bg: #14161c;
+    --ramp-bg-alt: #1c1f27;
+    --ramp-text: #e4e6ec;
+    --ramp-text-muted: #a3a8b8;
+    --ramp-border: #323744;
+
+    --ramp-link: #9ea1ff;
+    --ramp-link-hover: #c0c2ff;
+    --ramp-link-visited: #c39df2;
+
+    --ramp-code-bg: #1c1f27;
+    --ramp-code-text: #e4e6ec;
+    --ramp-inline-code-text: #ff9d94;
+
+    --ramp-side-bg: #0d0e18;
+    --ramp-side-text: #d0d3e4;
+    --ramp-side-muted: #8e93ad;
+    --ramp-side-hover: #1b1d33;
+    --ramp-side-current: #272a4d;
+    --ramp-side-border: #2a2d45;
+
+    --ramp-table-head-bg: #232733;
+    --ramp-table-stripe: #191c24;
+
+    --ramp-note-bg: #172338;
+    --ramp-note-title: #3d7cc9;
+    --ramp-tip-bg: #14291f;
+    --ramp-tip-title: #2a9d6c;
+    --ramp-warn-bg: #33270f;
+    --ramp-warn-title: #c27a0c;
+    --ramp-danger-bg: #351a1a;
+    --ramp-danger-title: #cf4a3a;
+
+    --ramp-card-bg: #1c1f27;
+    --ramp-card-border: #323744;
+    --ramp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --ramp-card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.45);
+
+    --ramp-image-panel: #ffffff;
+  }
+}
