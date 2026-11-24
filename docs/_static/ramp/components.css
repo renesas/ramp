@@ -1,0 +1,223 @@
+/* RAMP components: appearance toggle, landing-page cards, numbered steps and
+ * the layered architecture map. Built on sphinx-design (cards) and plain
+ * containers (architecture map); colors and shape come from tokens.css.
+ */
+
+/* ---- Appearance toggle (sidebar) ---------------------------------------- */
+
+.ramp-theme-toggle {
+  display: flex;
+  justify-content: center;
+  gap: var(--ramp-space-1);
+  padding: 0.5em 1.618em 0.9em;
+}
+.ramp-theme-toggle button {
+  flex: 0 0 3rem;
+  height: 2rem;
+  padding: 0.25em 0.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--ramp-on-brand);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--ramp-radius-sm);
+  cursor: pointer;
+}
+.ramp-theme-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.ramp-theme-toggle button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.ramp-theme-toggle button[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1d1b75;
+  font-weight: 600;
+}
+
+/* ---- Cards (sphinx-design) ---------------------------------------------- */
+
+.rst-content .sd-card {
+  background: var(--ramp-card-bg);
+  color: var(--ramp-text);
+  border: 1px solid var(--ramp-card-border);
+  border-radius: var(--ramp-radius);
+  box-shadow: var(--ramp-card-shadow);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.rst-content .sd-card.sd-card-hover:hover {
+  border-color: var(--ramp-brand);
+  box-shadow: var(--ramp-card-shadow-hover);
+  transform: translateY(-1px);
+}
+.rst-content .sd-card .sd-card-header,
+.rst-content .sd-card .sd-card-footer {
+  background: var(--ramp-bg-alt);
+  border-color: var(--ramp-card-border);
+  color: var(--ramp-text);
+}
+.rst-content .sd-card-title {
+  color: var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .sd-card-text {
+  color: var(--ramp-text-muted);
+}
+.rst-content .sd-card a,
+.rst-content .sd-card a:visited {
+  text-decoration: none;
+}
+.rst-content .sd-card .sd-card-body > p:last-child {
+  margin-bottom: 0;
+}
+.rst-content .sd-card svg.sd-octicon {
+  vertical-align: -0.15em;
+  margin-right: 0.35em;
+  color: var(--ramp-brand);
+  fill: currentColor;
+}
+html[data-theme="dark"] .rst-content .sd-card svg.sd-octicon {
+  color: var(--ramp-link);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .rst-content .sd-card svg.sd-octicon {
+    color: var(--ramp-link);
+  }
+}
+
+/* Numbered workflow steps: add `:class-container: ramp-steps` to the grid. */
+.rst-content .ramp-steps {
+  counter-reset: ramp-step;
+  max-width: 44rem;
+}
+/* Connector between consecutive steps: the gap under each step's number circle. */
+.rst-content .ramp-steps .sd-col {
+  position: relative;
+}
+.rst-content .ramp-steps .sd-col:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1rem + 0.8em);
+  top: calc(100% - 0.4rem);
+  height: 1.4rem;
+  border-left: 2px solid var(--ramp-brand);
+  opacity: 0.45;
+}
+.rst-content .ramp-steps .sd-card-title::before {
+  counter-increment: ramp-step;
+  content: counter(ramp-step);
+  display: inline-block;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.5em;
+  line-height: 1.6em;
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--ramp-on-brand);
+  background: var(--ramp-brand);
+  border-radius: 50%;
+}
+
+/* ---- Architecture map (see reference/middleware_instances.md) ----------- */
+/* Same geometry as docs/assets/reference/ramp_architecture_overview.png:
+ * Application / Motor Control full width, Trajectory (1/4) + Algorithm (3/4),
+ * Tuner + MC HAL Driver + MC Sensor under Algorithm, FSP HAL full width, left
+ * rail labels. One column in data-flow order below 768px. */
+
+.rst-content .ramp-arch {
+  --ramp-rail: 7.5rem;
+  display: grid;
+  grid-template-columns: var(--ramp-rail) repeat(12, minmax(0, 1fr));
+  gap: var(--ramp-space-2);
+  margin: var(--ramp-space-4) 0;
+}
+.rst-content .ramp-arch .ramp-box {
+  position: relative;
+  padding: var(--ramp-space-2) var(--ramp-space-3);
+  background: var(--ramp-card-bg);
+  color: var(--ramp-text);
+  border: 2px solid var(--ramp-text-muted);
+  border-bottom-width: 6px;
+  border-radius: var(--ramp-radius-sm);
+  font-size: 0.9rem;
+}
+.rst-content .ramp-arch .ramp-box > p {
+  margin: 0 0 var(--ramp-space-1);
+}
+.rst-content .ramp-arch .ramp-box > p:first-child {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.rst-content .ramp-arch .ramp-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rst-content .ramp-arch .ramp-box code {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.rst-content .ramp-arch .ramp-box li {
+  list-style: none;
+  margin: 0 0 var(--ramp-space-1);
+  line-height: 1.35;
+}
+
+.ramp-arch .ramp-box-app     { grid-column: 2 / 14; grid-row: 1; border-bottom-width: 2px; }
+.ramp-arch .ramp-box-control { grid-column: 2 / 14; grid-row: 2; margin-top: var(--ramp-space-4); }
+.ramp-arch .ramp-box-traj    { grid-column: 2 / 5;  grid-row: 3; }
+.ramp-arch .ramp-box-algo    { grid-column: 5 / 14; grid-row: 3; }
+.ramp-arch .ramp-box-tuner   { grid-column: 5 / 8;  grid-row: 4; }
+.ramp-arch .ramp-box-hal     { grid-column: 8 / 11; grid-row: 4; }
+.ramp-arch .ramp-box-sensor  { grid-column: 11 / 14; grid-row: 4; }
+.ramp-arch .ramp-box-fsp     { grid-column: 2 / 14; grid-row: 5; margin-top: var(--ramp-space-4); border-bottom-width: 6px; }
+
+/* Dashed tier separators (accent color, as in the figure). */
+.ramp-arch .ramp-box-control::before,
+.ramp-arch .ramp-box-fsp::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--ramp-space-3) - 2px);
+  left: calc(-1 * var(--ramp-rail) - var(--ramp-space-2));
+  right: 0;
+  border-top: 3px dashed var(--ramp-accent);
+}
+
+/* Left rail labels */
+.rst-content .ramp-arch .ramp-rail {
+  align-self: center;
+  grid-column: 1;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ramp-text-muted);
+}
+.ramp-arch .ramp-rail-middleware { grid-row: 2 / 5; }
+.ramp-arch .ramp-rail-fsp        { grid-row: 5; }
+.rst-content .ramp-arch .ramp-rail p { margin: 0; }
+
+.rst-content .ramp-arch .ramp-box-pending {
+  border-style: dashed;
+  color: var(--ramp-text-muted);
+}
+
+@media (max-width: 768px) {
+  .rst-content .ramp-arch {
+    display: flex;
+    flex-direction: column;
+  }
+  .rst-content .ramp-arch .ramp-rail {
+    display: none;
+  }
+  .ramp-arch .ramp-box-control::before,
+  .ramp-arch .ramp-box-fsp::before {
+    left: 0;
+  }
+}
