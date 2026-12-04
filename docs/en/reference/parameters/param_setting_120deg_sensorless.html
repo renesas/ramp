@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motor 120-deg Conduction Control Sensorless &mdash; RAMP Documentation</title>
+  <title>Motor 120-degree Sensorless Parameter Guidance &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,8 +29,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Motor PM FOC Parameter Guidance" href="param_setting_pm_foc.html" />
-    <link rel="prev" title="Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance" href="param_setting_120deg_hall.html" />
+    <link rel="next" title="Motor Control Parameter Guidance" href="param_setting_control.html" />
+    <link rel="prev" title="Motor 120-degree Hall Parameter Guidance" href="param_setting_120deg_hall.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -89,16 +90,28 @@
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor 120-deg Conduction Control Sensorless</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hall Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor 120-degree Sensorless Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Control Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driver Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Motor Sensor AFO Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">Position Sensorless High Frequency Injection (HFI) Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linear Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PM Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#control-and-trajectory">Control and trajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
@@ -126,7 +139,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
           <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
-      <li class="breadcrumb-item active">Motor 120-deg Conduction Control Sensorless</li>
+      <li class="breadcrumb-item active">Motor 120-degree Sensorless Parameter Guidance</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -135,108 +148,153 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="motor-120-deg-conduction-control-sensorless">
-<h1>Motor 120-deg Conduction Control Sensorless<a class="headerlink" href="#motor-120-deg-conduction-control-sensorless" title="Link to this heading"></a></h1>
-<p>This page explains the configuration parameters of the Motor PM FOC middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>) and how each parameter affects motor-control behavior.</p>
-<section id="setting-parameters">
-<h2>Setting Parameters<a class="headerlink" href="#setting-parameters" title="Link to this heading"></a></h2>
-<p>The 120-degree sensorless module uses open-loop startup and BEMF pattern changes for commutation and speed estimation. After startup, speed PI control adjusts the drive voltage. The parameters are grouped into startup, BEMF detection, voltage and speed control, and protection.</p>
-<section id="voltage-and-speed-control">
-<h3>Voltage and Speed Control<a class="headerlink" href="#voltage-and-speed-control" title="Link to this heading"></a></h3>
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-120-degree-sensorless-parameter-guidance">
+<h1>Motor 120-degree Sensorless Parameter Guidance<a class="headerlink" href="#motor-120-degree-sensorless-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor 120-degree Sensorless middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>) and how each parameter affects motor-control behavior.</p>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r__120_d_e_g___s_e_n_s_o_r_l_e_s_s___f_i_x_e_d.html">Motor 120-degree Sensorless middleware (rm_motor_120deg_sensorless_fixed) in the FSP documentation</a></p>
+<p>Use the configuration delivered with the applicable RAMP sample project as the starting point for the target motor and inverter.</p>
+<section id="motor-parameters">
+<h2>Motor parameters<a class="headerlink" href="#motor-parameters" title="Link to this heading"></a></h2>
+<section id="pole-pairs">
+<h3>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h3>
+<p>Defines the number of motor pole pairs.</p>
+<p>Set this value to one-half of the total number of motor poles specified by the motor manufacturer. It is used to convert the measured time between commutations into mechanical speed, so a wrong value scales the measured speed.</p>
+</section>
+</section>
+<section id="conduction">
+<h2>Conduction<a class="headerlink" href="#conduction" title="Link to this heading"></a></h2>
 <section id="conduction-type">
-<h4>Conduction Type<a class="headerlink" href="#conduction-type" title="Link to this heading"></a></h4>
-<p>Select the 120-degree conduction pattern: <code class="docutils literal notranslate"><span class="pre">First</span> <span class="pre">60</span></code> or <code class="docutils literal notranslate"><span class="pre">Complementary</span></code>. The selection must match the inverter and motor-drive configuration.</p>
+<h3>Conduction Type<a class="headerlink" href="#conduction-type" title="Link to this heading"></a></h3>
+<p>Selects the 120-degree conduction pattern: <strong>First 60</strong> or <strong>Complementary</strong>.</p>
+<p>The selection defines which commutation patterns the Motor Algorithm sends to the HAL Driver. See <a class="reference internal" href="../algorithms/Algorithm_PMSM_120degree_Sensorless.html"><span class="std std-doc">Sensorless 120-Degree Conduction Control</span></a> for the difference between the two. Select the type that suits the inverter and the application, and verify the result on the motor.</p>
 </section>
-<section id="timeout-count">
-<h4>Timeout Count<a class="headerlink" href="#timeout-count" title="Link to this heading"></a></h4>
-<p>Specify the threshold for detecting that expected BEMF pattern changes have stopped. A smaller value detects a stall sooner but can cause nuisance errors at low speed.</p>
+<section id="pwm-carrier-period-microsecond">
+<h3>PWM Carrier Period [microsecond]<a class="headerlink" href="#pwm-carrier-period-microsecond" title="Link to this heading"></a></h3>
+<p>Defines the PWM carrier period used by the Motor Algorithm to convert the open-loop speed into the commutation timing.</p>
+<p>Set it to the PWM carrier period of the HAL Driver. The timing counts of this page are counted in carrier periods (one count for each ADC conversion), so review them when the carrier period changes.</p>
 </section>
-<section id="maximum-and-minimum-voltage-v">
-<h4>Maximum and Minimum Voltage (V)<a class="headerlink" href="#maximum-and-minimum-voltage-v" title="Link to this heading"></a></h4>
-<p>Set the upper and lower bounds of the drive voltage reference used by speed PI control.</p>
 </section>
-<section id="maximum-speed-rpm">
-<h4>Maximum Speed (rpm)<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h4>
-<p>Specify the speed scaling base used by the module. Other speed values are represented relative to this value internally.</p>
+<section id="start-up-rotor-alignment">
+<h2>Start-up: rotor alignment<a class="headerlink" href="#start-up-rotor-alignment" title="Link to this heading"></a></h2>
+<p>The motor starts with two alignment stages. Each stage applies a different commutation pattern, to pull the rotor to a known position. In each stage the voltage is ramped up from zero to the boot voltage and then held. After the second stage, the open-loop acceleration starts.</p>
+<section id="boot-reference-voltage-v">
+<h3>Boot Reference Voltage [V]<a class="headerlink" href="#boot-reference-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the voltage reached at the end of each alignment ramp and held during the alignment.</p>
+<p>Increase the value if the rotor does not align reliably; a value that is too high increases the current and can cause a sudden movement of the rotor.</p>
 </section>
-<section id="speed-pi-decimation-and-freerun-timer-frequency-mhz">
-<h4>Speed PI Decimation and Freerun Timer Frequency (MHz)<a class="headerlink" href="#speed-pi-decimation-and-freerun-timer-frequency-mhz" title="Link to this heading"></a></h4>
-<p>Set the speed PI calculation interval and the frequency of the free-running timer used for BEMF period measurement. A decimation value of <code class="docutils literal notranslate"><span class="pre">0</span></code> calculates the PI every control period; the timer frequency must match the hardware configuration.</p>
+<section id="maximum-voltage-for-boot-v">
+<h3>Maximum Voltage for BOOT [V]<a class="headerlink" href="#maximum-voltage-for-boot-v" title="Link to this heading"></a></h3>
+<p>Limits the voltage during the alignment and the first open-loop modes.</p>
+<p>Set it equal to or higher than <strong>Boot Reference Voltage</strong>, otherwise the boot voltage is clamped to this limit. It also limits the voltage increase of the second open-loop mode.</p>
 </section>
-<section id="step-of-speed-reference-change">
-<h4>Step of Speed Reference Change<a class="headerlink" href="#step-of-speed-reference-change" title="Link to this heading"></a></h4>
-<p>Specify the maximum change in the speed reference per control period. A lower value makes acceleration and deceleration commands smoother.</p>
+<section id="voltage-ramp-up-time">
+<h3>Voltage Ramp-up Time<a class="headerlink" href="#voltage-ramp-up-time" title="Link to this heading"></a></h3>
+<p>Defines the number of steps used to ramp the voltage from zero to <strong>Boot Reference Voltage</strong> in each alignment stage.</p>
+<p>A larger value gives a slower and smoother increase of the current.</p>
 </section>
-<section id="pi-control-kp-pi-control-ki-and-pi-control-limit">
-<h4>PI Control KP, PI Control KI, and PI Control Limit<a class="headerlink" href="#pi-control-kp-pi-control-ki-and-pi-control-limit" title="Link to this heading"></a></h4>
-<p>Set the speed PI gains and the limit on its integral term. Tune the gains for the motor and load while monitoring speed response and current.</p>
-</section>
-<section id="stop-bemf-v">
-<h4>Stop BEMF (V)<a class="headerlink" href="#stop-bemf-v" title="Link to this heading"></a></h4>
-<p>Specify the BEMF threshold used by the stop-judgment logic.</p>
-</section>
-<section id="boot-reference-voltage-v-and-maximum-voltage-for-boot-v">
-<h4>Boot reference voltage (V) and Maximum voltage for BOOT (V)<a class="headerlink" href="#boot-reference-voltage-v-and-maximum-voltage-for-boot-v" title="Link to this heading"></a></h4>
-<p>Set the initial voltage reference and the maximum voltage used during boot and rotor draw-in. Higher values can improve startup torque but increase current.</p>
-</section>
-<section id="pwm-carrier-period-microseconds">
-<h4>PWM Carrier Period (Microseconds)<a class="headerlink" href="#pwm-carrier-period-microseconds" title="Link to this heading"></a></h4>
-<p>Specify the PWM carrier period used by the sensorless timing calculations. Keep it synchronized with the PWM configuration.</p>
-</section>
-<section id="adjusting-angle">
-<h4>Adjusting Angle<a class="headerlink" href="#adjusting-angle" title="Link to this heading"></a></h4>
-<p>Specify the timing adjustment between BEMF zero-crossing detection and the next commutation. Adjust it based on measured commutation timing and motor behavior.</p>
-</section>
-<section id="voltage-ramp-up-time-and-voltage-constant-adjust-time-ms">
-<h4>Voltage Ramp-up Time and Voltage Constant Adjust Time [ms]<a class="headerlink" href="#voltage-ramp-up-time-and-voltage-constant-adjust-time-ms" title="Link to this heading"></a></h4>
-<p>Specify the startup voltage ramp and the duration for which each draw-in voltage stage is held. These settings affect startup smoothness and rotor alignment.</p>
-</section>
-<section id="min-commutation-count">
-<h4>Min Commutation Count<a class="headerlink" href="#min-commutation-count" title="Link to this heading"></a></h4>
-<p>Specify the minimum number of carrier interrupts between accepted commutations. This suppresses invalid BEMF transitions immediately after commutation. Recheck this value if the carrier period or maximum motor speed changes.</p>
+<section id="voltage-constant-adjust-time">
+<h3>Voltage Constant Adjust Time<a class="headerlink" href="#voltage-constant-adjust-time" title="Link to this heading"></a></h3>
+<p>Defines how long the boot voltage is held in each alignment stage, counted in speed-control periods. Although the FSP Configurator labels it in milliseconds, the value is compared directly with a counter that increments once per speed-control period, so the hold time is this value multiplied by the speed-control period.</p>
+<p>Increase the value if the rotor needs more time to settle, for example with a high inertia or a high friction load. A value that is too long delays the start.</p>
 </section>
 <section id="reverse-brake-count">
-<h4>Reverse Brake Count<a class="headerlink" href="#reverse-brake-count" title="Link to this heading"></a></h4>
-<p>Specify the additional draw-in hold cycles used when restarting after a direction reversal. The count is based on the speed-control cycle.</p>
+<h3>Reverse Brake Count<a class="headerlink" href="#reverse-brake-count" title="Link to this heading"></a></h3>
+<p>Defines the additional holding time of the first alignment stage when the motor is restarted after a direction reversal.</p>
+<p>The count is added to <strong>Voltage Constant Adjust Time</strong> and, like it, is counted in speed-control periods. Increase the value if the motor does not align properly when reversed while it is still rotating.</p>
 </section>
-<section id="open-loop-start-speed-and-start-voltage">
-<h4>Open-Loop Start Speed and Start Voltage<a class="headerlink" href="#open-loop-start-speed-and-start-voltage" title="Link to this heading"></a></h4>
-<p>Specify the speed and voltage references at the beginning of open-loop acceleration.</p>
 </section>
-<section id="open-loop-mode2-speed-and-mode-3-speed">
-<h4>Open-Loop Mode2 Speed and Mode 3 Speed<a class="headerlink" href="#open-loop-mode2-speed-and-mode-3-speed" title="Link to this heading"></a></h4>
-<p>Specify the speed thresholds at which open-loop acceleration advances to the next mode. Set the thresholds in increasing order.</p>
+<section id="start-up-open-loop-acceleration">
+<h2>Start-up: open-loop acceleration<a class="headerlink" href="#start-up-open-loop-acceleration" title="Link to this heading"></a></h2>
+<p>After the alignment, the Motor Algorithm accelerates the motor with forced commutation in three modes. In mode 1 the speed increases at constant voltage. In mode 2 the speed and the voltage increase together. In mode 3 the voltage increases at constant speed, until the open-loop maximum voltage is reached and the speed PI control takes over.</p>
+<section id="open-loop-start-speed-rpm-and-open-loop-start-voltage-v">
+<h3>Open-Loop Start Speed [rpm] and Open-Loop Start Voltage [V]<a class="headerlink" href="#open-loop-start-speed-rpm-and-open-loop-start-voltage-v" title="Link to this heading"></a></h3>
+<p>Define the speed reference and the voltage at the beginning of the open-loop acceleration.</p>
+<p>The start voltage must produce enough torque to start the rotation from the aligned position.</p>
 </section>
-<section id="open-loop-speed-and-voltage-increase-rates">
-<h4>Open-Loop Speed and Voltage Increase Rates<a class="headerlink" href="#open-loop-speed-and-voltage-increase-rates" title="Link to this heading"></a></h4>
-<p>Set the speed-reference increase rates for modes 1 and 2 and the voltage-reference increase rates for modes 2 and 3. These rates determine the open-loop acceleration profile.</p>
+<section id="open-loop-mode-2-speed-rpm-and-mode-3-speed-rpm">
+<h3>Open-Loop Mode 2 Speed [rpm] and Mode 3 Speed [rpm]<a class="headerlink" href="#open-loop-mode-2-speed-rpm-and-mode-3-speed-rpm" title="Link to this heading"></a></h3>
+<p>Define the speed at which the open-loop acceleration moves from mode 1 to mode 2 and from mode 2 to mode 3.</p>
+<p>Set them in increasing order. The Mode 3 speed is also the speed at which the open-loop acceleration ends, and from which the speed PI reference starts. Set it high enough for the BEMF to be detected reliably, based on the motor constant.</p>
+</section>
+<section id="open-loop-speed-increase-rates-modes-1-and-2-and-voltage-increase-rates-modes-2-and-3">
+<h3>Open-Loop Speed Increase Rates (modes 1 and 2) and Voltage Increase Rates (modes 2 and 3)<a class="headerlink" href="#open-loop-speed-increase-rates-modes-1-and-2-and-voltage-increase-rates-modes-2-and-3" title="Link to this heading"></a></h3>
+<p>Define how fast the speed reference and the voltage reference increase in each open-loop mode, per control period.</p>
+<p>These rates determine the open-loop acceleration profile. High rates can cause a loss of synchronism in a high-inertia system; low rates lengthen the start-up.</p>
 </section>
 <section id="open-loop-maximum-voltage-v">
-<h4>Open-Loop Maximum Voltage (V)<a class="headerlink" href="#open-loop-maximum-voltage-v" title="Link to this heading"></a></h4>
-<p>Specify the maximum open-loop voltage reference. Reaching this limit causes the module to transition to speed PI control.</p>
+<h3>Open-Loop Maximum Voltage [V]<a class="headerlink" href="#open-loop-maximum-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the voltage at which the open-loop acceleration ends.</p>
+<p>When the voltage reference reaches this value, the Motor Algorithm switches to the speed PI control, which starts from this voltage. Set it high enough to sustain the motor at the Mode 3 speed under load.</p>
+</section>
+</section>
+<section id="bemf-detection-and-commutation">
+<h2>BEMF detection and commutation<a class="headerlink" href="#bemf-detection-and-commutation" title="Link to this heading"></a></h2>
+<section id="adjusting-angle">
+<h3>Adjusting Angle<a class="headerlink" href="#adjusting-angle" title="Link to this heading"></a></h3>
+<p>Defines a timing correction applied to the delay between the BEMF zero crossing and the next commutation, in carrier periods.</p>
+<p>The nominal delay is 30 electrical degrees, estimated from the last two commutation intervals. A positive value shortens the delay, which advances the commutation; a negative value lengthens it. Adjust the value from the measured commutation timing and the motor behavior.</p>
+</section>
+<section id="min-commutation-count">
+<h3>Min Commutation Count<a class="headerlink" href="#min-commutation-count" title="Link to this heading"></a></h3>
+<p>Defines the minimum number of carrier periods between two accepted commutations, and the minimum length used for the blanking time that follows each commutation.</p>
+<p>In closed-loop operation, a zero crossing is accepted only after this count and after three quarters of the previous commutation interval. The blanking time suppresses the false transitions caused by the commutation. Review it when the carrier period or the maximum speed changes.</p>
+</section>
+<section id="stop-bemf-v">
+<h3>Stop BEMF [V]<a class="headerlink" href="#stop-bemf-v" title="Link to this heading"></a></h3>
+<p>Defines the neutral-voltage level below which the motor is considered stopped after a stop command.</p>
+<p>After a stop, the Motor Algorithm sets an internal stop-wait flag and clears it when the neutral voltage falls below this value. The flag can be read through the API of the module (<code class="docutils literal notranslate"><span class="pre">WaitStopFlagGet</span></code>), but it is not available through the Control instance. The Motor Algorithm does not use it to delay a restart, so do not issue a new run command while the motor is still coasting; start only after the neutral voltage has fallen below this value. Set the value above the voltage noise at standstill and below the voltage at the lowest speed at which the motor must be considered still rotating.</p>
+</section>
+<section id="timeout-count">
+<h3>Timeout Count<a class="headerlink" href="#timeout-count" title="Link to this heading"></a></h3>
+<p>Defines the time without commutation after which a BEMF timeout error is reported, counted in carrier periods.</p>
+<p>The count is active only during the speed PI control, not during the alignment or the open-loop acceleration, and restarts at every commutation. A smaller value detects a stall sooner but can cause nuisance errors at the lowest speed. Set it above the commutation interval at the lowest speed of the PI control.</p>
+</section>
+</section>
+<section id="speed-control">
+<h2>Speed control<a class="headerlink" href="#speed-control" title="Link to this heading"></a></h2>
+<section id="maximum-speed-rpm">
+<h3>Maximum Speed [rpm]<a class="headerlink" href="#maximum-speed-rpm" title="Link to this heading"></a></h3>
+<p>Defines the speed scaling base: all speed values inside the module are expressed relative to it.</p>
+<p>Set it at or above the highest speed commanded in the application. It also scales the speed reference exchanged with the Trajectory instance. Changing it changes the meaning of the speed-dependent parameters, so review the PI gains after changing it.</p>
+</section>
+<section id="step-of-speed-reference-change">
+<h3>Step of Speed Reference Change<a class="headerlink" href="#step-of-speed-reference-change" title="Link to this heading"></a></h3>
+<p>Defines the maximum change of the speed reference per control period during the speed PI control.</p>
+<p>A lower value gives smoother acceleration and deceleration. The limited reference starts from the final open-loop speed and moves toward the commanded speed. The limit is applied in addition to the slew rate of the Trajectory instance, if one is used.</p>
+</section>
+<section id="speed-pi-decimation-and-freerun-timer-frequency-mhz">
+<h3>Speed PI Decimation and Freerun Timer Frequency [MHz]<a class="headerlink" href="#speed-pi-decimation-and-freerun-timer-frequency-mhz" title="Link to this heading"></a></h3>
+<p>Speed PI Decimation defines how often the speed PI controller is calculated. Set it to <code class="docutils literal notranslate"><span class="pre">0</span></code> to calculate it at every speed-control period; a value of N calculates it every N+1 periods.</p>
+<p>Freerun Timer Frequency defines the frequency of the free-running timer used to measure the time between commutations. Set it to the actual frequency of the timer configured in the project; the speed measurement is proportional to it. The value must be different from zero.</p>
+</section>
+<section id="pi-control-kp-pi-control-ki-pi-control-limit">
+<h3>PI Control KP, PI Control KI, PI Control Limit<a class="headerlink" href="#pi-control-kp-pi-control-ki-pi-control-limit" title="Link to this heading"></a></h3>
+<p>Define the proportional gain, the integral gain, and the integral-term limit of the speed PI controller.</p>
+<p>The controller works on the speed error expressed relative to <strong>Maximum Speed</strong>, so the gains depend on that value. Tune the gains for the motor and load while monitoring the speed response and the phase current. The controller output is the drive voltage.</p>
+</section>
+<section id="maximum-voltage-v-and-minimum-voltage-v">
+<h3>Maximum Voltage [V] and Minimum Voltage [V]<a class="headerlink" href="#maximum-voltage-v-and-minimum-voltage-v" title="Link to this heading"></a></h3>
+<p>Define the upper and lower limit of the drive voltage generated by the speed PI controller.</p>
+<p>Set the maximum voltage according to the DC bus voltage and the motor current capability. Keep the minimum voltage low enough not to force torque at low speed commands.</p>
 </section>
 </section>
 <section id="protection">
-<h3>Protection<a class="headerlink" href="#protection" title="Link to this heading"></a></h3>
+<h2>Protection<a class="headerlink" href="#protection" title="Link to this heading"></a></h2>
 <section id="limit-of-overcurrent-a">
-<h4>Limit of Overcurrent (A)<a class="headerlink" href="#limit-of-overcurrent-a" title="Link to this heading"></a></h4>
-<p>Specify the software overcurrent threshold. Set it according to the motor and power-stage ratings.</p>
+<h3>Limit of Overcurrent [A]<a class="headerlink" href="#limit-of-overcurrent-a" title="Link to this heading"></a></h3>
+<p>Defines the software overcurrent threshold.</p>
+<p>Set it below the maximum current supported by the inverter and the current-sensing path, and above the maximum current of normal operation including start-up.</p>
 </section>
 <section id="limit-of-overvoltage-v-and-limit-of-low-voltage-v">
-<h4>Limit of Overvoltage (V) and Limit of Low-Voltage (V)<a class="headerlink" href="#limit-of-overvoltage-v-and-limit-of-low-voltage-v" title="Link to this heading"></a></h4>
-<p>Specify the DC bus voltage thresholds for overvoltage and low-voltage detection.</p>
+<h3>Limit of Overvoltage [V] and Limit of Low-Voltage [V]<a class="headerlink" href="#limit-of-overvoltage-v-and-limit-of-low-voltage-v" title="Link to this heading"></a></h3>
+<p>Define the DC bus voltage thresholds for the overvoltage and low-voltage errors.</p>
+<p>Set the overvoltage threshold below the maximum voltage permitted by the inverter, leaving margin for regenerative voltage rise. Set the low-voltage threshold above the minimum voltage required for valid inverter and control operation.</p>
 </section>
 <section id="limit-of-overspeed-rpm">
-<h4>Limit of Overspeed (rpm)<a class="headerlink" href="#limit-of-overspeed-rpm" title="Link to this heading"></a></h4>
-<p>Specify the maximum allowed mechanical speed. The module reports an overspeed error when the limit is exceeded.</p>
-</section>
-</section>
-<section id="motor-parameter">
-<h3>Motor Parameter<a class="headerlink" href="#motor-parameter" title="Link to this heading"></a></h3>
-<section id="pole-pairs">
-<h4>Pole Pairs<a class="headerlink" href="#pole-pairs" title="Link to this heading"></a></h4>
-<p>Specify the number of pole pairs of the motor. This value is used to convert the measured electrical BEMF period to mechanical speed.</p>
-</section>
+<h3>Limit of Overspeed [rpm]<a class="headerlink" href="#limit-of-overspeed-rpm" title="Link to this heading"></a></h3>
+<p>Defines the mechanical speed at which the overspeed error is reported.</p>
+<p>Set it above <strong>Maximum Speed</strong>, with margin for normal speed ripple and overshoot, and below the lowest speed limit of the motor, inverter, or load.</p>
 </section>
 </section>
 </section>
@@ -245,14 +303,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="param_setting_120deg_hall.html" class="btn btn-neutral float-left" title="Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-right" title="Motor PM FOC Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="param_setting_120deg_hall.html" class="btn btn-neutral float-left" title="Motor 120-degree Hall Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_control.html" class="btn btn-neutral float-right" title="Motor Control Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

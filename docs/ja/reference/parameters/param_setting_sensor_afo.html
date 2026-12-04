@@ -1,0 +1,264 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor AFOパラメータ設定ガイダンス &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="センサレスBEMFオブザーバとPLLのパラメータ設定指針" href="param_setting_sensor_bemf.html" />
+    <link rel="prev" title="Motor PM FOCのパラメータ設定指針" href="param_setting_pm_foc.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor AFOパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">センサレスHFIパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linearパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PMパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#controltrajectory">ControlとTrajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">Motor Sensor AFOパラメータ設定ガイダンス</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-afo">
+<h1>Motor Sensor AFOパラメータ設定ガイダンス<a class="headerlink" href="#motor-sensor-afo" title="Link to this heading"></a></h1>
+<p>このページでは、Motor Sensor AFOミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>) のパラメータと、各パラメータが回転子角度・速度の推定に与える影響を説明します。</p>
+<p>設定プロパティの全項目、選択肢、初期値については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">FSPドキュメントのMotor Sensor AFOミドルウェア</a>を参照してください。</p>
+<p>パラメータは機能ごとに分かれています。Open LoopとHFIのパラメータは他のSensorインスタンスと共通のため、それぞれのページで説明します。</p>
+<ul class="simple">
+<li><p><strong>Slow Mode</strong>を<strong>Open Loop</strong>に設定した場合は<a class="reference internal" href="param_setting_sensor_ol.html"><span class="std std-doc">Open Loop</span></a></p></li>
+<li><p><strong>Slow Mode</strong>を<strong>HFI</strong>に設定した場合は<a class="reference internal" href="param_setting_sensor_hfi.html"><span class="std std-doc">HFI</span></a></p></li>
+</ul>
+<p>対象のモータとインバータに合わせる際は、該当するRAMPプロジェクトに含まれる設定を出発点として使用してください。</p>
+<section id="id1">
+<h2>制御モード<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<section id="slow-mode">
+<h3>Slow Mode<a class="headerlink" href="#slow-mode" title="Link to this heading"></a></h3>
+<p>AFOが安定したフィードバックを提供できない低速域で使用する方式を、<strong>Open Loop</strong>または<strong>HFI</strong>から選択します。</p>
+<p><strong>HFI</strong>には突極性を持つモータ (<span class="math notranslate nohighlight">\(L_d \neq L_q\)</span>)、すなわち埋込磁石型モータが必要です。<strong>Open Loop</strong>にはこの要件はありません。この設定によって、適用する上記のパラメータページも決まります。</p>
+</section>
+<section id="standstill">
+<h3>Standstill<a class="headerlink" href="#standstill" title="Link to this heading"></a></h3>
+<p>モータ起動時に初期回転子位置を決定する方法を、<strong>Default</strong>または<strong>IPD</strong>から選択します。</p>
+<p><strong>Default</strong>ではSlow Modeに応じて位置を決定します。<strong>Open Loop</strong>ではd軸電流をランプ状に増加させて回転子をアライメントし、<strong>HFI</strong>ではHFIで初期位置と極性を検出します。<strong>IPD</strong>では電圧パルスを印加し、電流応答から位置を推定した後、一定のq軸電流でモータを起動します。この場合は以下のIPDパラメータを設定します。</p>
+</section>
+</section>
+<section id="afo">
+<h2>AFOオブザーバ<a class="headerlink" href="#afo" title="Link to this heading"></a></h2>
+<p>AFOはモータ電圧と電流から回転子磁束を推定します。安定した推定には、モータ抵抗、インダクタンス、磁束の正確な値が重要です。プロジェクトの設定値を出発点とし、推定を調整する場合にのみオブザーバパラメータを変更してください。</p>
+<section id="resistance-coefficientspeed-coefficient">
+<h3>Resistance Coefficient、Speed Coefficient<a class="headerlink" href="#resistance-coefficientspeed-coefficient" title="Link to this heading"></a></h3>
+<p>モータ抵抗および速度に関係するオブザーバゲインの係数を指定します。</p>
+<p>係数を変更するとオブザーバの応答と、パラメータ誤差やノイズに対する感度が変わります。一度に1つずつ変更し、動作速度範囲全体で推定角度と速度を確認してください。</p>
+</section>
+<section id="mechanical-speed-limit-for-gain-rpm">
+<h3>Mechanical Speed Limit for Gain [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-gain-rpm" title="Link to this heading"></a></h3>
+<p>速度関連のオブザーバゲインを適用しない速度の上限を指定します。</p>
+<p>しきい値との比較には速度指令を使用し、極対数を使って電気速度に変換します。</p>
+</section>
+<section id="mechanical-speed-limit-for-model-rpm">
+<h3>Mechanical Speed Limit for Model [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-model-rpm" title="Link to this heading"></a></h3>
+<p>オブザーバモデルの適応機構で使用する最低速度を指定します。</p>
+<p>この値を下回ると、モデルは推定速度の代わりに、速度指令の符号を付けたこの速度を使用します。AFOがフィードバックを開始する速度範囲に合わせて設定してください。</p>
+</section>
+<section id="adaptive-omega-hz">
+<h3>Adaptive Omega [Hz]<a class="headerlink" href="#adaptive-omega-hz" title="Link to this heading"></a></h3>
+<p>適応速度推定のカットオフ周波数を指定します。</p>
+<p>値を高くすると速度変化への追従は速くなりますが、ノイズの影響を受けやすくなります。</p>
+</section>
+<section id="speed-coefficient-lpf-cut-off-hz">
+<h3>Speed Coefficient LPF Cut-off [Hz]<a class="headerlink" href="#speed-coefficient-lpf-cut-off-hz" title="Link to this heading"></a></h3>
+<p>速度関連ゲインに適用するローパスフィルターのカットオフ周波数を指定します。</p>
+<p>値を低くすると、上記の速度しきい値を横切る場合などにゲインが滑らかに変化します。</p>
+</section>
+<section id="current-cycle-divider">
+<h3>Current Cycle Divider<a class="headerlink" href="#current-cycle-divider" title="Link to this heading"></a></h3>
+<p>このプロパティはRAMPミドルウェアでは使用されません。電流制御周波数と速度制御周波数の比は、Motor AlgorithmのInner・Outerループ制御周期から自動的に算出されます。</p>
+</section>
+</section>
+<section id="ipd">
+<h2>IPD<a class="headerlink" href="#ipd" title="Link to this heading"></a></h2>
+<p><strong>Standstill</strong>を<strong>IPD</strong>に設定した場合、次のパラメータが適用されます。</p>
+<section id="input-count-step">
+<h3>Input Count [step]<a class="headerlink" href="#input-count-step" title="Link to this heading"></a></h3>
+<p>各電圧パルスを印加する制御周期数を指定します。</p>
+<p>パルスを長くすると電流が増え、磁気飽和の検出に使える信号が大きくなります。電流がモータとインバータの上限を超えないようにしてください。</p>
+</section>
+<section id="wait-count-step">
+<h3>Wait Count [step]<a class="headerlink" href="#wait-count-step" title="Link to this heading"></a></h3>
+<p>パルス間に電圧をゼロにして、電流を減衰させる制御周期数を指定します。</p>
+<p>次のパルスの前に電流がゼロまで低下するよう十分な時間を設定してください。短すぎると次の測定値に偏りが生じます。値を大きくすると位置検出に時間がかかります。</p>
+</section>
+<section id="injection-voltage-v">
+<h3>Injection Voltage [V]<a class="headerlink" href="#injection-voltage-v" title="Link to this heading"></a></h3>
+<p>注入する電圧パルスの振幅を指定します。</p>
+<p>位置検出が安定しない場合は値を大きくします。ピーク電流がモータとインバータの上限を超えないようにしてください。</p>
+</section>
+<section id="constant-iq-reference-a">
+<h3>Constant Iq Reference [A]<a class="headerlink" href="#constant-iq-reference-a" title="Link to this heading"></a></h3>
+<p>位置検出後にモータを起動する際に適用するq軸電流指令を指定します。</p>
+<p>回転子の起動と、AFOが制御を引き継ぐ速度までの加速に必要なトルクを得られる値に設定してください。また、ソフトウェア過電流制限を超えないようにしてください。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-left" title="Motor PM FOCのパラメータ設定指針" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-right" title="センサレスBEMFオブザーバとPLLのパラメータ設定指針" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

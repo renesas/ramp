@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1シャント電流検出" href="algorithms/Algorithm_1shunt.html" />
-    <link rel="prev" title="RAMPリファレンス" href="index.html" />
+    <link rel="prev" title="Motor Trajectory Linear ミドルウェア" href="middleware/fsp_mw_instances_trajectory_linear.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../en/index.html">English</a>
@@ -86,49 +87,39 @@
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">RAMPの機能とアルゴリズム</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_1shunt.html">1シャント電流検出</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -162,31 +153,88 @@
 <h1>RAMPの機能とアルゴリズム<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
 <p>機能ごとにRAMPのモータ制御理論を確認できます。各トピックでは、RAMPの実用機能と、その基礎となるアルゴリズムや概念を関連付けています。</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_1shunt.html">1シャント電流検出</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_SpeedControl.html">速度制御（外側ループ）</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l1"><a class="reference internal" href="algorithms/Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-pulse" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z"></path></svg> センサレス推定</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_BEMFObserver.html"><span class="std std-doc">BEMFオブザーバ</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_AFO.html"><span class="std std-doc">適応磁束オブザーバ (AFO)</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_HFI.html"><span class="std std-doc">高周波パルス電圧印加 (HFI)</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_IPD.html"><span class="std std-doc">初期磁極位置検出 (IPD)</span></a></p></li>
 </ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg> 起動</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_OpenloopStartup.html"><span class="std std-doc">電流引き込み制御（オープンループ）</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-sync" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path></svg> 制御ループ</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_CurrentControl.html"><span class="std std-doc">電流制御（Innerループ）</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_SpeedControl.html"><span class="std std-doc">速度制御（Outerループ）</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_DecouplingControl.html"><span class="std std-doc">デカップリング制御</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_Modulation.html"><span class="std std-doc">PWM変調</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_FluxWeakening.html"><span class="std std-doc">弱め界磁制御</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_MTPA.html"><span class="std std-doc">最大トルク/電流 (MTPA)</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-diff" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75 1.75V5H12a.75.75 0 0 1 0 1.5H8.75v3.25a.75.75 0 0 1-1.5 0V6.5H4A.75.75 0 0 1 4 5h3.25V1.75a.75.75 0 0 1 1.5 0ZM4 13h8a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 4 13Z"></path></svg> 補償</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_Deadtime_Compensation.html"><span class="std std-doc">電圧誤差補償</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">サンプルディレイ補償</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-apps" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.25c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5A1.75 1.75 0 0 1 5.75 7.5h-2.5A1.75 1.75 0 0 1 1.5 5.75Zm7 0c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5A1.75 1.75 0 0 1 8.5 5.75Zm-7 7c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5a1.75 1.75 0 0 1-1.75-1.75Zm7 0c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5a1.75 1.75 0 0 1-1.75-1.75ZM3.25 3a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5A.25.25 0 0 0 6 5.75v-2.5A.25.25 0 0 0 5.75 3Zm7 0a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Zm-7 7a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Zm7 0a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Z"></path></svg> その他</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Hall.html"><span class="std std-doc">ホールセンサ付120度通電制御</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Sensorless.html"><span class="std std-doc">センサレス120度通電制御</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_Sensor_HallFOC.html"><span class="std std-doc">Hallセンサベクトル制御</span></a></p></li>
+<li><p><a class="reference internal" href="algorithms/Algorithm_1shunt.html"><span class="std std-doc">1シャント電流検出</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-sliders" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 2.75a.75.75 0 0 1-.75.75h-4a.75.75 0 0 1 0-1.5h4a.75.75 0 0 1 .75.75Zm-8.5.75v1.25a.75.75 0 0 0 1.5 0v-4a.75.75 0 0 0-1.5 0V2H1.75a.75.75 0 0 0 0 1.5H6.5Zm1.25 5.25a.75.75 0 0 0 0-1.5h-6a.75.75 0 0 0 0 1.5h6ZM15 8a.75.75 0 0 1-.75.75H11.5V10a.75.75 0 1 1-1.5 0V6a.75.75 0 0 1 1.5 0v1.25h2.75A.75.75 0 0 1 15 8Zm-9 5.25v-2a.75.75 0 0 0-1.5 0v1.25H1.75a.75.75 0 0 0 0 1.5H4.5v1.25a.75.75 0 0 0 1.5 0v-2Zm9 0a.75.75 0 0 1-.75.75h-6a.75.75 0 0 1 0-1.5h6a.75.75 0 0 1 .75.75Z"></path></svg> チューニング</div>
+<ul class="simple">
+<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_Tuning.html"><span class="std std-doc">PMモータチューニング</span></a></p></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -194,14 +242,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="RAMPリファレンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="middleware/fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-left" title="Motor Trajectory Linear ミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="algorithms/Algorithm_1shunt.html" class="btn btn-neutral float-right" title="1シャント電流検出" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

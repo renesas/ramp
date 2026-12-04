@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,6 +29,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Target CPU Board" href="hw_env_02_target_cpu_ra6t3.html" />
+    <link rel="prev" title="Target CPU Board" href="hw_env_02_target_cpu_ra4t1.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -55,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -62,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -76,8 +79,49 @@
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP Documentation</a></li>
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">MCK Hardware Environment</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">Common Hardware Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">Target CPU Board</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">Configuring a Hardware Environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">Setting Up RA2T1 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">Setting Up RA4T1 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">Setting Up RA6T2 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">Setting Up RA6T3 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">Setting Up RA8T1 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">Setting Up RA8T2 CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_06_connection_example.html">Connection Example of Kit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">On-board Debugger</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html#wiring-and-connection">Wiring and Connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html#using-measuring-instruments">Using Measuring Instruments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#common-to-all-kits">Common to all kits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#target-cpu-boards">Target CPU boards</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
 </ul>
 
@@ -95,6 +139,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="index.html">MCK Hardware Environment</a></li>
       <li class="breadcrumb-item active">Target CPU Board</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -108,29 +155,32 @@
 <h1>Target CPU Board<a class="headerlink" href="#target-cpu-board" title="Link to this heading"></a></h1>
 <section id="ra6t2">
 <h2>RA6T2<a class="headerlink" href="#ra6t2" title="Link to this heading"></a></h2>
-<p>The target CPU Board for this sample program is the RA6T2 CPU Board, MCB-RA6T2 Version 2, manufactured by Renesas.</p>
+<p>The target CPU Board for this sample program is the RA6T2 CPU Board, MCB-RA6T2, manufactured by Renesas.</p>
 <figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../../../_images/image_MCB_RA6T2.png"><img alt="MCB-RA6T2" src="../../../_images/image_MCB_RA6T2.png" style="width: 532px;" />
+<a class="reference internal image-reference" href="../../../_images/image_MCB_RA6T2.jpg"><img alt="MCB-RA6T2" src="../../../_images/image_MCB_RA6T2.jpg" style="width: 532px;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Figure 1 MCB-RA6T2</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>Part number : RTK0EMA270C00002BJ<sup>*1</sup></p>
+<p>Part number : RTK0EMA270C00002BJ   Version 2</p>
 <p>MCU product code : RA6T2, R7FA6T2BD3CFP</p>
-<p>Note *1 Please note that RTK0EMA270C00000BJ is not supported</p>
+<p>Note: Please note that RTK0EMA270C00000BJ is discontinued</p>
 </section>
 </section>
 
 
            </div>
           </div>
-          <footer>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hw_env_02_target_cpu_ra4t1.html" class="btn btn-neutral float-left" title="Target CPU Board" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hw_env_02_target_cpu_ra6t3.html" class="btn btn-neutral float-right" title="Target CPU Board" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

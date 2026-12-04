@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Use Tuner Module in Your Application" href="use_tuner.html" />
-    <link rel="prev" title="RA8T2 Hall FOC: 3-shunt Project" href="../sample_projects/qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html" />
+    <link rel="prev" title="MCK_RA8T2: Vector Control for Permanent Magnet Synchronous Motor" href="../sample_projects/qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -85,7 +86,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">How-to Guides</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="use_tuner.html">Use Tuner Module in Your Application</a></li>
-<li class="toctree-l3"><a class="reference internal" href="use_trajectory.html">Use Trajecotry Module in Your Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="use_trajectory.html">Use Trajectory Module in Your Application</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integrate_application.html">Integrate Your Application with RAMP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="customize_hardware.html">Customize RAMP for Your Hardware</a></li>
 <li class="toctree-l3"><a class="reference internal" href="build_from_scratch.html">Build a RAMP Project from Scratch</a></li>
@@ -127,14 +128,65 @@
   <section class="tex2jax_ignore mathjax_ignore" id="how-to-guides">
 <h1>How-to Guides<a class="headerlink" href="#how-to-guides" title="Link to this heading"></a></h1>
 <p>Use these guides when moving beyond the baseline imported sample project.</p>
+<div class="ramp-soon admonition">
+<p class="admonition-title">Coming soon</p>
+<p>The how-to guides will be available in a future release.</p>
+</div>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="use_tuner.html">Use Tuner Module in Your Application</a></li>
-<li class="toctree-l1"><a class="reference internal" href="use_trajectory.html">Use Trajecotry Module in Your Application</a></li>
-<li class="toctree-l1"><a class="reference internal" href="integrate_application.html">Integrate Your Application with RAMP</a></li>
-<li class="toctree-l1"><a class="reference internal" href="customize_hardware.html">Customize RAMP for Your Hardware</a></li>
-<li class="toctree-l1"><a class="reference internal" href="build_from_scratch.html">Build a RAMP Project from Scratch</a></li>
-</ul>
+</div>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-pulse" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z"></path></svg> Use the Tuner</div>
+<p class="sd-card-text">Identify the motor parameters with the Tuner in your application.</p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Coming soon</span></p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="use_tuner.html"><span class="doc">Use Tuner Module in Your Application</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-graph" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path></svg> Use a Trajectory</div>
+<p class="sd-card-text">Ramp the speed reference with the Trajectory instance.</p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Coming soon</span></p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="use_trajectory.html"><span class="doc">Use Trajectory Module in Your Application</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg> Integrate your application</div>
+<p class="sd-card-text">How application logic uses the Control layer.</p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Coming soon</span></p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="integrate_application.html"><span class="doc">Integrate Your Application with RAMP</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-cpu" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5.75V2h3V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75V5h1.25a.75.75 0 0 1 0 1.5H14v3h1.25a.75.75 0 0 1 0 1.5H14v1.25A1.75 1.75 0 0 1 12.25 14H11v1.25a.75.75 0 0 1-1.5 0V14h-3v1.25a.75.75 0 0 1-1.5 0V14H3.75A1.75 1.75 0 0 1 2 12.25V11H.75a.75.75 0 0 1 0-1.5H2v-3H.75a.75.75 0 0 1 0-1.5H2V3.75C2 2.784 2.784 2 3.75 2H5V.75a.75.75 0 0 1 1.5 0Zm5.75 11.75a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25ZM5.75 5h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5A.75.75 0 0 1 5.75 5Zm.75 4.5h3v-3h-3Z"></path></svg> Customize for your hardware</div>
+<p class="sd-card-text">Adapt inverter, current sensing, board, and pin assignment.</p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Coming soon</span></p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="customize_hardware.html"><span class="doc">Customize RAMP for Your Hardware</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-tools" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.433 2.304A4.492 4.492 0 0 0 3.5 6c0 1.598.832 3.002 2.09 3.802.518.328.929.923.902 1.64v.008l-.164 3.337a.75.75 0 1 1-1.498-.073l.163-3.33c.002-.085-.05-.216-.207-.316A5.996 5.996 0 0 1 2 6a5.993 5.993 0 0 1 2.567-4.92 1.482 1.482 0 0 1 1.673-.04c.462.296.76.827.76 1.423v2.82c0 .082.041.16.11.206l.75.51a.25.25 0 0 0 .28 0l.75-.51A.249.249 0 0 0 9 5.282V2.463c0-.596.298-1.127.76-1.423a1.482 1.482 0 0 1 1.673.04A5.993 5.993 0 0 1 14 6a5.996 5.996 0 0 1-2.786 5.068c-.157.1-.209.23-.207.315l.163 3.33a.752.752 0 0 1-1.094.714.75.75 0 0 1-.404-.64l-.164-3.345c-.027-.717.384-1.312.902-1.64A4.495 4.495 0 0 0 12.5 6a4.492 4.492 0 0 0-1.933-3.696c-.024.017-.067.067-.067.16v2.818a1.75 1.75 0 0 1-.767 1.448l-.75.51a1.75 1.75 0 0 1-1.966 0l-.75-.51A1.75 1.75 0 0 1 5.5 5.282V2.463c0-.092-.043-.142-.067-.159Z"></path></svg> Build a project from scratch</div>
+<p class="sd-card-text">Assemble the FSP and RAMP modules without a sample project.</p>
+<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">Coming soon</span></p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="build_from_scratch.html"><span class="doc">Build a RAMP Project from Scratch</span></a></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -142,14 +194,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../sample_projects/qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html" class="btn btn-neutral float-left" title="RA8T2 Hall FOC: 3-shunt Project" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sample_projects/qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-left" title="MCK_RA8T2: Vector Control for Permanent Magnet Synchronous Motor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="use_tuner.html" class="btn btn-neutral float-right" title="Use Tuner Module in Your Application" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

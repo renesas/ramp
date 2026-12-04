@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -89,17 +90,22 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">RAMP Middleware Instances</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_control.html">Motor Control Middleware</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed Module Design</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed Module Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html">Motor HAL Driver Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_pmtuner.html">Motor Tuner PM Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html">Motor Sensor AFO Middleware</a></li>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI Middleware</a></li>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMP Features and Algorithms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMP Parameter and Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">Signal Conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
@@ -160,33 +166,37 @@
 <div class="ramp-box ramp-box-algo docutils container">
 <p>Algorithm</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">Motor PM FOC</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">Motor PM FOC</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>, fixed-point: <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>)</p></li>
 <li><p><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html"><span class="std std-doc">120-degree Hall</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>)</p></li>
 <li><p><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html"><span class="std std-doc">120-degree Sensorless</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>)</p></li>
 </ul>
 </div>
-<div class="ramp-box ramp-box-tuner ramp-box-pending docutils container">
+<div class="ramp-box ramp-box-tuner docutils container">
 <p>Tuner</p>
-<p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">In preparation</span></p>
 <ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_pmtuner.html"><span class="std std-doc">Tuner PM</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>)</p></li>
 <li><p><a class="reference internal" href="../how_to/use_tuner.html"><span class="std std-doc">Use the Tuner in your application</span></a></p></li>
 </ul>
 </div>
-<div class="ramp-box ramp-box-hal ramp-box-pending docutils container">
+<div class="ramp-box ramp-box-hal docutils container">
 <p>MC HAL Driver</p>
-<p><span class="sd-sphinx-override sd-badge sd-bg-secondary sd-bg-text-secondary">In preparation</span></p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driver</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>)</p></li>
+</ul>
 </div>
 <div class="ramp-box ramp-box-sensor docutils container">
 <p>MC Sensor</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">Sensor BEMF</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
-<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">Sensor Hall</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">Sensor BEMF</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>, fixed-point: <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">Sensor BEMF + HFI</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_hfi</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html"><span class="std std-doc">Sensor AFO</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">Sensor Hall</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>, fixed-point: <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>)</p></li>
 </ul>
 </div>
 <div class="ramp-box ramp-box-fsp docutils container">
 <p>FSP HAL (ADC, GPT, GPIO etc)</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../external/fsp.html"><span class="std std-doc">FSP documentation</span></a></p></li>
+<li><p><a class="reference external" href="https://www.renesas.com/en/software-tool/ra-flexible-software-package-fsp">FSP documentation</a></p></li>
 </ul>
 </div>
 <div class="ramp-rail ramp-rail-middleware docutils container">
@@ -209,7 +219,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

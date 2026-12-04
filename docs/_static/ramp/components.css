@@ -203,11 +203,6 @@ html[data-theme="dark"] .rst-content .sd-card svg.sd-octicon {
 .ramp-arch .ramp-rail-fsp        { grid-row: 5; }
 .rst-content .ramp-arch .ramp-rail p { margin: 0; }
 
-.rst-content .ramp-arch .ramp-box-pending {
-  border-style: dashed;
-  color: var(--ramp-text-muted);
-}
-
 @media (max-width: 768px) {
   .rst-content .ramp-arch {
     display: flex;
@@ -221,3 +216,201 @@ html[data-theme="dark"] .rst-content .sd-card svg.sd-octicon {
     left: 0;
   }
 }
+
+/* ---- "You are here" mini-map (docs/en/_snippets/ramp_mini_map.md) ------------ */
+/* A small layer map on every instance page. The page wraps the snippet in a
+ * container "ramp-sel-<id>"; the rules below highlight the layer of that
+ * instance. Where a layer holds several instances (Algorithm, Sensor) the
+ * instance name is printed in it. To add an instance: add its id to the layer
+ * rule (and a label rule if the layer has several instances), and wrap the
+ * snippet in its page. */
+
+.rst-content .ramp-mini {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ramp-space-1);
+  max-width: 36rem;
+  margin: var(--ramp-space-3) 0;
+}
+.rst-content .ramp-mini .ramp-mini-box {
+  padding: 0.2rem 0.4rem;
+  background: var(--ramp-bg-alt);
+  color: var(--ramp-text-muted);
+  border: 1px solid var(--ramp-border);
+  border-radius: var(--ramp-radius-sm);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.rst-content .ramp-mini .ramp-mini-box > p { margin: 0; }
+.ramp-mini .ramp-mini-app,
+.ramp-mini .ramp-mini-control { grid-column: 1 / 13; }
+.ramp-mini .ramp-mini-traj    { grid-column: 1 / 5; }
+.ramp-mini .ramp-mini-algo    { grid-column: 5 / 13; }
+.ramp-mini .ramp-mini-tuner   { grid-column: 5 / 7; }
+.ramp-mini .ramp-mini-hal     { grid-column: 7 / 10; }
+.ramp-mini .ramp-mini-sensor  { grid-column: 10 / 13; }
+.ramp-mini .ramp-mini-fsp     { grid-column: 1 / 13; }
+
+.rst-content .ramp-sel-control .ramp-mini-control {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-traj .ramp-mini-traj {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-pmfoc .ramp-mini-algo,
+.rst-content .ramp-sel-hall120 .ramp-mini-algo,
+.rst-content .ramp-sel-sensorless120 .ramp-mini-algo {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-tuner .ramp-mini-tuner {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-hal .ramp-mini-hal {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-bemf .ramp-mini-sensor,
+.rst-content .ramp-sel-bemfhfi .ramp-mini-sensor,
+.rst-content .ramp-sel-afo .ramp-mini-sensor,
+.rst-content .ramp-sel-hall .ramp-mini-sensor {
+  background: var(--ramp-accent);
+  color: #1f2230;
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-sel-pmfoc .ramp-mini-algo::after { content: "Motor PM FOC"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-hall120 .ramp-mini-algo::after { content: "120-degree Hall"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-sensorless120 .ramp-mini-algo::after { content: "120-degree Sensorless"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-bemf .ramp-mini-sensor::after { content: "Sensor BEMF"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-bemfhfi .ramp-mini-sensor::after { content: "Sensor BEMF+HFI"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-afo .ramp-mini-sensor::after { content: "Sensor AFO"; display: block; font-size: 0.7rem; }
+.rst-content .ramp-sel-hall .ramp-mini-sensor::after { content: "Sensor Hall"; display: block; font-size: 0.7rem; }
+
+/* ---- Variant mini-map (sample-project pages) ------------------------------- */
+/* Same layer map, but showing a whole family of QE variants at once: the layers
+ * every variant has are highlighted ("ramp-mini-on"), the layers QE can switch
+ * off are dashed ("ramp-mini-optional"), and the Sensor layer lists the
+ * selectable sensor modules as sub-boxes. Boxes are links to the instance pages.
+ * Explicit grid placement below is for the "ramp-mini-variants" container. */
+
+.rst-content .ramp-mini.ramp-mini-variants { max-width: 56rem; }
+.ramp-mini-variants .ramp-mini-traj   { grid-column: 1 / 4; }
+.ramp-mini-variants .ramp-mini-algo   { grid-column: 4 / 13; }
+.ramp-mini-variants .ramp-mini-tuner  { grid-column: 4 / 6; }
+.ramp-mini-variants .ramp-mini-hal    { grid-column: 6 / 9; }
+.ramp-mini-variants .ramp-mini-sensor { grid-column: 9 / 13; }
+
+.rst-content .ramp-mini-variants .ramp-mini-on {
+  border: 2px solid var(--ramp-text);
+  font-weight: 600;
+}
+.rst-content .ramp-mini-variants .ramp-mini-optional {
+  border-style: dashed;
+}
+.rst-content .ramp-mini-variants .ramp-mini-note {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+.rst-content .ramp-mini-variants .ramp-mini-sensor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ramp-space-1);
+}
+.rst-content .ramp-mini-variants .ramp-mini-sub {
+  padding: 0.15rem 0.3rem;
+  background: var(--ramp-bg);
+  border: 1px solid var(--ramp-border);
+  border-radius: var(--ramp-radius-sm);
+  font-size: 0.7rem;
+}
+.rst-content .ramp-mini-variants .ramp-mini-sub > p { margin: 0; }
+
+/* Sensor layer: two columns, physical (left) and sensorless (right). */
+.rst-content .ramp-mini-variants .ramp-mini-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ramp-space-1);
+  align-items: start;
+}
+.rst-content .ramp-mini-variants .ramp-mini-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ramp-space-1);
+}
+.rst-content .ramp-mini-variants .ramp-mini-col > p { margin: 0; }
+
+/* Per-page sensor hiding: wrap the include in a container carrying these classes. */
+.ramp-hide-bemf    .ramp-mini-sub-bemf,
+.ramp-hide-bemfhfi .ramp-mini-sub-bemfhfi,
+.ramp-hide-afo     .ramp-mini-sub-afo,
+.ramp-hide-hall    .ramp-mini-sub-hall { display: none; }
+/* Hide a column header when all its sensors are hidden. */
+.ramp-hide-hall .ramp-mini-col-physical { display: none; }
+.ramp-hide-bemf.ramp-hide-bemfhfi.ramp-hide-afo .ramp-mini-col-sensorless { display: none; }
+
+/* 120-degree variant map (docs/en/_snippets/ramp_mini_map_120deg.md): no Tuner and no
+ * Sensor layer, the algorithm instance includes the sensor. */
+.ramp-mini-120 .ramp-mini-traj { grid-column: 1 / 4; }
+.ramp-mini-120 .ramp-mini-algo { grid-column: 4 / 13; }
+.ramp-mini-120 .ramp-mini-hal  { grid-column: 1 / 13; }
+.rst-content .ramp-mini-120 .ramp-mini-algo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ramp-space-1);
+}
+.ramp-hide-hall120       .ramp-mini-sub-hall120,
+.ramp-hide-sensorless120 .ramp-mini-sub-sensorless120 { display: none; }
+
+/* ---- "Coming soon" notice (placeholder pages and cards) -------------------- */
+/* Page:  :::{admonition} Coming soon  /  :class: ramp-soon
+ * Card:  :class-card: ramp-card-soon, :class-body: ramp-card-soon-banner and a
+ *        "Coming soon" body.
+ * The rocket is an SVG mask drawn here (HTML only): same shape on every OS and it
+ * follows the text color in light and dark mode. The PDF shows the text only. */
+:root {
+  --ramp-rocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2C15 5 16.5 9 16 14H8C7.5 9 9 5 12 2ZM12 7.2a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 0 0 0-3.4ZM8 11L5 15V18L8.6 16ZM16 11L19 15V18L15.4 16ZM10 16.5H14L12 22Z'/%3E%3C/svg%3E");
+}
+.rst-content .admonition.ramp-soon {
+  background: var(--ramp-bg-alt);
+}
+.rst-content .admonition.ramp-soon .admonition-title {
+  background: var(--ramp-text-muted);
+  color: var(--ramp-bg);
+}
+.rst-content .admonition.ramp-soon .admonition-title::before,
+.rst-content .sd-card.ramp-card-soon .ramp-card-soon-banner p::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--ramp-rocket) center / contain no-repeat;
+  mask: var(--ramp-rocket) center / contain no-repeat;
+}
+.rst-content .sd-card.ramp-card-soon .ramp-card-soon-banner {
+  order: -1; /* banner on top of the card */
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--ramp-border);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.rst-content .sd-card.ramp-card-soon .ramp-card-soon-banner p { margin: 0; }

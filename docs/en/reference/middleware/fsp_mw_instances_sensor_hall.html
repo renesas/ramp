@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,8 +29,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Motor Trajectory Linear Middleware Design" href="fsp_mw_instances_trajectory_linear.html" />
-    <link rel="prev" title="Motor Sensor BEMF Middleware" href="fsp_mw_instances_sensor_bemf.html" />
+    <link rel="next" title="Motor Trajectory Linear Middleware" href="fsp_mw_instances_trajectory_linear.html" />
+    <link rel="prev" title="Motor Sensor BEMF+HFI Middleware" href="fsp_mw_instances_sensor_bemf_hfi.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -89,17 +90,22 @@
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed Module Design</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed Module Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PM Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO Middleware</a></li>
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI Middleware</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor Hall Middleware</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
@@ -148,10 +154,39 @@
 <h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
 <p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code> in an FSP project or when you need API-level details.</p>
 <p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html">Motor Sensor Hall middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) in the FSP documentation</a></p>
+<p>A fixed-point implementation, <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>, is used together with <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>: <a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l___f_i_x_e_d.html">Fixed-point Motor Sensor Hall middleware (rm_motor_sensor_hall_fixed) in the FSP documentation</a>.</p>
 <p>Use that page as the authoritative API reference. The remainder of this page explains the Hall-based feedback concept and its role within the RAMP architecture.</p>
 </section>
 <section id="interaction-with-other-ramp-middleware">
 <h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<div class="ramp-sel-hall docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>Application</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSP drivers</p>
+</div>
+</div>
+</div>
 <section id="motor-algorithm">
 <h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
 <p>The Motor Sensor Hall instance is connected to a Motor Algorithm instance, the Motor PM FOC middleware. The Motor Algorithm uses the angle and speed information generated by the Hall Sensor instance in its control calculations.</p>
@@ -244,14 +279,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fsp_mw_instances_sensor_bemf.html" class="btn btn-neutral float-left" title="Motor Sensor BEMF Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-right" title="Motor Trajectory Linear Middleware Design" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fsp_mw_instances_sensor_bemf_hfi.html" class="btn btn-neutral float-left" title="Motor Sensor BEMF+HFI Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-right" title="Motor Trajectory Linear Middleware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

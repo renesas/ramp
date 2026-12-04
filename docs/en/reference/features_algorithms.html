@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="One-Shunt Current Detection" href="algorithms/Algorithm_1shunt.html" />
-    <link rel="prev" title="Motor Trajectory Linear Middleware Design" href="middleware/fsp_mw_instances_trajectory_linear.html" />
+    <link rel="prev" title="Motor Trajectory Linear Middleware" href="middleware/fsp_mw_instances_trajectory_linear.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -89,9 +90,7 @@
 <li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMP Middleware Instances</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">RAMP Features and Algorithms</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_1shunt.html">One-Shunt Current Detection</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_ACIM_VF.html">V/f Control for an Induction Motor</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_Deadtime_Compensation.html">Voltage Error Compensation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PFC_HV.html">Power Factor Correction (PFC) Control Algorithms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Hall.html">120-Degree Hall-Sensor Commutation Control</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Sensorless.html">Sensorless 120-Degree Conduction Control</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_AFO.html">Adaptive Flux Observer (AFO)</a></li>
@@ -99,15 +98,12 @@
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_DecouplingControl.html">PMSM FOC Decoupling Control</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_FluxWeakening.html">Flux-Weakening Control</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_FlyingStart.html">Flying Start</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_HFI.html">High-Frequency Injection (HFI)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_IPD.html">Initial Pole Position Detection (IPD)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_MTPA.html">Maximum Torque per Current Control (MTPA)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_Modulation.html">Pulse Width Modulation (PWM) Mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_OpenloopStartup.html">Current-Drawn Control (Open Loop)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_SpeedControl.html">Speed Control (Outer loop)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_StallDetection.html">Step-Skipping (Stall) Detection</a></li>
-<li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_TorqueVibrationSuppression.html">Torque Vibration Suppression</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_PMSM_Tuning.html">PM Motor Tuning</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_SampleDelay_Compensation.html">Sample Delay Compensation</a></li>
 <li class="toctree-l4"><a class="reference internal" href="algorithms/Algorithm_Sensor_HallFOC.html">Hall Sensor Vector Control Function</a></li>
@@ -115,7 +111,8 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMP Parameter and Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">Signal Conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">Troubleshooting Guide</a></li>
@@ -179,7 +176,6 @@
 <svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm4.879-2.773 4.264 2.559a.25.25 0 0 1 0 .428l-4.264 2.559A.25.25 0 0 1 6 10.559V5.442a.25.25 0 0 1 .379-.215Z"></path></svg> Startup</div>
 <ul class="simple">
 <li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_OpenloopStartup.html"><span class="std std-doc">Open Loop Startup (Current-Drawn Control)</span></a></p></li>
-<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_FlyingStart.html"><span class="std std-doc">Flying Start</span></a></p></li>
 </ul>
 </div>
 </div>
@@ -204,12 +200,10 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-shield" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Protection and compensation</div>
+<svg version="1.1" width="1.3em" height="1.3em" class="sd-octicon sd-octicon-diff" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75 1.75V5H12a.75.75 0 0 1 0 1.5H8.75v3.25a.75.75 0 0 1-1.5 0V6.5H4A.75.75 0 0 1 4 5h3.25V1.75a.75.75 0 0 1 1.5 0ZM4 13h8a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 4 13Z"></path></svg> Compensation</div>
 <ul class="simple">
-<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_StallDetection.html"><span class="std std-doc">Stall Detection</span></a></p></li>
 <li><p><a class="reference internal" href="algorithms/Algorithm_Deadtime_Compensation.html"><span class="std std-doc">Voltage Error Compensation</span></a></p></li>
 <li><p><a class="reference internal" href="algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">Sample Delay Compensation</span></a></p></li>
-<li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_TorqueVibrationSuppression.html"><span class="std std-doc">Torque Vibration Suppression</span></a></p></li>
 </ul>
 </div>
 </div>
@@ -223,8 +217,6 @@
 <li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Hall.html"><span class="std std-doc">120-Degree Hall Commutation</span></a></p></li>
 <li><p><a class="reference internal" href="algorithms/Algorithm_PMSM_120degree_Sensorless.html"><span class="std std-doc">Sensorless 120-Degree Conduction</span></a></p></li>
 <li><p><a class="reference internal" href="algorithms/Algorithm_Sensor_HallFOC.html"><span class="std std-doc">Hall Sensor Vector Control</span></a></p></li>
-<li><p><a class="reference internal" href="algorithms/Algorithm_ACIM_VF.html"><span class="std std-doc">V/f Control for an Induction Motor</span></a></p></li>
-<li><p><a class="reference internal" href="algorithms/Algorithm_PFC_HV.html"><span class="std std-doc">Power Factor Correction (PFC)</span></a></p></li>
 <li><p><a class="reference internal" href="algorithms/Algorithm_1shunt.html"><span class="std std-doc">One-Shunt Current Detection</span></a></p></li>
 </ul>
 </div>
@@ -249,14 +241,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="middleware/fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-left" title="Motor Trajectory Linear Middleware Design" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="middleware/fsp_mw_instances_trajectory_linear.html" class="btn btn-neutral float-left" title="Motor Trajectory Linear Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="algorithms/Algorithm_1shunt.html" class="btn btn-neutral float-right" title="One-Shunt Current Detection" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

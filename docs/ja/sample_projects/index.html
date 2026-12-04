@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="RA2T1 ホール120度通電制御" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html" />
+    <link rel="next" title="MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" />
     <link rel="prev" title="モータの動作確認" href="../get_started/verify_motor_operation.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../en/index.html">English</a>
@@ -85,45 +86,31 @@
 <li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">RAMPサンプルプロジェクト</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra2t1">MCK_RA2T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html">RA2T1 ホール120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_LESS_E2S_V1.html">RA2T1 センサレス120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_LESS_E2S.html">MCK_RA2T1: PMSM向けセンサレス120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA2T1: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra4t1">MCK_RA4T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html">RA4T1 ホール120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html">RA4T1 センサレス120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_FOC_E2S_V1.html">RA4T1_MCB2_MCILV1_RAMP_E2S_V100</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA4T1: PMSM向けHALLセンサ付120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_LESS_E2S.html">MCK_RA4T1: PMSM向けセンサレス120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA4T1: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra6t2">MCK_RA6T2</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html">Hallセンサ付きPMSM向けRAMP 120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html">PMSM向けRAMPセンサレス120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_E2S_V1.html">PMSM向けRAMPベクトル制御ベースライン</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_AFO_3SHUNT_E2S_V1.html">RA6T2 HFI + AFO FOC: 3-shuntプロジェクト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_BEMF_3SHUNT_E2S_V1.html">RA6T2 HFI + BEMF FOC: 3-shuntプロジェクト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_1SHUNT_E2S_V1.html">RA6T2 オープンループ＋AFO FOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_3SHUNT_E2S_V1.html">RA6T2 オープンループ＋AFO FOC: 3-shuntプロジェクト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA6T2: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra6t3">MCK_RA6T3</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA6T3 BEMF FOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA6T3 BEMF FOC: 3-shuntプロジェクト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA6T3 ホールFOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA6T3 ホールFOC: 3-shuntプロジェクト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA6T3: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra8t1">MCK_RA8T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA8T1 BEMF FOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA8T1 BEMF FOC: 3-shuntプロジェクト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA8T1 ホールFOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA8T1 ホールFOC: 3-shuntプロジェクト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA8T1: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra8t2">MCK_RA8T2</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA8T2 BEMF FOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA8T2 BEMF FOC: 3-shuntプロジェクト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA8T2 ホールFOC: 1-shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA8T2 ホールFOC: 3-shuntプロジェクト</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA8T2: PMSM向けベクトル制御</a></li>
 </ul>
 </li>
 </ul>
@@ -132,7 +119,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMPリファレンス</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -164,72 +150,142 @@
   <section class="tex2jax_ignore mathjax_ignore" id="ramp">
 <h1>RAMPサンプルプロジェクト<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
 <p>RAMPサンプルプロジェクトは、対応するRAデバイス向けに提供されており、QE for Motorからダウンロードできます。</p>
-<p><a class="reference internal" href="../get_started/index.html"><span class="std std-doc">「はじめに」</span></a>の手順に従って開発環境を準備し、対応ソリューションを選択して、該当するプロジェクトをダウンロードおよびインポートしてください。</p>
+<p><a class="reference internal" href="../get_started/index.html"><span class="std std-doc">はじめに</span></a>の手順に従って開発環境を準備し、対応するソリューションを選択して、対象のプロジェクトをダウンロードおよびインポートしてください。</p>
 <p>サンプルプロジェクトは、対応するモータ制御キットごとに整理されています。</p>
-<p>各ページは、供給された参照プロジェクトの構成を説明しています。プロジェクト名だけでは、すべてのQEバリアントに対応しているとは判断できません。ビルドや電源投入の前に、各ページの設定上の注意を確認してください。</p>
+<p>以下のプロジェクト別ページでは、提供されている参照構成について説明します。プロジェクト名だけでは、QEのすべてのバリアントが有効であることを示すものではありません。ビルドまたは電源投入の前に、各ページの構成上の注意を確認してください。</p>
 <section id="mck-ra2t1">
 <h2>MCK_RA2T1<a class="headerlink" href="#mck-ra2t1" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="std std-doc">ホール120度通電制御</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="std std-doc">センサレス120度通電制御</span></a></p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+<p class="sd-card-text">準備中</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA2T1: PMSM向けベクトル制御</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのホールセンサ付き120度通電制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html"><span class="doc">MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのセンサレス120度通電制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_LESS_E2S.html"><span class="doc">MCK_RA2T1: PMSM向けセンサレス120度通電制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 <section id="mck-ra4t1">
 <h2>MCK_RA4T1<a class="headerlink" href="#mck-ra4t1" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_FOC_E2S_V1.html"><span class="std std-doc">FOCベースライン</span></a>（プレースホルダ）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="std std-doc">ホール120度通電制御</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="std std-doc">センサレス120度通電制御</span></a></p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+<p class="sd-card-text">準備中</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA4T1: PMSM向けベクトル制御</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのホールセンサ付き120度通電制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_HALL_E2S.html"><span class="doc">MCK_RA4T1: PMSM向けHALLセンサ付120度通電制御</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのセンサレス120度通電制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_LESS_E2S.html"><span class="doc">MCK_RA4T1: PMSM向けセンサレス120度通電制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 <section id="mck-ra6t2">
 <h2>MCK_RA6T2<a class="headerlink" href="#mck-ra6t2" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_E2S_V1.html"><span class="std std-doc">FOCベースライン</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_AFO_3SHUNT_E2S_V1.html"><span class="std std-doc">HFI＋AFO FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_BEMF_3SHUNT_E2S_V1.html"><span class="std std-doc">HFI＋BEMF FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_1SHUNT_E2S_V1.html"><span class="std std-doc">オープンループ＋AFO FOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_3SHUNT_E2S_V1.html"><span class="std std-doc">オープンループ＋AFO FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="std std-doc">ホール120度通電制御</span></a>（保留）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="std std-doc">センサレス120度通電制御</span></a>（保留）</p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA6T2: PMSM向けベクトル制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 <section id="mck-ra6t3">
 <h2>MCK_RA6T3<a class="headerlink" href="#mck-ra6t3" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA6T3: PMSM向けベクトル制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 <section id="mck-ra8t1">
 <h2>MCK_RA8T1<a class="headerlink" href="#mck-ra8t1" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA8T1: PMSM向けベクトル制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
 <section id="mck-ra8t2">
 <h2>MCK_RA8T2<a class="headerlink" href="#mck-ra8t2" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="std std-doc">BEMF FOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 1-shunt</span></a></p></li>
-<li><p><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="std std-doc">ホールFOC: 3-shuntプロジェクト</span></a>（供給されたHAL設定: 2-shunt）</p></li>
-</ul>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+永久磁石同期モータのベクトル制御</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA8T2: PMSM向けベクトル制御</span></a></div>
+</div>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -240,13 +296,13 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../get_started/verify_motor_operation.html" class="btn btn-neutral float-left" title="モータの動作確認" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html" class="btn btn-neutral float-right" title="RA2T1 ホール120度通電制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" class="btn btn-neutral float-right" title="MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    
