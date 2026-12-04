@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>速度制御（外側ループ） &mdash; RAMP Documentation</title>
+  <title>速度制御（Outerループ） &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="ステップアウト（失速）検出" href="Algorithm_PMSM_StallDetection.html" />
+    <link rel="next" title="PMモータチューニング" href="Algorithm_PMSM_Tuning.html" />
     <link rel="prev" title="電流引き込み制御（オープンループ）" href="Algorithm_PMSM_OpenloopStartup.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -86,49 +87,39 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_ACIM_VF.html">誘導モータのV/f制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PFC_HV.html">力率改善 (PFC) 制御アルゴリズム</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバー</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FlyingStart.html">フライングスタート</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Modulation.html">パルス幅変調 (PWM) 方式</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">速度制御（外側ループ）</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_StallDetection.html">ステップアウト（失速）検出</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_TorqueVibrationSuppression.html">トルク振動抑制</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -150,7 +141,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-      <li class="breadcrumb-item active">速度制御（外側ループ）</li>
+      <li class="breadcrumb-item active">速度制御（Outerループ）</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -159,16 +150,14 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>速度制御（外側ループ）<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="outer">
+<h1>速度制御（Outerループ）<a class="headerlink" href="#outer" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>速度制御（Outerループ）は、モータ制御システムの階層構造における中間層に位置し、指令速度と実測速度の差（速度誤差）を小さくすることを目的とします。上位の位置制御ループから指令を受け取り、下位の電流制御ループへ指令を出力します。</p>
+<p>主にPI（比例積分）制御を使用し、必要に応じて外乱オブザーバやフィードフォワード制御などの補償機能を追加します。</p>
 <section id="id2">
-<h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>速度制御（外側ループ）は、モータ制御システムの階層構造における中間層に位置し、指令速度と実測速度の差（速度誤差）を小さくすることを目的とします。上位の位置制御ループから指令を受け取り、下位の電流制御ループへ指令を出力します。</p>
-<p>主にPI（比例積分）制御を使用し、必要に応じて外乱オブザーバーやフィードフォワード制御などの補償機能を追加します。</p>
-<p><img alt="速度制御の機能ブロック図" src="../../../_images/image_outer_blockdiagram.png" /></p>
-<p><em>図1 速度制御の機能ブロック図</em></p>
-<section id="id3">
-<h3>役割<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<h3>役割<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p>速度制御は、モータの機械的な慣性特性と電気的な特性をつなぐ重要な役割を担います。適切に調整すると、次の効果が得られます。</p>
 <ul class="simple">
 <li><p>負荷変動などの外乱に対するロバスト性の向上</p></li>
@@ -176,8 +165,8 @@
 <li><p>オーバーシュートや振動の抑制</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>入出力<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id3">
+<h3>入出力<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <p><strong>入力:</strong></p>
 <ul class="simple">
 <li><p>速度誤差（指令速度と実測速度の差）</p></li>
@@ -187,9 +176,9 @@
 <li><p>トルク指令（q軸電流指令値）</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>制御周期<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>制御周期は通常、内側ループである電流制御ループの周期の約5～10倍に設定します。一般的な値は約 <strong>0.5 ms (500 µs)</strong> です。</p>
+<section id="id4">
+<h3>制御周期<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>制御周期は通常、Innerループである電流制御ループの周期の約5～10倍に設定します。一般的な値は約 <strong>0.5 ms (500 µs)</strong> です。</p>
 <p>電流制御ループは数十マイクロ秒で応答しますが、機械的慣性を伴う速度応答はそれより遅いため、速度制御周期を長く設定します。</p>
 </section>
 <section id="p-i">
@@ -215,13 +204,13 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="Algorithm_PMSM_OpenloopStartup.html" class="btn btn-neutral float-left" title="電流引き込み制御（オープンループ）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Algorithm_PMSM_StallDetection.html" class="btn btn-neutral float-right" title="ステップアウト（失速）検出" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Algorithm_PMSM_Tuning.html" class="btn btn-neutral float-right" title="PMモータチューニング" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

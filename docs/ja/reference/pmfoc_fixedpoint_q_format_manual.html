@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -31,7 +31,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="RAMPの概念とアーキテクチャ" href="concepts_architecture.html" />
+    <link rel="next" title="ハードウェアリファレンス" href="hardware/index.html" />
     <link rel="prev" title="変数名規約" href="signal_conventions.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -59,6 +59,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -66,7 +67,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../en/index.html">English</a>
@@ -88,8 +89,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">PMFOC固定小数点Q形式設定マニュアル</a><ul>
@@ -106,19 +108,13 @@
 <li class="toctree-l4"><a class="reference internal" href="#id7">11. バージョン履歴</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -155,7 +151,7 @@
 <p>本マニュアルでは、<strong>PMFOC固定小数点</strong>ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>、<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code>、<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>）がFSPプロパティの値を、実行時に制御ループが使用するQ形式固定小数点データへ変換する仕組みを説明します。また、コンパイル時にQ値が固定されるパラメータとは異なり、ユーザーが設定できるQ形式（可変Q形式）を持つパラメータについて、Q値を選定する手順を定義します。</p>
 <p>本マニュアルの目的は次のとおりです。</p>
 <ul class="simple">
-<li><p><strong>FSPプロパティ → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> / <code class="docutils literal notranslate"><span class="pre">hal_data.h</span></code> → 実行時</strong>のデータフローを追跡可能にし、プロパティ値の変更が内側ループで計算されるCCALシフト量までどのように伝わるかを確認できるようにします。</p></li>
+<li><p><strong>FSPプロパティ → <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> / <code class="docutils literal notranslate"><span class="pre">hal_data.h</span></code> → 実行時</strong>のデータフローを追跡可能にし、プロパティ値の変更がInnerループで計算されるCCALシフト量までどのように伝わるかを確認できるようにします。</p></li>
 <li><p>可変Q形式に対応するパラメータについて、「このプロパティにはどのQ値を設定すべきか」を再現可能な手順で判断できるようにします（現時点ではACR / ASR / PLLのPIゲインが対象です）。</p></li>
 <li><p>QE for Motor tunerによる本ワークフローのユーザーエクスペリエンス支援状況を記録します。本書作成時点では <strong>TBC（要確認）</strong> です。</p></li>
 </ul>
@@ -179,28 +175,11 @@
 <section id="id3">
 <h2>3. システム構成<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>Q形式の設定フローは、FSP Configurator（e2studio）、各プロパティとコード生成テンプレートを定義するModule Description File（MDF / <code class="docutils literal notranslate"><span class="pre">module.xml</span></code>）、およびミドルウェアが実行時に使用する生成済み <code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code> の3つのツール／成果物にまたがります。</p>
-<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
-    UI[FSP Configurator UI&lt;br/&gt;Fixed-point Configuration category]
-    XML[configuration.xml&lt;br/&gt;property id/value pairs]
-    MDF[Module Description File&lt;br/&gt;rm_motor_pm_foc_fixed !dsn/module.xml]
-    GEN[Code generator&lt;br/&gt;e2studio / smc_gen]
-    HALC[hal_data.c / hal_data.h&lt;br/&gt;q_param, pu_param, MOTOR_PU_*_Q macros]
-    OPEN[Open&amp;#40;&amp;#41; / ParameterUpdate&amp;#40;&amp;#41;&lt;br/&gt;rm_motor_pm_foc_inner_fixed.c]
-    RUNTIME[Inner-loop PI control&lt;br/&gt;rm_motor_pi_control.c / CCAL_MUL]
-
-    UI --&gt;|user sets Q value / PU base| XML
-    XML --&gt;|property values| GEN
-    MDF --&gt;|export/header templates| GEN
-    GEN --&gt;|generates| HALC
-    HALC --&gt;|q_param.u1_q_acr_kp etc.| OPEN
-    OPEN --&gt;|copies into st_pi_ctrl_t.u1_q_kp/u1_q_ki| RUNTIME
-</pre></div>
-</div>
 <p>Fixed-Point Architecture文書の「Q/PU parameter configuration strategy」と一貫する設計方針は、次の3層です。</p>
 <ul class="simple">
-<li><p><strong>レイヤー1 — コンパイル時定数（ROMのみ）:</strong> <code class="docutils literal notranslate"><span class="pre">MTR_Q_CURRENT</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_VOLTAGE</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_ANGLE</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_SPEED_MECH</span></code> などの <code class="docutils literal notranslate"><span class="pre">#define</span></code> マクロです。ユーザー設定不可で、RAMを使用しません。</p></li>
-<li><p><strong>レイヤー2 — FSPプロパティ（ROM、起動時にRAMへコピー）:</strong> 可変QのPIゲイン（<code class="docutils literal notranslate"><span class="pre">u1_q_acr_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_asr_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_asr_ki</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_pll_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_pll_kidt</span></code>）と、4つのPU基準量（<code class="docutils literal notranslate"><span class="pre">pu_current</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_voltage</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_mech_frequency</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_elec_frequency</span></code>）です。<code class="docutils literal notranslate"><span class="pre">..._fixed_data_cfg</span></code> / <code class="docutils literal notranslate"><span class="pre">..._fixed_extended_cfg</span></code> に格納され、<code class="docutils literal notranslate"><span class="pre">Open()</span></code> で一度読み込まれます。</p></li>
-<li><p><strong>レイヤー3 — 起動時に導出（RAM）:</strong> SI単位のモータパラメータとレイヤー2のQ値から、<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_gain_calc()</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_gain_calc()</span></code> を通じて計算される実際の固定小数点ゲイン（<code class="docutils literal notranslate"><span class="pre">ccal_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">ccal_ki</span></code> など）です。</p></li>
+<li><p><strong>レイヤ1 — コンパイル時定数（ROMのみ）:</strong> <code class="docutils literal notranslate"><span class="pre">MTR_Q_CURRENT</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_VOLTAGE</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_ANGLE</span></code>、<code class="docutils literal notranslate"><span class="pre">MTR_Q_SPEED_MECH</span></code> などの <code class="docutils literal notranslate"><span class="pre">#define</span></code> マクロです。ユーザー設定不可で、RAMを使用しません。</p></li>
+<li><p><strong>レイヤ2 — FSPプロパティ（ROM、起動時にRAMへコピー）:</strong> 可変QのPIゲイン（<code class="docutils literal notranslate"><span class="pre">u1_q_acr_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_asr_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_asr_ki</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_pll_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_pll_kidt</span></code>）と、4つのPU基準量（<code class="docutils literal notranslate"><span class="pre">pu_current</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_voltage</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_mech_frequency</span></code>、<code class="docutils literal notranslate"><span class="pre">pu_elec_frequency</span></code>）です。<code class="docutils literal notranslate"><span class="pre">..._fixed_data_cfg</span></code> / <code class="docutils literal notranslate"><span class="pre">..._fixed_extended_cfg</span></code> に格納され、<code class="docutils literal notranslate"><span class="pre">Open()</span></code> で一度読み込まれます。</p></li>
+<li><p><strong>レイヤ3 — 起動時に導出（RAM）:</strong> SI単位のモータパラメータとレイヤ2のQ値から、<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_gain_calc()</span></code> / <code class="docutils literal notranslate"><span class="pre">rm_motor_gain_calc()</span></code> を通じて計算される実際の固定小数点ゲイン（<code class="docutils literal notranslate"><span class="pre">ccal_kp</span></code>、<code class="docutils literal notranslate"><span class="pre">ccal_ki</span></code> など）です。</p></li>
 </ul>
 </section>
 <section id="id4">
@@ -225,7 +204,7 @@
 <td><p>ベース量の規約で固定されず、ゲイン／係数ごとに調整するQ値です。FSPプロパティとして公開され、ライブラリを再コンパイルせずに変更できます。</p></td>
 </tr>
 <tr class="row-even"><td><p>CCAL</p></td>
-<td><p>Float版と固定小数点版で共用する演算抽象化レイヤーです（<code class="docutils literal notranslate"><span class="pre">CCAL_MUL</span></code>、<code class="docutils literal notranslate"><span class="pre">CCAL_DIV</span></code>、<code class="docutils literal notranslate"><span class="pre">CCAL_fromFloat</span></code> など）。</p></td>
+<td><p>Float版と固定小数点版で共用する演算抽象化レイヤです（<code class="docutils literal notranslate"><span class="pre">CCAL_MUL</span></code>、<code class="docutils literal notranslate"><span class="pre">CCAL_DIV</span></code>、<code class="docutils literal notranslate"><span class="pre">CCAL_fromFloat</span></code> など）。</p></td>
 </tr>
 </tbody>
 </table>
@@ -357,7 +336,7 @@
 </tr>
 </tbody>
 </table>
-<p>これらはレイヤー1のコンパイル時定数であり、FSPプロパティとして公開されません。すべてのPU量とPIの誤差／積分項が参照する固定基準です（例: ACRループでは <code class="docutils literal notranslate"><span class="pre">u1_q_err</span> <span class="pre">=</span> <span class="pre">MTR_Q_CURRENT</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_intg</span> <span class="pre">=</span> <span class="pre">MTR_Q_VOLTAGE</span></code>。§7を参照）。</p>
+<p>これらはレイヤ1のコンパイル時定数であり、FSPプロパティとして公開されません。すべてのPU量とPIの誤差／積分項が参照する固定基準です（例: ACRループでは <code class="docutils literal notranslate"><span class="pre">u1_q_err</span> <span class="pre">=</span> <span class="pre">MTR_Q_CURRENT</span></code>、<code class="docutils literal notranslate"><span class="pre">u1_q_intg</span> <span class="pre">=</span> <span class="pre">MTR_Q_VOLTAGE</span></code>。§7を参照）。</p>
 </section>
 </section>
 <section id="fsphal-data-c">
@@ -371,7 +350,7 @@
     ASR Ki·dt
 </pre></div>
 </div>
-<p><strong>手順2 — 生成された<code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code>（レイヤー2の保存先である<code class="docutils literal notranslate"><span class="pre">q_param</span></code>）:</strong></p>
+<p><strong>手順2 — 生成された<code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code>（レイヤ2の保存先である<code class="docutils literal notranslate"><span class="pre">q_param</span></code>）:</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Fixed-point configuration */</span>
 <span class="n">motor_pm_foc_fixed_cfg_t</span><span class="w"> </span><span class="n">g_motor0_pm_foc_fixed_fixed_data_cfg</span><span class="w"> </span><span class="o">=</span>
 <span class="p">{</span>
@@ -390,7 +369,7 @@
 <span class="p">};</span>
 </pre></div>
 </div>
-<p><strong>手順3 — 生成された<code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code>のPUからQへのコンパイル時変換マクロ:</strong> MDFの<code class="docutils literal notranslate"><span class="pre">&lt;header&gt;</span></code>セクションで生成され、保護しきい値など、その他の固定Qパラメータに使用されます（レイヤー1と2の境界）。</p>
+<p><strong>手順3 — 生成された<code class="docutils literal notranslate"><span class="pre">hal_data.c</span></code>のPUからQへのコンパイル時変換マクロ:</strong> MDFの<code class="docutils literal notranslate"><span class="pre">&lt;header&gt;</span></code>セクションで生成され、保護しきい値など、その他の固定Qパラメータに使用されます（レイヤ1と2の境界）。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define MOTOR_PU_BASE_CURRENT_A        (1.0F / (1.0F / 1.13F))</span>
 <span class="cp">#define MOTOR_PU_BASE_VOLTAGE_V        (1.0F / (1.0F / 24.0F))</span>
 <span class="cp">#define MOTOR_PU_CURR_Q(x)   FIX_CONST((x) / MOTOR_PU_BASE_CURRENT_A, MTR_Q_CURRENT)</span>
@@ -403,7 +382,7 @@
 </section>
 <section id="id5">
 <h2>7. 実行時のQ形式値の使用<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p><strong>手順5 — <code class="docutils literal notranslate"><span class="pre">Open()</span></code>でレイヤー2のQ値をPI制御ブロックへコピー</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_inner_fixed.c</span></code>）:</p>
+<p><strong>手順5 — <code class="docutils literal notranslate"><span class="pre">Open()</span></code>でレイヤ2のQ値をPI制御ブロックへコピー</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_inner_fixed.c</span></code>）:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_kp</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">p_motor_fixed_data_cfg</span><span class="o">-&gt;</span><span class="n">q_param</span><span class="p">.</span><span class="n">u1_q_acr_kp</span><span class="p">;</span>
 <span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_ki</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">p_motor_fixed_data_cfg</span><span class="o">-&gt;</span><span class="n">q_param</span><span class="p">.</span><span class="n">u1_q_acr_ki</span><span class="p">;</span>
 <span class="n">p_inner_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">id_pi_ctrl</span><span class="p">.</span><span class="n">u1_q_err</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">MTR_Q_CURRENT</span><span class="p">;</span><span class="w">   </span><span class="cm">/* fixed base Q, not configurable */</span>
@@ -427,7 +406,7 @@
 <blockquote>
 <div><p><strong>Q形式選定で最も重要な点:</strong> 設定した <code class="docutils literal notranslate"><span class="pre">u1_q_ki</span></code> / <code class="docutils literal notranslate"><span class="pre">u1_q_kp</span></code> がSI設計値に対して大きすぎると、<code class="docutils literal notranslate"><span class="pre">ldexpf()</span></code> の結果が <code class="docutils literal notranslate"><span class="pre">int32_t</span></code> の範囲を超えます。この場合、ビルド時／実行時エラーを出さず、値は <code class="docutils literal notranslate"><span class="pre">INT32_MAX</span></code> / <code class="docutils literal notranslate"><span class="pre">INT32_MIN</span></code> に<strong>通知なく飽和</strong>します。この例は§9を参照してください。</p>
 </div></blockquote>
-<p><strong>手順7 — 内側ループのPI更新で、4つのQ値からCCALのシフト量を毎周期算出</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_control.c</span></code>）:</p>
+<p><strong>手順7 — InnerループのPI更新で、4つのQ値からCCALのシフト量を毎周期算出</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_pi_control.c</span></code>）:</p>
 <div class="math notranslate nohighlight">
 \[
 n = Q_{\mathrm{err}} + Q_{\mathrm{kp}} - Q_{\mathrm{intg}}
@@ -440,7 +419,7 @@ n = Q_{\mathrm{err}} + Q_{\mathrm{ki}} - Q_{\mathrm{intg}}
 <span class="n">refi</span><span class="w"> </span><span class="o">+=</span><span class="w">  </span><span class="n">CCAL_MUL</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">ki</span><span class="p">,</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_err</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_ki</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p_st_pi_ctrl</span><span class="o">-&gt;</span><span class="n">u1_q_intg</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>これはFixed-Point Architecture文書にある一般則 <code class="docutils literal notranslate"><span class="pre">CCAL_MUL(x,</span> <span class="pre">y,</span> <span class="pre">n)</span></code> の <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">Qx</span> <span class="pre">+</span> <span class="pre">Qy</span> <span class="pre">-</span> <span class="pre">Qresult</span></code> に相当します。したがって、可変Qプロパティを変更するとゲイン値だけでなく、<strong>内側ループの毎周期</strong>で計算されるシフト量も変わります。誤ったQ値はゲインを単純にスケーリングするだけではありません。シフトが大きすぎると分解能が低下し、小さすぎると32ビット積がオーバーフローします。</p>
+<p>これはFixed-Point Architecture文書にある一般則 <code class="docutils literal notranslate"><span class="pre">CCAL_MUL(x,</span> <span class="pre">y,</span> <span class="pre">n)</span></code> の <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">Qx</span> <span class="pre">+</span> <span class="pre">Qy</span> <span class="pre">-</span> <span class="pre">Qresult</span></code> に相当します。したがって、可変Qプロパティを変更するとゲイン値だけでなく、<strong>Innerループの毎周期</strong>で計算されるシフト量も変わります。誤ったQ値はゲインを単純にスケーリングするだけではありません。シフトが大きすぎると分解能が低下し、小さすぎると32ビット積がオーバーフローします。</p>
 </section>
 <section id="qq">
 <h2>8. 可変Q量に最適なQ形式を選択する方法<a class="headerlink" href="#qq" title="Link to this heading"></a></h2>
@@ -495,7 +474,7 @@ x_{max} \times 2^{Q_x} \leq \mathrm{INT32\_MAX} = 2{,}147{,}483{,}647
 <section id="acr-kidt-q42q35">
 <h2>9. 計算例: ACR Ki·dtの選定（Q42からQ35への飽和事例）<a class="headerlink" href="#acr-kidt-q42q35" title="Link to this heading"></a></h2>
 <p>これは手順4で飽和が起きる具体的な数値例です（<code class="docutils literal notranslate"><span class="pre">motor_q_settings.md</span></code> より）。§5.2に示した出荷時の既定値（<code class="docutils literal notranslate"><span class="pre">u1_q_acr_ki</span> <span class="pre">=</span> <span class="pre">35</span></code>）が、アーキテクチャ文書の初期案の例示値（<code class="docutils literal notranslate"><span class="pre">Q42</span></code>）より低い理由を説明します。</p>
-<p>内側ループ周期を <code class="docutils literal notranslate"><span class="pre">125</span> <span class="pre">µs</span></code>、電流PI帯域を <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">Hz</span></code> とすると、d/q積分ゲインのSI設計値は次のとおりです。</p>
+<p>Innerループ周期を <code class="docutils literal notranslate"><span class="pre">125</span> <span class="pre">µs</span></code>、電流PI帯域を <code class="docutils literal notranslate"><span class="pre">300</span> <span class="pre">Hz</span></code> とすると、d/q積分ゲインのSI設計値は次のとおりです。</p>
 <div class="math notranslate nohighlight">
 \[
 K_i = (2\pi \cdot 300)^2 \cdot 125\,\mu s \cdot 0.0013 = 0.5773719\ \mathrm{V/A/cycle}
@@ -557,13 +536,13 @@ K_{i,PU} = 0.5773719 \times \frac{1.67}{24} = 0.04017546
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="signal_conventions.html" class="btn btn-neutral float-left" title="変数名規約" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="concepts_architecture.html" class="btn btn-neutral float-right" title="RAMPの概念とアーキテクチャ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="hardware/index.html" class="btn btn-neutral float-right" title="ハードウェアリファレンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

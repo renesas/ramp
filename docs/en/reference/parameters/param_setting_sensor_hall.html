@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -31,7 +31,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Position Sensorless Open-Loop Parameter Guidance" href="param_setting_sensor_ol.html" />
+    <link rel="next" title="Position Sensorless High Frequency Injection (HFI) Parameter Guidance" href="param_setting_sensor_hfi.html" />
     <link rel="prev" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" href="param_setting_sensor_bemf.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -59,6 +59,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -66,7 +67,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -91,16 +92,28 @@
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-deg Conduction Control with Hall Sensors Parameter Guidance</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-deg Conduction Control Sensorless</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorless Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Control Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driver Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Motor Sensor AFO Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">Position Sensorless High Frequency Injection (HFI) Parameter Guidance</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linear Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PM Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#control-and-trajectory">Control and trajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC Fixed-Point Q-Format Configuration Manual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
@@ -253,6 +266,12 @@ C_{maximum} = \frac{0.25}{T_{inner}}
 <p>Use <code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">rad/s</span></code> as the initial setting provided by the FSP configuration. Increase the value to keep the faster estimate influential over a wider speed range. Decrease it to favor the smoother estimate at a lower speed.</p>
 </section>
 </section>
+<section id="fixed-point-implementation">
+<h2>Fixed-point implementation<a class="headerlink" href="#fixed-point-implementation" title="Link to this heading"></a></h2>
+<p>The parameters described above also apply to the fixed-point implementation <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>, which is used together with <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l___f_i_x_e_d.html">Fixed-point Motor Sensor Hall middleware (rm_motor_sensor_hall_fixed) in the FSP documentation</a></p>
+<p>The Hall sensor has no Q-format settings of its own. The speed-mixing thresholds are still entered in the same units and are converted internally to per-unit Q-format values using the per-unit base quantities of the <a class="reference internal" href="param_setting_pm_foc.html#fixed-point-configuration"><span class="std std-ref">Motor PM FOC fixed-point configuration</span></a>.</p>
+</section>
 </section>
 
 
@@ -260,13 +279,13 @@ C_{maximum} = \frac{0.25}{T_{inner}}
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-left" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="param_setting_sensor_ol.html" class="btn btn-neutral float-right" title="Position Sensorless Open-Loop Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="param_setting_sensor_hfi.html" class="btn btn-neutral float-right" title="Position Sensorless High Frequency Injection (HFI) Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

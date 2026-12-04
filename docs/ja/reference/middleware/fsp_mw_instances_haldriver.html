@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rm_motor_hal_driver モジュール設計書 &mdash; RAMP Documentation</title>
+  <title>Motor HAL Driver ミドルウェア &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="rm_motor_120deg_hall_fixed モジュール設計書" href="fsp_mw_instances_motor_120deg_hall_fixed.html" />
+    <link rel="next" title="Motor 120-degree Hall ミドルウェア" href="fsp_mw_instances_motor_120deg_hall_fixed.html" />
     <link rel="prev" title="Motor Controlミドルウェア" href="fsp_mw_instances_control.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -86,44 +87,32 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear ミドルウェア</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -145,7 +134,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
-      <li class="breadcrumb-item active">rm_motor_hal_driver モジュール設計書</li>
+      <li class="breadcrumb-item active">Motor HAL Driver ミドルウェア</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -154,1008 +143,102 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-hal-driver">
-<h1>rm_motor_hal_driver モジュール設計書<a class="headerlink" href="#rm-motor-hal-driver" title="Link to this heading"></a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-hal-driver">
+<h1>Motor HAL Driver ミドルウェア<a class="headerlink" href="#motor-hal-driver" title="Link to this heading"></a></h1>
+<p><strong>Motor HAL Driver ミドルウェア</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>）は、RAMP MC HAL Driver のインスタンスです。RAMP のミドルウェア層の最下層に位置し、Motor Algorithm と MCU ペリフェラルを分離します。Motor Algorithm の電圧指令を PWM 出力に変換し、ADC の結果を相電流および DC バス電圧に変換します。HAL Driver は FOC アルゴリズムと 120 度通電アルゴリズムの両方で使用されます。一部の機能はどちらか一方にのみ適用され、その詳細を以下に示します。この分離により、同じ Motor Algorithm を異なる MCU、インバーターハードウェア、電流検出構成で実行できます。</p>
+<p>このページでは、次の内容を説明します。</p>
+<ul class="simple">
+<li><p>FSP プロジェクトに <code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code> を統合して設定する方法</p></li>
+<li><p>RAMP ミドルウェア内での HAL Driver の使われ方と、アプリケーション側で必要な準備</p></li>
+</ul>
+<section id="api">
+<h2>統合と API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code> の統合方法や API の詳細については、外部の FSP API ドキュメントを参照してください。</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___h_a_l___d_r_i_v_e_r.html">FSP ドキュメントの Motor HAL Driver ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>）</a></p>
+<p>API 関数、対応する変調方式と電流検出構成、ビルド時および FSP Configurator のプロパティ、電流オフセット校正、ブートストラップ充電、複数モータで ADC を共有する設定、一般的な呼び出し順序については、このページを正式なリファレンスとして使用してください。このページの以降のセクションでは、RAMP アーキテクチャ内での HAL Driver の使われ方を説明します。</p>
+</section>
+<section id="ramp">
+<h2>他の RAMP ミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<div class="ramp-sel-hal docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>アプリケーション</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Motor Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
+</div>
+</div>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>HAL Driver は Motor Algorithm のインスタンス（Motor PM FOC、120-degree Hall、または 120-degree Sensorless）に接続されます。Motor Algorithm は次の処理を行います。</p>
+<ul class="simple">
+<li><p>各制御サイクル、つまり ADC 変換ごとに、HAL Driver から相電流と DC バス電圧を読み取ります。120-degree Sensorless アルゴリズムは、測定された相電圧も読み取ります。</p></li>
+<li><p>電圧指令を HAL Driver に送り、PWM 出力に変換させます（<a class="reference internal" href="#id2">制御方式</a>を参照）。</p></li>
+<li><p>モータの起動時と停止時に PWM 出力を有効化および無効化します。</p></li>
+</ul>
+<p>Motor Algorithm はモータ起動前の準備も管理します。すべてのアルゴリズムは電流オフセット校正の完了を待ち、Motor PM FOC ミドルウェアはブートストラップコンデンサーの充電完了も待ちます。</p>
+<p>Control インスタンス、Trajectory、Sensor、およびアプリケーションは、HAL Driver に直接アクセスしません。</p>
+</section>
+<section id="tuner">
+<h3>Tuner<a class="headerlink" href="#tuner" title="Link to this heading"></a></h3>
+<p>Tuner は HAL Driver に直接アクセスしません。識別処理の実行中、Motor PM FOC ミドルウェアが HAL Driver の測定値を Tuner に渡し、Tuner の電圧指令を HAL Driver 経由で適用します。</p>
+</section>
+<section id="fsp-hal-driver">
+<h3>FSP HAL Driver<a class="headerlink" href="#fsp-hal-driver" title="Link to this heading"></a></h3>
+<p>HAL Driver は、電流および電圧の測定に FSP ADC ドライバーを、PWM 出力に FSP three-phase PWM ドライバーを使用し、6 つの PWM 出力には BSP I/O ポートピンを使用します。ADC 変換完了イベントが制御ループの時間基準となります。HAL Driver は ADC 結果を読み取り、その後 Motor Algorithm のコールバックを呼び出します。</p>
+</section>
+</section>
 <section id="id1">
-<h2>目次<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id2">概要</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id3">目的</a></p></li>
-<li><p><a class="reference internal" href="#id4">スコープ</a></p></li>
-<li><p><a class="reference internal" href="#id5">関連文書</a></p></li>
-<li><p><a class="reference internal" href="#id6">用語と略語</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id7">アーキテクチャ</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id8">モジュール構成</a></p></li>
-<li><p><a class="reference internal" href="#id9">ファイル構成</a></p></li>
-<li><p><a class="reference internal" href="#id10">依存関係</a></p></li>
-<li><p><a class="reference internal" href="#id11">インターフェース概要</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id12">モジュール詳細</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id13">メインモジュール</a></p></li>
-<li><p><a class="reference internal" href="#id17">変調モジュール</a></p></li>
-<li><p><a class="reference internal" href="#id19">電流検出モジュール</a></p></li>
-<li><p><a class="reference internal" href="#adc">ADC制御モジュール</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id26">設定パラメータ</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id27">基本設定</a></p></li>
-<li><p><a class="reference internal" href="#42-%E6%8B%A1%E5%BC%B5%E8%A8%AD%E5%AE%9A"><span class="xref myst">拡張設定</span></a></p></li>
-<li><p><a class="reference internal" href="#id37">変調設定</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id45">動作モード</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id46">PWM変調モード</a></p></li>
-<li><p><a class="reference internal" href="#id50">電流検出モード</a></p></li>
-<li><p><a class="reference internal" href="#id54">ブートストラップ充電モード</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id57">エラー処理</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id58">エラーコード</a></p></li>
-<li><p><a class="reference internal" href="#id59">エラー検出と処理</a></p></li>
-</ol>
-</li>
-<li><p><a class="reference internal" href="#id63">付録</a></p>
-<ol class="arabic simple">
-<li><p><a class="reference internal" href="#id64">参考文献</a></p></li>
-<li><p><a class="reference internal" href="#id65">変更履歴</a></p></li>
-</ol>
-</li>
-</ol>
+<h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>HAL Driver は、各 PWM キャリア周期の ADC 変換によって駆動されます。どちらの制御方式でも、ADC の結果を読み取り、相電流と DC バス電圧に変換してから、Motor Algorithm のコールバックを呼び出します。</p>
+<p>FOC（180 度正弦波制御）では、コールバックは Motor PM FOC ミドルウェアの電流制御ループです。電流制御を実行し、新しい相電圧指令を出力します。HAL Driver は選択された変調方式で指令を PWM デューティサイクルに変換し、PWM 出力を更新します。</p>
+<p>120 度通電アルゴリズムでは、選択された 120 度アルゴリズムのドライバーコールバックが呼び出されます。コールバックは HAL Driver の測定値を読み取り、保護チェックを含む独自の処理を行います。アルゴリズムは電圧を設定して通電パターンを選択し、HAL Driver は変調方式を適用しません（<a class="reference internal" href="#id2">制御方式</a>を参照）。</p>
+<p>モータを駆動する最初のサイクルより前に、PWM 出力を無効にした状態で HAL Driver が電流センサのオフセットを測定します。</p>
 </section>
 <section id="id2">
-<h2>1. 概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h2>制御方式<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>設定で選択した制御方式に応じて、HAL Driver は使用する Motor Algorithm に適合します。</p>
+<ul class="simple">
+<li><p><strong>180 度正弦波制御</strong>: Motor PM FOC で使用します。HAL Driver は相電圧指令に選択された変調方式を適用します。</p></li>
+<li><p><strong>120 度センサレス制御</strong>: 120-degree Sensorless Motor Algorithm で使用します。HAL Driver は電流と同じオフセット校正を適用して、3 相の相電圧も測定します。アルゴリズムは測定値から開放相の逆起電力（BEMF）を検出し、転流タイミングを決定します。HAL Driver は測定値を提供するだけです。</p></li>
+<li><p><strong>120 度 Hall 制御</strong>: 120-degree Hall Motor Algorithm で使用します。</p></li>
+</ul>
+<p>2 つの 120 度アルゴリズムは、3 相の正弦波電圧を指令しません。電圧振幅を設定し、6 つの通電パターンから選択します。各パターンでは、1 相を PWM 駆動し、1 相をオンにし、残る 1 相を開放します。</p>
+</section>
 <section id="id3">
-<h3>1.1 目的<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>rm_motor_hal_driver モジュールは、モータ制御用のハードウェア抽象化層（HAL）を提供します。このモジュールは、PWM変調、電流検出、電圧検出などのモータ制御に必要な基本機能を抽象化し、上位レイヤーに一貫したインターフェースを提供します。</p>
+<h2>実装されている機能<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>以下では、<strong>Motor HAL Driver ミドルウェア</strong>が実装する主な機能について説明します。</p>
+<section id="pwm">
+<h3>PWM 変調<a class="headerlink" href="#pwm" title="Link to this heading"></a></h3>
+<p>FOC（180 度正弦波制御）では、HAL Driver は正弦波 PWM（SPWM）、空間ベクトル PWM（SVPWM）、または 2 相（不連続）PWM（DPWM）を使用して、相電圧をデューティサイクルに変換します。120 度通電アルゴリズムはこれらの変調方式を使用しません。各方式の原理と違いについては、<a class="reference internal" href="../algorithms/Algorithm_PMSM_Modulation.html"><span class="std std-doc">Pulse Width Modulation (PWM) Mode</span></a>を参照してください。</p>
 </section>
 <section id="id4">
-<h3>1.2 スコープ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p>本モジュールは以下の機能を提供します：</p>
-<ul class="simple">
-<li><p>3相PWM変調制御（SPWM、SVPWM、DPWM）</p></li>
-<li><p>電流検出（1シャント、2シャント、3シャント方式）</p></li>
-<li><p>電圧検出（DC電圧、相電圧）</p></li>
-<li><p>ブートストラップ充電制御</p></li>
-<li><p>電流オフセット検出・補正</p></li>
-</ul>
+<h3>1 シャント電流検出<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>FOC でインバーターが 1 シャント抵抗を使用する場合、HAL Driver は 3 相電流を再構成するために必要な特殊な PWM パターンと測定タイミングを生成します。原理については、<a class="reference internal" href="../algorithms/Algorithm_1shunt.html"><span class="std std-doc">One-Shunt Current Detection</span></a>を参照してください。</p>
+</section>
 </section>
 <section id="id5">
-<h3>1.3 関連文書<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>FSP (Flexible Software Package) ユーザーマニュアル</p></li>
-<li><p>RA MCUファミリーハードウェアマニュアル</p></li>
-<li><p>モータ制御アプリケーションノート</p></li>
-</ul>
-</section>
-<section id="id6">
-<h3>1.4 用語と略語<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>PWM</strong>: Pulse Width Modulation（パルス幅変調）</p></li>
-<li><p><strong>SPWM</strong>: Sinusoidal PWM（正弦波PWM）</p></li>
-<li><p><strong>SVPWM</strong>: Space Vector PWM（空間ベクトルPWM）</p></li>
-<li><p><strong>DPWM</strong>: Discontinuous PWM（二相変調）</p></li>
-<li><p><strong>ADC</strong>: Analog-to-Digital Converter（アナログ-デジタル変換器）</p></li>
-<li><p><strong>HAL</strong>: Hardware Abstraction Layer（ハードウェア抽象化層）</p></li>
-<li><p><strong>GPT</strong>: General PWM Timer（汎用PWMタイマー）</p></li>
-<li><p><strong>FSP</strong>: Flexible Software Package（ルネサスのソフトウェアパッケージ）</p></li>
-</ul>
-</section>
-</section>
-<section id="id7">
-<h2>2. アーキテクチャ<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
-<section id="id8">
-<h3>2.1 モジュール構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>rm_motor_hal_driver モジュールは以下のサブモジュールで構成されています：</p>
-<ol class="arabic simple">
-<li><p><strong>メインモジュール</strong>：基本的なHAL機能と初期化処理を提供</p></li>
-<li><p><strong>変調モジュール</strong>：PWM変調アルゴリズムを実装</p></li>
-<li><p><strong>電流検出モジュール</strong>：各種シャント方式による電流検出を実装</p></li>
-<li><p><strong>ADC制御モジュール</strong>：ADCハードウェアの制御を実装</p></li>
-</ol>
-</section>
-<section id="id9">
-<h3>2.2 ファイル構成<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<p>モジュールは以下のファイルで構成されています：</p>
-<ol class="arabic simple">
-<li><p><strong>実装ファイル</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver.c</span></code>: メインモジュールの実装</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation.c</span></code>: PWM変調アルゴリズムの実装</p></li>
-</ul>
-</li>
-<li><p><strong>ヘッダファイル</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver.h</span></code>: インスタンス定義ヘッダ</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_api.h</span></code>: APIインターフェース定義</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation.h</span></code>: 変調関連の型定義とAPI宣言</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_cfg.h</span></code>: 設定関連の定義</p></li>
-</ul>
-</li>
-</ol>
-</section>
-<section id="id10">
-<h3>2.3 依存関係<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<p>本モジュールは以下のモジュールに依存しています：</p>
-<ol class="arabic simple">
-<li><p><strong>FSP基本モジュール</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">bsp_api.h</span></code>: 基本サポートパッケージAPI</p></li>
-</ul>
-</li>
-<li><p><strong>ハードウェア制御モジュール</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">r_adc_api.h</span></code>: ADC制御API</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">r_adc_b.h</span></code>: 拡張ADC制御API（条件付き）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">r_gpt.h</span></code>: GPTタイマー制御</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">r_three_phase_api.h</span></code>: 3相PWM制御API</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">r_elc_api.h</span></code>: イベントリンクコントローラAPI</p></li>
-</ul>
-</li>
-<li><p><strong>ユーティリティモジュール</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ccal_types.h</span></code>: 共通計算ライブラリ型定義</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ccal_macros.h</span></code>: 共通計算ライブラリマクロ</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_fundlib.h</span></code>: モータ基本ライブラリ</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code>: モータ制御ライブラリ</p></li>
-</ul>
-</li>
-</ol>
-</section>
-<section id="id11">
-<h3>2.4 インターフェース概要<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p>モジュールは以下のAPIインターフェースを提供します：</p>
-<ol class="arabic simple">
-<li><p><strong>初期化・終了関数</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_Open</span></code>: モジュールの初期化</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_Close</span></code>: モジュールのクローズ</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_Reset</span></code>: 変数のリセット</p></li>
-</ul>
-</li>
-<li><p><strong>制御関数</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_PhaseVoltageSet</span></code>: 相電圧の設定</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_ActiveFlagPtrSet</span></code>: アクティブフラグポインタの設定</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_CurrentOffsetRestart</span></code>: 電流オフセット検出の再開</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_ChargeBootstrap</span></code>: ブートストラップ回路の充電</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_ParameterUpdate</span></code>: パラメータの更新</p></li>
-</ul>
-</li>
-<li><p><strong>データ取得関数</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_CurrentGet</span></code>: 相電流、DC電圧、最大電圧の取得</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_OutputVoltageGet</span></code>: 出力電圧の取得</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_FlagCurrentOffsetGet</span></code>: 電流オフセット検出完了フラグの取得</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_FlagBootstrapGet</span></code>: ブートストラップ充電完了フラグの取得</p></li>
-</ul>
-</li>
-</ol>
-</section>
-</section>
-<section id="id12">
-<h2>3. モジュール詳細<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
-<section id="id13">
-<h3>3.1 メインモジュール<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<p>メインモジュール（<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver.c</span></code>）は、モータドライバHALの主要機能を実装しています。</p>
-<section id="id14">
-<h4>3.1.1 初期化処理<a class="headerlink" href="#id14" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_Open</span></code>関数では以下の処理を行います：</p>
-<ul class="simple">
-<li><p>設定パラメータの検証</p></li>
-<li><p>内部変数の初期化</p></li>
-<li><p>3相PWMモジュールの初期化</p></li>
-<li><p>ADCモジュールの初期化</p></li>
-<li><p>コールバック関数の設定</p></li>
-</ul>
-</section>
-<section id="id15">
-<h4>3.1.2 終了処理<a class="headerlink" href="#id15" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_Close</span></code>関数では以下の処理を行います：</p>
-<ul class="simple">
-<li><p>PWM出力の無効化</p></li>
-<li><p>内部変数のリセット</p></li>
-<li><p>ADCモジュールのクローズ</p></li>
-<li><p>3相PWMモジュールのクローズ</p></li>
-</ul>
-</section>
-<section id="id16">
-<h4>3.1.3 周期処理<a class="headerlink" href="#id16" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_cyclic</span></code>関数は、ADC変換完了割り込みから呼び出され、以下の処理を行います：</p>
-<ul class="simple">
-<li><p>電流・電圧データの取得</p></li>
-<li><p>電流オフセット計算（必要時）</p></li>
-<li><p>コールバック関数の呼び出し</p></li>
-<li><p>PWM変調処理</p></li>
-</ul>
-</section>
-</section>
-<section id="id17">
-<h3>3.2 変調モジュール<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
-<p>変調モジュール（<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation.c</span></code>）は、複数のPWM変調アルゴリズムが実装されています。</p>
-<section id="spwm-pwm">
-<h4>3.2.1 SPWM（正弦波PWM）<a class="headerlink" href="#spwm-pwm" title="Link to this heading"></a></h4>
-<p>SPWM方式では、入力された3相電圧をそのまま使用してPWM信号を生成します。</p>
-</section>
-<section id="svpwm-pwm">
-<h4>3.2.2 SVPWM（空間ベクトルPWM）<a class="headerlink" href="#svpwm-pwm" title="Link to this heading"></a></h4>
-<p>SVPWM方式では、<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation_svpwm</span></code>関数を使用して、入力された3相電圧を空間ベクトル表現に変換し、より効率的なPWM信号を生成します。</p>
-</section>
-<section id="dpwm">
-<h4>3.2.3 DPWM（二相変調）<a class="headerlink" href="#dpwm" title="Link to this heading"></a></h4>
-<p>DPWM方式では、<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation_dpwm</span></code>関数を使用して、特定の相のPWM出力を一時的に停止させることで、スイッチング損失を低減します。</p>
-</section>
-<section id="id18">
-<h4>3.2.4 デューティ制限<a class="headerlink" href="#id18" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_modulation_limit</span></code>関数では、計算されたデューティサイクルが最小値と最大値の範囲内に収まるように制限します。</p>
-</section>
-</section>
-<section id="id19">
-<h3>3.3 電流検出モジュール<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
-<p>電流検出モジュールは、異なるシャント抵抗数の構成に対応した電流検出機能を提供します。</p>
-<section id="id20">
-<h4>3.3.1 3シャント方式<a class="headerlink" href="#id20" title="Link to this heading"></a></h4>
-<p>3シャント方式では、3相すべての電流を直接測定します。<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_current_get</span></code>関数で実装されています。</p>
-</section>
-<section id="id21">
-<h4>3.3.2 2シャント方式<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
-<p>2シャント方式では、2相の電流を測定し、残りの1相の電流を計算します。これも<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_current_get</span></code>関数内で処理されます。
-1相分の回路を省略できるため、コスト面・基板小型化のメリットがあります。電流オフセットの誤差分を完全に除去できないリスクがあります。</p>
-</section>
-<section id="id22">
-<h4>3.3.3 1シャント方式<a class="headerlink" href="#id22" title="Link to this heading"></a></h4>
-<p>1シャント方式では、1つのシャント抵抗で3相の電流を測定するため、特殊なPWMパターンと測定タイミングが必要です。<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_1shunt_current_get</span></code>関数と<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_1shunt_modulation</span></code>関数で実装されています。
-コスト・小型化面で有利ですが、復元した電流波形が歪むことや、一部の制御アルゴリズムが使用できないデメリットもあります。</p>
-</section>
-</section>
-<section id="adc">
-<h3>3.4 ADC制御モジュール<a class="headerlink" href="#adc" title="Link to this heading"></a></h3>
-<p>ADC制御モジュールは、ADCハードウェアの設定と制御を行います。</p>
-<section id="id23">
-<h4>3.4.1 標準ADC制御<a class="headerlink" href="#id23" title="Link to this heading"></a></h4>
-<p>標準ADCモジュールを使用する場合の制御は、<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_adc_open</span></code>関数と<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_adc_close</span></code>関数で実装されています。
-RA6T2, RA8T2以外のMCUで使用します。</p>
-</section>
-<section id="id24">
-<h4>3.4.2 拡張ADC制御<a class="headerlink" href="#id24" title="Link to this heading"></a></h4>
-<p>拡張ADC（ADC_B）モジュールを使用する場合の制御は、<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_adc_b_open</span></code>関数と<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_adc_b_close</span></code>関数で実装されています。
-RA6T2, RA8T2で使用します。</p>
-</section>
-<section id="id25">
-<h4>3.4.3 共有ADC制御<a class="headerlink" href="#id25" title="Link to this heading"></a></h4>
-<p>複数のモータで1つのADCを共有する場合の制御は、<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver_shared_cyclic</span></code>関数で実装されています。</p>
-</section>
-</section>
-</section>
-</section>
-<section class="tex2jax_ignore mathjax_ignore" id="id26">
-<h1>4. 設定パラメータ<a class="headerlink" href="#id26" title="Link to this heading"></a></h1>
-<section id="id27">
-<h2>4.1 基本設定<a class="headerlink" href="#id27" title="Link to this heading"></a></h2>
-<p>基本設定は<code class="docutils literal notranslate"><span class="pre">motor_hal_driver_cfg_t</span></code>構造体で定義されています：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hal_driver_cfg</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* ADC Module */</span>
-<span class="w">    </span><span class="n">adc_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_adc_instance</span><span class="p">;</span><span class="w">           </span><span class="c1">// ADCインスタンス</span>
-<span class="w">    </span><span class="n">adc_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_adc2_instance</span><span class="p">;</span><span class="w">          </span><span class="c1">// 2番目のADCインスタンス</span>
-
-<span class="w">    </span><span class="cm">/* PWM Output Module (GPT THREE PHASE) */</span>
-<span class="w">    </span><span class="n">three_phase_instance_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_three_phase_instance</span><span class="p">;</span><span class="w"> </span><span class="c1">// 3相PWMインスタンス</span>
-
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">p_callback</span><span class="p">)(</span><span class="n">motor_hal_driver_callback_args_t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_args</span><span class="p">);</span><span class="w"> </span><span class="c1">// コールバック関数</span>
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_context</span><span class="p">;</span><span class="w">                                </span><span class="c1">// ユーザーコンテキスト</span>
-
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_extend</span><span class="p">;</span><span class="w">                           </span><span class="c1">// 拡張設定（motor_hal_driver_extended_cfg_t型へのポインタ）</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_hal_driver_cfg_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>この基本設定構造体は以下のパラメータを含みます：</p>
-<ul class="simple">
-<li><p><strong>p_adc_instance</strong>: 電流・電圧測定に使用するADCインスタンスへのポインタ</p></li>
-<li><p><strong>p_adc2_instance</strong>: 1シャント方式や追加測定に使用する2番目のADCインスタンスへのポインタ</p></li>
-<li><p><strong>p_three_phase_instance</strong>: PWM出力に使用する3相PWMインスタンスへのポインタ</p></li>
-<li><p><strong>p_callback</strong>: 電流測定完了時に呼び出されるコールバック関数</p></li>
-<li><p><strong>p_context</strong>: コールバック関数に渡されるユーザーコンテキスト</p></li>
-<li><p><strong>p_extend</strong>: 拡張設定へのポインタ（motor_hal_driver_extended_cfg_t型）</p></li>
-</ul>
-</section>
-<section id="motor-hal-driver-extended-cfg-t">
-<h2>4.2 拡張設定（motor_hal_driver_extended_cfg_t）<a class="headerlink" href="#motor-hal-driver-extended-cfg-t" title="Link to this heading"></a></h2>
-<p>拡張設定は<code class="docutils literal notranslate"><span class="pre">motor_hal_driver_extended_cfg_t</span></code>構造体で定義され、モータドライバの詳細な動作を制御するための多くのパラメータを含んでいます。以下に各パラメータの詳細と設定方法を示します。</p>
-<section id="pwm">
-<h3>4.2.1 PWM関連設定<a class="headerlink" href="#pwm" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint16_t</span><span class="w">   </span><span class="n">pwm_timer_freq</span><span class="p">;</span><span class="w">           </span><span class="c1">// PWMタイマー周波数 [MHz]</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">pwm_carrier_freq</span><span class="p">;</span><span class="w">         </span><span class="c1">// PWMキャリア周波数 [kHz]</span>
-<span class="kt">uint32_t</span><span class="w">   </span><span class="n">carrier_base</span><span class="p">;</span><span class="w">             </span><span class="c1">// PWMキャリアカウント値</span>
-<span class="kt">uint16_t</span><span class="w">   </span><span class="n">deadtime</span><span class="p">;</span><span class="w">                 </span><span class="c1">// PWMデッドタイム値</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>pwm_timer_freq</strong>: PWMタイマーの動作周波数（MHz単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">48</span></code> (48MHz)</p></li>
-<li><p>注意: ハードウェアクロック設定と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>pwm_carrier_freq</strong>: PWMキャリア周波数（kHz単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">16.0f</span></code> (16kHz)</p></li>
-<li><p>注意: モータの特性や騒音要件に応じて選択します</p></li>
-</ul>
-</li>
-<li><p><strong>carrier_base</strong>: PWMキャリアの最大カウント値</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">3000</span></code> (3000カウント)</p></li>
-<li><p>計算式: <code class="docutils literal notranslate"><span class="pre">pwm_timer_freq</span> <span class="pre">*</span> <span class="pre">1000</span> <span class="pre">/</span> <span class="pre">pwm_carrier_freq</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>deadtime</strong>: PWMのデッドタイム（タイマーカウント値）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">48</span></code> (1μs &#64; 48MHz)</p></li>
-<li><p>注意: 使用するパワーデバイスの特性に合わせて設定</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id28">
-<h3>4.2.2 ADC測定関連設定<a class="headerlink" href="#id28" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">current_range</span><span class="p">;</span><span class="w">            </span><span class="c1">// 電流測定範囲 [A]</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">voltage_range</span><span class="p">;</span><span class="w">            </span><span class="c1">// 相電圧測定範囲 [V]</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">v_dc_range</span><span class="p">;</span><span class="w">               </span><span class="c1">// DC電圧測定範囲 [V]</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_current</span><span class="p">;</span><span class="w">            </span><span class="c1">// AD値から電流値への変換係数</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_vdc</span><span class="p">;</span><span class="w">                </span><span class="c1">// AD値からDC電圧値への変換係数</span>
-<span class="n">ccal_num_t</span><span class="w"> </span><span class="n">sf_ad_voltage</span><span class="p">;</span><span class="w">            </span><span class="c1">// AD値から電圧値への変換係数</span>
-<span class="kt">uint16_t</span><span class="w">   </span><span class="n">ad_resolution</span><span class="p">;</span><span class="w">            </span><span class="c1">// AD分解能</span>
-<span class="kt">uint16_t</span><span class="w">   </span><span class="n">ad_current_offset</span><span class="p">;</span><span class="w">        </span><span class="c1">// 電流AD値オフセット</span>
-<span class="kt">int16_t</span><span class="w">    </span><span class="n">ad_voltage_offset</span><span class="p">;</span><span class="w">        </span><span class="c1">// 電圧AD値オフセット</span>
-<span class="kt">int16_t</span><span class="w">    </span><span class="n">ad_vdc_offset</span><span class="p">;</span><span class="w">            </span><span class="c1">// DC電圧AD値オフセット</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>current_range</strong>: 電流検出の最大測定電流（A単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">10.0f</span></code> (±10A)</p></li>
-<li><p>注意: ハードウェア回路の設計値と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>voltage_range</strong>: 相電圧検出の最大測定電圧（V単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">100.0f</span></code> (±100V)</p></li>
-<li><p>注意: ハードウェア回路の設計値と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>v_dc_range</strong>: DC電圧検出の最大測定電圧（V単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">400.0f</span></code> (0-400V)</p></li>
-<li><p>注意: ハードウェア回路の設計値と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>sf_ad_current</strong>: AD値から電流値への変換係数</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.00488f</span></code> (10A/2048)</p></li>
-<li><p>計算式: <code class="docutils literal notranslate"><span class="pre">current_range</span> <span class="pre">/</span> <span class="pre">(ad_resolution</span> <span class="pre">/</span> <span class="pre">2)</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>sf_ad_vdc</strong>: AD値からDC電圧値への変換係数</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.1953f</span></code> (400V/2048)</p></li>
-<li><p>計算式: <code class="docutils literal notranslate"><span class="pre">v_dc_range</span> <span class="pre">/</span> <span class="pre">ad_resolution</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>sf_ad_voltage</strong>: AD値から相電圧値への変換係数</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.0488f</span></code> (100V/2048)</p></li>
-<li><p>計算式: <code class="docutils literal notranslate"><span class="pre">voltage_range</span> <span class="pre">/</span> <span class="pre">ad_resolution</span></code></p></li>
-</ul>
-</li>
-<li><p><strong>ad_resolution</strong>: ADCの分解能</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">4096</span></code> (12ビットADC)</p></li>
-<li><p>注意: 使用するADCの仕様に合わせて設定</p></li>
-</ul>
-</li>
-<li><p><strong>ad_current_offset</strong>: 電流測定のAD値オフセット</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">2048</span></code> (12ビットADCの中点)</p></li>
-<li><p>注意: 電流検出の設計に合わせて設定</p></li>
-</ul>
-</li>
-<li><p><strong>ad_voltage_offset</strong>: 相電圧測定のAD値オフセット</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0</span></code> (オフセットなし)</p></li>
-<li><p>注意: 電圧検出の設計に合わせて設定</p></li>
-</ul>
-</li>
-<li><p><strong>ad_vdc_offset</strong>: DC電圧測定のAD値オフセット</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0</span></code> (オフセットなし)</p></li>
-<li><p>注意: DC電圧検出の設計に合わせて設定</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id29">
-<h3>4.2.3 電流オフセット・ブートストラップ関連設定<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">offset_calc_count</span><span class="p">;</span><span class="w">          </span><span class="c1">// 電流オフセット計算回数</span>
-<span class="kt">uint16_t</span><span class="w"> </span><span class="n">charge_bootstrap_time</span><span class="p">;</span><span class="w">      </span><span class="c1">// ブートストラップ充電時間</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>offset_calc_count</strong>: 電流オフセット計算に使用するサンプル数</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">1024</span></code> (1024サンプル)</p></li>
-<li><p>注意: 値は2のべき乗（2^n）である必要があります</p></li>
-<li><p>推奨値: 256〜4096（ノイズ環境に応じて調整）</p></li>
-</ul>
-</li>
-<li><p><strong>charge_bootstrap_time</strong>: ブートストラップ充電時間（制御周期単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">1000</span></code> (1000回の制御周期)</p></li>
-<li><p>注意: ブートストラップ回路の容量と充電電流に応じて設定</p></li>
-<li><p>計算目安: <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">*</span> <span class="pre">(ブートストラップ容量[μF])</span> <span class="pre">/</span> <span class="pre">(充電電流[mA])</span> <span class="pre">*</span> <span class="pre">pwm_carrier_freq</span></code></p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id30">
-<h3>4.2.4 変調方式設定<a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_modulation_method_t</span><span class="w"> </span><span class="n">modulation_method</span><span class="p">;</span><span class="w"> </span><span class="c1">// 変調方式</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>modulation_method</strong>: PWM変調方式の選択</p>
-<ul>
-<li><p>設定値:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_SPWM</span></code>: 正弦波PWM</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM</span></code>: 空間ベクトルPWM</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_DPWM</span></code>: 二相変調</p></li>
-</ul>
-</li>
-<li><p>推奨: 一般的には<code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM</span></code>が最も効率的</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id31">
-<h3>4.2.5 PWM出力ポート設定<a class="headerlink" href="#id31" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_up</span><span class="p">,</span><span class="w"> </span><span class="n">port_un</span><span class="p">;</span><span class="w">  </span><span class="c1">// U相ポート</span>
-<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_vp</span><span class="p">,</span><span class="w"> </span><span class="n">port_vn</span><span class="p">;</span><span class="w">  </span><span class="c1">// V相ポート</span>
-<span class="n">bsp_io_port_pin_t</span><span class="w"> </span><span class="n">port_wp</span><span class="p">,</span><span class="w"> </span><span class="n">port_wn</span><span class="p">;</span><span class="w">  </span><span class="c1">// W相ポート</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>port_up, port_un</strong>: U相のハイサイド/ローサイドPWM出力ピン</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_00</span></code>, <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_01</span></code></p></li>
-<li><p>注意: GPTのGTIOCAとGTIOCBに割り当てられたピンを指定</p></li>
-</ul>
-</li>
-<li><p><strong>port_vp, port_vn</strong>: V相のハイサイド/ローサイドPWM出力ピン</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_02</span></code>, <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_03</span></code></p></li>
-<li><p>注意: GPTのGTIOCAとGTIOCBに割り当てられたピンを指定</p></li>
-</ul>
-</li>
-<li><p><strong>port_wp, port_wn</strong>: W相のハイサイド/ローサイドPWM出力ピン</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_04</span></code>, <code class="docutils literal notranslate"><span class="pre">BSP_IO_PORT_01_PIN_05</span></code></p></li>
-<li><p>注意: GPTのGTIOCAとGTIOCBに割り当てられたピンを指定</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id32">
-<h3>4.2.6 シャント方式設定<a class="headerlink" href="#id32" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_shunt_type_t</span><span class="w"> </span><span class="n">shunt</span><span class="p">;</span><span class="w"> </span><span class="c1">// シャント方式</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>shunt</strong>: 電流検出用シャント抵抗の構成</p>
-<ul>
-<li><p>設定値:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_1_SHUNT</span></code>: 1シャント方式</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_2_SHUNT</span></code>: 2シャント方式</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT</span></code>: 3シャント方式</p></li>
-</ul>
-</li>
-<li><p>注意: ハードウェア設計と一致させる必要があります</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id33">
-<h3>4.2.7 1シャント方式用設定<a class="headerlink" href="#id33" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">difference_minimum</span><span class="p">;</span><span class="w">          </span><span class="c1">// PWMデューティの最小差分</span>
-<span class="kt">int32_t</span><span class="w"> </span><span class="n">adjust_adc_delay</span><span class="p">;</span><span class="w">            </span><span class="c1">// AD変換遅延調整</span>
-<span class="n">motor_hal_driver_phase_t</span><span class="w"> </span><span class="n">trigger_phase</span><span class="p">;</span><span class="w"> </span><span class="c1">// 割り込みトリガ相</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>difference_minimum</strong>: 1シャント方式でのPWMデューティの最小差分</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">200</span></code> (200カウント)</p></li>
-<li><p>注意: 小さすぎると電流測定精度が低下、大きすぎると出力電圧が制限される</p></li>
-</ul>
-</li>
-<li><p><strong>adjust_adc_delay</strong>: ADC変換タイミングの調整値</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">20</span></code> (20カウント)</p></li>
-<li><p>注意: ハードウェアの遅延特性に合わせて調整</p></li>
-</ul>
-</li>
-<li><p><strong>trigger_phase</strong>: 割り込みをトリガする相</p>
-<ul>
-<li><p>設定値:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_U_PHASE</span></code>: U相</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_V_PHASE</span></code>: V相</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_W_PHASE</span></code>: W相</p></li>
-</ul>
-</li>
-<li><p>推奨: 通常は<code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_PHASE_U_PHASE</span></code>を使用</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id34">
-<h3>4.2.8 ADCチャンネル割り当て<a class="headerlink" href="#id34" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">adc_group_mask_t</span><span class="w"> </span><span class="n">adc_group</span><span class="p">;</span><span class="w">          </span><span class="c1">// ADCスキャングループ</span>
-
-<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">i_u_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">i_v_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">i_w_ad_ch</span><span class="p">;</span><span class="w"> </span><span class="c1">// 相電流チャンネル</span>
-<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">v_dc_ad_ch</span><span class="p">;</span><span class="w">                      </span><span class="c1">// DC電圧チャンネル</span>
-<span class="n">adc_channel_t</span><span class="w"> </span><span class="n">v_u_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">v_v_ad_ch</span><span class="p">,</span><span class="w"> </span><span class="n">v_w_ad_ch</span><span class="p">;</span><span class="w"> </span><span class="c1">// 相電圧チャンネル</span>
-
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">i_u_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">i_v_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">i_w_ad_unit</span><span class="p">;</span><span class="w"> </span><span class="c1">// 相電流ADCユニット</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">v_dc_ad_unit</span><span class="p">;</span><span class="w">                          </span><span class="c1">// DC電圧ADCユニット</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">v_u_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">v_v_ad_unit</span><span class="p">,</span><span class="w"> </span><span class="n">v_w_ad_unit</span><span class="p">;</span><span class="w"> </span><span class="c1">// 相電圧ADCユニット</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>adc_group</strong>: ADCスキャングループの指定（ADC_Bモジュール使用時）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">ADC_GROUP_MASK_0</span></code></p></li>
-<li><p>注意: ADC_Bモジュールを使用する場合のみ有効</p></li>
-</ul>
-</li>
-<li><p><strong>i_u_ad_ch, i_v_ad_ch, i_w_ad_ch</strong>: U/V/W相電流測定用ADCチャンネル</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_0</span></code>, <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_1</span></code>, <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_2</span></code></p></li>
-<li><p>注意: ハードウェア接続と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>v_dc_ad_ch</strong>: DC電圧測定用ADCチャンネル</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_3</span></code></p></li>
-<li><p>注意: ハードウェア接続と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>v_u_ad_ch, v_v_ad_ch, v_w_ad_ch</strong>: U/V/W相電圧測定用ADCチャンネル</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_4</span></code>, <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_5</span></code>, <code class="docutils literal notranslate"><span class="pre">ADC_CHANNEL_6</span></code></p></li>
-<li><p>注意: ハードウェア接続と一致させる必要があります</p></li>
-</ul>
-</li>
-<li><p><strong>i_u_ad_unit, i_v_ad_unit, i_w_ad_unit</strong>: U/V/W相電流測定用ADCユニット番号</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code>（すべて同じADCユニットを使用）</p></li>
-<li><p>注意: 複数ADCユニット使用時のみ意味を持ちます</p></li>
-</ul>
-</li>
-<li><p><strong>v_dc_ad_unit</strong>: DC電圧測定用ADCユニット番号</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0</span></code></p></li>
-<li><p>注意: 複数ADCユニット使用時のみ意味を持ちます</p></li>
-</ul>
-</li>
-<li><p><strong>v_u_ad_unit, v_v_ad_unit, v_w_ad_unit</strong>: U/V/W相電圧測定用ADCユニット番号</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">0</span></code>（すべて同じADCユニットを使用）</p></li>
-<li><p>注意: 複数ADCユニット使用時のみ意味を持ちます</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id35">
-<h3>4.2.9 変調パラメータ<a class="headerlink" href="#id35" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_modulation_t</span><span class="w"> </span><span class="n">mod_param</span><span class="p">;</span><span class="w">        </span><span class="c1">// 変調パラメータ</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>mod_param</strong>: PWM変調の詳細パラメータ（4.3節で詳細説明）</p>
-<ul>
-<li><p>主要設定項目:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">max_duty</span></code>: 最大デューティサイクル</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">min_duty</span></code>: 最小デューティサイクル</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">voltage_error_ratio</span></code>: 電圧誤差比率</p></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id36">
-<h3>4.2.10 複数モータ用設定<a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_hal_driver_select_adc_instance_t</span><span class="w"> </span><span class="n">interrupt_adc</span><span class="p">;</span><span class="w"> </span><span class="c1">// 割り込み用ADC選択</span>
-<span class="n">motor_hal_driver_extended_shared_cfg_t</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_shared_cfg</span><span class="p">;</span><span class="w"> </span><span class="c1">// 共有設定</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>interrupt_adc</strong>: 割り込みを使用するADCインスタンスの選択</p>
-<ul>
-<li><p>設定値:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_FIRST</span></code>: 1番目のADCインスタンス</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_SECOND</span></code>: 2番目のADCインスタンス</p></li>
-</ul>
-</li>
-<li><p>注意: 複数モータ制御時のみ意味を持ちます</p></li>
-</ul>
-</li>
-<li><p><strong>p_shared_cfg</strong>: 複数モータ間で共有する設定へのポインタ</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">&amp;g_motor_shared_cfg</span></code></p></li>
-<li><p>注意: 複数モータ制御時のみ使用します</p></li>
-</ul>
-</li>
-</ul>
-</section>
-</section>
-<section id="id37">
-<h2>4.3 変調設定<a class="headerlink" href="#id37" title="Link to this heading"></a></h2>
-<p>変調設定は<code class="docutils literal notranslate"><span class="pre">motor_hal_driver_modulation_t</span></code>構造体で定義されています：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_hal_driver_modulation</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">v_dc</span><span class="p">;</span><span class="w">                 </span><span class="c1">// DC電圧 [V]</span>
-<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">voltage_error_ratio</span><span class="p">;</span><span class="w">  </span><span class="c1">// 電圧誤差比率</span>
-<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">max_duty</span><span class="p">;</span><span class="w">             </span><span class="c1">// 最大デューティサイクル</span>
-<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">min_duty</span><span class="p">;</span><span class="w">             </span><span class="c1">// 最小デューティサイクル</span>
-<span class="w">    </span><span class="n">ccal_num_t</span><span class="w"> </span><span class="n">neutral_duty</span><span class="p">;</span><span class="w">         </span><span class="c1">// 中立デューティサイクル</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">    </span><span class="n">u1_sat_flag</span><span class="p">;</span><span class="w">          </span><span class="c1">// 飽和フラグ</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_hal_driver_modulation_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>v_dc</strong>: DC電圧値（V単位）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">24.0f</span></code> (24V)</p></li>
-<li><p>注意: 実際の電源電圧に合わせて設定するか、測定値で自動更新</p></li>
-</ul>
-</li>
-<li><p><strong>voltage_error_ratio</strong>: 電圧誤差比率（デッドタイム等による電圧誤差）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.05f</span></code> (5%)</p></li>
-<li><p>注意: デッドタイムとスイッチング特性に依存</p></li>
-</ul>
-</li>
-<li><p><strong>max_duty</strong>: 最大デューティサイクル（0.0〜1.0）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.95f</span></code> (95%)</p></li>
-<li><p>注意: 1.0に近づけるとシュートスルー防止のマージンが減少</p></li>
-</ul>
-</li>
-<li><p><strong>min_duty</strong>: 最小デューティサイクル（0.0〜1.0）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.05f</span></code> (5%)</p></li>
-<li><p>注意: 0.0に近づけるとシュートスルー防止のマージンが減少</p></li>
-</ul>
-</li>
-<li><p><strong>neutral_duty</strong>: 中立デューティサイクル（0.0〜1.0）</p>
-<ul>
-<li><p>設定例: <code class="docutils literal notranslate"><span class="pre">0.5f</span></code> (50%)</p></li>
-<li><p>注意: 通常は<code class="docutils literal notranslate"><span class="pre">(max_duty</span> <span class="pre">+</span> <span class="pre">min_duty)</span> <span class="pre">/</span> <span class="pre">2</span></code>で自動計算</p></li>
-</ul>
-</li>
-<li><p><strong>u1_sat_flag</strong>: 飽和フラグ（内部使用）</p>
-<ul>
-<li><p>注意: 初期化時に0に設定し、以降は内部で管理</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id38">
-<h2>4.4 設定例<a class="headerlink" href="#id38" title="Link to this heading"></a></h2>
-<p>以下に、一般的なモータ制御アプリケーションでの設定例を示します：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* 変調パラメータの設定 */</span>
-<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_modulation_t</span><span class="w"> </span><span class="n">g_mod_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_dc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">24.0f</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* 初期DC電圧値 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">voltage_error_ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">,</span><span class="w">   </span><span class="cm">/* 電圧誤差比率 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">max_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.95f</span><span class="p">,</span><span class="w">              </span><span class="cm">/* 最大デューティ */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">min_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">,</span><span class="w">              </span><span class="cm">/* 最小デューティ */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">neutral_duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w">           </span><span class="cm">/* 中立デューティ（自動計算） */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">u1_sat_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">                </span><span class="cm">/* 飽和フラグ（初期値） */</span>
-<span class="p">};</span>
-
-<span class="cm">/* 拡張設定の構成 */</span>
-<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_extended_cfg_t</span><span class="w"> </span><span class="n">g_motor_hal_extended_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">pwm_timer_freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w">           </span><span class="cm">/* 48MHz PWMタイマー周波数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">pwm_carrier_freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">,</span><span class="w">      </span><span class="cm">/* 16kHz キャリア周波数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">carrier_base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w">           </span><span class="cm">/* キャリアカウント値 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">deadtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w">                 </span><span class="cm">/* デッドタイム（1μs @ 48MHz） */</span>
-
-<span class="w">    </span><span class="p">.</span><span class="n">current_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">,</span><span class="w">         </span><span class="cm">/* ±10A 電流範囲 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">voltage_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">,</span><span class="w">        </span><span class="cm">/* ±100V 相電圧範囲 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_dc_range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">400.0f</span><span class="p">,</span><span class="w">           </span><span class="cm">/* 0-400V DC電圧範囲 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.00488f</span><span class="p">,</span><span class="w">      </span><span class="cm">/* 電流変換係数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_vdc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1953f</span><span class="p">,</span><span class="w">           </span><span class="cm">/* DC電圧変換係数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">sf_ad_voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0488f</span><span class="p">,</span><span class="w">       </span><span class="cm">/* 相電圧変換係数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">ad_resolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w">          </span><span class="cm">/* 12ビットADC */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">ad_current_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span><span class="p">,</span><span class="w">      </span><span class="cm">/* 電流オフセット */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">ad_voltage_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="cm">/* 電圧オフセット */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">ad_vdc_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">             </span><span class="cm">/* DC電圧オフセット */</span>
-
-<span class="w">    </span><span class="p">.</span><span class="n">offset_calc_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w">      </span><span class="cm">/* オフセット計算サンプル数 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">charge_bootstrap_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w">  </span><span class="cm">/* ブートストラップ充電時間 */</span>
-
-<span class="w">    </span><span class="p">.</span><span class="n">modulation_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM</span><span class="p">,</span><span class="w"> </span><span class="cm">/* SVPWM変調 */</span>
-
-<span class="w">    </span><span class="cm">/* PWM出力ポート設定 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_00</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_un</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_01</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_vp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_02</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_vn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_03</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_wp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_04</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">port_wn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BSP_IO_PORT_01_PIN_05</span><span class="p">,</span>
-
-<span class="w">    </span><span class="p">.</span><span class="n">shunt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 3シャント方式 */</span>
-
-<span class="w">    </span><span class="cm">/* 1シャント設定（3シャント使用時は無視される） */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">difference_minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">adjust_adc_delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">trigger_phase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_PHASE_U_PHASE</span><span class="p">,</span>
-
-<span class="w">    </span><span class="cm">/* ADCグループ設定（ADC_B使用時） */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">adc_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_GROUP_MASK_0</span><span class="p">,</span>
-
-<span class="w">    </span><span class="cm">/* ADCチャンネル設定 */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_u_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_v_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_1</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_w_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_2</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_dc_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_3</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_u_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_4</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_v_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_5</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_w_ad_ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_CHANNEL_6</span><span class="p">,</span>
-
-<span class="w">    </span><span class="cm">/* ADCユニット設定（複数ADC使用時） */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_u_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_v_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">i_w_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_dc_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_u_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_v_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">v_w_ad_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-
-<span class="w">    </span><span class="cm">/* 変調パラメータ */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">mod_param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_mod_param</span><span class="p">,</span>
-
-<span class="w">    </span><span class="cm">/* 複数モータ設定（単一モータ時はNULL） */</span>
-<span class="w">    </span><span class="p">.</span><span class="n">interrupt_adc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_HAL_DRIVER_SELECT_ADC_INSTANCE_FIRST</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_shared_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span>
-<span class="p">};</span>
-
-<span class="cm">/* 基本設定の構成 */</span>
-<span class="k">const</span><span class="w"> </span><span class="n">motor_hal_driver_cfg_t</span><span class="w"> </span><span class="n">g_motor_hal_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_adc_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_adc0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_adc2_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_three_phase_instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_three_phase0</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motor_control_callback</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_hal_extended_cfg</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-</section>
-<section id="id39">
-<h2>4.5 設定時の注意点<a class="headerlink" href="#id39" title="Link to this heading"></a></h2>
-<section id="id40">
-<h3>4.5.1 PWM周波数とデッドタイム<a class="headerlink" href="#id40" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>PWMキャリア周波数は、インバータ性能(パワー半導体の特性、冷却機構、ゲート駆動回路の特性、熱損失）、モータの特性（インダクタンス値）やノイズ要件に応じて選択</p></li>
-<li><p>デッドタイムは、使用するパワーデバイス（MOSFETやIGBT）のスイッチング特性に合わせて設定</p></li>
-<li><p>一般的なMOSFETでは0.5〜1.0μs程度のデッドタイムが適切。IGBTの場合は2.5-3.0us。GaNの場合は、0.5us程度。</p></li>
-</ul>
-</section>
-<section id="id41">
-<h3>4.5.2 電流・電圧測定関連<a class="headerlink" href="#id41" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>変換係数（sf_ad_current等）は、ハードウェア回路の設計値と一致させることが重要</p></li>
-<li><p>電流オフセット値は、通常ADCの中点値（12ビットADCなら2048）に設定</p></li>
-<li><p>オフセット計算サンプル数は、ノイズ環境に応じて調整（値が大きいほど精度が向上するが時間がかかる）</p></li>
-</ul>
-</section>
-<section id="id42">
-<h3>4.5.3 シャント方式の選択<a class="headerlink" href="#id42" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>3シャント方式：最も精度が高いが、コストも高い</p></li>
-<li><p>2シャント方式：コストと精度のバランスが良い一般的な選択</p></li>
-<li><p>1シャント方式：最もコスト効率が良いが、特殊なPWMパターンが必要で、電流波形が歪む点と、電流制御処理時間に制約</p></li>
-</ul>
-</section>
-<section id="id43">
-<h3>4.5.4 変調方式の選択<a class="headerlink" href="#id43" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>SVPWM：DCリンク電圧の利用効率が最も高く、一般的に推奨</p></li>
-<li><p>SPWM：実装が最も単純だが、電圧利用効率が低い</p></li>
-<li><p>DPWM：スイッチング損失を低減できるが、特定の条件下で電流リプルが増加する可能性あり</p></li>
-</ul>
-</section>
-<section id="id44">
-<h3>4.5.5 複数モータ制御<a class="headerlink" href="#id44" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>複数モータを制御する場合は、ADCリソースの共有設定が重要</p></li>
-<li><p>各モータの制御タイミングを適切にずらして、ADCの競合を避ける必要がある</p></li>
-</ul>
-</section>
-</section>
-<section id="id45">
-<h2>5. 動作モード<a class="headerlink" href="#id45" title="Link to this heading"></a></h2>
-<section id="id46">
-<h3>5.1 PWM変調モード<a class="headerlink" href="#id46" title="Link to this heading"></a></h3>
-<p>モジュールは以下の3種類のPWM変調モードをサポートしています：</p>
-<section id="id47">
-<h4>5.1.1 SPWM（正弦波PWM）<a class="headerlink" href="#id47" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>最も基本的な変調方式</p></li>
-<li><p>各相の電圧を独立して正弦波形状に制御</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">modulation_method</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_SPWM</span></code></p></li>
-</ul>
-</section>
-<section id="id48">
-<h4>5.1.2 SVPWM（空間ベクトルPWM）<a class="headerlink" href="#id48" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>3相電圧を空間ベクトルとして扱う変調方式</p></li>
-<li><p>DCリンク電圧の利用効率が高い</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">modulation_method</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_SVPWM</span></code></p></li>
-</ul>
-</section>
-<section id="id49">
-<h4>5.1.3 DPWM（二相変調）<a class="headerlink" href="#id49" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>特定の相のスイッチングを一時的に停止させる変調方式</p></li>
-<li><p>スイッチング損失を低減。機能開発中のため設定禁止。</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">modulation_method</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_MODULATION_METHOD_DPWM</span></code></p></li>
-</ul>
-</section>
-</section>
-<section id="id50">
-<h3>5.2 電流検出モード<a class="headerlink" href="#id50" title="Link to this heading"></a></h3>
-<p>モジュールは以下の3種類の電流検出モードをサポートしています：</p>
-<section id="id51">
-<h4>5.2.1 3シャント方式<a class="headerlink" href="#id51" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>3相すべての電流を直接測定</p></li>
-<li><p>最も精度が高い</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">shunt</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_3_SHUNT</span></code></p></li>
-</ul>
-</section>
-<section id="id52">
-<h4>5.2.2 2シャント方式<a class="headerlink" href="#id52" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>2相の電流を測定し、残りの1相を計算</p></li>
-<li><p>コスト削減と精度のバランスが良い</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">shunt</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_2_SHUNT</span></code></p></li>
-</ul>
-</section>
-<section id="id53">
-<h4>5.2.3 1シャント方式<a class="headerlink" href="#id53" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>1つのシャント抵抗で3相の電流を測定</p></li>
-<li><p>最もコスト効率が良いが、特殊なPWMパターンが必要</p></li>
-<li><p>設定方法: <code class="docutils literal notranslate"><span class="pre">shunt</span> <span class="pre">=</span> <span class="pre">MOTOR_HAL_DRIVER_SHUNT_TYPE_1_SHUNT</span></code></p></li>
-</ul>
-</section>
-</section>
-<section id="id54">
-<h3>5.3 ブートストラップ充電モード<a class="headerlink" href="#id54" title="Link to this heading"></a></h3>
-<p>ブートストラップ回路の充電モードは、ハイサイドゲートドライバの電源を確保するために使用されます：</p>
-<section id="id55">
-<h4>5.3.1 充電プロセス<a class="headerlink" href="#id55" title="Link to this heading"></a></h4>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_ChargeBootstrap</span></code>関数を呼び出し</p></li>
-<li><p>設定された時間（<code class="docutils literal notranslate"><span class="pre">charge_bootstrap_time</span></code>）だけ特定のPWMパターンを出力</p></li>
-<li><p>充電完了後、<code class="docutils literal notranslate"><span class="pre">charge_bootstrap_flag</span></code>がセットされる</p></li>
-</ol>
-</section>
-<section id="id56">
-<h4>5.3.2 充電状態確認<a class="headerlink" href="#id56" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_FlagBootstrapGet</span></code>関数で充電状態を確認可能</p></li>
-</ul>
-</section>
-</section>
-</section>
-<section id="id57">
-<h2>6. エラー処理<a class="headerlink" href="#id57" title="Link to this heading"></a></h2>
-<section id="id58">
-<h3>6.1 エラーコード<a class="headerlink" href="#id58" title="Link to this heading"></a></h3>
-<p>モジュールは以下のFSP標準エラーコードを使用します：</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code>: 処理成功</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ASSERTION</span></code>: NULLポインタまたは無効なパラメータ</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ALREADY_OPEN</span></code>: モジュールが既に開かれている</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code>: モジュールが開かれていない</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code>: 無効な引数</p></li>
-</ul>
-</section>
-<section id="id59">
-<h3>6.2 エラー検出と処理<a class="headerlink" href="#id59" title="Link to this heading"></a></h3>
-<p>モジュールは以下のエラー検出と処理を実装しています：</p>
-<section id="id60">
-<h4>6.2.1 パラメータ検証<a class="headerlink" href="#id60" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>条件付きコンパイル（<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_HAL_DRIVER_CFG_PARAM_CHECKING_ENABLE</span></code>）で制御</p></li>
-<li><p>NULLポインタチェック</p></li>
-<li><p>範囲チェック</p></li>
-<li><p>論理的整合性チェック</p></li>
-</ul>
-</section>
-<section id="id61">
-<h4>6.2.2 実行時エラー処理<a class="headerlink" href="#id61" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>PWM出力の安全な無効化</p></li>
-<li><p>エラー状態のフラグ設定</p></li>
-<li><p>エラーコードの返却</p></li>
-</ul>
-</section>
-<section id="id62">
-<h4>6.2.3 デューティサイクル飽和検出<a class="headerlink" href="#id62" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p>デューティサイクルが制限範囲を超えた場合の飽和フラグ設定</p></li>
-<li><p>飽和状態の通知（<code class="docutils literal notranslate"><span class="pre">u1_sat_flag</span></code>）</p></li>
-</ul>
-</section>
-</section>
-</section>
-<section id="id63">
-<h2>7. 付録<a class="headerlink" href="#id63" title="Link to this heading"></a></h2>
-<section id="id64">
-<h3>7.1 参考文献<a class="headerlink" href="#id64" title="Link to this heading"></a></h3>
-<ol class="arabic simple">
-<li><p>FSP (Flexible Software Package) ユーザーマニュアル</p></li>
-<li><p>RA MCUファミリーハードウェアマニュアル</p></li>
-<li><p>モータ制御アプリケーションノート</p></li>
-<li><p>「モータコントロールの基礎」技術資料</p></li>
-</ol>
-</section>
-<section id="id65">
-<h3>7.2 変更履歴<a class="headerlink" href="#id65" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>バージョン</p></th>
-<th class="head"><p>日付</p></th>
-<th class="head"><p>変更内容</p></th>
-<th class="head"><p>変更者</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>1.0.0</p></td>
-<td><p>2023/04/01</p></td>
-<td><p>初版作成</p></td>
-<td><p>-</p></td>
-</tr>
-<tr class="row-odd"><td><p>1.1.0</p></td>
-<td><p>2023/07/15</p></td>
-<td><p>ADC_Bサポート追加</p></td>
-<td><p>-</p></td>
-</tr>
-<tr class="row-even"><td><p>1.2.0</p></td>
-<td><p>2023/10/30</p></td>
-<td><p>共有ADCサポート追加</p></td>
-<td><p>-</p></td>
-</tr>
-</tbody>
-</table>
-</section>
+<h2>設定とパラメータ<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>パラメータの説明と設定方法については、<a class="reference internal" href="../parameters/param_setting_hal_driver.html"><span class="std std-doc">HAL Driver パラメータ</span></a>を参照してください。</p>
 </section>
 </section>
 
@@ -1164,13 +247,13 @@ RA6T2, RA8T2で使用します。</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="fsp_mw_instances_control.html" class="btn btn-neutral float-left" title="Motor Controlミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fsp_mw_instances_motor_120deg_hall_fixed.html" class="btn btn-neutral float-right" title="rm_motor_120deg_hall_fixed モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fsp_mw_instances_motor_120deg_hall_fixed.html" class="btn btn-neutral float-right" title="Motor 120-degree Hall ミドルウェア" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,6 +55,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -62,7 +63,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -106,6 +107,121 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="common-application-layer-for-sample-projects">
 <h1>Common Application Layer for Sample Projects<a class="headerlink" href="#common-application-layer-for-sample-projects" title="Link to this heading"></a></h1>
+<p>The RAMP sample projects share one application layer, which sits between the RAMP middleware instances and Motor Control Studio (MCS). It is the same for every sample project, so all of them respond to MCS in the same way. You do not edit it: a project only adds the files that QE for Motor generates from its configuration.</p>
+<p>Use this page to understand which commands MCS can send, how they are answered, and how parameters and the Motor Tuner are reached.</p>
+<p>For the board part (switches, potentiometer, LEDs), see <a class="reference internal" href="application_mck_lv.html"><span class="std std-doc">Application Layer for MCKs</span></a>.</p>
+<section id="what-it-provides">
+<h2>What it provides<a class="headerlink" href="#what-it-provides" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Command handling</p></td>
+<td><p>Receives the requests of MCS, executes them on the RAMP Control instance, and publishes the motor and board status.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Command authority</p></td>
+<td><p>Lets only one source command the motor at a time: MCS or the board.</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter interface</p></td>
+<td><p>Exposes the tunable parameters of the PM FOC projects to MCS, and applies them on request.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trajectory</p></td>
+<td><p>Handles the linear trajectory command, with a speed limit common to all command paths.</p></td>
+</tr>
+<tr class="row-even"><td><p>Tuner link</p></td>
+<td><p>Connects the Motor Tuner PM middleware to MCS.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The layer does not contain any motor-control algorithm: it only calls the middleware instances of the project.</p>
+</section>
+<section id="commands">
+<h2>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h2>
+<p>MCS communicates with the project through the ICS communication protocol, by reading and writing variables of the MCU. The project polls the command variables in its main loop, executes them, and writes back an acknowledgement and the status.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Request</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Run, Stop</p></td>
+<td><p>Starts and stops the motor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reset</p></td>
+<td><p>Clears an error state.</p></td>
+</tr>
+<tr class="row-even"><td><p>Set speed</p></td>
+<td><p>Sets the speed reference, limited to the speed limit of the project.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Apply parameters</p></td>
+<td><p>Applies the parameter values written by MCS.</p></td>
+</tr>
+<tr class="row-even"><td><p>Set linear trajectory</p></td>
+<td><p>Ramps the reference to a target at a given slew rate, through the Trajectory instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re-initialize parameters</p></td>
+<td><p>Restores the parameter values (see <a class="reference internal" href="#limitations">Limitations</a>).</p></td>
+</tr>
+</tbody>
+</table>
+<p>The board has its own requests: stop all motors, reset all motors, and reset the board.</p>
+<p>Each request is answered with an acknowledgement: success, invalid request, invalid target, busy, or error.</p>
+<section id="command-authority">
+<h3>Command authority<a class="headerlink" href="#command-authority" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../_images/command_authority.png"><img alt="Motor Control Studio and the board send commands to the user-interface selection, which passes only the selected source to the command handling, then to the RAMP Control instance and the middleware instances. Status, parameter and board requests from MCS go directly to the command handling." src="../../../_images/command_authority.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Command sources and command authority.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The motor is commanded either from MCS or from the board (switches and potentiometer), never from both. The source follows the user-interface selection (see <a class="reference internal" href="application_mck_lv.html#user-interface-selection"><span class="std std-ref">Application Layer for MCKs</span></a>). When the board holds the authority, the run, stop, reset and speed requests of MCS are rejected with the acknowledgement <strong>busy</strong>. Status, parameter and board requests are always served, so MCS shows the correct status in both cases.</p>
+</section>
+<section id="status">
+<h3>Status<a class="headerlink" href="#status" title="Link to this heading"></a></h3>
+<p>For each motor, the project publishes the status (stop, run or error), the error code, and whether a parameter update is pending. For the board, it publishes a summary: ready, stop, running (at least one motor running) or fault (at least one motor in error).</p>
+</section>
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<p>The PM FOC projects (float and fixed-point) expose their tunable parameters to MCS, for example the speed limits, the current limit and the open-loop settings. MCS writes the new values and then sends the <strong>apply parameters</strong> request.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Project family</p></th>
+<th class="head"><p>Parameter interface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PM FOC, float</p></td>
+<td><p>Yes, in physical units</p></td>
+</tr>
+<tr class="row-odd"><td><p>PM FOC, fixed-point</p></td>
+<td><p>Yes. The fixed-point values are raw Q28 values of the module, and the pole pairs are read-only. See <a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">Fixed-point Q-format settings</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>120-degree Hall and Sensorless</p></td>
+<td><p>No. Run, stop, reset, speed and status still work.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="motor-tuner">
+<h2>Motor Tuner<a class="headerlink" href="#motor-tuner" title="Link to this heading"></a></h2>
+<p>When the Motor Tuner PM middleware is in the stack of the project, the layer connects it to MCS, which starts the identification and reads the results. Projects without the tuner (the 120-degree projects, RA2T1 and the IPM RA6T3 project) have no tuner function in MCS.</p>
+</section>
+<section id="generated-files">
+<h2>Generated files<a class="headerlink" href="#generated-files" title="Link to this heading"></a></h2>
+<p>The project description that MCS reads comes from the files that QE for Motor generates from the project configuration (<code class="docutils literal notranslate"><span class="pre">QE_gen</span></code>). Regenerate them together with the FSP code after you change the control mode, the sensor or current-sensing selection, the tuner, or the trajectory user mode. Otherwise the project still compiles, but MCS receives a description that no longer matches the firmware.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The re-initialization request restores every parameter except the motor parameters. Only a board reset restores those.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -116,7 +232,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

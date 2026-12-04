@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rm_motor_sensor_bemf モジュール設計書 &mdash; RAMP Documentation</title>
+  <title>Motor Sensor BEMF ミドルウェア &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,8 +29,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="rm_motor_sensor_bemf_hfi モジュール設計書" href="fsp_mw_instances_sensor_bemf_hfi.html" />
-    <link rel="prev" title="rm_motor_sensor_afo モジュール設計書" href="fsp_mw_instances_sensor_afo.html" />
+    <link rel="next" title="Motor Sensor BEMF+HFI ミドルウェア" href="fsp_mw_instances_sensor_bemf_hfi.html" />
+    <link rel="prev" title="Motor Sensor AFO ミドルウェア" href="fsp_mw_instances_sensor_afo.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -86,44 +87,32 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear ミドルウェア</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -145,7 +134,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
-      <li class="breadcrumb-item active">rm_motor_sensor_bemf モジュール設計書</li>
+      <li class="breadcrumb-item active">Motor Sensor BEMF ミドルウェア</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -154,541 +143,96 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-sensor-bemf">
-<h1>rm_motor_sensor_bemf モジュール設計書<a class="headerlink" href="#rm-motor-sensor-bemf" title="Link to this heading"></a></h1>
-<section id="id1">
-<h2>1. 概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<section id="id2">
-<h3>1.1 目的<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<p>rm_motor_sensor_bemf モジュールは、永久磁石同期モータ（PMSM）の制御において、エンコーダやホールセンサなどの物理的な位置センサを使用せずに、逆起電力（Back Electromotive Force: BEMF）を観測することでロータ位置と回転速度を推定するためのモジュールである。このモジュールにより、センサレスモータ制御が可能となり、システムのコスト削減、信頼性向上、およびセンサ取り付けスペースの削減が実現できる。</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-bemf">
+<h1>Motor Sensor BEMF ミドルウェア<a class="headerlink" href="#motor-sensor-bemf" title="Link to this heading"></a></h1>
+<p><strong>Motor Sensor BEMF ミドルウェア</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>）は、センサレスのローター位置および速度フィードバックに使用できる RAMP Sensor インスタンスの1つです。この実装では、オープンループ起動と逆起電力（BEMF）オブザーバおよび Phase-Locked Loop（PLL）による推定を組み合わせ、エンコーダや Hall センサなどの物理センサを使わずに永久磁石モータを動作させます。</p>
+<p>このページでは、次の内容を説明します。</p>
+<ul class="simple">
+<li><p>FSP プロジェクトに Motor Sensor BEMF ミドルウェアを組み込み、設定する方法</p></li>
+<li><p>オープンループ起動、BEMF オブザーバ、PLL が連携してローター角度と速度のフィードバックを行う仕組み</p></li>
+</ul>
+<section id="api">
+<h2>組み込みと API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code> の組み込み方法や API レベルの詳細については、外部の FSP API ドキュメントを参照してください。</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">FSP ドキュメントの Motor Sensor BEMF ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>）</a></p>
+<p>API の正式なリファレンスとしてこのページを使用してください。このページの以降の内容では、センサレス動作の流れと関連する制御機能を説明します。</p>
 </section>
+<section id="ramp">
+<h2>他の RAMP ミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<div class="ramp-sel-bemf docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>アプリケーション</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Motor Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
+</div>
+</div>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>Motor Sensor BEMF インスタンスは Motor PM FOC ミドルウェアに接続されます。Motor Algorithm は Sensor インスタンスに必要な電圧指令、電流フィードバック、モータデータを提供し、推定されたローター角度と速度を制御計算に使用します。</p>
+</section>
+</section>
+<section id="id1">
+<h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>停止時や低速では逆起電力が小さいため、Sensor インスタンスはオープンループでモータを起動します。このとき、回転開始に必要な角度と電流の指令を生成します。</p>
+<p>モータが加速して逆起電力が推定に適した大きさになると、BEMF オブザーバはモータ電圧と電流の情報から逆起電力の成分を推定します。PLL はオブザーバの出力を使ってローター角度と速度を推定します。その後 Sensor インスタンスは、オープンループ動作から BEMF に基づくセンサレスフィードバックへ移行します。</p>
+<p>減速時には、BEMF に基づく推定が低速域で適切でなくなると、Sensor インスタンスはオープンループ動作に戻ることができます。</p>
+<p>オープンループから BEMF に基づく動作への切り替えは速度指令に基づきます。オープンループへの復帰は推定速度に基づきます。</p>
+<figure class="align-center" id="id5">
+<img alt="Motor Sensor BEMF ミドルウェアの動作シーケンス：オープンループ、BEMF オブザーバ、オープンループにおける速度、d 軸電流指令、q 軸電流指令" src="../../../_images/sensor_ol_afo_bemf_sequence.png" />
+<figcaption>
+<p><span class="caption-text">Motor Sensor BEMF ミドルウェアの動作シーケンス（概念図、縮尺不同）。このインスタンスでは BEMF オブザーバがオブザーバです。</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<img alt="Motor Sensor BEMF ミドルウェアの概要動作フロー" src="../../../_images/sensor_bemf_operation.png" />
+<figcaption>
+<p><span class="caption-text">Motor Sensor BEMF ミドルウェアの概要動作フロー。</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id2">
+<h2>実装されている機能<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="id3">
-<h3>1.2 スコープ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>本設計書は、rm_motor_sensor_bemf モジュールの内部構造、動作原理、設定パラメータ、およびAPIインターフェースについて説明する。このモジュールは、RAMPモータミドルウェアにおいて、センサレスベクトル制御（FOC: Field Oriented Control）を実現するためのコンポーネントとして使用される。</p>
+<h3>オープンループ起動<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>オープンループ起動は、逆起電力から信頼できる磁極位置フィードバックを得られない低速域で、モータを起動・加速するために使用されます。</p>
+<p>この機能は強制電気角を生成し、起動中に使用する d 軸および q 軸電流指令を管理します。また、オープンループ動作と BEMF に基づくセンサレス制御との切り替えも管理します。</p>
+<p>起動シーケンス、電流指令の動作、センサレス動作への移行については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_OpenloopStartup.html"><span class="std std-doc">オープンループ起動</span></a>を参照してください。</p>
+</section>
+<section id="bemf-pll">
+<h3>BEMF オブザーバと PLL による推定<a class="headerlink" href="#bemf-pll" title="Link to this heading"></a></h3>
+<p>BEMF オブザーバは、モータの電圧指令、測定電流、モータパラメータ、制御周期から逆起電力の成分を推定します。</p>
+<p>推定された BEMF は、モータが適切な速度域で動作しているときにローター磁極位置を決定するための情報となります。PLL は推定 BEMF を処理し、Motor Algorithm に連続的なローター角度と速度の推定値を提供します。</p>
+<p>オブザーバの原理とセンサレス位置推定における役割については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_BEMFObserver.html"><span class="std std-doc">BEMF オブザーバと PLL</span></a>を参照してください。</p>
+</section>
 </section>
 <section id="id4">
-<h3>1.3 関連文書<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<h2>設定とパラメータ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>Motor Sensor BEMF のパラメータは機能別に分類されています。各パラメータの説明と設定方法については、次を参照してください。</p>
 <ul class="simple">
-<li><p>Renesas FSP (Flexible Software Package) ユーザーマニュアル</p></li>
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_ol.html"><span class="std std-doc"><strong>Open Loop</strong></span></a></p></li>
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_bemf.html"><span class="std std-doc"><strong>BEMF and PLL</strong></span></a></p></li>
 </ul>
-</section>
-<section id="id5">
-<h3>1.4 用語と略語<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><strong>BEMF</strong>: Back Electromotive Force（逆起電力）</p></li>
-<li><p><strong>FOC</strong>: Field Oriented Control（ベクトル制御）</p></li>
-<li><p><strong>PMSM</strong>: Permanent Magnet Synchronous Motor（永久磁石同期モータ）</p></li>
-<li><p><strong>PLL</strong>: Phase Locked Loop（位相同期ループ）</p></li>
-<li><p><strong>dq軸</strong>: 回転座標系における直交座標（d軸: 直軸、q軸: 横軸）</p></li>
-<li><p><strong>OL</strong>: Open Loop（オープンループ）</p></li>
-<li><p><strong>CL</strong>: Closed Loop（クローズドループ）</p></li>
-<li><p><strong>API</strong>: Application Programming Interface</p></li>
-</ul>
-</section>
-</section>
-<section id="id6">
-<h2>2. アーキテクチャ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
-<section id="id7">
-<h3>2.1 モジュール構成<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p>rm_motor_sensor_bemf モジュールは、以下の主要コンポーネントから構成される：</p>
-<ol class="arabic simple">
-<li><p><strong>BEMFオブザーバー</strong>: モータの電圧と電流から逆起電力を推定する</p></li>
-<li><p><strong>PLL推定器</strong>: 推定されたBEMFからロータ角度と速度を計算する</p></li>
-<li><p><strong>オープンループ制御</strong>: 低速域での制御を担当</p></li>
-<li><p><strong>クローズドループ制御</strong>: 高速域での制御を担当</p></li>
-<li><p><strong>モード切替制御</strong>: オープンループとクローズドループの切り替えを管理</p></li>
-</ol>
-<p>これらのコンポーネントは、モータセンサAPIを実装し、上位のモータ制御モジュールと連携して動作する。</p>
-</section>
-<section id="id8">
-<h3>2.2 ファイル構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>rm_motor_sensor_bemf モジュールは、以下のファイルから構成される：</p>
-<p><strong>コアファイル</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf.c</span></code>: モジュールの主要実装</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf.h</span></code>: モジュールのヘッダファイル（インスタンス定義）</p></li>
-</ul>
-<p><strong>依存ライブラリファイル</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemfobserver.h</span></code>: BEMFオブザーバーのヘッダファイル</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemfobserver.c</span></code>: BEMFオブザーバーの実装</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_api.h</span></code>: モータ制御のAPI定義</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_api.h</span></code>: モータセンサのAPI定義</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_mc_lib.h</span></code>: モータ制御ライブラリのヘッダファイル</p></li>
-</ul>
-</section>
-<section id="id9">
-<h3>2.3 依存関係<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<p>rm_motor_sensor_bemf モジュールは、以下のモジュールに依存している：</p>
-<ol class="arabic simple">
-<li><p><strong>rm_motor_api</strong>: モータ制御の共通インターフェース</p></li>
-<li><p><strong>rm_motor_mc_lib</strong>: モータ制御の基本ライブラリ関数</p></li>
-<li><p><strong>rm_motor_bemfobserver</strong>: BEMFオブザーバーの実装</p></li>
-</ol>
-<p>また、以下のハードウェア機能を利用する：</p>
-<ul class="simple">
-<li><p>ADC: 電流・電圧測定</p></li>
-<li><p>タイマー: 制御周期の管理</p></li>
-<li><p>PWM出力: モータ駆動信号の生成</p></li>
-</ul>
-</section>
-<section id="id10">
-<h3>2.4 インターフェース概要<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<p>rm_motor_sensor_bemf モジュールは、<code class="docutils literal notranslate"><span class="pre">motor_sensor_api_t</span></code>インターフェースを実装し、以下の主要APIを提供する：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_api_t</span><span class="w"> </span><span class="n">g_motor_sensor_on_motor_sensor_bemf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Open</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">close</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Close</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">reset</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_Reset</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">parameterUpdate</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_ParameterUpdate</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedPtrsSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_AngleSpeedPtrsSet</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">angleSpeedCalc</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_AngleSpeedCalc</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">positionSpeedGet</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_SENSOR_BEMF_PositionSpeedGet</span><span class="p">,</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-<p>これらの関数を通じて、上位モジュールはBEMFセンサの初期化、設定、角度・速度の計算を行うことができる。</p>
-</section>
-</section>
-<section id="id11">
-<h2>3. モジュール詳細<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
-<section id="bemf">
-<h3>3.1 BEMFオブザーバー<a class="headerlink" href="#bemf" title="Link to this heading"></a></h3>
-<p>BEMFオブザーバーは、モータの電圧と電流の測定値から逆起電力を推定する機能を提供する。</p>
-<p><strong>主要機能</strong>:</p>
-<ul class="simple">
-<li><p>dq軸上での電圧外乱の推定</p></li>
-<li><p>電流フィードバックに基づく電圧外乱の補正</p></li>
-<li><p>d軸およびq軸のBEMF計算</p></li>
-</ul>
-<p><strong>実装関数</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_observer()</span></code>: 電圧外乱を推定</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_calc_d()</span></code>: d軸のBEMFを計算</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_calc_q()</span></code>: q軸のBEMFを計算</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_gain_calc()</span></code>: オブザーバーゲインを計算</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_reset()</span></code>: オブザーバー状態をリセット</p></li>
-</ul>
-<p><strong>データ構造</strong>:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_bemf_observer</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_dt</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 制御周期</span>
-<span class="w">    </span><span class="n">motor_bemf_obs_axis_t</span><span class="w"> </span><span class="n">st_d_axis</span><span class="p">;</span><span class="w">  </span><span class="c1">// d軸オブザーバー</span>
-<span class="w">    </span><span class="n">motor_bemf_obs_axis_t</span><span class="w"> </span><span class="n">st_q_axis</span><span class="p">;</span><span class="w">  </span><span class="c1">// q軸オブザーバー</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_bemf_observer_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="pll">
-<h3>3.2 PLLベース角度・速度推定器<a class="headerlink" href="#pll" title="Link to this heading"></a></h3>
-<p>PLLベースの推定器は、BEMFオブザーバーから得られた情報を基に、ロータの角度と速度を推定する。</p>
-<p><strong>主要機能</strong>:</p>
-<ul class="simple">
-<li><p>位相誤差の計算</p></li>
-<li><p>PI制御による速度推定</p></li>
-<li><p>角度の積分による位置推定</p></li>
-</ul>
-<p><strong>実装関数</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_pll()</span></code>: PLLによる速度推定</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_pll_gain_calc()</span></code>: PLLゲインの計算</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_bemf_obs_pll_reset()</span></code>: PLL状態のリセット</p></li>
-</ul>
-<p><strong>データ構造</strong>:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_pll_est</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_kp_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// 速度推定のPゲイン</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ki_est_speed</span><span class="p">;</span><span class="w">  </span><span class="c1">// 速度推定のIゲイン</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_i_est_speed</span><span class="p">;</span><span class="w">   </span><span class="c1">// 速度推定の積分値</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_pll_est_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="id12">
-<h3>3.3 オープンループ制御<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<p>オープンループ制御は、低速域でBEMFが十分に検出できない場合に使用される制御方式である。</p>
-<p><strong>主要機能</strong>:</p>
-<ul class="simple">
-<li><p>強制的な角度生成</p></li>
-<li><p>速度ランプアップ制御</p></li>
-<li><p>Id/Iq参照値の設定</p></li>
-</ul>
-<p><strong>実装関数</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_set_id_ref()</span></code>: Id参照値の設定</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_set_iq_ref()</span></code>: Iq参照値の設定</p></li>
-</ul>
-</section>
-<section id="id13">
-<h3>3.4 クローズドループ制御<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<p>クローズドループ制御は、BEMFが十分に検出できる高速域で使用される制御方式である。</p>
-<p><strong>主要機能</strong>:</p>
-<ul class="simple">
-<li><p>BEMFオブザーバーによる角度・速度推定</p></li>
-<li><p>PLLによる角度・速度の平滑化</p></li>
-<li><p>速度フィードバック制御</p></li>
-</ul>
-<p><strong>実装関数</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_SENSOR_BEMF_AngleSpeedCalc()</span></code>: 角度と速度の計算</p></li>
-</ul>
-</section>
-<section id="id14">
-<h3>3.5 オープンループ/クローズドループ切り替え<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<p>オープンループからクローズドループへの切り替え、およびその逆の切り替えを管理する機能。</p>
-<p><strong>主要機能</strong>:</p>
-<ul class="simple">
-<li><p>BEMFレベルに基づく切り替え判断</p></li>
-<li><p>滑らかな遷移制御</p></li>
-<li><p>切り替え時のId/Iq参照値の調整</p></li>
-</ul>
-<p><strong>実装関数</strong>:</p>
-<ul class="simple">
-<li><p>オープンループからクローズドループへの切り替え処理</p></li>
-<li><p>クローズドループからオープンループへの切り替え処理（速度低下時）</p></li>
-</ul>
-</section>
-</section>
-<section id="id15">
-<h2>4. 設定パラメータ<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
-<section id="id16">
-<h3>4.1 概要<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
-<p>BEMF固有の拡張パラメータは、<code class="docutils literal notranslate"><span class="pre">motor_sensor_bemf_extended_cfg_t</span></code>構造体で定義される。
-<code class="docutils literal notranslate"><span class="pre">motor_sensor_bemf_extended_cfg_t</span></code> 構造体は、rm_motor_sensor_bemf モジュールの動作を詳細に設定するための拡張パラメータを定義します。この構造体は、BEMFオブザーバーの特性、オープンループ制御パラメータ、およびモード切り替え条件を設定するための重要な要素を含んでいます。</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_bemf_extended_cfg</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w"> </span><span class="n">ol_param</span><span class="p">;</span><span class="w">         </span><span class="c1">// オープンループダンピングパラメータ</span>
-<span class="w">    </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="w"> </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w"> </span><span class="c1">// オープンループダンピング有効フラグ</span>
-<span class="w">    </span><span class="n">motor_mcsensor_less_switch_t</span><span class="w"> </span><span class="n">less_switch</span><span class="p">;</span><span class="w">           </span><span class="c1">// ソフトスイッチング有効フラグ</span>
-
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_omega</span><span class="p">;</span><span class="w">               </span><span class="c1">// BEMFオブザーバーの自然周波数 [Hz]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_zeta</span><span class="p">;</span><span class="w">                </span><span class="c1">// BEMFオブザーバーの減衰比</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_omega</span><span class="p">;</span><span class="w">             </span><span class="c1">// PLL速度推定ループの自然周波数 [Hz]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_zeta</span><span class="p">;</span><span class="w">              </span><span class="c1">// PLL速度推定ループの減衰比</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_bemf_extended_cfg_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="id17">
-<h3>4.2 構造体定義<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_sensor_bemf_extended_cfg</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* オープンループ制御パラメータ */</span>
-<span class="w">    </span><span class="n">motor_oldamp_t</span><span class="w"> </span><span class="n">ol_param</span><span class="p">;</span><span class="w">                      </span><span class="c1">// オープンループダンピングパラメータ</span>
-
-<span class="w">    </span><span class="cm">/* 動作モード設定 */</span>
-<span class="w">    </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="w"> </span><span class="n">openloop_damping</span><span class="p">;</span><span class="w">  </span><span class="c1">// オープンループダンピング有効フラグ</span>
-<span class="w">    </span><span class="n">motor_mcsensor_less_switch_t</span><span class="w"> </span><span class="n">less_switch</span><span class="p">;</span><span class="w">            </span><span class="c1">// ソフトスイッチング有効フラグ</span>
-
-<span class="w">    </span><span class="cm">/* BEMFオブザーバー設計パラメータ */</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_omega</span><span class="p">;</span><span class="w">                            </span><span class="c1">// BEMFオブザーバーの自然周波数 [Hz]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e_obs_zeta</span><span class="p">;</span><span class="w">                             </span><span class="c1">// BEMFオブザーバーの減衰比</span>
-
-<span class="w">    </span><span class="cm">/* PLL推定器設計パラメータ */</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_omega</span><span class="p">;</span><span class="w">                          </span><span class="c1">// PLL速度推定ループの自然周波数 [Hz]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pll_est_zeta</span><span class="p">;</span><span class="w">                           </span><span class="c1">// PLL速度推定ループの減衰比</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_sensor_bemf_extended_cfg_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<section id="motor-oldamp-t">
-<h4>4.3 オープンループ制御パラメータ (motor_oldamp_t)<a class="headerlink" href="#motor-oldamp-t" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">ol_param</span></code> メンバーは、オープンループ制御時のパラメータを定義する <code class="docutils literal notranslate"><span class="pre">motor_oldamp_t</span></code> 構造体です：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">st_motor_oldamp</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_ref</span><span class="p">;</span><span class="w">                </span><span class="c1">// オープンループ時のd軸電流参照値 [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_up_step</span><span class="p">;</span><span class="w">            </span><span class="c1">// d軸電流の上昇ステップ [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_id_down_step</span><span class="p">;</span><span class="w">          </span><span class="c1">// d軸電流の下降ステップ [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_id_up_speed_rad</span><span class="p">;</span><span class="w">          </span><span class="c1">// d軸電流上昇の速度閾値 [rad/s]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_id_down_speed_rad</span><span class="p">;</span><span class="w">        </span><span class="c1">// d軸電流下降の速度閾値 [rad/s]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_ref</span><span class="p">;</span><span class="w">                </span><span class="c1">// オープンループ時のq軸電流参照値 [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_up_step</span><span class="p">;</span><span class="w">            </span><span class="c1">// q軸電流の上昇ステップ [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_ol_iq_down_step</span><span class="p">;</span><span class="w">          </span><span class="c1">// q軸電流の下降ステップ [A]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iq_up_speed_rad</span><span class="p">;</span><span class="w">          </span><span class="c1">// q軸電流上昇の速度閾値 [rad/s]</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f4_iq_down_speed_rad</span><span class="p">;</span><span class="w">        </span><span class="c1">// q軸電流下降の速度閾値 [rad/s]</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_oldamp_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>これらのパラメータは、オープンループ制御時の電流制御と速度制御の挙動を決定します：</p>
-<ul class="simple">
-<li><p><strong>f4_ol_id_ref</strong>: オープンループ時のd軸電流参照値</p>
-<ul>
-<li><p>通常は0または小さな正の値（弱め磁束制御用）</p></li>
-<li><p>単位: [A]</p></li>
-</ul>
-</li>
-<li><p><strong>f4_ol_id_up_step</strong>, <strong>f4_ol_id_down_step</strong>: d軸電流の上昇/下降ステップ</p>
-<ul>
-<li><p>電流の変化率を制御</p></li>
-<li><p>大きすぎると急激な電流変化が発生</p></li>
-<li><p>単位: [A]</p></li>
-</ul>
-</li>
-<li><p><strong>f4_id_up_speed_rad</strong>, <strong>f4_id_down_speed_rad</strong>: d軸電流変化の速度閾値</p>
-<ul>
-<li><p>この速度を超えると電流が変化</p></li>
-<li><p>単位: [rad/s]</p></li>
-</ul>
-</li>
-<li><p><strong>f4_ol_iq_ref</strong>: オープンループ時のq軸電流参照値</p>
-<ul>
-<li><p>トルク生成のための電流値</p></li>
-<li><p>単位: [A]</p></li>
-</ul>
-</li>
-<li><p><strong>f4_ol_iq_up_step</strong>, <strong>f4_ol_iq_down_step</strong>: q軸電流の上昇/下降ステップ</p>
-<ul>
-<li><p>トルクの変化率を制御</p></li>
-<li><p>単位: [A]</p></li>
-</ul>
-</li>
-<li><p><strong>f4_iq_up_speed_rad</strong>, <strong>f4_iq_down_speed_rad</strong>: q軸電流変化の速度閾値</p>
-<ul>
-<li><p>この速度を超えると電流が変化</p></li>
-<li><p>単位: [rad/s]</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id18">
-<h4>4.4 動作モード設定<a class="headerlink" href="#id18" title="Link to this heading"></a></h4>
-<ul>
-<li><p><strong>openloop_damping</strong>: オープンループダンピング有効フラグ</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_mcsensor_openloop_damping</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">MOTOR_MCSENSOR_OPENLOOP_DAMPING_DISABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// オープンループダンピング無効</span>
-<span class="w">    </span><span class="n">MOTOR_MCSENSOR_OPENLOOP_DAMPING_ENABLE</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="c1">// オープンループダンピング有効</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_mcsensor_openloop_damping_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>オープンループ制御時のダンピング機能の有効/無効を設定</p></li>
-<li><p>ダンピングを有効にすると、オープンループ制御時の振動を抑制</p></li>
-</ul>
-</li>
-<li><p><strong>less_switch</strong>: ソフトスイッチング有効フラグ</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">e_motor_mcsensor_less_switch</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">MOTOR_MCSENSOR_LESS_SWITCH_DISABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="c1">// ソフトスイッチング無効</span>
-<span class="w">    </span><span class="n">MOTOR_MCSENSOR_LESS_SWITCH_ENABLE</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="c1">// ソフトスイッチング有効</span>
-<span class="p">}</span><span class="w"> </span><span class="n">motor_mcsensor_less_switch_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>オープンループとクローズドループ間のソフトスイッチングの有効/無効を設定</p></li>
-<li><p>有効にすると、モード切り替え時のトルク変動を抑制</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="id19">
-<h4>4.5 BEMFオブザーバー設計パラメータ<a class="headerlink" href="#id19" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><strong>e_obs_omega</strong>: BEMFオブザーバーの自然周波数 [Hz]</p>
-<ul>
-<li><p>BEMFオブザーバーの応答性を決定</p></li>
-<li><p>高い値: 応答が速いが、ノイズの影響を受けやすい</p></li>
-<li><p>低い値: 応答が遅いが、ノイズに強い</p></li>
-<li><p>推奨値: 1000Hz程度</p></li>
-<li><p>設定範囲: 100Hz〜2000Hz</p></li>
-</ul>
-</li>
-<li><p><strong>e_obs_zeta</strong>: BEMFオブザーバーの減衰比</p>
-<ul>
-<li><p>BEMFオブザーバーの安定性を決定</p></li>
-<li><p>高い値: オーバーシュートが少ないが、応答が遅い</p></li>
-<li><p>低い値: 応答が速いが、オーバーシュートが大きい</p></li>
-<li><p>推奨値: 1.0（臨界減衰）</p></li>
-<li><p>設定範囲: 0.5〜1.5</p></li>
-</ul>
-</li>
-</ul>
-<p>これらのパラメータは、以下の式に基づいてBEMFオブザーバーのゲインを計算するために使用されます：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ω_rad</span> <span class="o">=</span> <span class="mi">2</span><span class="n">π</span> <span class="o">*</span> <span class="n">e_obs_omega</span>
-<span class="n">ω_rad_square</span> <span class="o">=</span> <span class="n">ω_rad</span> <span class="o">*</span> <span class="n">ω_rad</span>
-
-<span class="n">k_ed_obs_1</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">e_obs_zeta</span> <span class="o">*</span> <span class="n">ω_rad</span> <span class="o">*</span> <span class="n">L_d</span>
-<span class="n">k_ed_obs_2</span> <span class="o">=</span> <span class="n">ω_rad_square</span> <span class="o">*</span> <span class="n">L_d</span>
-<span class="n">k_eq_obs_1</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">e_obs_zeta</span> <span class="o">*</span> <span class="n">ω_rad</span> <span class="o">*</span> <span class="n">L_q</span>
-<span class="n">k_eq_obs_2</span> <span class="o">=</span> <span class="n">ω_rad_square</span> <span class="o">*</span> <span class="n">L_q</span>
-</pre></div>
-</div>
-<p>ここで、L_dとL_qはモータのd軸とq軸のインダクタンスです。</p>
-</section>
-<section id="id20">
-<h4>4.6 PLL推定器設計パラメータ<a class="headerlink" href="#id20" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><strong>pll_est_omega</strong>: PLL速度推定ループの自然周波数 [Hz]</p>
-<ul>
-<li><p>PLL推定器の応答性を決定</p></li>
-<li><p>高い値: 速度推定の応答が速いが、ノイズの影響を受けやすい</p></li>
-<li><p>低い値: 速度推定が滑らかだが、応答が遅い</p></li>
-<li><p>推奨値: 20Hz程度</p></li>
-<li><p>設定範囲: 5Hz〜50Hz</p></li>
-</ul>
-</li>
-<li><p><strong>pll_est_zeta</strong>: PLL速度推定ループの減衰比</p>
-<ul>
-<li><p>PLL推定器の安定性を決定</p></li>
-<li><p>高い値: オーバーシュートが少ないが、応答が遅い</p></li>
-<li><p>低い値: 応答が速いが、オーバーシュートが大きい</p></li>
-<li><p>推奨値: 1.0（臨界減衰）</p></li>
-<li><p>設定範囲: 0.5〜1.5</p></li>
-</ul>
-</li>
-</ul>
-<p>これらのパラメータは、以下の式に基づいてPLL推定器のゲインを計算するために使用されます：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ω_rad</span> <span class="o">=</span> <span class="mi">2</span><span class="n">π</span> <span class="o">*</span> <span class="n">pll_est_omega</span>
-<span class="n">Kp</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pll_est_zeta</span> <span class="o">*</span> <span class="n">ω_rad</span>
-<span class="n">Ki</span> <span class="o">=</span> <span class="n">ω_rad</span> <span class="o">*</span> <span class="n">ω_rad</span>
-</pre></div>
-</div>
-</section>
-<section id="id21">
-<h4>4.7 パラメータチューニングのガイドライン<a class="headerlink" href="#id21" title="Link to this heading"></a></h4>
-<ol class="arabic simple">
-<li><p><strong>BEMFオブザーバーのチューニング</strong>:</p>
-<ul class="simple">
-<li><p>初期値として <code class="docutils literal notranslate"><span class="pre">e_obs_omega</span> <span class="pre">=</span> <span class="pre">1000.0f</span></code>, <code class="docutils literal notranslate"><span class="pre">e_obs_zeta</span> <span class="pre">=</span> <span class="pre">1.0f</span></code> を設定</p></li>
-<li><p>ノイズが多い場合は、<code class="docutils literal notranslate"><span class="pre">e_obs_omega</span></code> を下げる（例: 500Hz）</p></li>
-<li><p>応答が遅い場合は、<code class="docutils literal notranslate"><span class="pre">e_obs_omega</span></code> を上げる（例: 1500Hz）</p></li>
-<li><p>オーバーシュートが大きい場合は、<code class="docutils literal notranslate"><span class="pre">e_obs_zeta</span></code> を上げる（例: 1.2）</p></li>
-</ul>
-</li>
-<li><p><strong>PLL推定器のチューニング</strong>:</p>
-<ul class="simple">
-<li><p>初期値として <code class="docutils literal notranslate"><span class="pre">pll_est_omega</span> <span class="pre">=</span> <span class="pre">20.0f</span></code>, <code class="docutils literal notranslate"><span class="pre">pll_est_zeta</span> <span class="pre">=</span> <span class="pre">1.0f</span></code> を設定</p></li>
-<li><p>速度推定がノイズの影響を受ける場合は、<code class="docutils literal notranslate"><span class="pre">pll_est_omega</span></code> を下げる（例: 10Hz）</p></li>
-<li><p>速度推定の応答が遅い場合は、<code class="docutils literal notranslate"><span class="pre">pll_est_omega</span></code> を上げる（例: 30Hz）</p></li>
-<li><p>速度推定にオーバーシュートがある場合は、<code class="docutils literal notranslate"><span class="pre">pll_est_zeta</span></code> を上げる（例: 1.2）</p></li>
-</ul>
-</li>
-<li><p><strong>オープンループパラメータのチューニング</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">f4_ol_id_ref</span></code> と <code class="docutils literal notranslate"><span class="pre">f4_ol_iq_ref</span></code> は、モータの定格電流に基づいて設定</p></li>
-<li><p>起動時のトルクが不足する場合は、<code class="docutils literal notranslate"><span class="pre">f4_ol_iq_ref</span></code> を上げる</p></li>
-<li><p>起動時の振動が大きい場合は、<code class="docutils literal notranslate"><span class="pre">f4_ol_iq_up_step</span></code> と <code class="docutils literal notranslate"><span class="pre">f4_ol_iq_down_step</span></code> を下げる</p></li>
-<li><p>速度閾値 (<code class="docutils literal notranslate"><span class="pre">f4_id_up_speed_rad</span></code> など) は、モータの特性に合わせて調整</p></li>
-</ul>
-</li>
-<li><p><strong>動作モード設定</strong>:</p>
-<ul class="simple">
-<li><p>通常は <code class="docutils literal notranslate"><span class="pre">openloop_damping</span> <span class="pre">=</span> <span class="pre">MOTOR_MCSENSOR_OPENLOOP_DAMPING_ENABLE</span></code> を推奨</p></li>
-<li><p>モード切り替え時のトルク変動を抑制するために <code class="docutils literal notranslate"><span class="pre">less_switch</span> <span class="pre">=</span> <span class="pre">MOTOR_MCSENSOR_LESS_SWITCH_ENABLE</span></code> を推奨</p></li>
-</ul>
-</li>
-</ol>
-</section>
-<section id="id22">
-<h4>4.8 rm_motor_sensor_bemf モジュールとの連携<a class="headerlink" href="#id22" title="Link to this heading"></a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">motor_sensor_bemf_extended_cfg_t</span></code> 構造体は、<code class="docutils literal notranslate"><span class="pre">motor_sensor_cfg_t</span></code> 構造体の <code class="docutils literal notranslate"><span class="pre">p_extend</span></code> メンバーを通じて rm_motor_sensor_bemf モジュールに渡されます：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_cfg_t</span><span class="w"> </span><span class="n">g_motor0_sensor_bemf_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_extend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_extend</span><span class="p">,</span>
-<span class="p">};</span>
-
-<span class="k">const</span><span class="w"> </span><span class="n">motor_sensor_instance_t</span><span class="w"> </span><span class="n">g_motor0_sensor_bemf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_ctrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_ctrl</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor0_sensor_bemf_cfg</span><span class="p">,</span>
-<span class="w">    </span><span class="p">.</span><span class="n">p_api</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_motor_sensor_on_motor_sensor_bemf</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-<p>モジュールの初期化時に、これらのパラメータが読み込まれ、BEMFオブザーバーとPLL推定器のゲインが計算されます：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">rm_motor_bemf_obs_gain_calc</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">p_from_inner</span><span class="o">-&gt;</span><span class="n">p_motor_params</span><span class="p">,</span>
-<span class="w">                          </span><span class="o">&amp;</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">bemf_obs_ctrl</span><span class="p">),</span>
-<span class="w">                          </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">e_obs_omega</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">e_obs_zeta</span><span class="p">,</span>
-<span class="w">                          </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">inner_control_period</span><span class="p">);</span>
-
-<span class="n">rm_motor_bemf_obs_pll_gain_calc</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">pll_est_ctrl</span><span class="p">),</span>
-<span class="w">                              </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">pll_est_omega</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">p_extended_cfg</span><span class="o">-&gt;</span><span class="n">pll_est_zeta</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">p_instance_ctrl</span><span class="o">-&gt;</span><span class="n">signals</span><span class="p">.</span><span class="n">outer_control_period</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>これらのパラメータは、モータの特性や負荷条件に応じて適切に調整する必要があります。最適な値は、実際のシステムでの試験とチューニングによって決定されます。</p>
-</section>
-</section>
-</section>
-<section id="id23">
-<h2>5. 動作モード<a class="headerlink" href="#id23" title="Link to this heading"></a></h2>
-<section id="id24">
-<h3>5.1 オープンループモード<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
-<p>オープンループモードは、モータの起動時や低速域で使用される。このモードでは、実際のロータ位置のフィードバックを使用せず、強制的に角度を生成してモータを駆動する。</p>
-<p><strong>特徴</strong>:</p>
-<ul class="simple">
-<li><p>強制的な角度生成による駆動</p></li>
-<li><p>速度のランプアップ制御</p></li>
-<li><p>BEMFが十分に検出できない低速域で有効</p></li>
-</ul>
-<p><strong>動作シーケンス</strong>:</p>
-<ol class="arabic simple">
-<li><p>モータ起動時にオープンループモードで開始</p></li>
-<li><p>指定されたランプアップレートで速度を増加</p></li>
-<li><p>BEMFが閾値を超えたらクローズドループモードに切り替え</p></li>
-</ol>
-</section>
-<section id="id25">
-<h3>5.2 クローズドループモード<a class="headerlink" href="#id25" title="Link to this heading"></a></h3>
-<p>クローズドループモードは、BEMFが十分に検出できる中高速域で使用される。このモードでは、BEMFオブザーバーとPLLを使用して、ロータの角度と速度を推定し、それに基づいて制御を行う。</p>
-<p><strong>特徴</strong>:</p>
-<ul class="simple">
-<li><p>BEMFオブザーバーによる角度・速度推定</p></li>
-<li><p>PLLによる角度・速度の平滑化</p></li>
-<li><p>速度フィードバック制御</p></li>
-</ul>
-<p><strong>動作シーケンス</strong>:</p>
-<ol class="arabic simple">
-<li><p>BEMFが閾値を超えるとクローズドループモードに切り替え</p></li>
-<li><p>BEMFオブザーバーとPLLによる角度・速度推定</p></li>
-<li><p>速度が低下してBEMFが閾値を下回るとオープンループモードに戻る</p></li>
-</ol>
-</section>
-<section id="id26">
-<h3>5.3 デバッグモード<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
-<p>デバッグモードは、BEMFオブザーバーとPLLのパラメータチューニングを支援するためのモードである。</p>
-<p><strong>特徴</strong>:</p>
-<ul class="simple">
-<li><p>オープンループ動作中にBEMFオブザーバーとPLLの動作を確認可能</p></li>
-<li><p>パラメータ調整のためのデバッグ情報の提供</p></li>
-<li><p>チューニングツールとの連携</p></li>
-</ul>
-<p><strong>実装</strong>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_ol_dbg_mode()</span></code>: デバッグモード用の処理を実行</p></li>
-<li><p>デバッグ用の内部変数へのアクセス機能</p></li>
-</ul>
-</section>
-</section>
-<section id="id27">
-<h2>6. エラー処理<a class="headerlink" href="#id27" title="Link to this heading"></a></h2>
-<p>本モジュールでは、エラー処理は定義されていない。</p>
-</section>
-<section id="id28">
-<h2>7. 付録<a class="headerlink" href="#id28" title="Link to this heading"></a></h2>
-<section id="id29">
-<h3>7.1 関連理論<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
-<p><strong>BEMFオブザーバー</strong>:
-BEMFオブザーバーは、モータの電圧方程式に基づいて、測定された電圧と電流から逆起電力を推定する。dq軸上での電圧方程式は以下のように表される：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">v_d</span> <span class="o">=</span> <span class="n">R</span><span class="o">*</span><span class="n">i_d</span> <span class="o">+</span> <span class="n">L_d</span><span class="o">*</span><span class="n">di_d</span><span class="o">/</span><span class="n">dt</span> <span class="o">-</span> <span class="n">ω</span><span class="o">*</span><span class="n">L_q</span><span class="o">*</span><span class="n">i_q</span>
-<span class="n">v_q</span> <span class="o">=</span> <span class="n">R</span><span class="o">*</span><span class="n">i_q</span> <span class="o">+</span> <span class="n">L_q</span><span class="o">*</span><span class="n">di_q</span><span class="o">/</span><span class="n">dt</span> <span class="o">+</span> <span class="n">ω</span><span class="o">*</span><span class="n">L_d</span><span class="o">*</span><span class="n">i_d</span> <span class="o">+</span> <span class="n">ω</span><span class="o">*</span><span class="n">λ</span>
-</pre></div>
-</div>
-<p>ここで、λはロータの磁束、ωは電気角速度である。BEMFは以下のように計算される：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">e_d</span> <span class="o">=</span> <span class="o">-</span><span class="n">ω</span><span class="o">*</span><span class="n">L_q</span><span class="o">*</span><span class="n">i_q</span>
-<span class="n">e_q</span> <span class="o">=</span> <span class="n">ω</span><span class="o">*</span><span class="n">L_d</span><span class="o">*</span><span class="n">i_d</span> <span class="o">+</span> <span class="n">ω</span><span class="o">*</span><span class="n">λ</span>
-</pre></div>
-</div>
-<p><strong>PLLベース角度・速度推定</strong>:
-PLLは、推定されたBEMFからロータの角度と速度を推定するために使用される。位相誤差は以下のように計算される：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">θ_err</span> <span class="o">=</span> <span class="n">atan2</span><span class="p">(</span><span class="n">e_q</span><span class="p">,</span> <span class="n">e_d</span><span class="p">)</span> <span class="o">-</span> <span class="n">θ_est</span>
-</pre></div>
-</div>
-<p>この位相誤差をPI制御器に入力し、速度を推定する：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>ω_est = Kp*θ_err + Ki∫θ_err dt
-</pre></div>
-</div>
-<p>推定された速度を積分して、ロータの角度を得る：</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>θ_est = ∫ω_est dt
-</pre></div>
-</div>
-</section>
 </section>
 </section>
 
@@ -696,14 +240,14 @@ PLLは、推定されたBEMFからロータの角度と速度を推定するた�
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fsp_mw_instances_sensor_afo.html" class="btn btn-neutral float-left" title="rm_motor_sensor_afo モジュール設計書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fsp_mw_instances_sensor_bemf_hfi.html" class="btn btn-neutral float-right" title="rm_motor_sensor_bemf_hfi モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fsp_mw_instances_sensor_afo.html" class="btn btn-neutral float-left" title="Motor Sensor AFO ミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_bemf_hfi.html" class="btn btn-neutral float-right" title="Motor Sensor BEMF+HFI ミドルウェア" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

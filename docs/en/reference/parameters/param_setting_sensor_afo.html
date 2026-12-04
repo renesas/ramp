@@ -1,0 +1,264 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor AFO Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" href="param_setting_sensor_bemf.html" />
+    <link rel="prev" title="Motor PM FOC Parameter Guidance" href="param_setting_pm_foc.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorless Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Control Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driver Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor AFO Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">Position Sensorless High Frequency Injection (HFI) Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linear Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PM Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#control-and-trajectory">Control and trajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor Sensor AFO Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-afo-parameter-guidance">
+<h1>Motor Sensor AFO Parameter Guidance<a class="headerlink" href="#motor-sensor-afo-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor Sensor AFO middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>) and how each parameter affects the rotor-angle and speed estimation.</p>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">Motor Sensor AFO middleware (rm_motor_sensor_afo) in the FSP documentation</a></p>
+<p>The parameters are organized by function. The open-loop and HFI parameters are shared with other Sensor instances and are described in their own pages:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="param_setting_sensor_ol.html"><span class="std std-doc"><strong>Open Loop</strong></span></a>: used when <strong>Slow Mode</strong> is set to <strong>Open Loop</strong>;</p></li>
+<li><p><a class="reference internal" href="param_setting_sensor_hfi.html"><span class="std std-doc"><strong>HFI</strong></span></a>: used when <strong>Slow Mode</strong> is set to <strong>HFI</strong>.</p></li>
+</ul>
+<p>Use the configuration delivered with the applicable RAMP sample project as the starting point for the target motor and inverter.</p>
+<section id="control-mode">
+<h2>Control mode<a class="headerlink" href="#control-mode" title="Link to this heading"></a></h2>
+<section id="slow-mode">
+<h3>Slow Mode<a class="headerlink" href="#slow-mode" title="Link to this heading"></a></h3>
+<p>Selects the method used at low speed, where the AFO cannot provide reliable feedback: <strong>Open Loop</strong> or <strong>HFI</strong>.</p>
+<p><strong>HFI</strong> requires a motor with saliency (<span class="math notranslate nohighlight">\(L_d \neq L_q\)</span>), that is, an interior permanent magnet motor; <strong>Open Loop</strong> has no such requirement. The selection also defines which of the two parameter pages above applies.</p>
+</section>
+<section id="standstill">
+<h3>Standstill<a class="headerlink" href="#standstill" title="Link to this heading"></a></h3>
+<p>Selects how the initial rotor position is determined at motor start: <strong>Default</strong> or <strong>IPD</strong>.</p>
+<p>With <strong>Default</strong>, the position is determined by the slow mode: with <strong>Open Loop</strong> the rotor is aligned with a d-axis current ramp, and with <strong>HFI</strong> the initial position and polarity are detected by HFI. With <strong>IPD</strong>, voltage pulses are applied and the position is estimated from the current response, and the motor starts with a constant q-axis current; the IPD parameters below apply.</p>
+</section>
+</section>
+<section id="afo-observer">
+<h2>AFO observer<a class="headerlink" href="#afo-observer" title="Link to this heading"></a></h2>
+<p>The AFO estimates the rotor flux from the motor voltage and current. Accurate motor resistance, inductance, and magnetic-flux parameters are important for stable estimation. Start from the sample project values and change the observer parameters only to tune the estimation.</p>
+<section id="resistance-coefficient-and-speed-coefficient">
+<h3>Resistance Coefficient and Speed Coefficient<a class="headerlink" href="#resistance-coefficient-and-speed-coefficient" title="Link to this heading"></a></h3>
+<p>Specify the coefficients of the observer gains related to the motor resistance and to the speed.</p>
+<p>Increasing a coefficient changes the observer response and its sensitivity to the parameter error and to the noise. Change them one at a time and verify the estimated angle and speed over the operating range.</p>
+</section>
+<section id="mechanical-speed-limit-for-gain-rpm">
+<h3>Mechanical Speed Limit for Gain [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-gain-rpm" title="Link to this heading"></a></h3>
+<p>Specifies the speed below which the speed-related observer gain is not applied.</p>
+<p>The comparison is made with the speed reference, converted to electrical speed with the number of pole pairs.</p>
+</section>
+<section id="mechanical-speed-limit-for-model-rpm">
+<h3>Mechanical Speed Limit for Model [rpm]<a class="headerlink" href="#mechanical-speed-limit-for-model-rpm" title="Link to this heading"></a></h3>
+<p>Specifies the minimum speed used by the adaptive mechanism in the observer model.</p>
+<p>Below this limit, the model uses this speed, with the sign of the speed reference, instead of the estimated speed. Set it according to the speed range in which the AFO starts to provide feedback.</p>
+</section>
+<section id="adaptive-omega-hz">
+<h3>Adaptive Omega [Hz]<a class="headerlink" href="#adaptive-omega-hz" title="Link to this heading"></a></h3>
+<p>Specifies the cutoff frequency of the adaptive speed estimation.</p>
+<p>A higher value follows speed changes more quickly but increases the noise sensitivity.</p>
+</section>
+<section id="speed-coefficient-lpf-cut-off-hz">
+<h3>Speed Coefficient LPF Cut-off [Hz]<a class="headerlink" href="#speed-coefficient-lpf-cut-off-hz" title="Link to this heading"></a></h3>
+<p>Specifies the cutoff frequency of the low-pass filter applied to the speed-related gain.</p>
+<p>A lower value smooths the changes of the gain, for example when the speed crosses the limit above.</p>
+</section>
+<section id="current-cycle-divider">
+<h3>Current Cycle Divider<a class="headerlink" href="#current-cycle-divider" title="Link to this heading"></a></h3>
+<p>This property is not used by the RAMP middleware: the ratio between the current-control frequency and the speed-control frequency is calculated automatically from the inner and outer control periods of the Motor Algorithm.</p>
+</section>
+</section>
+<section id="ipd">
+<h2>IPD<a class="headerlink" href="#ipd" title="Link to this heading"></a></h2>
+<p>The following parameters apply when <strong>Standstill</strong> is set to <strong>IPD</strong>.</p>
+<section id="input-count-step">
+<h3>Input Count [step]<a class="headerlink" href="#input-count-step" title="Link to this heading"></a></h3>
+<p>Specifies the number of control cycles for which each voltage pulse is applied.</p>
+<p>A longer pulse increases the current and so the signal available to detect the magnetic saturation; the current must stay below the limits of the motor and inverter.</p>
+</section>
+<section id="wait-count-step">
+<h3>Wait Count [step]<a class="headerlink" href="#wait-count-step" title="Link to this heading"></a></h3>
+<p>Specifies the number of control cycles with zero voltage between the pulses, to let the current decay.</p>
+<p>Set it long enough for the current to fall to zero before the next pulse, otherwise the next measurement is biased. A larger value lengthens the position detection.</p>
+</section>
+<section id="injection-voltage-v">
+<h3>Injection Voltage [V]<a class="headerlink" href="#injection-voltage-v" title="Link to this heading"></a></h3>
+<p>Specifies the amplitude of the injected voltage pulses.</p>
+<p>Increase it if the position detection is not reliable; keep the resulting peak current below the current limit of the motor and inverter.</p>
+</section>
+<section id="constant-iq-reference-a">
+<h3>Constant Iq Reference [A]<a class="headerlink" href="#constant-iq-reference-a" title="Link to this heading"></a></h3>
+<p>Specifies the q-axis current reference applied to start the motor after the position detection.</p>
+<p>Set it to produce enough torque to start the rotor and accelerate it up to the speed at which the AFO takes over, and below the software overcurrent limit.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-left" title="Motor PM FOC Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_bemf.html" class="btn btn-neutral float-right" title="Position Sensorless BEMF Observer and PLL Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

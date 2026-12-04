@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -31,8 +31,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="モータ制御モジュールの設定" href="before_review/param_setting_control.html" />
-    <link rel="prev" title="センサレスオープンループのパラメータ設定指針" href="param_setting_sensor_ol.html" />
+    <link rel="next" title="Motor Sensor AFOパラメータ設定ガイダンス" href="param_setting_sensor_afo.html" />
+    <link rel="prev" title="Motor HAL Driverパラメータ設定ガイダンス" href="param_setting_hal_driver.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -59,6 +59,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -66,7 +67,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -88,38 +89,38 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバーとPLLのパラメータ設定指針</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor PM FOCのパラメータ設定指針</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_control.html">モータ制御モジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_hal_driver.html">HAL Driverモジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_pm_foc.html">PM FOCモジュールの設定項目と初期値</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_afo.html">Sensor AFOモジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf.html">Sensor BEMFモジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_bemf_hfi.html">Sensor BEMF+HFIモジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_sensor_hall.html">Sensor Hallモジュールの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/param_setting_trajectory_linear.html">Trajectoryモジュールの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Motor Sensor AFOパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">センサレスHFIパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linearパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PMパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#controltrajectory">ControlとTrajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -177,7 +178,7 @@
 \[
 f_{current} &lt; 0.1 f_{inner}
 \]</div>
-<p><span class="math notranslate nohighlight">\(f_{inner}\)</span> は内側ループの実行周波数です。位置検出や電流検出のノイズを考慮し、余裕を持たせるために、これより低い値を設定する場合もあります。値を高くすると電流応答は速くなりますが、パラメータ誤差や測定ノイズの影響を受けやすくなります。</p>
+<p><span class="math notranslate nohighlight">\(f_{inner}\)</span> はInnerループの実行周波数です。位置検出や電流検出のノイズを考慮し、余裕を持たせるために、これより低い値を設定する場合もあります。値を高くすると電流応答は速くなりますが、パラメータ誤差や測定ノイズの影響を受けやすくなります。</p>
 </section>
 <section id="current-pi-loop-damping-ratio">
 <h3>Current PI Loop Damping Ratio<a class="headerlink" href="#current-pi-loop-damping-ratio" title="Link to this heading"></a></h3>
@@ -210,7 +211,7 @@ f_{current} &lt; 0.1 f_{inner}
 <section id="speed-observer-natural-frequency-hz">
 <h3>Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
 <p>Speed Observerフィードバック処理で使用するPI制御器の応答周波数を定義します。</p>
-<p><strong>Speed Feedback Process</strong>で<strong>Speed Observer</strong>を選択した場合のみ使用します。値を大きくするとオブザーバー応答が速くなり、小さくすると滑らかになります。速度変化や負荷外乱の条件で動作を確認してください。</p>
+<p><strong>Speed Feedback Process</strong>で<strong>Speed Observer</strong>を選択した場合のみ使用します。値を大きくするとオブザーバ応答が速くなり、小さくすると滑らかになります。速度変化や負荷外乱の条件で動作を確認してください。</p>
 </section>
 <section id="speed-observer-damping-ratio">
 <h3>Speed Observer Damping Ratio<a class="headerlink" href="#speed-observer-damping-ratio" title="Link to this heading"></a></h3>
@@ -223,7 +224,7 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 <section id="disturbance-speed-observer-natural-frequency-hz">
 <h3>Disturbance Speed Observer Natural Frequency [Hz]<a class="headerlink" href="#disturbance-speed-observer-natural-frequency-hz" title="Link to this heading"></a></h3>
-<p>外乱トルク・速度オブザーバーの応答周波数を定義します。</p>
+<p>外乱トルク・速度オブザーバの応答周波数を定義します。</p>
 </section>
 </section>
 <section id="motor-sensor">
@@ -238,12 +239,12 @@ f_{current} &lt; 0.1 f_{inner}
 <h2>一般パラメータ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="inner-control-period-microsecond">
 <h3>Inner Control Period [microsecond]<a class="headerlink" href="#inner-control-period-microsecond" title="Link to this heading"></a></h3>
-<p>PM FOC内側ループの実行周期を定義します。</p>
+<p>PM FOCInnerループの実行周期を定義します。</p>
 <p>該当するサンプルプロジェクトの値を使用してください。適切な値はPWMキャリア周期、電流検出方式、対象デバイス、実行方式によって異なります。</p>
 </section>
 <section id="speed-control-period-sec">
 <h3>Speed Control Period [sec]<a class="headerlink" href="#speed-control-period-sec" title="Link to this heading"></a></h3>
-<p>PM FOC外側ループの実行周期を定義します。この値を変更する場合は、外側ループ周期を生成するタイマーも同じ周期に設定してください。</p>
+<p>PM FOCOuterループの実行周期を定義します。この値を変更する場合は、Outerループ周期を生成するタイマーも同じ周期に設定してください。</p>
 </section>
 <section id="acceleration-to-target-speed-rpm-s">
 <h3>Acceleration to Target Speed [rpm/s]<a class="headerlink" href="#acceleration-to-target-speed-rpm-s" title="Link to this heading"></a></h3>
@@ -259,7 +260,7 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 <section id="decimation-for-inner-loop-control">
 <h3>Decimation for Inner Loop Control<a class="headerlink" href="#decimation-for-inner-loop-control" title="Link to this heading"></a></h3>
-<p>PM FOC処理を基本内側ループトリガに対して間引いて実行するかを定義します。</p>
+<p>PM FOC処理を基本Innerループトリガに対して間引いて実行するかを定義します。</p>
 </section>
 </section>
 <section id="id4">
@@ -362,7 +363,7 @@ f_{current} &lt; 0.1 f_{inner}
 <ul class="simple">
 <li><p><strong>Direct</strong>: 検出速度をそのまま速度制御に渡します。通常の構成に使用します。</p></li>
 <li><p><strong>LPF</strong>: ローパスフィルターを適用します。速度リップルやノイズを減衰させる場合に使用しますが、応答低下を考慮してください。</p></li>
-<li><p><strong>Speed Observer</strong>: モータモデルに基づくオブザーバーで速度を推定・補間します。必要なパラメータが有効で、対象システムで動作を検証済みの場合のみ使用してください。</p></li>
+<li><p><strong>Speed Observer</strong>: モータモデルに基づくオブザーバで速度を推定・補間します。必要なパラメータが有効で、対象システムで動作を検証済みの場合のみ使用してください。</p></li>
 </ul>
 </section>
 </section>
@@ -372,14 +373,14 @@ f_{current} &lt; 0.1 f_{inner}
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="param_setting_sensor_ol.html" class="btn btn-neutral float-left" title="センサレスオープンループのパラメータ設定指針" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="before_review/param_setting_control.html" class="btn btn-neutral float-right" title="モータ制御モジュールの設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="param_setting_hal_driver.html" class="btn btn-neutral float-left" title="Motor HAL Driverパラメータ設定ガイダンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_sensor_afo.html" class="btn btn-neutral float-right" title="Motor Sensor AFOパラメータ設定ガイダンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

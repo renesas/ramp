@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="RA2T1 Hall 120-Degree Control" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html" />
+    <link rel="next" title="MCK_RA2T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" />
     <link rel="prev" title="Verify motor operation" href="../get_started/verify_motor_operation.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <strong>English</strong>
@@ -84,45 +85,31 @@
 <li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">Get started</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">RAMP Sample Projects</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra2t1">MCK_RA2T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html">RA2T1 Hall 120-Degree Control</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_LESS_E2S_V1.html">RA2T1 Sensorless 120-Degree Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA2T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_LESS_E2S.html">MCK_RA2T1: Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA2T1: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra4t1">MCK_RA4T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html">RA4T1 Hall 120-Degree Control</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html">RA4T1 Sensorless 120-Degree Control</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_FOC_E2S_V1.html">RA4T1_MCB2_MCILV1_RAMP_E2S_V100</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA4T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_LESS_E2S.html">MCK_RA4T1: Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA4T1: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra6t2">MCK_RA6T2</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html">RAMP 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html">RAMP Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_E2S_V1.html">RAMP Vector Control Baseline for Permanent Magnet Synchronous Motor</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_AFO_3SHUNT_E2S_V1.html">RA6T2 HFI + AFO FOC: 3-Shunt Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_BEMF_3SHUNT_E2S_V1.html">RA6T2 HFI + BEMF FOC: 3-Shunt Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_1SHUNT_E2S_V1.html">RA6T2 Open-Loop + AFO FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_3SHUNT_E2S_V1.html">RA6T2 Open-Loop + AFO FOC: 3-Shunt Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA6T2: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra6t3">MCK_RA6T3</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA6T3 BEMF FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA6T3 BEMF FOC: 3-shunt Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA6T3 Hall FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA6T3 Hall FOC: 3-shunt Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA6T3: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra8t1">MCK_RA8T1</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA8T1 BEMF FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA8T1 BEMF FOC: 3-shunt Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA8T1 Hall FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA8T1 Hall FOC: 3-shunt Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA8T1: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#mck-ra8t2">MCK_RA8T2</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html">RA8T2 BEMF FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html">RA8T2 BEMF FOC: 3-shunt Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html">RA8T2 Hall FOC: 1-Shunt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html">RA8T2 Hall FOC: 3-shunt Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA8T2: Vector Control for Permanent Magnet Synchronous Motor</a></li>
 </ul>
 </li>
 </ul>
@@ -175,17 +162,25 @@
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Hall 120-degree control</div>
+Vector Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="doc">RA2T1 Hall 120-Degree Control</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA2T1: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Sensorless 120-degree control</div>
+120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="doc">RA2T1 Sensorless 120-Degree Control</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html"><span class="doc">MCK_RA2T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</div>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_LESS_E2S.html"><span class="doc">MCK_RA2T1: Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -197,29 +192,29 @@ Sensorless 120-degree control</div>
 <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
 <div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
 <div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover ramp-card-soon docutils">
+<div class="sd-card-body ramp-card-soon-banner docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-FOC baseline</div>
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">Placeholder</span></p>
+Vector Control for Permanent Magnet Synchronous Motor</div>
+<p class="sd-card-text">Coming soon</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_FOC_E2S_V1.html"><span class="doc">RA4T1_MCB2_MCILV1_RAMP_E2S_V100</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA4T1: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Hall 120-degree control</div>
+120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="doc">RA4T1 Hall 120-Degree Control</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_HALL_E2S.html"><span class="doc">MCK_RA4T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Sensorless 120-degree control</div>
+Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="doc">RA4T1 Sensorless 120-Degree Control</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA4T1/RA4T1_MCB_MCILV1_RAMP_120_LESS_E2S.html"><span class="doc">MCK_RA4T1: Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -234,62 +229,9 @@ Sensorless 120-degree control</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-FOC baseline</div>
+Vector Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_E2S_V1.html"><span class="doc">RAMP Vector Control Baseline for Permanent Magnet Synchronous Motor</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-HFI + AFO FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_AFO_3SHUNT_E2S_V1.html"><span class="doc">RA6T2 HFI + AFO FOC: 3-Shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-HFI + BEMF FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_HFI_BEMF_3SHUNT_E2S_V1.html"><span class="doc">RA6T2 HFI + BEMF FOC: 3-Shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Open-loop + AFO FOC: 1-shunt</div>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_1SHUNT_E2S_V1.html"><span class="doc">RA6T2 Open-Loop + AFO FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Open-loop + AFO FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_FOC_OL_AFO_3SHUNT_E2S_V1.html"><span class="doc">RA6T2 Open-Loop + AFO FOC: 3-Shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall 120-degree control</div>
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">Pending</span></p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_HALL_E2S_V1.html"><span class="doc">RAMP 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Sensorless 120-degree control</div>
-<p class="sd-card-text"><span class="sd-sphinx-override sd-badge sd-bg-warning sd-bg-text-warning">Pending</span></p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB2_MCILV1_RAMP_120_LESS_E2S_V1.html"><span class="doc">RAMP Sensorless 120-degree Conducting Control for Permanent Magnet Synchronous Motor</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T2/RA6T2_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA6T2: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -304,35 +246,9 @@ Sensorless 120-degree control</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 1-shunt</div>
+Vector Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="doc">RA6T3 BEMF FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="doc">RA6T3 BEMF FOC: 3-shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 1-shunt</div>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="doc">RA6T3 Hall FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="doc">RA6T3 Hall FOC: 3-shunt Project</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA6T3: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -347,35 +263,9 @@ Hall FOC: 3-shunt project</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 1-shunt</div>
+Vector Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="doc">RA8T1 BEMF FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="doc">RA8T1 BEMF FOC: 3-shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 1-shunt</div>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="doc">RA8T1 Hall FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="doc">RA8T1 Hall FOC: 3-shunt Project</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T1/RA8T1_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA8T1: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -390,35 +280,9 @@ Hall FOC: 3-shunt project</div>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 1-shunt</div>
+Vector Control for Permanent Magnet Synchronous Motor</div>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_1SHUNT_E2S_V1.html"><span class="doc">RA8T2 BEMF FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-BEMF FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_BEMF_3SHUNT_E2S_V1.html"><span class="doc">RA8T2 BEMF FOC: 3-shunt Project</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 1-shunt</div>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_1SHUNT_E2S_V1.html"><span class="doc">RA8T2 Hall FOC: 1-Shunt</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Hall FOC: 3-shunt project</div>
-<p class="sd-card-text">Supplied HAL: 2-shunt</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCILV1_RAMP_FOC_HALL_3SHUNT_E2S_V1.html"><span class="doc">RA8T2 Hall FOC: 3-shunt Project</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="qe_projects/MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html"><span class="doc">MCK_RA8T2: Vector Control for Permanent Magnet Synchronous Motor</span></a></div>
 </div>
 </div>
 </div>
@@ -432,13 +296,13 @@ Hall FOC: 3-shunt project</div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../get_started/verify_motor_operation.html" class="btn btn-neutral float-left" title="Verify motor operation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="qe_projects/MCK_RA2T1/RA2T1_MCILV1_RAMP_120_HALL_E2S_V1.html" class="btn btn-neutral float-right" title="RA2T1 Hall 120-Degree Control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="qe_projects/MCK_RA2T1/RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" class="btn btn-neutral float-right" title="MCK_RA2T1: 120-degree Conducting Control for Permanent Magnet Synchronous Motor with Hall Sensors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

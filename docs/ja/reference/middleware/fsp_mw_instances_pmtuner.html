@@ -1,0 +1,328 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Tuner PMミドルウェア &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor AFO ミドルウェア" href="fsp_mw_instances_sensor_afo.html" />
+    <link rel="prev" title="Motor 120-degree Sensorless ミドルウェア" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear ミドルウェア</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+      <li class="breadcrumb-item active">Motor Tuner PMミドルウェア</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-tuner-pm">
+<h1>Motor Tuner PMミドルウェア<a class="headerlink" href="#motor-tuner-pm" title="Link to this heading"></a></h1>
+<p><strong>Motor Tuner PMミドルウェア</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>) は、永久磁石同期モータ (PMSM) 用のRAMP Tunerインスタンスです。モータの電気的・機械的パラメータ（固定子抵抗、d軸・q軸インダクタンス、逆起電力定数、慣性、粘性摩擦係数）を自動で同定し、必要に応じてインバータの電圧誤差も同定します。同定した値は、Motor PM FOCミドルウェアやセンサレスSensorインスタンスの設定に使用できます。</p>
+<p>このページでは、次の内容を説明します。</p>
+<ul class="simple">
+<li><p>FSPプロジェクトでの<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>の統合と使用方法</p></li>
+<li><p>同定シーケンスの流れ、取得できるパラメータ、他のRAMPミドルウェアとの連携</p></li>
+</ul>
+<section id="api">
+<h2>統合とAPIリファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code> の統合方法とAPIの詳細は、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_u_n_e_r___p_m.html">FSPドキュメントのMotor Tuner PMミドルウェア</a>を参照してください。API関数、公開データ構造、FSP Configuratorのプロパティ、使用上の注意については、FSPドキュメントを正式な参照先としてください。</p>
+</section>
+<section id="ramp">
+<h2>他のRAMPミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<div class="ramp-sel-tuner docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>アプリケーション</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Motor Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
+</div>
+</div>
+<p>Tunerは任意のインスタンスです。Motor PM FOCミドルウェアに接続し、同定中のみモータの制御を引き継ぎます。</p>
+<section id="id1">
+<h3>アプリケーション<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>アプリケーションはMotor Controlではなく、Tuner自身のAPIを使用してTunerを操作します。アプリケーションでは次の処理を行います。</p>
+<ul class="simple">
+<li><p>既知のパラメータを指定し、そのパラメータの同定を省略する（任意）</p></li>
+<li><p>同定を開始し、状態と進捗を監視する</p></li>
+<li><p>同定完了後にパラメータを取得する</p></li>
+<li><p>必要に応じてTunerを停止またはリセットする</p></li>
+</ul>
+</section>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>TunerはMotor PM FOCミドルウェアに接続します。Tunerの動作中は、次のように連携します。</p>
+<ul class="simple">
+<li><p>Motor PM FOCは、Innerループ制御周期ごとに相電流と母線電圧をTunerに渡し、通常の電流制御出力の代わりにTunerが生成した相電圧を適用します。</p></li>
+<li><p>Motor PM FOCのOuterループは、通常の速度制御処理を行いません。</p></li>
+<li><p>Tunerが完了または停止すると、モータ制御はMotor PM FOCに戻ります。</p></li>
+</ul>
+<p>ハードウェア過電流が検出された場合、Motor PM FOCはTunerの動作を中止します。</p>
+</section>
+<section id="hal-driver">
+<h3>HAL Driver<a class="headerlink" href="#hal-driver" title="Link to this heading"></a></h3>
+<p>TunerはMCU周辺機能に直接アクセスしません。Motor PM FOCは、Tunerがモータを駆動する前にHAL Driverを使って電流オフセットを校正し、ブートストラップ回路を充電します。また、Tunerの電圧指令をインバータに適用します。</p>
+</section>
+</section>
+<section id="id2">
+<h2>動作概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>アプリケーションがTunerを起動すると、Motor PM FOCはまず電流オフセットの校正とブートストラップ充電を完了します。その後、Tunerは独自のベクトル電流制御を使って同定工程を順番に実行し、完了すると同定したパラメータをアプリケーションから取得できる状態になります。</p>
+<p>モータ全体のパラメータを同定することも、未確定のパラメータだけを同定することもできます。アプリケーションが既知の値を指定したパラメータは、該当する工程が省略されます。</p>
+</section>
+<section id="id3">
+<h2>同定工程<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>同定工程は次の順で実行されます。</p>
+<section id="id4">
+<h3>電圧誤差の同定（任意）<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>有効にすると、デッドタイムや電圧降下など、インバータの非線形性による電圧誤差を測定し、後続の同定精度を高めるルックアップテーブルを作成します。アプリケーションから、事前に同定したテーブルを指定することもできます。</p>
+</section>
+<section id="id5">
+<h3>抵抗の同定<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>異なる2つの電流を流すために必要な電圧から、固定子抵抗を同定します。</p>
+</section>
+<section id="id6">
+<h3>インダクタンスの同定<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>d軸インダクタンスを同定した後、q軸インダクタンスを同定します。それぞれのインダクタンスは、逐次最小二乗法 (RLS)、離散フーリエ変換 (DFT) の2つの方法を順に使って同定します。</p>
+</section>
+<section id="id7">
+<h3>逆起電力定数の同定<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>モータを回転させ、最初にオープンループ、次にクローズドループで逆起電力定数を同定します。</p>
+</section>
+<section id="id8">
+<h3>慣性と摩擦の同定<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>速度を振動させてモータを励振し、慣性と粘性摩擦係数を同定します。</p>
+</section>
+</section>
+<section id="id9">
+<h2>実装機能<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="pm">
+<h3>PMモータパラメータの同定<a class="headerlink" href="#pm" title="Link to this heading"></a></h3>
+<p>モータモデル、同定方法（フーリエ積分法、逐次最小二乗法、逆起電力オブザーバ）、各工程の制御ブロック図については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_Tuning.html"><span class="std std-doc">PMモータチューニング</span></a>を参照してください。</p>
+</section>
+</section>
+<section id="id10">
+<h2>動作状態<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<section id="ready">
+<h3>READY<a class="headerlink" href="#ready" title="Link to this heading"></a></h3>
+<p>初期化済みで、開始指令を待機している状態です。リセット後もこの状態に戻ります。</p>
+</section>
+<section id="running">
+<h3>RUNNING<a class="headerlink" href="#running" title="Link to this heading"></a></h3>
+<p>モータパラメータを同定している状態です。この状態ではMotor PM FOCがモータの制御をTunerに引き渡します。</p>
+</section>
+<section id="completed">
+<h3>COMPLETED<a class="headerlink" href="#completed" title="Link to this heading"></a></h3>
+<p>要求された同定工程がすべて完了した状態です。同定したパラメータを取得できます。再度開始すると、新しい同定を実行します。</p>
+</section>
+<section id="error">
+<h3>ERROR<a class="headerlink" href="#error" title="Link to this heading"></a></h3>
+<p>エラーにより同定が停止した状態です。リセットするとREADYに戻ります。</p>
+</section>
+</section>
+<section id="id11">
+<h2>指令と監視<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id12">
+<h3>開始、停止、リセット<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>TunerがREADYまたはCOMPLETEDのときに同定を開始できます。停止指令を出すと同定が終了し、モータ制御はMotor PM FOCに戻って、TunerはREADYに戻ります。ERROR状態から復帰するにはリセットしてください。</p>
+</section>
+<section id="id13">
+<h3>監視<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>同定中は、アプリケーションからTunerの状態と進捗を取得できます。進捗は0.0から1.0の値で示されます。状態がCOMPLETEDになったら、同定した各パラメータと、同定した場合は電圧誤差のルックアップテーブルを取得します。</p>
+</section>
+</section>
+<section id="id14">
+<h2>エラー処理と復旧<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<p>エラーが発生すると、Tunerはモータ駆動を停止してERROR状態に移行します。アプリケーションでエラーコードを確認して原因を取り除き、Tunerをリセットしてから同定を再開してください。</p>
+<p>TunerのエラーコードはMotor Controlのエラーフラグとは異なり、ビットフラグではなく連続した値です。過電流、過電圧、低電圧などの保護イベント、定格電流・極対数・慣性範囲などの入力不正、個々の同定工程の失敗を示します。すべてのエラーコードはFSPドキュメントを参照してください。</p>
+</section>
+<section id="id15">
+<h2>制限事項<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Tunerが対応するモータは永久磁石同期モータのみです。</p></li>
+<li><p>電気的パラメータの同定を開始する前に、モータが停止している必要があります。</p></li>
+<li><p>逆起電力定数と慣性の同定中はモータが回転するため、機械的に安全な環境で実施してください。</p></li>
+<li><p>Tunerと通常のモータ制御が同時にモータを駆動することはできません。同定中はTunerがモータを制御します。</p></li>
+</ul>
+</section>
+<section id="id16">
+<h2>設定とパラメータ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<p>Tuner PMのパラメータ設定指針は、<a class="reference internal" href="../../pending.html"><span class="std std-doc">翻訳Pending一覧</span></a>から英語版を参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_motor_120deg_sensorless_fixed.html" class="btn btn-neutral float-left" title="Motor 120-degree Sensorless ミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_afo.html" class="btn btn-neutral float-right" title="Motor Sensor AFO ミドルウェア" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

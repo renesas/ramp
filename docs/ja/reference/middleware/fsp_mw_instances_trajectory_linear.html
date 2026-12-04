@@ -6,33 +6,31 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rm_motor_trajectory_linear モジュール設計書 &mdash; RAMP Documentation</title>
+  <title>Motor Trajectory Linear ミドルウェア &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
       <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
       <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Start guide of Rapidly Adaptable Motor control Platform" href="fsp_mw_start_guide.html" />
-    <link rel="prev" title="rm_motor_sensor_hall モジュール設計書" href="fsp_mw_instances_sensor_hall.html" />
+    <link rel="next" title="RAMPの機能とアルゴリズム" href="../features_algorithms.html" />
+    <link rel="prev" title="Motor Sensor Hall ミドルウェア" href="fsp_mw_instances_sensor_hall.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -59,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -66,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -88,44 +87,32 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Trajectory Linear ミドルウェア</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -147,7 +134,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
-      <li class="breadcrumb-item active">rm_motor_trajectory_linear モジュール設計書</li>
+      <li class="breadcrumb-item active">Motor Trajectory Linear ミドルウェア</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -156,318 +143,124 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="rm-motor-trajectory-linear">
-<h1>rm_motor_trajectory_linear モジュール設計書<a class="headerlink" href="#rm-motor-trajectory-linear" title="Link to this heading"></a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-trajectory-linear">
+<h1>Motor Trajectory Linear ミドルウェア<a class="headerlink" href="#motor-trajectory-linear" title="Link to this heading"></a></h1>
+<p><strong>Motor Trajectory Linear ミドルウェア</strong>（<code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code>）は、目標値をステップ状に適用するのではなく、一定のレート（スルーレート）で新しい目標値に近づける RAMP Trajectory インスタンスです。急激な指令値の変化を避け、モータ応答、電流要求、機械負荷を滑らかにします。Trajectory インスタンスはオプションです。</p>
+<p>このページでは、次の内容を説明します。</p>
+<ul class="simple">
+<li><p>FSP プロジェクトに <code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code> を組み込み、設定する方法</p></li>
+<li><p>目標値をランプ状の指令値に変換する仕組みと、ランプ実行中に新しい目標値を送信したときの動作</p></li>
+</ul>
+<section id="api">
+<h2>組み込みと API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code> の組み込み方法や API レベルの詳細については、外部の FSP API ドキュメントを参照してください。</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html">FSP ドキュメントの Motor Trajectory Linear ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code>）</a></p>
+<p>API 関数、公開データ構造、FSP Configurator のプロパティ、エラーコード、使用上の注意については、このページを正式なリファレンスとして使用してください。このページの以降の内容では、動作フローと RAMP アーキテクチャ内での Trajectory インスタンスの役割を説明します。</p>
+</section>
+<section id="ramp">
+<h2>他の RAMP ミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<div class="ramp-sel-traj docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>アプリケーション</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Motor Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
+</div>
+</div>
+<section id="control">
+<h3>Control<a class="headerlink" href="#control" title="Link to this heading"></a></h3>
+<p>Trajectory インスタンスは RAMP Control インスタンスに接続されます。アプリケーションから Trajectory インスタンスを直接呼び出すことはありません。</p>
+<ul class="simple">
+<li><p>アプリケーションは Control インスタンスを通じて目標値とスルーレートを送信します。Control インスタンスはそれらを Trajectory インスタンスに渡し、コマンド状態を返します。</p></li>
+<li><p>Motor Algorithm が新しい指令値を要求するたびに Control インスタンスが Trajectory インスタンスを呼び出し、その結果を Motor Algorithm に返します。</p></li>
+</ul>
+<p>Trajectory インスタンスが設定されていない場合、Control インスタンスはランプ処理を行わず、アプリケーションが直接設定した速度指令を使用します。Motor Control ミドルウェアの<a class="reference internal" href="fsp_mw_instances_control.html"><span class="std std-doc">Trajectory</span></a>を参照してください。</p>
+</section>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>Trajectory インスタンスは Motor Algorithm と直接やり取りしません。Motor Algorithm（Motor PM FOC、120-degree Hall、または 120-degree Sensorless）は、Control インスタンスへのコールバックを通じてOuterループの各制御周期に新しい指令値を要求し、返された値を指令値として使用します。現在の RAMP リリースでは、これは速度指令です。</p>
+</section>
+</section>
 <section id="id1">
-<h2>1. 概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>アプリケーションは目標値とスルーレートを送信します。Trajectory インスタンスは呼び出されるたびに、前回の呼び出しからの経過時間にスルーレートを乗じた分だけ指令値を目標値に近づけ、オーバーシュートせずに目標値で正確に停止します。指令値と目標値の差の符号によって増加・減少の方向が決まるため、加速、減速、回転方向の反転に同じランプを使用できます。</p>
+<p>Trajectory インスタンスは指令値の意味や単位を認識しません。接続された Motor Algorithm が対応する速度、トルク、位置など、任意の指令値をランプ状に変化させられます。目標値とスルーレートには整合する単位を使用してください（スルーレートの単位は目標値の単位/秒です）。経過時間は呼び出し回数と設定された制御周期から算出されるため、設定上の制御周期は Motor Algorithm が指令値を要求する実際の周期と一致させる必要があります。</p>
+</section>
 <section id="id2">
-<h3>1.1 目的<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code> モジュールは、指定したスルーレートに従って現在の参照値から目標値まで線形に遷移する軌道を生成します。指令値の急変を抑え、モータ応答、電流要求、機械負荷を滑らかに変化させることが目的です。</p>
-<p>目標値とスルーレートの単位は制御モードによって異なります。接続先のMotor Algorithmが対応していれば、速度、トルク、位置などの参照値に使用できます。</p>
+<h2>動作状態<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="idle">
+<h3>IDLE<a class="headerlink" href="#idle" title="Link to this heading"></a></h3>
+<p>軌道は実行されていません。指令値は最後に到達した値を保持します。</p>
+</section>
+<section id="in-progress">
+<h3>IN_PROGRESS<a class="headerlink" href="#in-progress" title="Link to this heading"></a></h3>
+<p>軌道が実行中です。呼び出しのたびに指令値が目標値に近づきます。目標値に到達すると、Trajectory インスタンスは IDLE に戻ります。</p>
+</section>
+<section id="queued">
+<h3>QUEUED<a class="headerlink" href="#queued" title="Link to this heading"></a></h3>
+<p>軌道が実行中で、次の目標値が1つ待機しています。実行中の軌道が目標値に到達すると、その値から待機中の目標値への軌道が始まり、状態は IN_PROGRESS に戻ります。</p>
+</section>
 </section>
 <section id="id3">
-<h3>1.2 スコープ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>本書では、モジュールのアーキテクチャ、API、軌道計算、コマンド状態、設定パラメータ、動作モード、エラー処理について説明します。詳細な設定例や使用手順は、日本語の詳細設計書を参照してください。</p>
-</section>
+<h2>コマンドとモニタリング<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="id4">
-<h3>1.3 関連文書<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<h3>目標値の送信<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>新しい目標値は現在の状態に応じて処理されます。</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">日本語の詳細設計書</span></a></p></li>
-<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html">FSPドキュメントのMotor Trajectory Linear</a></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code> インターフェース定義</p></li>
+<li><p>IDLE の場合、軌道がただちに開始され、コマンドは受け付けられます。</p></li>
+<li><p>IN_PROGRESS の場合、目標値はキューに登録され、実行中の軌道の完了後に開始します。</p></li>
+<li><p>QUEUED の場合、待機できるコマンドは1つだけのため、新しい目標値は拒否されます。</p></li>
 </ul>
+<p>待機できるコマンドは1つだけです。キューが満杯のときに送信した新しい目標値は失われます。関数呼び出し自体が成功していても、コマンドがキュー登録または拒否される場合があるため、アプリケーションは関数の戻り値だけでなくコマンド状態も確認する必要があります。</p>
 </section>
 <section id="id5">
-<h3>1.4 用語と略語<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>用語／略語</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>FSP</p></td>
-<td><p>Flexible Software Package</p></td>
-</tr>
-<tr class="row-odd"><td><p>API</p></td>
-<td><p>Application Programming Interface</p></td>
-</tr>
-<tr class="row-even"><td><p>スルーレート</p></td>
-<td><p>目標値へ向かう単位時間あたりの変化量</p></td>
-</tr>
-<tr class="row-odd"><td><p>CW / CCW</p></td>
-<td><p>時計回り／反時計回り</p></td>
-</tr>
-<tr class="row-even"><td><p>MTLN</p></td>
-<td><p>Motor Trajectory Linearの識別子</p></td>
-</tr>
-</tbody>
-</table>
-</section>
+<h3>即時実行<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>即時フラグを指定して目標値を送信すると、実行中の軌道と待機中の目標値を破棄し、ランプ処理を行わずに新しい目標値を一度に指令値へ反映します。急激な変化が許容される場合にのみ使用してください。</p>
 </section>
 <section id="id6">
-<h2>2. アーキテクチャ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<h3>モニタリング<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Trajectory インスタンスを通じて Trajectory の状態を読み取れます。Trajectory インスタンスのオプションのユーザーコールバックは、軌道が IDLE から開始したときと完了したときに呼び出されます。</p>
+</section>
 <section id="id7">
-<h3>2.1 モジュール構成<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
-<p>本モジュールは <code class="docutils literal notranslate"><span class="pre">motor_trajectory_api_t</span></code> を実装し、Motor ControlミドルウェアとMotor Algorithmの間で参照値を更新します。主な構成要素は、線形軌道計算、実行状態の管理、次のコマンドを保持するキュー、参照値を受け渡すコールバックです。</p>
+<h3>バイパスと強制アラインメント<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Trajectory インスタンスをバイパスモードに設定すると、ランプ計算をスキップして保存された指令値をそのまま返します。また、出力を指定値に強制する機能もあります。RAMP Control インスタンスはこれらの機能を使用しません。詳細は FSP ドキュメントを参照してください。</p>
+</section>
 </section>
 <section id="id8">
-<h3>2.2 ファイル構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>ファイル</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear.c</span></code></p></td>
-<td><p>軌道計算、状態管理、API実装</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear.h</span></code></p></td>
-<td><p>インスタンス固有の構造体、設定、API宣言</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code></p></td>
-<td><p>Trajectory共通API、状態、コマンド、設定構造体</p></td>
-</tr>
-</tbody>
-</table>
+<h2>エラー処理と復旧<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>Trajectory インスタンスは Motor Control エラーを発生させません。未対応の型、バージョン、サイズの目標値は拒否され、関数は無効な引数を示すエラーを返します。リセットすると Trajectory インスタンスはゼロ指令値で IDLE に戻り、バイパスモードは無効になります。エラーコードについては FSP ドキュメントを参照してください。</p>
 </section>
 <section id="id9">
-<h3>2.3 依存関係<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<h2>制限事項<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">bsp_api.h</span></code>: FSPの基本サービスとエラーコード</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_api.h</span></code>: Trajectory APIと共通データ型</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">string.h</span></code>: キュー状態の初期化などに使用</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">math.h</span></code>: 目標到達判定などの浮動小数点演算に使用</p></li>
+<li><p>ランプレートは一定であり、加速度やジャークの制限はありません。</p></li>
+<li><p>キューに登録できる目標値は1つだけです。</p></li>
+<li><p>即時フラグを使用すると指令値は一度に変化します。また、インスタンスをリセットまたはオープンすると、モータの実際の状態に関係なく指令値はゼロから始まります。</p></li>
 </ul>
 </section>
 <section id="id10">
-<h3>2.4 インターフェース概要<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
-<p>モジュールが実装する主なAPIは次のとおりです。</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>API</p></th>
-<th class="head"><p>機能</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Open</span></code></p></td>
-<td><p>モジュールを初期化</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Close</span></code></p></td>
-<td><p>モジュールを終了</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Reset</span></code></p></td>
-<td><p>状態と参照値をリセット</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_TargetSet</span></code></p></td>
-<td><p>目標値とスルーレートを設定</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_StatusGet</span></code></p></td>
-<td><p>軌道状態を取得</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_BypassModeSet</span></code></p></td>
-<td><p>バイパスモードを切り替え</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_Callback</span></code></p></td>
-<td><p>次の参照値を計算して返す</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="id11">
-<h2>3. モジュール詳細<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
-<section id="id12">
-<h3>3.1 初期化と終了処理<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">Open</span></code> は拡張設定から制御周期、バイパス状態、アライメントフラグを読み込み、状態を <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>、参照値を0に初期化します。モジュールのオープン状態を記録し、設定されたユーザーコールバックも保存します。</p>
-<p><code class="docutils literal notranslate"><span class="pre">Close</span></code> はモジュールをクローズ状態にします。<code class="docutils literal notranslate"><span class="pre">Reset</span></code> は状態を <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> に戻し、現在参照値と初期値を0にし、バイパスモードを無効にします。</p>
-</section>
-<section id="id13">
-<h3>3.2 軌道計算処理<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">Callback</span></code> が呼び出されると、前回の更新からの経過時間を使って次の変化量を求めます。</p>
-<div class="math notranslate nohighlight">
-\[
-\mathrm{変化量} = \mathrm{slew\_rate} \times \mathrm{経過時間}
-\]</div>
-<p>現在値と目標値の差分が変化量以下なら、参照値を目標値に一致させます。それ以外の場合は、差分の符号に沿って変化量だけ参照値を進めます。これにより、目標値の通過を防ぎます。経過時間が最小時間しきい値未満の場合は、参照値を変更しません。</p>
-</section>
-<section id="id14">
-<h3>3.3 状態管理<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<p>モジュールは次の状態を管理します。</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_IDLE</span></code>: 軌道を実行していません。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_IN_PROGRESS</span></code>: 軌道を実行中です。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_STATE_QUEUED</span></code>: 現在の軌道を実行中で、次の指令を1件保持しています。</p></li>
-</ul>
-<p>軌道が目標値に到達すると、キューがあればその指令を実行し、なければ <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> に戻ります。正負の参照値に応じた回転方向と加速／減速状態も制御ブロックで管理します。</p>
-</section>
-<section id="id15">
-<h3>3.4 コマンド処理<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">TargetSet</span></code> は目標パラメータの型ID、バージョン、構造体サイズを検証します。通常のコマンドは状態に応じて次のように処理されます。</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>現在の状態</p></th>
-<th class="head"><p>処理</p></th>
-<th class="head"><p>コマンド状態</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IDLE</span></code></p></td>
-<td><p>軌道を開始</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_ACCEPTED_IMMEDIATE</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IN_PROGRESS</span></code></p></td>
-<td><p>次の指令をキューに登録</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_QUEUED</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QUEUED</span></code></p></td>
-<td><p>キューが満杯のため拒否</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_REJECTED</span></code></p></td>
-</tr>
-</tbody>
-</table>
-<p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_FLAG_IMMEDIATE</span></code> を指定した場合は、現在の軌道を中断し、キューをクリアして、新しい目標値を現在参照値へ即時に設定します。</p>
-</section>
-</section>
-<section id="id16">
-<h2>4. 設定パラメータ<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
-<section id="id17">
-<h3>4.1 基本設定<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_cfg_t</span></code> には、ユーザーコールバック、コールバック引数、コンテキスト、拡張設定へのポインターを指定します。拡張設定は <code class="docutils literal notranslate"><span class="pre">p_extend</span></code> から渡します。</p>
-</section>
-<section id="id18">
-<h3>4.2 拡張設定<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_linear_extended_cfg_t</span></code> の設定項目は次のとおりです。</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>メンバー</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cycle_time_sec</span></code></p></td>
-<td><p>コールバック周期（秒）。実際の制御周期に合わせます。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bypass_mode</span></code></p></td>
-<td><p>初期バイパス状態。実行時は <code class="docutils literal notranslate"><span class="pre">BypassModeSet</span></code> でも変更できます。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force_align</span></code></p></td>
-<td><p>拡張設定のアライメントフラグ。実行時の出力上書きはコールバック引数の値で判定されます。</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id19">
-<h3>4.3 軌道パラメータ<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">motor_trajectory_linear_params_t</span></code> は共通の基本情報と、目標値およびスルーレートで構成されます。</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>メンバー</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base.type_id</span></code></p></td>
-<td><p>軌道タイプ。Linearは <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_TYPE_ID_LINEAR</span></code>。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base.version</span></code></p></td>
-<td><p>パラメータ構造体のバージョン。現在は <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_PARAMS_VERSION_1</span></code>。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base.size</span></code></p></td>
-<td><p>構造体サイズ。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base.command_flags</span></code></p></td>
-<td><p>即時実行などのコマンドフラグ。</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">target</span></code></p></td>
-<td><p>到達する目標参照値。</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slew_rate</span></code></p></td>
-<td><p>目標値へ向かう変化率。</p></td>
-</tr>
-</tbody>
-</table>
-<p><code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_LINEAR_PARAMS_INIT(target,</span> <span class="pre">slew_rate)</span></code> マクロで初期化できます。目標値とスルーレートには、接続する制御系に合った同一の単位系を使用してください。</p>
-</section>
-</section>
-<section id="id20">
-<h2>5. 動作モード<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
-<section id="id21">
-<h3>5.1 通常モード<a class="headerlink" href="#id21" title="Link to this heading"></a></h3>
-<p>バイパスを無効にすると、コールバックごとにスルーレートに従って参照値を目標へ近づけます。目標到達後、キューがあれば次の軌道を開始します。</p>
-</section>
-<section id="id22">
-<h3>5.2 バイパスモード<a class="headerlink" href="#id22" title="Link to this heading"></a></h3>
-<p>バイパス中は軌道計算を行わず、モジュールが保持している現在参照値を出力します。<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_TRAJECTORY_LINEAR_BypassModeSet</span></code> で有効／無効を切り替えます。実装ではバイパス判定がアライメント判定より先に行われるため、バイパス中はアライメント値による上書きも行われません。</p>
-</section>
-<section id="id23">
-<h3>5.3 強制アライメント<a class="headerlink" href="#id23" title="Link to this heading"></a></h3>
-<p>コールバック引数の <code class="docutils literal notranslate"><span class="pre">force_align</span></code> が有効な場合、<code class="docutils literal notranslate"><span class="pre">align_value</span></code> を現在参照値と出力参照値に設定します。拡張設定にも <code class="docutils literal notranslate"><span class="pre">force_align</span></code> メンバーがありますが、実際のコールバック処理ではコールバック引数を参照します。</p>
-</section>
-<section id="id24">
-<h3>5.4 即時実行<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
-<p>目標パラメータの <code class="docutils literal notranslate"><span class="pre">command_flags</span></code> に <code class="docutils literal notranslate"><span class="pre">MOTOR_TRAJECTORY_COMMAND_STATUS_FLAG_IMMEDIATE</span></code> を設定すると、実行中の軌道とキューを破棄し、新しい目標値を即時に反映します。</p>
-</section>
-</section>
-<section id="id25">
-<h2>6. エラー処理<a class="headerlink" href="#id25" title="Link to this heading"></a></h2>
-<section id="id26">
-<h3>6.1 エラーコード<a class="headerlink" href="#id26" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>エラーコード</p></th>
-<th class="head"><p>説明</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code></p></td>
-<td><p>処理成功</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ASSERTION</span></code></p></td>
-<td><p>必須ポインターがNULLなど、アサーション条件違反</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_ALREADY_OPEN</span></code></p></td>
-<td><p>モジュールが既にオープン</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_NOT_OPEN</span></code></p></td>
-<td><p>モジュールがオープンされていない</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code></p></td>
-<td><p>軌道タイプ、バージョン、サイズなどの引数が不正</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id27">
-<h3>6.2 エラー検出と復旧<a class="headerlink" href="#id27" title="Link to this heading"></a></h3>
-<p>パラメータチェックが有効な場合、APIはポインター、オープン状態、設定を検証します。<code class="docutils literal notranslate"><span class="pre">TargetSet</span></code> は軌道タイプ、パラメータバージョン、構造体サイズを確認し、不一致の場合はコマンド状態を拒否にして <code class="docutils literal notranslate"><span class="pre">FSP_ERR_INVALID_ARGUMENT</span></code> を返します。状態を初期化する場合は <code class="docutils literal notranslate"><span class="pre">Reset</span></code> を使用します。</p>
-</section>
-</section>
-<section id="id28">
-<h2>7. 付録<a class="headerlink" href="#id28" title="Link to this heading"></a></h2>
-<section id="id29">
-<h3>7.1 使用例<a class="headerlink" href="#id29" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">motor_trajectory_linear_params_t</span><span class="w"> </span><span class="n">params</span><span class="w"> </span><span class="o">=</span>
-<span class="n">MOTOR_TRAJECTORY_LINEAR_PARAMS_INIT</span><span class="p">(</span><span class="n">target_value</span><span class="p">,</span><span class="w"> </span><span class="n">slew_rate_value</span><span class="p">);</span>
-<span class="n">motor_trajectory_target_t</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span>
-<span class="p">{</span>
-<span class="p">.</span><span class="n">p_params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">params</span><span class="p">.</span><span class="n">base</span>
-<span class="p">};</span>
-<span class="n">motor_trajectory_command_status_t</span><span class="w"> </span><span class="n">command_status</span><span class="p">;</span>
-
-<span class="n">fsp_err_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RM_MOTOR_TRAJECTORY_LINEAR_TargetSet</span><span class="p">(</span><span class="n">p_ctrl</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command_status</span><span class="p">);</span>
-</pre></div>
-</div>
-<p>コマンド受付結果は <code class="docutils literal notranslate"><span class="pre">command_status</span></code> で確認します。<code class="docutils literal notranslate"><span class="pre">err</span></code> が <code class="docutils literal notranslate"><span class="pre">FSP_SUCCESS</span></code> でも、状態によりコマンドがキュー登録または拒否されている場合があるため、両方を確認してください。</p>
-</section>
-<section id="id30">
-<h3>7.2 参考文献<a class="headerlink" href="#id30" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">日本語の詳細設計書</span></a></p></li>
-<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_r_a_j_e_c_t_o_r_y___l_i_n_e_a_r.html">FSPドキュメントのMotor Trajectory Linear</a></p></li>
-</ul>
-</section>
+<h2>設定とパラメータ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>パラメータの説明と設定方法については、<a class="reference internal" href="../parameters/param_setting_trajectory_linear.html"><span class="std std-doc">Trajectory Linear パラメータ</span></a>を参照してください。</p>
 </section>
 </section>
 
@@ -475,14 +268,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fsp_mw_instances_sensor_hall.html" class="btn btn-neutral float-left" title="rm_motor_sensor_hall モジュール設計書" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fsp_mw_start_guide.html" class="btn btn-neutral float-right" title="Start guide of Rapidly Adaptable Motor control Platform" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fsp_mw_instances_sensor_hall.html" class="btn btn-neutral float-left" title="Motor Sensor Hall ミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../features_algorithms.html" class="btn btn-neutral float-right" title="RAMPの機能とアルゴリズム" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

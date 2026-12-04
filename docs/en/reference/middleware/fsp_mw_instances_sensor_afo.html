@@ -1,0 +1,332 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Sensor AFO Middleware &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor Sensor BEMF Middleware" href="fsp_mw_instances_sensor_bemf.html" />
+    <link rel="prev" title="Motor Tuner PM Middleware" href="fsp_mw_instances_pmtuner.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOC Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_control.html">Motor Control Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PM Middleware</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Sensor AFO Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall Middleware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear Middleware</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+      <li class="breadcrumb-item active">Motor Sensor AFO Middleware</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-afo-middleware">
+<h1>Motor Sensor AFO Middleware<a class="headerlink" href="#motor-sensor-afo-middleware" title="Link to this heading"></a></h1>
+<p>The <strong>Motor Sensor AFO middleware</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>) is a RAMP Sensor instance for sensorless rotor position and speed feedback based on the Adaptive Flux Observer (AFO). The AFO estimates the rotor flux and speed from the motor voltage and current, allowing a permanent-magnet motor to operate without encoder or Hall sensors. A separate low-speed method, selectable in the configuration, covers the speed range where the observer cannot yet provide reliable feedback.</p>
+<p>Use this page to:</p>
+<ul class="simple">
+<li><p>understand how to integrate and configure the Motor Sensor AFO middleware in an FSP project; and</p></li>
+<li><p>learn how the low-speed method, the initial position detection, and the AFO work together to provide rotor angle and speed feedback.</p></li>
+</ul>
+<section id="integration-and-api-reference">
+<h2>Integration and API reference<a class="headerlink" href="#integration-and-api-reference" title="Link to this heading"></a></h2>
+<p>Use the external FSP API documentation when integrating <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code> in an FSP project or when you need API-level details.</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">Motor Sensor AFO middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>) in the FSP documentation</a></p>
+<p>Use that page as the authoritative reference for API functions, public data structures, FSP Configurator properties, and usage notes. This Sensor is available only as a floating-point implementation; it is used with <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>, not with <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>. The remainder of this page explains the operating flow of the Sensor instance and how it fits into the RAMP architecture.</p>
+</section>
+<section id="interaction-with-other-ramp-middleware">
+<h2>Interaction with other RAMP middleware<a class="headerlink" href="#interaction-with-other-ramp-middleware" title="Link to this heading"></a></h2>
+<div class="ramp-sel-afo docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>Application</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSP drivers</p>
+</div>
+</div>
+</div>
+<section id="control">
+<h3>Control<a class="headerlink" href="#control" title="Link to this heading"></a></h3>
+<p>The Sensor instance does not interact with the application directly. Motor start, stop, and speed commands are handled by the Motor Control middleware, and Sensor failures are reported through the Control error handling (see <a class="reference internal" href="#error-handling-and-recovery">Error handling and recovery</a>).</p>
+</section>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>The Motor Sensor AFO instance is connected to the Motor PM FOC middleware. The Motor Algorithm provides the voltage-reference, current-feedback, motor-parameter, and speed-reference data required by the Sensor instance, and uses the estimated electrical angle and speed in its control calculations.</p>
+<p>During start-up and low-speed operation, the Sensor instance also provides the current references (or, during initial position detection, the phase voltages) that the Motor Algorithm applies, and selects the Motor Algorithm control mode accordingly.</p>
+</section>
+</section>
+<section id="overall-operation">
+<h2>Overall operation<a class="headerlink" href="#overall-operation" title="Link to this heading"></a></h2>
+<p>The AFO relies on the back EMF of the motor and therefore cannot be used at standstill and at very low speed. The Sensor instance covers this range with a <strong>slow mode</strong>, selected in the configuration:</p>
+<ul class="simple">
+<li><p><strong>Open-loop</strong>: the Sensor instance forces the electrical angle and sets the d-axis and q-axis current references to start and accelerate the motor; or</p></li>
+<li><p><strong>HFI</strong>: the rotor angle and speed are estimated by High Frequency Injection (HFI), which requires a salient (IPM) motor.</p></li>
+</ul>
+<p>In both cases, the AFO runs in parallel and takes over the angle and speed feedback once the motor speed is high enough. When the speed decreases, the Sensor instance returns to the slow mode. In both cases two mechanical-speed thresholds, one for each direction, form a hysteresis band. In open-loop slow mode they are compared with the speed reference provided to the Sensor instance; in HFI slow mode they are compared with the estimated speed.</p>
+<figure class="align-center" id="id1">
+<img alt="Operating sequence of the Motor Sensor AFO middleware with the open-loop slow mode: speed, d-axis current reference, and q-axis current reference" src="../../../_images/sensor_ol_afo_bemf_sequence.png" />
+<figcaption>
+<p><span class="caption-text">Operating sequence with the open-loop slow mode (conceptual, not to scale). In this instance the observer is the AFO.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<img alt="Operating sequence of the Motor Sensor AFO middleware with the HFI slow mode: speed and HFI injection voltage" src="../../../_images/sensor_hfi_afo_bemf_sequence.png" />
+<figcaption>
+<p><span class="caption-text">Operating sequence with the HFI slow mode (conceptual, not to scale). In this instance the observer is the AFO.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>At motor start, the rotor position can optionally be detected at standstill by Initial Position Detection (IPD), selected by the <strong>standstill mode</strong> setting.</p>
+<figure class="align-center" id="id3">
+<img alt="Operating sequence of the Motor Sensor AFO middleware with the IPD standstill mode: IPD injection voltage, speed, and q-axis current reference" src="../../../_images/sensor_ipd_afo_sequence.png" />
+<figcaption>
+<p><span class="caption-text">Operating sequence with the IPD standstill mode (conceptual, not to scale).</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="operating-states">
+<h2>Operating states<a class="headerlink" href="#operating-states" title="Link to this heading"></a></h2>
+<p>The states are handled internally; the application controls the motor only through the Motor Control middleware.</p>
+<section id="standstill">
+<h3>Standstill<a class="headerlink" href="#standstill" title="Link to this heading"></a></h3>
+<p>At motor start the Sensor instance determines the initial rotor position as follows:</p>
+<ul class="simple">
+<li><p><strong>IPD standstill mode</strong>: short voltage pulses are applied to the motor phases and the initial electrical angle is estimated from the current responses. The motor then starts with a constant q-axis current reference; or</p></li>
+<li><p><strong>Default standstill mode</strong>: the initial position is determined by the slow mode. The open-loop method aligns the rotor with a d-axis current ramp-up, and the HFI method performs initial position and polarity detection with a higher pulse voltage.</p></li>
+</ul>
+</section>
+<section id="slow-mode-open-loop">
+<h3>Slow mode: open-loop<a class="headerlink" href="#slow-mode-open-loop" title="Link to this heading"></a></h3>
+<p>The Sensor instance accelerates the motor with a forced electrical angle and the d-axis and q-axis current references defined by the open-loop parameters. Optional open-loop damping can be enabled to suppress oscillations in this range.</p>
+<p>When the speed reference exceeds the configured open-loop speed threshold, the d-axis current is ramped down, the q-axis current reference is taken from the speed controller, and the angle and speed feedback is taken from the AFO. If the speed reference falls below the lower open-loop speed threshold, the q-axis current reference is ramped down and the Sensor instance returns to open-loop operation.</p>
+</section>
+<section id="slow-mode-hfi">
+<h3>Slow mode: HFI<a class="headerlink" href="#slow-mode-hfi" title="Link to this heading"></a></h3>
+<p>The rotor angle and speed are estimated from the HFI response and an HFI PLL, while the AFO runs in the background. When the estimated speed exceeds the <em>slow-to-high</em> threshold for a minimum wait time, the Sensor instance hands over the feedback to the AFO through a short transition period in which HFI injection continues, and then stops the HFI injection.</p>
+<p>When the estimated speed falls below the <em>high-to-slow</em> threshold for a minimum wait time, the Sensor instance restarts HFI injection, transfers the speed estimate back to the HFI PLL, and returns to HFI operation.</p>
+<p>When the IPD standstill mode is used, the motor starts with a constant q-axis current reference and a forced angle after the initial position detection, and the Sensor instance switches directly to the AFO when the speed exceeds the <em>slow-to-high</em> threshold.</p>
+</section>
+<section id="high-speed-drive-afo">
+<h3>High-speed drive (AFO)<a class="headerlink" href="#high-speed-drive-afo" title="Link to this heading"></a></h3>
+<p>The rotor angle and speed are provided by the AFO.</p>
+</section>
+</section>
+<section id="implemented-features">
+<h2>Implemented features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
+<section id="adaptive-flux-observer">
+<h3>Adaptive Flux Observer<a class="headerlink" href="#adaptive-flux-observer" title="Link to this heading"></a></h3>
+<p>The AFO estimates the rotor flux from the motor voltage and current in the stationary reference frame. An adaptive mechanism estimates the rotor speed, and the rotor angle is derived from the estimated flux.</p>
+<p>For the observer principle and the adaptive mechanism, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_AFO.html"><span class="std std-doc">Adaptive Flux Observer (AFO)</span></a>.</p>
+</section>
+<section id="open-loop-startup">
+<h3>Open-loop startup<a class="headerlink" href="#open-loop-startup" title="Link to this heading"></a></h3>
+<p>Open-loop startup is used to start and accelerate the motor when the open-loop slow mode is selected.</p>
+<p>For an explanation of the startup sequence and current-reference behavior, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_OpenloopStartup.html"><span class="std std-doc">Open-Loop Startup</span></a>.</p>
+</section>
+<section id="initial-position-detection-ipd">
+<h3>Initial Position Detection (IPD)<a class="headerlink" href="#initial-position-detection-ipd" title="Link to this heading"></a></h3>
+<p>IPD detects the initial rotor position at standstill by applying voltage pulses and comparing the peak currents, using the magnetic saturation of the iron core.</p>
+<p>For the principle, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_IPD.html"><span class="std std-doc">Initial Pole Position Detection (IPD)</span></a>.</p>
+</section>
+<section id="high-frequency-injection-hfi">
+<h3>High Frequency Injection (HFI)<a class="headerlink" href="#high-frequency-injection-hfi" title="Link to this heading"></a></h3>
+<p>HFI estimates the rotor angle at zero and low speed from the current response to a high-frequency voltage pulse, including the initial magnetic-pole polarity detection. It is applicable to IPM motors only.</p>
+<p>For the HFI principle, the polarity discrimination at start-up, and the switching to the medium-to-high speed range, see <a class="reference internal" href="../algorithms/Algorithm_PMSM_HFI.html"><span class="std std-doc">High-Frequency Injection (HFI)</span></a>.</p>
+</section>
+</section>
+<section id="error-handling-and-recovery">
+<h2>Error handling and recovery<a class="headerlink" href="#error-handling-and-recovery" title="Link to this heading"></a></h2>
+<p>When the HFI slow mode is used, the Sensor instance reports a failure of the initial position detection to the Motor Algorithm if the configured HFI estimation timeout is reached before one of the following completes:</p>
+<ul class="simple">
+<li><p>polarity detection; or</p></li>
+<li><p>angle estimation convergence.</p></li>
+</ul>
+<p>While initial position detection is running, the Motor PM FOC middleware checks these failures, reports an HFI failure, stops the motor, and sets the PWM outputs to a safe state. The Motor Control middleware then enters the ERROR state and calls the application callback with an error event. See <a class="reference internal" href="fsp_mw_instances_control.html#error-handling-and-recovery"><span class="std std-ref">Error handling and recovery</span></a> in the Motor Control middleware page for the recovery sequence.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the AFO cannot provide feedback at standstill and very low speed, so a slow mode is always required; however, its performance at low speed is better than that of the standard BEMF observer;</p></li>
+<li><p>the HFI slow mode requires motor saliency (Ld ≠ Lq).</p></li>
+</ul>
+</section>
+<section id="configuration-and-parameters">
+<h2>Configuration and parameters<a class="headerlink" href="#configuration-and-parameters" title="Link to this heading"></a></h2>
+<p>The Motor Sensor AFO parameters are organized by function. For parameter descriptions and setting guidance, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_afo.html"><span class="std std-doc"><strong>AFO</strong></span></a>: slow mode and standstill selection, AFO observer, and IPD;</p></li>
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_ol.html"><span class="std std-doc"><strong>Open Loop</strong></span></a>: when the slow mode is <strong>Open Loop</strong>;</p></li>
+<li><p><a class="reference internal" href="../parameters/param_setting_sensor_hfi.html"><span class="std std-doc"><strong>HFI</strong></span></a>: when the slow mode is <strong>HFI</strong>.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="fsp_mw_instances_pmtuner.html" class="btn btn-neutral float-left" title="Motor Tuner PM Middleware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fsp_mw_instances_sensor_bemf.html" class="btn btn-neutral float-right" title="Motor Sensor BEMF Middleware" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

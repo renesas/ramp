@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Tuner PMパラメータ設定ガイダンス &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="変数名規約" href="../signal_conventions.html" />
+    <link rel="prev" title="Motor Trajectory Linearパラメータ設定ガイダンス" href="param_setting_trajectory_linear.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Motor Sensor AFOパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">センサレスBEMFオブザーバとPLLのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hallのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">センサレスHFIパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">センサレスオープンループのパラメータ設定指針</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linearパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Tuner PMパラメータ設定ガイダンス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#controltrajectory">ControlとTrajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+      <li class="breadcrumb-item active">Motor Tuner PMパラメータ設定ガイダンス</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-tuner-pm">
+<h1>Motor Tuner PMパラメータ設定ガイダンス<a class="headerlink" href="#motor-tuner-pm" title="Link to this heading"></a></h1>
+<p>このページでは、Motor Tuner PMミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>) の設定パラメータと、各パラメータがモータ同定に与える影響を説明します。</p>
+<p>設定プロパティの全項目、選択肢、初期値については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_u_n_e_r___p_m.html">FSPドキュメントのMotor Tuner PMミドルウェア</a>を参照してください。</p>
+<p>対象のMCUボードとインバータに合わせる際は、該当するRAMPサンプルプロジェクトの設定を出発点として使用してください。このページの経験則は、旧Tuner草稿から引き継いだ一般的な設計指針であり、コードによる検証は行われていません。Motor Tuner PMのパラメータはハードウェアと同定シーケンスを定義します。モータの電気的・機械的パラメータは設定プロパティではありません。定格電流や極対数などの既知の値は、同定開始時にアプリケーションから渡され、同定値はTunerから返されます。</p>
+<section id="general">
+<h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
+<section id="pwm-timer-clock-frequency-hz">
+<h3>PWM Timer Clock Frequency [Hz]<a class="headerlink" href="#pwm-timer-clock-frequency-hz" title="Link to this heading"></a></h3>
+<p>PWMタイマーのクロック周波数を指定します。</p>
+<p>CPUクロックではなく、プリスケーラー適用後の実際のタイマークロックを設定してください。<strong>PWM Cycle Time</strong>と合わせて、タイマーのPWM分解能を定義します。</p>
+</section>
+<section id="pwm-cycle-per-control-interrupt">
+<h3>PWM Cycle per Control Interrupt<a class="headerlink" href="#pwm-cycle-per-control-interrupt" title="Link to this heading"></a></h3>
+<p>電流制御割り込み1回あたりのPWM周期数を指定します。</p>
+<p>プロジェクトのMotor PM FOCおよびHAL Driverの設定と同じ値にしてください。同定で使用する電流制御の実行周期を定義します。</p>
+<p>目安として、電流ループ周波数はPWM周波数をこの値で割った値になります。値を1にすると応答が最速になるため推奨です。値を大きくするとCPU負荷が下がりますが、電流ループの応答は遅くなります。</p>
+</section>
+<section id="speed-control-period-s">
+<h3>Speed Control Period [s]<a class="headerlink" href="#speed-control-period-s" title="Link to this heading"></a></h3>
+<p>同定で使用する速度制御の実行周期を指定します。</p>
+<p>Motor PM FOCミドルウェアの速度制御周期と同じ値にしてください。閉ループでモータを運転する同定工程では、速度制御器と時間ベースのランプにこの値を使用します。</p>
+<p>目安として、速度ループは電流ループより5～10倍遅くします。速度制御周期は電流制御周期の少なくとも10倍とします。例えば、電流ループが10 kHz（100 µs）の場合、速度制御周期500 µsが目安を満たします。</p>
+</section>
+</section>
+<section id="mcu-setting">
+<h2>MCU setting<a class="headerlink" href="#mcu-setting" title="Link to this heading"></a></h2>
+<section id="adc-resolution">
+<h3>ADC Resolution<a class="headerlink" href="#adc-resolution" title="Link to this heading"></a></h3>
+<p>A/Dコンバーターのフルスケールカウントを指定します。例えば、12ビットでは4096、14ビットでは16384です。</p>
+<p>電流はA/Dカウント値と電流フルレンジから計算されるため、電流測定に使用するA/Dコンバーターの分解能に合わせて設定してください。</p>
+</section>
+</section>
+<section id="inverter-setting">
+<h2>Inverter setting<a class="headerlink" href="#inverter-setting" title="Link to this heading"></a></h2>
+<section id="current-full-range-a">
+<h3>Current Full Range [A]<a class="headerlink" href="#current-full-range-a" title="Link to this heading"></a></h3>
+<p>電流測定で測定可能な相電流の最大値を指定します。</p>
+<p>HAL Driverの設定と同様に、インバータボードの電流検出回路に合わせてください。A/Dコンバーターのフルスケールに対応する電流値です。</p>
+<p>目安として、フルレンジはモータの定格電流の1.2倍以上にします。例えば、定格電流が12 Aのモータでは、少なくとも14.4 Aが必要です。16.5 Aのレンジが適しています。</p>
+</section>
+<section id="current-limit-a">
+<h3>Current Limit [A]<a class="headerlink" href="#current-limit-a" title="Link to this heading"></a></h3>
+<p>同定中に適用するインバータの過電流制限値を指定します。</p>
+<p>インバータと電流検出経路の最大電流以下に設定してください。また、同定時に入力できる定格電流の上限も制限します。Tunerは、定格電流がこの制限値を<span class="math notranslate nohighlight">\(\sqrt{2}\)</span>とTunerの過電流制限倍率で割った値を超えると受け付けません。同定時の電流注入レベルは定格電流に比例するため、制限値が低いと注入レベルも制限されます。</p>
+<p>目安として、制限値は電流フルレンジ以下とし、通常はインバータ定格電流の70～90%にします。例えば、フルレンジが16.5 Aの場合、制限値12 Aが適しています。</p>
+</section>
+<section id="overvoltage-threshold-v-undervoltage-threshold-v">
+<h3>Overvoltage Threshold [V]、Undervoltage Threshold [V]<a class="headerlink" href="#overvoltage-threshold-v-undervoltage-threshold-v" title="Link to this heading"></a></h3>
+<p>過電圧および低電圧エラーを通知して同定を停止するDCバス電圧のしきい値を指定します。</p>
+<p>過電圧しきい値は、回生による電圧上昇の余裕を確保し、インバータの許容最大電圧より低く設定してください。低電圧しきい値は、インバータと制御回路が正常に動作するために必要な最低電圧より高く設定してください。</p>
+<p>目安として、過電圧しきい値はDCバスの許容最大電圧の0.9倍以下にします。低電圧しきい値は、ゲートドライバーの低電圧ロックアウトしきい値と制御ロジックの最低電源電圧より高くします。例えば、12 Vシステムでは8 Vが適切な低電圧しきい値です。</p>
+</section>
+<section id="pwm-cycle-time-s-pwm-dead-time-s">
+<h3>PWM Cycle Time [s]、PWM Dead Time [s]<a class="headerlink" href="#pwm-cycle-time-s-pwm-dead-time-s" title="Link to this heading"></a></h3>
+<p>インバータのPWMキャリア周期とデッドタイムを指定します。</p>
+<p>HAL Driverの設定と同じ値を使用してください。TunerはPWM分解能の計算と電圧補正にこれらの値を使用します。</p>
+<p>目安として、PMSMのPWM周波数は20～40 kHz（周期25～50 µs）が一般的です。周期を短くすると電流リップルが減少し、長くするとスイッチング損失が減少します。デッドタイムはスイッチング素子とゲートドライバーの遅延およびターンオフ時間の合計より長くしてください。一般的な値は1～3 µsです。</p>
+</section>
+<section id="minimum-duty-cyclemaximum-duty-cycle">
+<h3>Minimum Duty Cycle、Maximum Duty Cycle<a class="headerlink" href="#minimum-duty-cyclemaximum-duty-cycle" title="Link to this heading"></a></h3>
+<p>同定中に使用するPWMデューティ比の下限と上限を指定します。</p>
+<p>HAL Driverの設定と同じ値を使用してください。範囲が狭いと、Tunerが印加できる電圧が制限され、同定精度が低下する場合があります。</p>
+<p>目安として、最小デューティ比は0.05～0.1に設定し、ブートストラップ低電圧とスイッチングの非線形領域を避けます。最大デューティ比は0.9～0.95に設定し、デッドタイムの余裕を確保します。</p>
+</section>
+</section>
+<section id="resistance-identification">
+<h2>Resistance identification<a class="headerlink" href="#resistance-identification" title="Link to this heading"></a></h2>
+<section id="target-current-atarget-current-b">
+<h3>Target Current A、Target Current B<a class="headerlink" href="#target-current-atarget-current-b" title="Link to this heading"></a></h3>
+<p>アプリケーションから渡される定格電流に対する割合として、抵抗測定に使用する2つの電流レベルを指定します。</p>
+<p>値は電流フルレンジに対する割合ではなく、定格電流に対する0～1の割合です。Target Current Aは低い電流レベル、Target Current Bは高い電流レベルで、この2つの電圧差から抵抗を計算します。高い電流レベルは信号対雑音比を改善しますが、モータの発熱とインバータの電流負荷が増加します。Aは熱的な安全性を確保できる低い値、Bは信号対雑音比が向上する高い値にしてください。例えば、定格電流が12 Aの場合、A = 0.6、B = 0.8にすると、それぞれ7.2 A、9.6 Aを注入します。</p>
+</section>
+<section id="vd-step-wait-ms">
+<h3>VD Step Wait [ms]<a class="headerlink" href="#vd-step-wait-ms" title="Link to this heading"></a></h3>
+<p>各電圧ステップの後、電流を評価するまでの待ち時間を指定します。</p>
+<p>ステップ後に電流が整定するのに十分な時間、すなわちモータの電気的時定数（L/R）の数倍を設定してください。短すぎると抵抗の測定値に偏りが生じます。</p>
+<p>目安として、電気的時定数の5倍以上待ちます。<span class="math notranslate nohighlight">\(t \geq 5\tau_e = 5L/R\)</span>。</p>
+</section>
+<section id="stabilization-wait">
+<h3>Stabilization Wait<a class="headerlink" href="#stabilization-wait" title="Link to this heading"></a></h3>
+<p>測定前に追加する整定時間を、<strong>VD Step Wait</strong>の倍数で指定します。</p>
+</section>
+</section>
+<section id="inductance-identification">
+<h2>Inductance identification<a class="headerlink" href="#inductance-identification" title="Link to this heading"></a></h2>
+<section id="rld-frequency-hz-lq-frequency-hz">
+<h3>RLD Frequency [Hz]、LQ Frequency [Hz]<a class="headerlink" href="#rld-frequency-hz-lq-frequency-hz" title="Link to this heading"></a></h3>
+<p>抵抗と合わせたd軸インダクタンス、およびq軸インダクタンスの同定に使用する交流電圧の注入周波数を指定します。</p>
+<p>測定前の待ち時間はモータの時定数L/Rから算出されるため、待ち時間を設定する必要はありません。まずはサンプルプロジェクトの値を使用し、同定が失敗する場合やノイズが多い場合にのみ変更してください。</p>
+<p>目安として、d軸の注入周波数はモータの電気周波数より十分高く、PWM周波数の0.2倍未満にします。一般的な範囲は100～300 Hzです。q軸ではd軸より高い周波数を使用して分離性を高めます。一般的な範囲は800～1500 Hzです。</p>
+</section>
+</section>
+<section id="back-emf-constant-identification">
+<h2>Back-EMF constant identification<a class="headerlink" href="#back-emf-constant-identification" title="Link to this heading"></a></h2>
+<section id="open-loop-target-frequency-hz">
+<h3>Open-Loop Target Frequency [Hz]<a class="headerlink" href="#open-loop-target-frequency-hz" title="Link to this heading"></a></h3>
+<p>逆起電力定数の同定に使用するオープンループ加速の最終電気周波数を指定します。</p>
+<p>逆起電力が同定に十分な大きさになると、それ以上の加速は行われません。そのため、この値は上限です。ほとんどのモータでは目標周波数に達する前に逆起電力のしきい値に達します。モータへの負荷を抑えたい場合は値を小さくしてください。</p>
+</section>
+<section id="open-loop-ramp-up-rate-hz-s">
+<h3>Open-Loop Ramp-Up Rate [Hz/s]<a class="headerlink" href="#open-loop-ramp-up-rate-hz-s" title="Link to this heading"></a></h3>
+<p>オープンループ加速中に電気周波数を増加させる割合を指定します。</p>
+<p>負荷の慣性と摩擦に合わせて設定してください。値が高すぎるとオープンループ起動に失敗し、電流が注入されても回転子が回転しない場合があります。その場合は値を下げてください。</p>
+<p>目安として、周波数の変化率は最大トルクと慣性で決まる上限を下回るようにします。<span class="math notranslate nohighlight">\(\frac{df}{dt} &lt; \frac{T_{max}}{2\pi J}\)</span>。慣性の大きい負荷では、さらに低い値を使用してください。</p>
+</section>
+</section>
+<section id="inertia-and-friction-identification">
+<h2>Inertia and friction identification<a class="headerlink" href="#inertia-and-friction-identification" title="Link to this heading"></a></h2>
+<section id="speed-oscillation-frequency-hz">
+<h3>Speed Oscillation Frequency [Hz]<a class="headerlink" href="#speed-oscillation-frequency-hz" title="Link to this heading"></a></h3>
+<p>モータを励振する速度振動の周波数を指定します。</p>
+<p>機械系の共振周波数より十分低く、速度制御器が追従できる値にしてください。目安は2～10 Hzです。</p>
+</section>
+<section id="speed-oscillation-amplitude-coefficientminimum-coefficient">
+<h3>Speed Oscillation Amplitude Coefficient、Minimum Coefficient<a class="headerlink" href="#speed-oscillation-amplitude-coefficientminimum-coefficient" title="Link to this heading"></a></h3>
+<p>速度振動の振幅を基底速度に対する割合と、その下限値で指定します。</p>
+<p>振幅は、同定開始時にアプリケーションが指定する慣性範囲に応じて変化します。係数は最小の慣性範囲で使用され、慣性範囲が大きくなるにつれて振幅はMinimum Coefficientまで減少します。振幅が小さすぎると信号対雑音比が低下し、大きすぎると負荷の非線形性を励起する場合があります。機械系の安全な範囲内に速度を保ってください。目安は係数0.1～0.2、最小係数0.05です。</p>
+</section>
+</section>
+<section id="foc-base-settings">
+<h2>FOC base settings<a class="headerlink" href="#foc-base-settings" title="Link to this heading"></a></h2>
+<section id="open-loop-to-closed-loop-speed-threshold-coefficientclosed-loop-to-open-loop-speed-threshold-coefficient">
+<h3>Open-Loop to Closed-Loop Speed Threshold Coefficient、Closed-Loop to Open-Loop Speed Threshold Coefficient<a class="headerlink" href="#open-loop-to-closed-loop-speed-threshold-coefficientclosed-loop-to-open-loop-speed-threshold-coefficient" title="Link to this heading"></a></h3>
+<p>Tunerがオープンループ制御からクローズドループ制御へ、またその逆へ切り替える速度を、基底速度に対する割合で指定します。</p>
+<p>繰り返し切り替わることを防ぐヒステリシスを設けるため、Closed-Loop to Open-Loopの係数はOpen-Loop to Closed-Loopの係数より小さくしてください。目安として、Open-Loop to Closed-Loopの係数は0.2～0.4で、Closed-Loop to Open-Loopの係数はそれより少し小さい値です。</p>
+</section>
+<section id="assumed-inertia-kgm2">
+<h3>Assumed Inertia [kgm²]<a class="headerlink" href="#assumed-inertia-kgm2" title="Link to this heading"></a></h3>
+<p>慣性が不明な場合に、Tunerの速度制御器の設計と同定工程の速度関連計算に使用する慣性を指定します。</p>
+<p>慣性が不明な場合は、1e-6 kgm²などの小さい値から始めてください。同定中に速度が振動する場合は値を大きくします。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_trajectory_linear.html" class="btn btn-neutral float-left" title="Motor Trajectory Linearパラメータ設定ガイダンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../signal_conventions.html" class="btn btn-neutral float-right" title="変数名規約" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

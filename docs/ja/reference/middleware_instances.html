@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Motor PM FOCミドルウェア" href="middleware/fsp_mw_instances_alg_pmfoc.html" />
-    <link rel="prev" title="Hallセンサベクトル制御機能" href="algorithms/Algorithm_Sensor_HallFOC.html" />
+    <link rel="prev" title="RAMPの概念とアーキテクチャ" href="concepts_architecture.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -57,6 +57,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../en/index.html">English</a>
@@ -86,44 +87,32 @@
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">RAMPミドルウェアインスタンス</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
 <li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="middleware/before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_pmtuner.html">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear ミドルウェア</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -157,26 +146,64 @@
 <h1>RAMPミドルウェアインスタンス<a class="headerlink" href="#ramp" title="Link to this heading"></a></h1>
 <p>RAMPミドルウェアインスタンス、そのFSP実装、基礎となるアルゴリズム、および設定やパラメータに関する情報を確認できます。</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_control.html">Motor Controlミドルウェア</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="middleware/before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+</div>
+<div class="ramp-arch docutils container">
+<div class="ramp-box ramp-box-app docutils container">
+<p>アプリケーション層</p>
+<p>製品固有のロジックです。Motor Controlを使用し、必要に応じてTunerを使用します。</p>
+</div>
+<div class="ramp-box ramp-box-control docutils container">
+<p>Motor Control</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motor Controlミドルウェア</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>)</p></li>
 </ul>
+</div>
+<div class="ramp-box ramp-box-traj docutils container">
+<p>Trajectory</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Linear Trajectory</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_trajectory_linear</span></code>)</p></li>
+</ul>
+</div>
+<div class="ramp-box ramp-box-algo docutils container">
+<p>アルゴリズム</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">Motor PM FOC</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_hall_fixed.html"><span class="std std-doc">120度 Hall</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html"><span class="std std-doc">120度 Sensorless</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>)</p></li>
+</ul>
+</div>
+<div class="ramp-box ramp-box-tuner docutils container">
+<p>Tuner</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_pmtuner.html"><span class="std std-doc">Tuner PM</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>)</p></li>
+<li><p><a class="reference internal" href="../how_to/use_tuner.html"><span class="std std-doc">アプリケーションでTunerを使用する</span></a></p></li>
+</ul>
+</div>
+<div class="ramp-box ramp-box-hal docutils container">
+<p>MC HAL Driver</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driver</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>)</p></li>
+</ul>
+</div>
+<div class="ramp-box ramp-box-sensor docutils container">
+<p>MC Sensor</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">Sensor BEMF</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">Sensor BEMF + HFI</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_hfi</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_afo.html"><span class="std std-doc">Sensor AFO</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>)</p></li>
+<li><p><a class="reference internal" href="middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">Sensor Hall</span></a> (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>)</p></li>
+</ul>
+</div>
+<div class="ramp-box ramp-box-fsp docutils container">
+<p>FSP HAL（ADC、GPT、GPIOなど）</p>
+<p><a class="reference external" href="https://www.renesas.com/ja/software-tool/ra-flexible-software-package-fsp">FSPドキュメント</a></p>
+</div>
+<div class="ramp-rail ramp-rail-middleware docutils container">
+<p>RAMPミドルウェア</p>
+</div>
+<div class="ramp-rail ramp-rail-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
 </div>
 </section>
 
@@ -184,14 +211,14 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="algorithms/Algorithm_Sensor_HallFOC.html" class="btn btn-neutral float-left" title="Hallセンサベクトル制御機能" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="concepts_architecture.html" class="btn btn-neutral float-left" title="RAMPの概念とアーキテクチャ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="middleware/fsp_mw_instances_alg_pmfoc.html" class="btn btn-neutral float-right" title="Motor PM FOCミドルウェア" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

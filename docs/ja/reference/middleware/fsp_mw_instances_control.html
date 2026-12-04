@@ -11,15 +11,15 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=54fce5cb" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=47637f73" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=caaaf913" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
 
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="rm_motor_hal_driver モジュール設計書" href="fsp_mw_instances_haldriver.html" />
+    <link rel="next" title="Motor HAL Driver ミドルウェア" href="fsp_mw_instances_haldriver.html" />
     <link rel="prev" title="Motor PM FOCミドルウェア" href="fsp_mw_instances_alg_pmfoc.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -57,6 +57,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -64,7 +65,7 @@
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
-</div>
+</div><div class="version">FSP v6.7.0</div>
   <div class="ramp-lang-switch">
     
       <a href="../../../en/index.html">English</a>
@@ -86,44 +87,32 @@
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_alg_pmfoc.html">Motor PM FOCミドルウェア</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Controlミドルウェア</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">rm_motor_hal_driver モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html#id26">4. 設定パラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">rm_motor_120deg_hall_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">rm_motor_120deg_sensorless_fixed モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">rm_motor_sensor_afo モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">rm_motor_sensor_bemf モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">rm_motor_sensor_bemf_hfi モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">rm_motor_sensor_hall モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="fsp_mw_start_guide.html">Start guide of Rapidly Adaptable Motor control Platform</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_alg_pmfoc.html">rm_motor_pm_foc モジュール群ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_control.html">rm_motor_control モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="instances/fsp_mw_instances_trajectory_linear.html">rm_motor_trajectory_linear モジュール ユニット設計書</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_concept.html">Rapidly Adaptable Motor Control Platformのコンセプト</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_motor_change.html">モータパラメータ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="before_review/fsp_mw_start_guide.html">Rapidly Adaptable Motor Control Platformスタートガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_haldriver.html">Motor HAL Driver ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_hall_fixed.html">Motor 120-degree Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_motor_120deg_sensorless_fixed.html">Motor 120-degree Sensorless ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_pmtuner.html">Motor Tuner PMミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_afo.html">Motor Sensor AFO ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf.html">Motor Sensor BEMF ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_bemf_hfi.html">Motor Sensor BEMF+HFI ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_sensor_hall.html">Motor Sensor Hall ミドルウェア</a></li>
+<li class="toctree-l4"><a class="reference internal" href="fsp_mw_instances_trajectory_linear.html">Motor Trajectory Linear ミドルウェア</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_01_install_FSP_eval_environment.html">FSP評価環境のインストール</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_02_import_project.html">モータ制御プロジェクトのインポート</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_03_build_and_run_project.html">モータ制御FSPプロジェクトのビルドと実行</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../startup/startup_04_rmw.html">RMWスタートアップガイド</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../pending.html">翻訳 Pending</a></li>
 </ul>
 </li>
 </ul>
@@ -156,10 +145,244 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="motor-control">
 <h1>Motor Controlミドルウェア<a class="headerlink" href="#motor-control" title="Link to this heading"></a></h1>
-<p><strong>Motor Controlミドルウェア</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>) は、アプリケーションがモータを操作するためのRAMP Controlインスタンスです。選択したMotor Algorithmに依存しない共通インターフェースを提供し、モータ動作の開始、停止、リセット、指令、監視を行います。</p>
-<p>FSPプロジェクトへの統合とAPIの詳細は、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___c_o_n_t_r_o_l.html">FSPドキュメントのMotor Controlミドルウェア</a>を参照してください。</p>
-<p>Motor Controlはアプリケーション指令をMotor Algorithmに渡し、オプションのTrajectoryインスタンスを介して目標値を変換します。動作状態はSTOP、RUN、ERRORで管理します。</p>
-<p>モジュール構成、状態遷移、コールバック、エラー処理、設定パラメータについては、既存の<a class="reference internal" href="instances/fsp_mw_instances_control.html"><span class="std std-doc">日本語詳細設計書</span></a>を参照してください。</p>
+<p><strong>Motor Controlミドルウェア</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>) は、アプリケーションがモータを操作するために使用するRAMP Controlインスタンスです。選択したMotor Algorithmに依存しない共通インターフェースを提供し、モータ動作の開始、停止、リセット、指令、監視を行います。</p>
+<p>このページでは、Motor ControlミドルウェアのFSPプロジェクトへの統合方法と、モータ指令、動作状態、エラー、コールバック、Motor Algorithmおよび任意のTrajectoryインスタンスとの連携を説明します。</p>
+<section id="api">
+<h2>統合とAPIリファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rm_motor_control</span></code>をFSPプロジェクトに統合する方法やAPIの詳細については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___c_o_n_t_r_o_l.html">FSPドキュメントのMotor Controlミドルウェア</a>を参照してください。</p>
+<p>APIと設定の完全なリファレンスはFSPドキュメントを参照してください。このページでは、RAMPアプリケーションにおけるMotor Controlの役割を説明します。</p>
+</section>
+<section id="ramp">
+<h2>他のRAMPミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<div class="ramp-sel-control docutils container">
+<div class="ramp-mini docutils container">
+<div class="ramp-mini-box ramp-mini-app docutils container">
+<p>アプリケーション</p>
+</div>
+<div class="ramp-mini-box ramp-mini-control docutils container">
+<p>Motor Control</p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj docutils container">
+<p>Trajectory</p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo docutils container">
+<p>Motor Algorithm</p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner docutils container">
+<p>Tuner</p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal docutils container">
+<p>HAL Driver</p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor docutils container">
+<p>Sensor</p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp docutils container">
+<p>FSPドライバー</p>
+</div>
+</div>
+</div>
+<section id="id1">
+<h3>アプリケーション（RAMPミドルウェア上位）<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>アプリケーションは通常、Motor Controlインスタンスを通じてモータを操作します。これにより、アプリケーションの指令を選択されたMotor Algorithmやその内部実装から分離できます。</p>
+<p>アプリケーションはMotor Controlインターフェースを使用して、次の操作を行えます。</p>
+<ul class="simple">
+<li><p>Controlインスタンスを初期化および終了する。</p></li>
+<li><p>モータ動作を開始および停止する。</p></li>
+<li><p>エラー発生後にモータをリセットする。</p></li>
+<li><p>速度指令を直接設定する。</p></li>
+<li><p>設定済みのTrajectoryインスタンスに目標値を送信する。</p></li>
+<li><p>現在の動作状態と実速度を取得する。</p></li>
+<li><p>モータ関連エラーを含む状態を確認する。</p></li>
+</ul>
+</section>
+<section id="motor-algorithm">
+<h3>Motor Algorithm<a class="headerlink" href="#motor-algorithm" title="Link to this heading"></a></h3>
+<p>Motor Algorithmインスタンスは、選択された目標制御機能を実行します。Motor Controlインスタンスは共通のMotor Algorithmインターフェースを通じて設定済みのMotor Algorithmを呼び出し、制御周期イベントやエラーを受け取ります。</p>
+<p>Motor Algorithmインスタンスは必須です。</p>
+</section>
+<section id="trajectory">
+<h3>Trajectory<a class="headerlink" href="#trajectory" title="Link to this heading"></a></h3>
+<p>Trajectoryインスタンスは任意です。</p>
+<p>Trajectoryインスタンスを設定した場合、アプリケーションは<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_TargetSet()</span></code>を通じて目標値を送信します。Trajectoryインスタンスは、目標値をMotor Algorithmが使用する指令値に変換します。</p>
+<p>Trajectoryインスタンスを設定しない場合は、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedSet()</span></code>で設定した速度指令が直接使用されます。</p>
+</section>
+</section>
+<section id="id2">
+<h2>Motor Controlの動作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Motor Controlミドルウェアは、モータの上位ライフサイクルを管理します。アプリケーションはMotor Control APIを通じて指令し、設定されたMotor Algorithmが制御演算を行います。</p>
+</section>
+<section id="id3">
+<h2>動作状態<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Motor Controlインスタンスは、次の3つの状態を使用します。</p>
+<section id="stop">
+<h3>STOP<a class="headerlink" href="#stop" title="Link to this heading"></a></h3>
+<p>モータは停止中です。この状態からRun指令を発行すると、モータ動作を開始できます。</p>
+</section>
+<section id="run">
+<h3>RUN<a class="headerlink" href="#run" title="Link to this heading"></a></h3>
+<p>設定されたMotor Algorithmでモータを動作させています。速度指令またはTrajectoryの目標値を更新し、状態を監視できます。</p>
+</section>
+<section id="error">
+<h3>ERROR<a class="headerlink" href="#error" title="Link to this heading"></a></h3>
+<p>モータ関連エラーが検出された状態です。Motor Controlインスタンスはエラー情報を保持し、モータをERROR状態にします。</p>
+<p>エラー原因を取り除いた後、Motor ControlインスタンスをリセットしてSTOP状態に戻してから、モータを再起動してください。</p>
+<figure class="align-center" id="id14">
+<img alt="Motor ControlのSTOP、RUN、ERROR状態と遷移" src="../../../_images/motor_control_state_machine.png" />
+<figcaption>
+<p><span class="caption-text">Motor Controlの動作状態と遷移を発生させる指令またはイベント。</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="id4">
+<h2>指令の流れ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>モータ動作の開始<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Run()</span></code>を使用して、Motor ControlインスタンスをSTOPからRUNに移行し、設定済みのMotor Algorithmを有効にします。</p>
+</section>
+<section id="id6">
+<h3>速度指令の直接設定<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Trajectoryインスタンスを使用しない場合は、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedSet()</span></code>を使用します。Motor ControlインスタンスがRUN状態に移行した後に速度指令を設定してください。</p>
+</section>
+<section id="id7">
+<h3>Trajectory目標値の送信<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Trajectoryインスタンスを設定した場合は、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_TargetSet()</span></code>を使用します。目標値はTrajectoryインスタンスに渡され、Motor Algorithmが使用する指令値が更新されます。</p>
+</section>
+<section id="id8">
+<h3>モータ動作の停止<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Stop()</span></code>を使用してモータを停止し、ControlインスタンスをSTOP状態に戻します。</p>
+</section>
+<section id="id9">
+<h3>エラー発生後のリセット<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>エラー原因を取り除いた後、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_Reset()</span></code>を使用してエラー状態を解除し、Motor ControlインスタンスをSTOP状態に戻します。その後、モータ動作を再開できます。</p>
+</section>
+</section>
+<section id="id10">
+<h2>モータ動作の監視<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>アプリケーションはMotor Controlインスタンスを通じてモータ動作を監視してください。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_StatusGet()</span></code>で現在のSTOP、RUN、ERROR状態を取得します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_SpeedGet()</span></code>で現在の回転速度を取得します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_ErrorCheck()</span></code>でモータ関連エラー情報を取得します。</p></li>
+</ul>
+<p>取得した値は、ユーザーインターフェースの更新、動作状態の通知、復旧処理が必要かどうかの判断に使用できます。</p>
+</section>
+<section id="id11">
+<h2>コールバックイベント<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>RAMP制御イベント発生時にアプリケーション固有の処理が必要な場合は、コールバックを設定してください。</p>
+<p>Motor Controlコールバックは、次のイベントをアプリケーションに通知します。</p>
+<ul class="simple">
+<li><p>Outerループ制御周期の完了</p></li>
+<li><p>Innerループ制御周期の完了</p></li>
+<li><p>エラーの検出</p></li>
+</ul>
+<p>Inner・Outerループの各コールバックは対応する制御コンテキストで実行されます。処理は短く、実行時間が予測できるものにしてください。リアルタイム性が要求されない処理は、アプリケーションのメインコンテキストに移してください。</p>
+</section>
+<section id="id12">
+<h2>エラー処理と復旧<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<p>Motor Algorithmから通知されたエラーはMotor Controlインスタンスに伝達されます。モータ動作を停止する必要がある場合、アプリケーションからMotor Control APIを使用してエラーを設定することもできます。</p>
+<p>モータエラーはビットフラグで報告されるため、複数のエラーが同時に有効になる場合があります。戻り値を単一のエラーコードとして扱わず、有効なフラグをすべて確認してください。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>エラー名</p></th>
+<th class="head text-right"><p>16進コード</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hardware Overcurrent Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0001</span></code></p></td>
+<td><p>ハードウェア過電流保護が作動しました。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overvoltage Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0002</span></code></p></td>
+<td><p>DCバス電圧が設定された上限を超えました。</p></td>
+</tr>
+<tr class="row-even"><td><p>Overspeed Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0004</span></code></p></td>
+<td><p>モータ速度が設定されたしきい値を超えました。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hall Sensor Timeout</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0008</span></code></p></td>
+<td><p>規定時間内に有効なホールセンサ信号を受信できませんでした。</p></td>
+</tr>
+<tr class="row-even"><td><p>BEMF Detection Timeout</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0010</span></code></p></td>
+<td><p>規定時間内に逆起電力信号を検出できませんでした。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid Hall Sensor Pattern</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0020</span></code></p></td>
+<td><p>ホールセンサパターンが無効です。</p></td>
+</tr>
+<tr class="row-even"><td><p>Invalid BEMF Pattern</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0040</span></code></p></td>
+<td><p>検出された逆起電力パターンが、想定されるモータシーケンスと一致しません。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undervoltage Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0080</span></code></p></td>
+<td><p>DCバス電圧が設定された下限を下回りました。</p></td>
+</tr>
+<tr class="row-even"><td><p>Software Overcurrent Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0100</span></code></p></td>
+<td><p>相電流がソフトウェアで設定された制限を超えました。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid Inductance Setting</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0200</span></code></p></td>
+<td><p>モータのインダクタンス値が無効です。</p></td>
+</tr>
+<tr class="row-even"><td><p>Current Offset Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0400</span></code></p></td>
+<td><p>測定された電流オフセット値が許容範囲外です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phase Connection Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0800</span></code></p></td>
+<td><p>検出電流が指令された相デューティと一致しません。</p></td>
+</tr>
+<tr class="row-even"><td><p>Motor Phase Disconnection</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x1000</span></code></p></td>
+<td><p>PWMデューティを出力中に相電流が検出されませんでした。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Invalid MTPA Parameters</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x2000</span></code></p></td>
+<td><p>MTPAパラメータが無効です。</p></td>
+</tr>
+<tr class="row-even"><td><p>Flux Weakening Fault</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x4000</span></code></p></td>
+<td><p>弱め磁束制御で無効な動作条件が検出されました。</p></td>
+</tr>
+<tr class="row-odd"><td><p>HFI Initial Position Detection Failure</p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x8000</span></code></p></td>
+<td><p>HFIによる初期位置検出に失敗しました。設定されたタイムアウト内に極性検出または角度推定が収束しませんでした。HFIベースのSensorインスタンス使用時にMotor PM FOCミドルウェアが通知します。</p></td>
+</tr>
+</tbody>
+</table>
+<p>エラーフラグが有効でない場合、モータに有効なエラーはありません。</p>
+<p>エラーを検出すると、Motor Controlインスタンスは次の処理を行います。</p>
+<ol class="arabic simple">
+<li><p>エラー情報を保存する。</p></li>
+<li><p>ERROR状態に移行する。</p></li>
+<li><p>Motor Algorithmをリセットする。</p></li>
+<li><p>設定済みのエラーコールバックを呼び出す。</p></li>
+</ol>
+<p>動作を再開するには、次の手順を実行してください。</p>
+<ol class="arabic simple">
+<li><p>エラー原因を取り除く。</p></li>
+<li><p>Motor ControlインスタンスをリセットしてSTOP状態に戻す。</p></li>
+<li><p>Run指令を発行してモータ動作を再開する。</p></li>
+</ol>
+<p>インスタンスをリセットする前に、<code class="docutils literal notranslate"><span class="pre">RM_MOTOR_CONTROL_ErrorCheck()</span></code>で報告されたエラーを確認してください。</p>
+</section>
+<section id="id13">
+<h2>設定<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<p>FSP Configuratorで、Motor Controlインスタンスに次のインスタンスを接続します。</p>
+<ul class="simple">
+<li><p>必須のMotor Algorithmインスタンス</p></li>
+<li><p>任意のTrajectoryインスタンス</p></li>
+</ul>
+<p>制御周期またはエラー処理に関する通知が必要な場合は、コールバックも設定できます。</p>
+<p>設定方法については、<a class="reference internal" href="../parameters/param_setting_control.html"><span class="std std-doc">Motor Controlパラメータ</span></a>を参照してください。FSPプロパティと設定オプションの一覧は、外部の<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___c_o_n_t_r_o_l.html">FSP Motor ControlミドルウェアAPIドキュメント</a>を参照してください。</p>
+</section>
 </section>
 
 
@@ -167,13 +390,13 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="fsp_mw_instances_alg_pmfoc.html" class="btn btn-neutral float-left" title="Motor PM FOCミドルウェア" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fsp_mw_instances_haldriver.html" class="btn btn-neutral float-right" title="rm_motor_hal_driver モジュール設計書" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fsp_mw_instances_haldriver.html" class="btn btn-neutral float-right" title="Motor HAL Driver ミドルウェア" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright Renesas Electronics.</p>
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
   </div>
 
    

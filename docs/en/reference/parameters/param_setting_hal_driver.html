@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor HAL Driver Parameter Guidance &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Motor PM FOC Parameter Guidance" href="param_setting_pm_foc.html" />
+    <link rel="prev" title="Motor Control Parameter Guidance" href="param_setting_control.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <strong>English</strong>
+      &nbsp;|&nbsp; <a href="../../../ja/index.html">日本語</a>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMP Features and Algorithms</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMP Parameter and Configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorless Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Control Parameter Guidance</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Motor HAL Driver Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOC Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_afo.html">Motor Sensor AFO Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_bemf.html">Position Sensorless BEMF Observer and PLL Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hall.html">Motor Sensor Hall Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_hfi.html">Position Sensorless High Frequency Injection (HFI) Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_sensor_ol.html">Position Sensorless Open-Loop Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_trajectory_linear.html">Motor Trajectory Linear Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_tuner_pm.html">Motor Tuner PM Parameter Guidance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#control-and-trajectory">Control and trajectory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#motor-algorithm">Motor Algorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#sensor">Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#tuner">Tuner</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../parameter_reference.html#mc-hal-driver">MC HAL Driver</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCK Hardware Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">Fixed-Point Q-Format Settings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">Troubleshooting Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">External Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pdf_version.html">PDF Version</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ja/index.html">RAMP ドキュメント (日本語)</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP Documentation</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMP Reference</a></li>
+          <li class="breadcrumb-item"><a href="../parameter_reference.html">RAMP Parameter and Configuration</a></li>
+      <li class="breadcrumb-item active">Motor HAL Driver Parameter Guidance</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="motor-hal-driver-parameter-guidance">
+<h1>Motor HAL Driver Parameter Guidance<a class="headerlink" href="#motor-hal-driver-parameter-guidance" title="Link to this heading"></a></h1>
+<p>This page explains the configuration parameters of the Motor HAL Driver middleware (<code class="docutils literal notranslate"><span class="pre">rm_motor_hal_driver</span></code>) and how each parameter affects the PWM generation and the measurements.</p>
+<p>For the complete configuration-property table, available selections, and default values, refer to the external FSP documentation:</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___h_a_l___d_r_i_v_e_r.html">Motor HAL Driver middleware (rm_motor_hal_driver) in the FSP documentation</a></p>
+<p>Use the configuration delivered with the applicable RAMP sample project as the starting point for the target MCU board and inverter. Many parameters describe the hardware (pins, ADC channels, measurement circuits); the sample project values are valid only for the board it was written for, so check them against the schematic when you change the hardware. See also the <a class="reference internal" href="../../how_to/customize_hardware.html"><span class="std std-doc">how-to guide</span></a>.</p>
+<section id="common-parameters">
+<h2>Common parameters<a class="headerlink" href="#common-parameters" title="Link to this heading"></a></h2>
+<section id="adc-b-support">
+<h3>ADC_B Support<a class="headerlink" href="#adc-b-support" title="Link to this heading"></a></h3>
+<p>Enables the support of the ADC_B version of the A/D converter.</p>
+<p>Enable it only for MCUs that have the ADC_B converter. It changes the way the measurements are read, so it must match the MCU of the project.</p>
+</section>
+<section id="shared-adc-support-and-supported-motor-number">
+<h3>Shared ADC Support and Supported Motor Number<a class="headerlink" href="#shared-adc-support-and-supported-motor-number" title="Link to this heading"></a></h3>
+<p>Define whether the same A/D converter unit is shared by several motor controls, and the number of motors driven by the HAL Driver (an integer; the default is 1).</p>
+<p>Use them only for a multi-motor project. The ADC conversion is then the time base of both motors, so see the FSP documentation for the required ADC and timer setup.</p>
+</section>
+<section id="saturation-checking-for-pwm">
+<h3>Saturation Checking for PWM<a class="headerlink" href="#saturation-checking-for-pwm" title="Link to this heading"></a></h3>
+<p>Includes in the build the code that detects the saturation of the duty cycle.</p>
+<p>Enable it when the application needs to know that the duty cycle reached its limit. It is not needed for the normal operation.</p>
+</section>
+</section>
+<section id="general-parameters">
+<h2>General parameters<a class="headerlink" href="#general-parameters" title="Link to this heading"></a></h2>
+<section id="control-type">
+<h3>Control Type<a class="headerlink" href="#control-type" title="Link to this heading"></a></h3>
+<p>Selects the Motor Algorithm that the HAL Driver serves: <strong>180 Degree Sine</strong>, <strong>120 Degree Sensorless</strong>, or <strong>120 Degree Hall</strong>.</p>
+<p>Select the type that matches the Motor Algorithm connected to the HAL Driver. The type determines whether the modulation method is applied and whether the phase voltages are measured. See <a class="reference internal" href="../middleware/fsp_mw_instances_haldriver.html#control-types"><span class="std std-ref">Control types</span></a>.</p>
+</section>
+<section id="resolution-of-a-d-conversion">
+<h3>Resolution of A/D Conversion<a class="headerlink" href="#resolution-of-a-d-conversion" title="Link to this heading"></a></h3>
+<p>Defines the full-scale count of the A/D converter: 0x0FFF for 12 bits, 0x3FFF for 14 bits, and 0xFFFF for 16 bits.</p>
+<p>Set it to the resolution of the A/D converter used for the measurements. It is used to convert the counts into current and voltage.</p>
+</section>
+</section>
+<section id="pwm-configuration">
+<h2>PWM configuration<a class="headerlink" href="#pwm-configuration" title="Link to this heading"></a></h2>
+<section id="pwm-timer-frequency-mhz">
+<h3>PWM Timer Frequency [MHz]<a class="headerlink" href="#pwm-timer-frequency-mhz" title="Link to this heading"></a></h3>
+<p>Defines the clock frequency of the PWM timer.</p>
+<p>Set it to the actual timer clock after the prescaler, not the CPU clock. It is used to convert the carrier period and the dead time into timer counts.</p>
+</section>
+<section id="pwm-carrier-period-microsecond">
+<h3>PWM Carrier Period [microsecond]<a class="headerlink" href="#pwm-carrier-period-microsecond" title="Link to this heading"></a></h3>
+<p>Defines the carrier period of the PWM, and therefore the switching frequency of the inverter.</p>
+<p>Set it according to the switching frequency supported by the inverter. The ADC conversion is triggered once per carrier period, so changing it changes the execution period of the inner control loop: review the Motor Algorithm parameters that depend on it. See also the <a class="reference internal" href="../../how_to/customize_hardware.html"><span class="std std-doc">how-to guide</span></a>.</p>
+</section>
+<section id="dead-time-microsecond">
+<h3>Dead Time [microsecond]<a class="headerlink" href="#dead-time-microsecond" title="Link to this heading"></a></h3>
+<p>Defines the time during which the upper and lower switching devices are both turned off to prevent a short circuit.</p>
+<p>Set it from the inverter design: it must be longer than the turn-off time of the switching devices and the delay of the gate driver. A value that is too short can cause a shoot-through; a value that is too long increases the voltage distortion.</p>
+</section>
+<section id="gtioca-stop-level-and-gtiocb-stop-level">
+<h3>GTIOCA Stop Level and GTIOCB Stop Level<a class="headerlink" href="#gtioca-stop-level-and-gtiocb-stop-level" title="Link to this heading"></a></h3>
+<p>Define the pin level of the upper-arm and lower-arm outputs of the PWM timer when the timer is stopped.</p>
+<p>Set them according to the gate circuit of the inverter board, so that the upper switches are off when the output is not driven. They define the inactive and active levels the HAL Driver uses when it enables and disables the outputs.</p>
+</section>
+<section id="pwm-output-port-up-un-vp-vn-wp-wn">
+<h3>PWM Output Port UP, UN, VP, VN, WP, WN<a class="headerlink" href="#pwm-output-port-up-un-vp-vn-wp-wn" title="Link to this heading"></a></h3>
+<p>Specify the pins used for the six PWM outputs.</p>
+<p>Use the pins connected to the gate driver of each switch on the target board. The pin names follow the BSP definition of the MCU. A wrong assignment drives the wrong switch, so check it before applying power to the inverter.</p>
+</section>
+</section>
+<section id="modulation">
+<h2>Modulation<a class="headerlink" href="#modulation" title="Link to this heading"></a></h2>
+<p>These parameters apply to the FOC (180-degree sine control) type. The 120-degree algorithms do not use a modulation method.</p>
+<section id="modulation-method">
+<h3>Modulation Method<a class="headerlink" href="#modulation-method" title="Link to this heading"></a></h3>
+<p>Selects the modulation method: sinusoidal PWM (SPWM), space vector PWM (SVPWM), or two-phase (discontinuous) PWM (DPWM).</p>
+<p>Use SVPWM unless the application requires another method. See <a class="reference internal" href="../algorithms/Algorithm_PMSM_Modulation.html"><span class="std std-doc">Pulse Width Modulation (PWM) Mode</span></a> for the differences. The maximum and minimum duty settings below apply to SVPWM and SPWM; with DPWM the duty cycle is limited between 0 and 1.</p>
+</section>
+<section id="maximum-duty">
+<h3>Maximum Duty<a class="headerlink" href="#maximum-duty" title="Link to this heading"></a></h3>
+<p>Defines the maximum duty cycle of the PWM, excluding the dead time.</p>
+<p>The value must be greater than 0 and not greater than 1. It reserves a margin for the dead time and for the current measurement; a lower value reduces the available output voltage. The duty is limited between the minimum and maximum duty, and the neutral duty is their midpoint. Keep the minimum duty not greater than the maximum duty.</p>
+</section>
+<section id="input-voltage-v">
+<h3>Input Voltage [V]<a class="headerlink" href="#input-voltage-v" title="Link to this heading"></a></h3>
+<p>Defines the nominal inverter bus voltage in the modulation configuration.</p>
+<p>The duty cycle calculation of the HAL Driver does not use this value: it uses the DC bus voltage measured through the main-line voltage channel. Set it to the nominal bus voltage of the inverter, consistently with the sample project.</p>
+</section>
+</section>
+<section id="current-measurement">
+<h2>Current measurement<a class="headerlink" href="#current-measurement" title="Link to this heading"></a></h2>
+<section id="current-range-a">
+<h3>Current Range [A]<a class="headerlink" href="#current-range-a" title="Link to this heading"></a></h3>
+<p>Defines the measurement range of the phase current.</p>
+<p>Set it according to the current detection circuit of the inverter board (the shunt resistor and the amplifier gain). The value is the peak-to-peak span of the measurable current, from the negative to the positive full scale of the A/D converter. The maximum instantaneous phase current that can be measured is therefore half of this value.</p>
+</section>
+<section id="offset-of-a-d-conversion-for-current">
+<h3>Offset of A/D Conversion for Current<a class="headerlink" href="#offset-of-a-d-conversion-for-current" title="Link to this heading"></a></h3>
+<p>Defines the A/D count that corresponds to zero current, subtracted from the A/D result.</p>
+<p>Set it according to the detection circuit of the inverter board, normally the middle of the A/D range. The residual error is corrected by the offset calibration below.</p>
+</section>
+<section id="counts-for-current-offset-measurement">
+<h3>Counts for Current Offset Measurement<a class="headerlink" href="#counts-for-current-offset-measurement" title="Link to this heading"></a></h3>
+<p>Defines the number of samples averaged to measure the offset of the current measurement before the motor is driven.</p>
+<p>The value must be a power of 2, because the average is calculated with a shift. A larger value gives a more accurate offset but a longer calibration, which delays the start of the motor. The PWM output is kept disabled during the calibration.</p>
+</section>
+</section>
+<section id="voltage-measurement">
+<h2>Voltage measurement<a class="headerlink" href="#voltage-measurement" title="Link to this heading"></a></h2>
+<section id="vdc-range-v-and-voltage-range-v">
+<h3>VDC Range [V] and Voltage Range [V]<a class="headerlink" href="#vdc-range-v-and-voltage-range-v" title="Link to this heading"></a></h3>
+<p>Define the measurement range of the DC bus voltage and of the phase voltage.</p>
+<p>Set them according to the detection circuit of the inverter board: each is the voltage that corresponds to the full scale of the A/D converter. The phase voltage measurement is the input of the BEMF detection of the 120-degree Sensorless Motor Algorithm.</p>
+</section>
+<section id="offset-of-a-d-conversion-for-vdc-and-for-voltage">
+<h3>Offset of A/D Conversion for VDC and for Voltage<a class="headerlink" href="#offset-of-a-d-conversion-for-vdc-and-for-voltage" title="Link to this heading"></a></h3>
+<p>Define the A/D count subtracted from the DC bus voltage result and from the phase voltage results.</p>
+<p>Set them according to the detection circuit of the inverter board. They correct the offset error of the circuit.</p>
+</section>
+<section id="conversion-level-of-a-d-conversion-for-voltage">
+<h3>Conversion Level of A/D Conversion for Voltage<a class="headerlink" href="#conversion-level-of-a-d-conversion-for-voltage" title="Link to this heading"></a></h3>
+<p>Defines the conversion level of the voltage measurement.</p>
+<p>Change it from its default only when the main voltage of the MCU is different from the one assumed by the sample project.</p>
+</section>
+</section>
+<section id="bootstrap">
+<h2>Bootstrap<a class="headerlink" href="#bootstrap" title="Link to this heading"></a></h2>
+<section id="counts-for-bootstrap-charge">
+<h3>Counts for Bootstrap Charge<a class="headerlink" href="#counts-for-bootstrap-charge" title="Link to this heading"></a></h3>
+<p>Defines the time during which the bootstrap capacitors are charged before the motor is driven, in control cycles.</p>
+<p>The Motor PM FOC middleware waits for this time before it starts. Set it from the bootstrap capacitor and the gate driver: a value that is too short leaves the upper switches under-supplied at start-up.</p>
+</section>
+</section>
+<section id="shunt-configuration">
+<h2>Shunt configuration<a class="headerlink" href="#shunt-configuration" title="Link to this heading"></a></h2>
+<section id="shunt-type">
+<h3>Shunt Type<a class="headerlink" href="#shunt-type" title="Link to this heading"></a></h3>
+<p>Selects the current detection method: two shunts, three shunts, or one shunt.</p>
+<p>With two shunts, the U-phase and W-phase currents are measured and the V-phase current is calculated from them. Select the method that corresponds to the inverter board. The one-shunt method measures only one current and requires the settings below. See <a class="reference internal" href="../algorithms/Algorithm_1shunt.html"><span class="std std-doc">One-Shunt Current Detection</span></a>.</p>
+</section>
+<section id="shunt-interrupt-phase">
+<h3>1-Shunt Interrupt Phase<a class="headerlink" href="#shunt-interrupt-phase" title="Link to this heading"></a></h3>
+<p>Selects the phase whose PWM timer generates the ADC end interrupt in the one-shunt method.</p>
+<p>Use the value of the sample project for the MCU.</p>
+</section>
+<section id="minimum-difference-of-pwm-duty">
+<h3>Minimum Difference of PWM Duty<a class="headerlink" href="#minimum-difference-of-pwm-duty" title="Link to this heading"></a></h3>
+<p>Defines the minimum separation, in PWM timer counts, between the duty values of the phases in the one-shunt method.</p>
+<p>The current can be measured only if the separation leaves enough time for the A/D conversion; the HAL Driver widens the duty values that are too close. A larger value increases the measurement reliability but distorts the output voltage. It depends on the MCU timer clock, so use the sample project value for the MCU.</p>
+</section>
+<section id="adjustment-delay-and-adjustment-value-to-current-a-d">
+<h3>Adjustment Delay and Adjustment Value to Current A/D<a class="headerlink" href="#adjustment-delay-and-adjustment-value-to-current-a-d" title="Link to this heading"></a></h3>
+<p>Adjust the timing of the A/D conversion trigger in the one-shunt method, to compensate for the settling time of the current signal.</p>
+<p>Use the sample project values as the starting point and adjust them if the measured current shows a systematic error that depends on the duty cycle.</p>
+</section>
+</section>
+<section id="adc-setting">
+<h2>ADC setting<a class="headerlink" href="#adc-setting" title="Link to this heading"></a></h2>
+<section id="channel-and-unit-of-the-phase-currents-main-line-voltage-and-phase-voltages">
+<h3>Channel and Unit of the Phase Currents, Main-Line Voltage, and Phase Voltages<a class="headerlink" href="#channel-and-unit-of-the-phase-currents-main-line-voltage-and-phase-voltages" title="Link to this heading"></a></h3>
+<p>Specify the A/D channel and the A/D unit of each measured signal.</p>
+<p>Use the assignment of the sample project or the schematic of the target board. The unit setting applies to MCUs with the standard A/D converter; the scan group setting applies to MCUs with ADC_B.</p>
+</section>
+<section id="adc-interrupt-module">
+<h3>ADC Interrupt Module<a class="headerlink" href="#adc-interrupt-module" title="Link to this heading"></a></h3>
+<p>Selects the A/D module whose conversion-complete interrupt triggers the control loop.</p>
+<p>Use the value of the sample project. The control loop runs at every interrupt of this module.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="param_setting_control.html" class="btn btn-neutral float-left" title="Motor Control Parameter Guidance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_pm_foc.html" class="btn btn-neutral float-right" title="Motor PM FOC Parameter Guidance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
