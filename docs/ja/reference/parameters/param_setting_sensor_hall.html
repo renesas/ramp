@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -153,11 +150,11 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="motor-sensor-hall">
 <h1>Motor Sensor Hallのパラメータ設定指針<a class="headerlink" href="#motor-sensor-hall" title="Link to this heading"></a></h1>
-<p>このページでは、Motor Sensor Hallミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) の設定パラメータと、Hallセンサによる回転子角度・速度推定への影響を説明します。</p>
+<p>このページでは、Motor Sensor Hallミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall</span></code>) の設定パラメータと、ホールセンサによる回転子角度・速度推定への影響を説明します。</p>
 <p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l.html">FSPドキュメントのMotor Sensor Hallミドルウェア</a>を参照してください。</p>
 <section id="id1">
 <h2>センサ設定<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>これらのパラメータは、3つのHallセンサ信号をMCU入力ピンに割り当て、電気角1回転における有効なHallパターンの順序を定義します。</p>
+<p>これらのパラメータは、3つのホールセンサ信号をMCU入力ピンに割り当て、電気角1回転における有効なHallパターンの順序を定義します。</p>
 <section id="u">
 <h3>U相入力ポート<a class="headerlink" href="#u" title="Link to this heading"></a></h3>
 <p>Hall U信号を入力するGPIOピンを指定します。対象ボードでHall U出力に接続されているピンを選択し、FSP Pin Configurationでデジタル入力に設定してください。</p>
@@ -172,28 +169,28 @@
 <p>U、V、W相のポート割り当ては対象ボードによって異なります。該当するRAMPサンプルプロジェクトまたは対象ハードウェアの回路図に記載された割り当てを使用してください。</p>
 </section>
 </section>
-<section id="hall">
-<h2>Hallセンサパターン<a class="headerlink" href="#hall" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>ホールセンサパターン<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="pattern-1-pattern-6">
 <h3>Pattern #1～Pattern #6<a class="headerlink" href="#pattern-1-pattern-6" title="Link to this heading"></a></h3>
 <p>電気角1回転中に現れる6つの有効なHall信号の組み合わせ順を定義します。各パターンはU、V、WのHall入力からなる3ビット値です。次の項目に従って順序を設定してください。</p>
 <ul class="simple">
-<li><p>Hallセンサの取り付け位置</p></li>
+<li><p>ホールセンサの取り付け位置</p></li>
 <li><p>Hall信号とモータ電気角の関係</p></li>
-<li><p>HallインターフェースのアクティブHigh/Low動作</p></li>
+<li><p>Hall信号のアクティブHigh/Low動作</p></li>
 <li><p>回転方向の定義</p></li>
 </ul>
 <p>6つの設定値は、遷移順に並ぶ有効なHall状態を表す必要があります。状態<code class="docutils literal notranslate"><span class="pre">0</span></code>と<code class="docutils literal notranslate"><span class="pre">7</span></code>は3つの入力がすべて同じレベルになるため、有効な転流パターンではありません。</p>
-<p>設定した順序がモータや配線と一致しない場合、推定方向または角度が誤ります。モータを低速で回転させ、Hall状態の遷移を観察して順序を確認してください。</p>
+<p>設定した順序がモータや配線と一致しない場合、推定方向または角度が誤ります。モータを低速で回転させ、Hall信号の状態遷移を確認して順序を確認してください。</p>
 </section>
 </section>
-<section id="id2">
-<h2>推定器の設定<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h2>推定器の設定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <section id="compensation-angle-rad">
 <h3>Compensation Angle [rad]<a class="headerlink" href="#compensation-angle-rad" title="Link to this heading"></a></h3>
 <p>推定した電気角に加算する角度オフセットを指定します。次の補正に使用します。</p>
 <ul class="simple">
-<li><p>Hallセンサの取り付けオフセット</p></li>
+<li><p>ホールセンサの取り付け角度(位置)オフセット</p></li>
 <li><p>モータの相合わせ</p></li>
 <li><p>システム固有の角度校正</p></li>
 </ul>
@@ -220,8 +217,8 @@ C_{maximum} = \frac{0.25}{T_{inner}}
 <p><span class="math notranslate nohighlight">\(T_{inner}\)</span> はInnerループ周期（秒）です。値を大きくすると速度を0にするまでの時間が長くなり、小さくすると停止検出が速くなります。Innerループ周期を変更した場合は、このパラメータも見直してください。</p>
 </section>
 </section>
-<section id="id3">
-<h2>速度計算<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<section id="id4">
+<h2>速度計算<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>Hall Sensorミドルウェアは3種類の速度計算方式をサポートします。方式によって応答速度と出力の滑らかさのバランスが異なります。</p>
 <section id="speed-calculation-method">
 <h3>Speed Calculation Method<a class="headerlink" href="#speed-calculation-method" title="Link to this heading"></a></h3>
@@ -248,7 +245,7 @@ C_{maximum} = \frac{0.25}{T_{inner}}
 0.0 \leq D_{mix} \leq 1.0
 \]</div>
 <p>偏差比がしきい値を超えると、重みは応答の速い速度推定側に移ります。値を低くすると2つの推定値の差に早く反応し、高くすると差が大きくなるまで滑らかな推定値を重視します。</p>
-<p>初期値は<code class="docutils literal notranslate"><span class="pre">0.1</span></code>です。加速時や負荷変化時の速度リップルと応答を観察しながら調整してください。</p>
+<p>初期値は<code class="docutils literal notranslate"><span class="pre">0.1</span></code>です。加速時や負荷変化時の速度リップルと応答を確認しながら調整してください。</p>
 </section>
 <section id="speed-mixing-threshold-rad-s">
 <h3>Speed Mixing Threshold [rad/s]<a class="headerlink" href="#speed-mixing-threshold-rad-s" title="Link to this heading"></a></h3>
@@ -256,6 +253,12 @@ C_{maximum} = \frac{0.25}{T_{inner}}
 <p>このしきい値を超えると、より精度の高い速度推定値を重視するよう重みが急速に変化します。その速度でのHall遷移サンプリング周波数が速度制御帯域から十分に離れるよう設定してください。</p>
 <p>FSP設定の初期値は<code class="docutils literal notranslate"><span class="pre">100.0</span> <span class="pre">rad/s</span></code>です。値を大きくすると、より広い速度範囲で応答の速い推定値の影響が強くなります。値を小さくすると、より低い速度から滑らかな推定値を重視します。</p>
 </section>
+</section>
+<section id="id5">
+<h2>固定小数点実装<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>上記のパラメータは、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> と組み合わせて使用する固定小数点実装 <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code> にも適用されます。</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___h_a_l_l___f_i_x_e_d.html">Motor Sensor Hall固定小数点ミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code>) のFSPドキュメント</a></p>
+<p>Hall Sensorには固有のQ形式設定はありません。速度混合のしきい値は同じ単位で入力し、<a class="reference internal" href="param_setting_pm_foc.html"><span class="std std-doc">Motor PM FOCの固定小数点設定</span></a>で定義するper-unit基準を使って、内部でper-unitのQ形式値に変換されます。</p>
 </section>
 </section>
 

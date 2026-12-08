@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -160,8 +157,8 @@
 </ul>
 <p>設定プロパティの全項目、選択肢、初期値については、FSPドキュメントを参照してください。</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___h_f_i.html">Motor Sensor BEMF+HFIのFSPドキュメント</a></p></li>
-<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">Motor Sensor AFOのFSPドキュメント</a></p></li>
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___h_f_i.html">Motor Sensor BEMF+HFIのFSPドキュメント</a></p></li>
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">Motor Sensor AFOのFSPドキュメント</a></p></li>
 </ul>
 <p>対象のモータとインバータに合わせる際は、該当するRAMPプロジェクトの設定を出発点として使用してください。</p>
 <section id="id1">
@@ -184,7 +181,7 @@
 <section id="timeout-count">
 <h3>Timeout Count<a class="headerlink" href="#timeout-count" title="Link to this heading"></a></h3>
 <p>極性判定または角度推定が完了しない場合に、初期位置検出を失敗と判定するまでの制御周期数です。</p>
-<p><strong>Initial Position Detection Time</strong> より十分に長い値を設定してください。タイムアウトするとSensorインスタンスが極性または位置検出の失敗を通知し、Motor PM FOCがモータを停止してControlインスタンスにエラーを通知します。詳細は<a class="reference internal" href="../middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">Sensor BEMF+HFIミドルウェア</span></a>を参照してください。</p>
+<p><strong>Initial Position Detection Time</strong> より十分に長い値を設定してください。タイムアウトするとSensorインスタンスが極性または位置検出の失敗を通知し、Motor PM FOCがモータを停止してControlインスタンスにエラーを通知します。詳細は<a class="reference internal" href="../middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">Motor Sensor BEMF+HFIミドルウェア</span></a>を参照してください。</p>
 </section>
 </section>
 <section id="id3">

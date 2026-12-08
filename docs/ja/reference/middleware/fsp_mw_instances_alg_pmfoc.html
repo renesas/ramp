@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -145,7 +142,7 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="motor-pm-foc">
 <h1>Motor PM FOCミドルウェア<a class="headerlink" href="#motor-pm-foc" title="Link to this heading"></a></h1>
-<p><strong>Motor PM FOCミドルウェア</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) は、永久磁石モータのベクトル制御を行うRAMP Motor Algorithmインスタンスです。PM FOCのInner・Outerループを備え、回転子フィードバックとハードウェアアクセスには個別のSensorおよびHAL Driverインスタンスを使用します。</p>
+<p><strong>Motor PM FOCミドルウェア</strong> (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) は、永久磁石モータのベクトル制御を行うRAMP Motor Algorithmインスタンスです。同じアルゴリズムの固定小数点実装 <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> も利用できます。PM FOCのInner・Outerループを備え、回転子フィードバックとハードウェアアクセスには個別のSensorおよびHAL Driverインスタンスを使用します。</p>
 <p>このページでは、次の内容を説明します。</p>
 <ul class="simple">
 <li><p>Motor PM FOCミドルウェアをFSPプロジェクトに統合、設定する方法</p></li>
@@ -154,7 +151,8 @@
 <section id="api">
 <h2>統合とAPIリファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>をFSPプロジェクトに統合する方法やAPIの詳細については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">FSPドキュメントのMotor PM FOCミドルウェア</a>を参照してください。</p>
-<p>APIの正式なリファレンスはFSPドキュメントです。このページでは、モータ制御の観点から各機能を説明します。</p>
+<p>固定小数点実装については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c___f_i_x_e_d.html">FSPドキュメントのMotor PM FOC固定小数点ミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>)</a>を参照してください。</p>
+<p>これらのページをAPIの正式なリファレンスとして使用してください。このページでは、モータ制御の観点から各機能を説明します。</p>
 </section>
 <section id="ramp">
 <h2>他のRAMPミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
@@ -182,7 +180,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -200,7 +198,7 @@
 </section>
 <section id="hal-driver">
 <h3>HAL Driver<a class="headerlink" href="#hal-driver" title="Link to this heading"></a></h3>
-<p>HAL Driverは相電流とDCバス電圧を測定し、設定されたFSP ADCおよびタイマー周辺機能を通じて、PM FOCの電圧またはデューティ指令を出力します。</p>
+<p>HAL Driverは相電流と母線電圧を測定し、設定されたFSP ADCおよびタイマー周辺機能を通じて、PM FOCの電圧またはデューティ指令を出力します。</p>
 </section>
 <section id="tuner">
 <h3>Tuner<a class="headerlink" href="#tuner" title="Link to this heading"></a></h3>
@@ -216,19 +214,19 @@
 <li><p><strong>Innerループ</strong>は、モータ電流を制御し、PWM生成に使用する電圧指令を出力します。</p></li>
 </ul>
 <p>位置・速度フィードバックは選択されたRAMP Sensorインスタンスから取得します。電流・電圧の測定とPWM出力は、RAMP HAL Driverを通じて行います。</p>
-<figure class="align-center" id="id7">
+<figure class="align-center" id="id8">
 <img alt="PM FOC Outer・Innerループ、Sensor、HAL Driverの高レベル構成" src="../../../_images/pm_foc_overall_block_diagram.png" />
 <figcaption>
-<p><span class="caption-text">PM FOC制御の高レベル構成とSensorおよびHAL Driverインスタンスとの接続。</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+<p><span class="caption-text">PM FOC制御の高レベル構成とSensorおよびHAL Driverインスタンスとの接続。</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="outer">
 <h2>Outerループ<a class="headerlink" href="#outer" title="Link to this heading"></a></h2>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id9">
 <img alt="PM FOCOuterループの構成" src="../../../_images/outer_loop.png" />
 <figcaption>
-<p><span class="caption-text">PM FOCOuterループの高レベル構成と各インターフェース。</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+<p><span class="caption-text">PM FOC Outerループの構成と各インターフェース。</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>Outerループは選択された制御目標を処理し、Innerループで使用する電流指令を生成します。速度制御モードでは、速度指令と選択されたSensorインスタンスから取得した測定または推定速度を比較します。</p>
@@ -241,10 +239,10 @@
 </section>
 <section id="inner">
 <h2>Innerループ<a class="headerlink" href="#inner" title="Link to this heading"></a></h2>
-<figure class="align-center" id="id9">
+<figure class="align-center" id="id10">
 <img alt="PM FOCInnerループの構成" src="../../../_images/inner_loop.png" />
 <figcaption>
-<p><span class="caption-text">PM FOCInnerループの高レベル構成と各インターフェース。</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+<p><span class="caption-text">PM FOC Innerループの構成と各インターフェース。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <p>InnerループはPM FOCの最速の制御ループで、PWM制御周期または設定された間引き周期で実行されます。</p>
@@ -265,9 +263,9 @@
 <h3>制御ループ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_CurrentControl.html"><span class="std std-doc">電流制御</span></a>
-Innerループのd軸・q軸PI電流コントローラーと、電流指令、測定電流、電圧指令の関係を説明します。</p></li>
+Innerループのd軸・q軸PI電流コントローラと、電流指令、測定電流、電圧指令の関係を説明します。</p></li>
 <li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_SpeedControl.html"><span class="std std-doc">速度制御</span></a>
-速度偏差をトルク生成電流指令に変換するOuterループのPI速度コントローラーを説明します。</p></li>
+速度偏差をトルク生成電流指令に変換するOuterループのPI速度コントローラを説明します。</p></li>
 </ul>
 </section>
 <section id="id4">
@@ -275,7 +273,7 @@ Innerループのd軸・q軸PI電流コントローラーと、電流指令、�
 <ul class="simple">
 <li><p><a class="reference internal" href="../algorithms/Algorithm_PMSM_DecouplingControl.html"><span class="std std-doc">非干渉制御</span></a>
 d軸とq軸の干渉を抑え、電流制御の応答を改善するフィードフォワード電圧項を説明します。</p></li>
-<li><p><a class="reference internal" href="../algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">サンプル遅延補償</span></a>
+<li><p><a class="reference internal" href="../algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">サンプルディレイ補償</span></a>
 測定、指令計算、PWM出力の間に生じる遅延を補償する角度進みを説明します。</p></li>
 <li><p><a class="reference internal" href="../algorithms/Algorithm_Deadtime_Compensation.html"><span class="std std-doc">電圧誤差補償</span></a>
 インバータのデッドタイムやスイッチング素子の特性によって生じる電圧誤差の補償を説明します。</p></li>
@@ -294,6 +292,17 @@ d軸とq軸の干渉を抑え、電流制御の応答を改善するフィード
 <section id="id6">
 <h2>設定とパラメータ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <p>PM FOCの設定については、<a class="reference internal" href="../parameters/param_setting_pm_foc.html"><span class="std std-doc">PM FOCパラメータリファレンス</span></a>を参照してください。</p>
+</section>
+<section id="id7">
+<h2>固定小数点実装<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>固定小数点ミドルウェア <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> は、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code> と同じPM FOC制御構造を実装します。このページで説明したInner・Outerループ、制御モード、MTPA、弱め磁束制御、サンプルディレイ補償、電圧誤差補償、速度オブザーバ、および2つのSensorスロットは、どちらの実装にも適用されます。API関数名には <code class="docutils literal notranslate"><span class="pre">RM_MOTOR_PM_FOC_FIXED_</span></code> の接頭辞が付きます。</p>
+<p>ビルドと設定には次の違いがあります。</p>
+<ul class="simple">
+<li><p><strong>ビルド</strong>: 固定小数点ライブラリは <code class="docutils literal notranslate"><span class="pre">CCAL_QINT</span></code> を定義してビルドします。<code class="docutils literal notranslate"><span class="pre">CCAL_FLOAT</span></code> を定義するビルドとは組み合わせられません。</p></li>
+<li><p><strong>Sensorインスタンス</strong>: 固定小数点Sensor <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code> または <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_hall_fixed</span></code> を使用します。AFOおよびBEMF+HFI Sensorには固定小数点実装がありません。</p></li>
+<li><p><strong>数値表現</strong>: 内部信号はper-unitのQ形式値を使用します。per-unit基準量とPIゲインのQ形式は、FSPプロパティの<strong>Fixed-point Configuration</strong>カテゴリで設定します。モータおよび設計パラメータは物理単位で入力し、コード生成時に変換されます。</p></li>
+</ul>
+<p>固定小数点設定の詳細は、<a class="reference internal" href="../parameters/param_setting_pm_foc.html"><span class="std std-doc">PM FOCパラメータリファレンス</span></a>および<a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">固定小数点Q形式設定</span></a>を参照してください。</p>
 </section>
 </section>
 

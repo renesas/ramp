@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>オンボードデバッガー、配線、測定 &mdash; RAMP Documentation</title>
+  <title>オンボードデバッガ、配線、測定 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="サンプルプロジェクト共通アプリケーション層" href="../application_layer/application_common.html" />
+    <link rel="next" title="固定小数点Q形式の設定" href="../pmfoc_fixedpoint_q_format_manual.html" />
     <link rel="prev" title="キットの接続例" href="hw_env_06_connection_example.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -85,35 +85,34 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="index.html">ハードウェアリファレンス</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">MCKハードウェア環境</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">共通ハードウェア機器</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード RA2T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード RA4T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード RA6T2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード RA6T3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード RA8T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード RA8T2</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">ハードウェア環境の設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">RA2T1 CPUボードの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードの設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_06_connection_example.html">キットの接続例</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">オンボードデバッガー、配線、測定</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">オンボードデバッガ、配線、測定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#id1">すべてのキットに共通</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#cpu">対象CPUボード</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -138,8 +137,8 @@
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
-          <li class="breadcrumb-item"><a href="index.html">ハードウェアリファレンス</a></li>
-      <li class="breadcrumb-item active">オンボードデバッガー、配線、測定</li>
+          <li class="breadcrumb-item"><a href="index.html">MCKハードウェア環境</a></li>
+      <li class="breadcrumb-item active">オンボードデバッガ、配線、測定</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -149,33 +148,45 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>オンボードデバッガー、配線、測定<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>オンボードデバッガ、配線、測定<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
-<h2>オンボードデバッガー<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p>RAシリーズのCPUボードにはオンボードデバッガー回路 J-Link OB (JLOB) が搭載されています。プログラムの更新にはJLOBを使用します。プログラムを更新するには、CPUボードとPCをUSBケーブルで接続してください。RAシリーズCPUボードのセットアップ図では、USBコネクターは「USB Type-C connector」または「USB connector for J-link On-board」と表示されています。</p>
+<h2>オンボードデバッガ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>RAシリーズのCPUボードにはオンボードデバッガ回路 J-Link OB (JLOB) が搭載されています。プログラムの更新にはJLOBを使用します。プログラムを更新するには、CPUボードとPCをUSBケーブルで接続してください。RAシリーズCPUボードのセットアップ図では、USBコネクターは「USB Type-C connector」または「USB connector for J-link On-board」と表示されています。</p>
 </section>
 <section id="id3">
 <h2>配線と接続<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
 <p>電源、インバータ、モータ間の配線方法を説明します。端子名は使用する機器によって異なるため、配線の前に各機器の取扱説明書を参照し、内容と仕様を確認してください。</p>
 <p>下図に電源とインバータの配線例を示します。安定化DC電源の出力端子をインバータのP端子とGND端子に接続します。極性を間違えないよう注意してください。</p>
-<p><img alt="電源とインバータの接続" src="../../../_images/image_hw_wiring_power_to_inverter.png" /></p>
-<p><em>図1 電源とインバータの接続</em></p>
+<figure class="align-center" id="id5">
+<img alt="電源とインバータの接続" src="../../../_images/image_hw_wiring_power_to_inverter.png" />
+<figcaption>
+<p><span class="caption-text">図1 電源とインバータの接続</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>下図にインバータとモータの配線例を示します。</p>
-<p><img alt="インバータとモータの接続" src="../../../_images/image_connection_inverter_to_motor.png" /></p>
-<p><em>図2 インバータとモータの接続</em></p>
+<figure class="align-center" id="id6">
+<img alt="インバータとモータの接続" src="../../../_images/image_connection_inverter_to_motor.png" />
+<figcaption>
+<p><span class="caption-text">図2 インバータとモータの接続</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id4">
 <h2>測定器の使用<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>インバータと永久磁石 (PM) モータのセンサレス制御を詳しく解析するには、次の測定器を使用できます。</p>
 <ul class="simple">
-<li><p>パワーメーター</p></li>
-<li><p>デジタルマルチメーター</p></li>
-<li><p>トルクメーター</p></li>
+<li><p>パワーメータ</p></li>
+<li><p>デジタルマルチメータ</p></li>
+<li><p>トルクメータ</p></li>
 <li><p>外部エンコーダ</p></li>
 </ul>
 <p>使用環境、必要な測定精度、目標性能に応じて適切な測定器を選択してください。</p>
-<p><img alt="評価環境のセットアップ例" src="../../../_images/image_measuring_instrument.png" /></p>
-<p><em>図3 評価環境のセットアップ例</em></p>
+<figure class="align-center" id="id7">
+<img alt="評価環境のセットアップ例" src="../../../_images/image_measuring_instrument.png" />
+<figcaption>
+<p><span class="caption-text">図3 評価環境のセットアップ例</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 
@@ -184,7 +195,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="hw_env_06_connection_example.html" class="btn btn-neutral float-left" title="キットの接続例" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../application_layer/application_common.html" class="btn btn-neutral float-right" title="サンプルプロジェクト共通アプリケーション層" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../pmfoc_fixedpoint_q_format_manual.html" class="btn btn-neutral float-right" title="固定小数点Q形式の設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

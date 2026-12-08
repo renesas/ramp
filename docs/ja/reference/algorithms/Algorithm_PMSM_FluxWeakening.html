@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>弱め界磁制御 &mdash; RAMP Documentation</title>
+  <title>弱め磁束制御 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">弱め界磁制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -143,7 +140,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-      <li class="breadcrumb-item active">弱め界磁制御</li>
+      <li class="breadcrumb-item active">弱め磁束制御</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -153,21 +150,21 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>弱め界磁制御<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>弱め磁束制御<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>永久磁石モータの速度が上がると、誘起電圧は電気角速度と磁束に比例して大きくなります。高速域では、モータが必要とする電圧が、DC母線電圧からインバータが生成できる最大電圧に近づく場合があります。</p>
-<p>弱め界磁制御では、負のd軸電流指令を与えて有効磁束を弱め、誘起電圧を低下させることで使用可能な速度範囲を広げます。これにより、高速域でトルクの発生やモータの加速に必要なq軸電流のための電圧余裕を確保します。</p>
+<p>弱め磁束制御では、負のd軸電流指令を与えて有効磁束を弱め、誘起電圧を低下させることで使用可能な速度範囲を広げます。これにより、高速域でトルクの発生やモータの加速に必要なq軸電流のための電圧余裕を確保します。</p>
 <figure class="align-center" id="id6">
-<img alt="弱め界磁制御の有無によるモータトルクと速度の関係" src="../../../_images/flux_weakening_torque_speed.png" />
+<img alt="弱め磁束制御の有無によるモータトルクと速度の関係" src="../../../_images/flux_weakening_torque_speed.png" />
 <figcaption>
-<p><span class="caption-text">弱め界磁制御の有無による、モータが発生できるトルクと速度の関係</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+<p><span class="caption-text">図1 弱め磁束制御の有無による、モータが発生できるトルクと速度の関係</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
 <section id="id3">
 <h2>制御動作<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>弱め界磁制御は、モータ動作中に利用可能な電圧余裕を監視します。利用可能なインバータ電圧に対してモータ速度が高くなると、d軸電流指令を負方向に調整します。</p>
+<p>弱め磁束制御は、モータ動作中に利用可能な電圧余裕を監視します。利用可能なインバータ電圧に対してモータ速度が高くなると、d軸電流指令を負方向に調整します。</p>
 <p>制御の流れは次のとおりです。</p>
 <ol class="arabic simple">
 <li><p>制御機能がモータ制御演算に使用できる最大電圧を求めます。</p></li>
@@ -176,7 +173,7 @@
 <li><p>負のd軸電流によって誘起電圧を下げ、電圧飽和を防ぎます。</p></li>
 <li><p>回復した電圧余裕を使い、インバータの制限内で加速とトルク発生に必要なq軸電流指令を増やせるようにします。</p></li>
 </ol>
-<p>電圧余裕が十分な場合、弱め界磁は不要であり、この目的でd軸電流指令を調整しません。</p>
+<p>電圧余裕が十分な場合、弱め磁束は不要であり、この目的でd軸電流指令を調整しません。</p>
 </section>
 <section id="id4">
 <h2>誘起電圧の上限<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -201,7 +198,7 @@ I_a = \sqrt{I_d^2 + I_q^2}
 </section>
 <section id="d">
 <h2>d軸電流指令<a class="headerlink" href="#d" title="Link to this heading"></a></h2>
-<p>弱め界磁が必要な場合、利用可能な誘起電圧の上限とPMモータのパラメータから、負のd軸電流指令を次式で求めます。</p>
+<p>弱め磁束が必要な場合、利用可能な誘起電圧の上限とPMモータのパラメータから、負のd軸電流指令を次式で求めます。</p>
 <div class="math notranslate nohighlight">
 \[
 I_d^* =
@@ -222,8 +219,8 @@ I_d^* =
 </section>
 <section id="id5">
 <h2>動作範囲への影響<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>電圧制限に達しない速度域では弱め界磁は不要であり、有効磁束を弱めずにトルクを発生できます。</p>
-<p>定格速度を超える領域では、利用可能なインバータ電圧によって発生可能なトルクが制限されます。弱め界磁制御によって高速域の動作範囲を広げられますが、速度が上がるにつれて最大トルクは低下します。</p>
+<p>電圧制限に達しない速度域では弱め磁束は不要であり、有効磁束を弱めずにトルクを発生できます。</p>
+<p>定格速度を超える領域では、利用可能なインバータ電圧によって発生可能なトルクが制限されます。弱め磁束制御によって高速域の動作範囲を広げられますが、速度が上がるにつれて最大トルクは低下します。</p>
 </section>
 </section>
 

@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="Motor HAL Driverパラメータ設定ガイダンス" href="param_setting_hal_driver.html" />
-    <link rel="prev" title="120度通電センサレスモジュールのパラメータ一覧" href="param_setting_120deg_sensorless.html" />
+    <link rel="prev" title="Motor 120-degree Sensorlessパラメータ設定ガイド" href="param_setting_120deg_sensorless.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -85,14 +85,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -111,10 +110,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -173,7 +170,7 @@
 <section id="id1">
 <h2>接続するインスタンス<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>FSP Configuratorのスタックで、必須のMotor Algorithmインスタンスと、任意のTrajectoryインスタンスをMotor Controlに接続します。Motor Algorithmが接続されていない場合、Controlインスタンスを開くことはできません。</p>
-<p>Trajectoryを追加すると、アプリケーションはControlインスタンスを通じて目標値を設定し、速度指令はTrajectoryによってランプ状に変化します。Trajectoryを使用しない場合は、アプリケーションが設定した速度指令が直接使われます。Linear Trajectoryの設定ページは<a class="reference internal" href="../../pending.html"><span class="std std-doc">翻訳Pending一覧</span></a>から英語版を参照してください。</p>
+<p>Trajectoryを追加すると、アプリケーションはControlインスタンスを通じて目標値を設定し、速度指令はTrajectoryによってランプ状に変化します。Trajectoryを使用しない場合は、アプリケーションが設定した速度指令が直接使われます。<a class="reference internal" href="param_setting_trajectory_linear.html"><span class="std std-doc">Linear Trajectoryのパラメータ設定</span></a>を参照してください。</p>
 </section>
 </section>
 
@@ -181,7 +178,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="param_setting_120deg_sensorless.html" class="btn btn-neutral float-left" title="120度通電センサレスモジュールのパラメータ一覧" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="param_setting_120deg_sensorless.html" class="btn btn-neutral float-left" title="Motor 120-degree Sensorlessパラメータ設定ガイド" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="param_setting_hal_driver.html" class="btn btn-neutral float-right" title="Motor HAL Driverパラメータ設定ガイダンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

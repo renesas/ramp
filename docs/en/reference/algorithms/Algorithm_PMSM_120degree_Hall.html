@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -160,8 +159,12 @@
 <section id="rotor-position-detection-with-hall-sensors">
 <h2>Rotor Position Detection with Hall Sensors<a class="headerlink" href="#rotor-position-detection-with-hall-sensors" title="Link to this heading"></a></h2>
 <p>The Hall sensors are installed 120 degrees apart. Their outputs switch between High and Low according to the rotor magnetic pole position. The combination of HU, HV, and HW identifies one of six rotor-position sectors, each spanning 60 degrees. The commutation pattern is updated whenever a Hall signal changes.</p>
-<p><img alt="Hall sensor placement and example output signals" src="../../../_images/hall120_hall_pattern.png" /></p>
-<p><em>Figure 1. Hall sensor placement and example output signals</em></p>
+<figure class="align-center" id="id1">
+<img alt="Hall sensor placement and example output signals" src="../../../_images/hall120_hall_pattern.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1. Hall sensor placement and example output signals</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The following table shows the clockwise (CW) example in the reference document. One positive phase and one negative phase are energized in each pattern. The patterns advance from Hall pattern 1 through Hall pattern 6.</p>
 <table class="docutils align-default">
 <thead>
@@ -219,8 +222,12 @@
 </tbody>
 </table>
 <p>The correspondence between Hall signals and phase conduction must match the motor wiring and sensor placement. The table above is the CW example shown in the reference document.</p>
-<p><img alt="Hall signals and commutation patterns during CW rotation" src="../../../_images/hall120_commutation_cw.png" /></p>
-<p><em>Figure 2. Relationship between Hall signals and phase conduction patterns during CW rotation</em></p>
+<figure class="align-center" id="id2">
+<img alt="Hall signals and commutation patterns during CW rotation" src="../../../_images/hall120_commutation_cw.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2. Relationship between Hall signals and phase conduction patterns during CW rotation</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="speed-detection">
 <h2>Speed Detection<a class="headerlink" href="#speed-detection" title="Link to this heading"></a></h2>
@@ -228,8 +235,12 @@
 <div class="math notranslate nohighlight">
 \[\omega = \frac{2\pi f_{cnt}}{\Delta C}\]</div>
 <p>The six-interval measurement provides the timer-count difference for one electrical revolution.</p>
-<p><img alt="Rotation-speed measurement from Hall signals" src="../../../_images/hall120_speed_measurement.png" /></p>
-<p><em>Figure 3. Speed calculation using Hall-signal captures and the timer-count difference</em></p>
+<figure class="align-center" id="id3">
+<img alt="Rotation-speed measurement from Hall signals" src="../../../_images/hall120_speed_measurement.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3. Speed calculation using Hall-signal captures and the timer-count difference</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="speed-pi-control">
 <h2>Speed PI Control<a class="headerlink" href="#speed-pi-control" title="Link to this heading"></a></h2>
@@ -243,23 +254,39 @@
 <p>PWM controls the average motor voltage by varying the duty ratio of the switching pulses. For an ON time <span class="math notranslate nohighlight">\(T_{ON}\)</span> and an OFF time <span class="math notranslate nohighlight">\(T_{OFF}\)</span>, the duty ratio is:</p>
 <div class="math notranslate nohighlight">
 \[\mathrm{Duty} = \frac{T_{ON}}{T_{ON} + T_{OFF}} \times 100\%\]</div>
-<p><img alt="PWM duty and average voltage" src="../../../_images/hall120_pwm_duty.png" /></p>
-<p><em>Figure 4. Average-voltage control by PWM duty</em></p>
+<figure class="align-center" id="id4">
+<img alt="PWM duty and average voltage" src="../../../_images/hall120_pwm_duty.png" />
+<figcaption>
+<p><span class="caption-text">Figure 4. Average-voltage control by PWM duty</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The modulation factor <span class="math notranslate nohighlight">\(m\)</span> is defined using the voltage command <span class="math notranslate nohighlight">\(V\)</span> and the inverter bus voltage <span class="math notranslate nohighlight">\(E\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[m = \frac{V}{E}\]</div>
 <p>The modulation factor is applied to the register setting that determines PWM duty. The sample software uses first-60-degree chopping to control output voltage and speed. The reference document shows both non-complementary and complementary output waveforms.</p>
-<p><img alt="Non-complementary first-60-degree chopping waveform" src="../../../_images/hall120_pwm_non_complementary.png" /></p>
-<p><em>Figure 5. Output waveform for non-complementary first-60-degree chopping</em></p>
-<p><img alt="Complementary first-60-degree chopping waveform" src="../../../_images/hall120_pwm_complementary.png" /></p>
-<p><em>Figure 6. Output waveform for complementary first-60-degree chopping</em></p>
+<figure class="align-center" id="id5">
+<img alt="Non-complementary first-60-degree chopping waveform" src="../../../_images/hall120_pwm_non_complementary.png" />
+<figcaption>
+<p><span class="caption-text">Figure 5. Output waveform for non-complementary first-60-degree chopping</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<img alt="Complementary first-60-degree chopping waveform" src="../../../_images/hall120_pwm_complementary.png" />
+<figcaption>
+<p><span class="caption-text">Figure 6. Output waveform for complementary first-60-degree chopping</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="start-up-method">
 <h2>Start-Up Method<a class="headerlink" href="#start-up-method" title="Link to this heading"></a></h2>
 <p>With 120-degree Hall-sensor commutation, the Hall signals identify the rotor position while the motor is stopped, so the start-up commutation pattern can be determined. However, speed PI control requires timer data covering one electrical revolution (<span class="math notranslate nohighlight">\(2\pi\)</span> radians).</p>
 <p>At start-up, the motor is therefore driven open-loop with a constant voltage until the required timer data has been acquired. The controller then changes from INIT to BOOT for constant-voltage operation and enters DRIVE to start speed PI control after the detected speed reaches the minimum-speed threshold. In the sample software, constant-voltage start-up is performed in <code class="docutils literal notranslate"><span class="pre">MOTOR_120_CONTROL_RUN_MODE_BOOT</span></code>.</p>
-<p><img alt="Start-up sequence for Hall-sensor control" src="../../../_images/hall120_startup_sequence.png" /></p>
-<p><em>Figure 7. INIT, BOOT, and DRIVE states and the start of speed control</em></p>
+<figure class="align-center" id="id7">
+<img alt="Start-up sequence for Hall-sensor control" src="../../../_images/hall120_startup_sequence.png" />
+<figcaption>
+<p><span class="caption-text">Figure 7. INIT, BOOT, and DRIVE states and the start of speed control</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 

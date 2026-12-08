@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ハードウェアリファレンス &mdash; RAMP Documentation</title>
+  <title>MCKハードウェア環境 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="共通ハードウェア機器" href="hw_env_01_common_hardware.html" />
-    <link rel="prev" title="PMFOC固定小数点Q形式設定マニュアル" href="../pmfoc_fixedpoint_q_format_manual.html" />
+    <link rel="prev" title="変数名規約" href="../signal_conventions.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -85,35 +85,34 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">ハードウェアリファレンス</a><ul>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">MCKハードウェア環境</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">共通ハードウェア機器</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード RA2T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード RA4T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード RA6T2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード RA6T3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード RA8T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード RA8T2</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">ハードウェア環境の設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">RA2T1 CPUボードの設定</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードのセットアップ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードの設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_06_connection_example.html">キットの接続例</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">オンボードデバッガー、配線、測定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">オンボードデバッガ、配線、測定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">すべてのキットに共通</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cpu">対象CPUボード</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -138,7 +137,7 @@
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
-      <li class="breadcrumb-item active">ハードウェアリファレンス</li>
+      <li class="breadcrumb-item active">MCKハードウェア環境</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -147,36 +146,64 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>ハードウェアリファレンス<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<p>対応するCPUボード、モータ制御キット、接続方法、測定器、およびハードウェア環境の設定を確認できます。</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="mck">
+<h1>MCKハードウェア環境<a class="headerlink" href="#mck" title="Link to this heading"></a></h1>
+<p>RAMPサンプルプロジェクトで使用するハードウェアを準備するため、共通機器、対象CPUボード、電源、モータ、インバータ、キットの接続方法を確認してください。各サンプルプロジェクトから、対象となるページを参照できます。</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_01_common_hardware.html">共通ハードウェア機器</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">ハードウェア環境の設定</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">RA2T1 CPUボードの設定</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードのセットアップ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードのセットアップ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードのセットアップ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードのセットアップ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_06_connection_example.html">キットの接続例</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">オンボードデバッガー、配線、測定</a></li>
-</ul>
 </div>
+<section id="id1">
+<h2>すべてのキットに共通<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="hw_env_01_common_hardware.html"><span class="std std-doc">共通ハードウェア機器</span></a></p></li>
+<li><p><a class="reference internal" href="hw_env_04_configuring_hw_environment.html"><span class="std std-doc">ハードウェア環境の構成</span></a>: 電源、モータ、負荷、インバータ</p></li>
+<li><p><a class="reference internal" href="hw_env_06_connection_example.html"><span class="std std-doc">キットの接続例</span></a></p></li>
+<li><p><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html"><span class="std std-doc">オンボードデバッガ</span></a></p></li>
+</ul>
+</section>
+<section id="cpu">
+<h2>対象CPUボード<a class="headerlink" href="#cpu" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>デバイス</p></th>
+<th class="head"><p>対象CPUボード</p></th>
+<th class="head"><p>ボードのセットアップ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RA2T1</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html"><span class="std std-doc">RA2T1 CPUボードのセットアップ</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>RA4T1</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html"><span class="std std-doc">RA4T1 CPUボードのセットアップ</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>RA6T2</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html"><span class="std std-doc">RA6T2 CPUボードのセットアップ</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>RA6T3</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html"><span class="std std-doc">RA6T3 CPUボードのセットアップ</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>RA8T1</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html"><span class="std std-doc">RA8T1 CPUボードのセットアップ</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>RA8T2</p></td>
+<td><p><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html"><span class="std std-doc">対象CPUボード</span></a></p></td>
+<td><p><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html"><span class="std std-doc">RA8T2 CPUボードのセットアップ</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../pmfoc_fixedpoint_q_format_manual.html" class="btn btn-neutral float-left" title="PMFOC固定小数点Q形式設定マニュアル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../signal_conventions.html" class="btn btn-neutral float-left" title="変数名規約" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="hw_env_01_common_hardware.html" class="btn btn-neutral float-right" title="共通ハードウェア機器" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

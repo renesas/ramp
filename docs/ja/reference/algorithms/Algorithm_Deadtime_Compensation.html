@@ -29,7 +29,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="ホールセンサを使用した120度通電制御" href="Algorithm_PMSM_120degree_Hall.html" />
+    <link rel="next" title="ホールセンサ付き120度通電制御" href="Algorithm_PMSM_120degree_Hall.html" />
     <link rel="prev" title="1シャント電流検出" href="Algorithm_1shunt.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -85,20 +85,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -106,16 +105,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -154,8 +151,12 @@
 <h1>電圧誤差補償<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p>電圧PWMインバータでは、上下アームのスイッチング素子が同時にオンして短絡するのを防ぐため、両方の素子を同時にオフにするデッドタイムを設定します。そのため、電圧指令値とモータに実際に印加される電圧との間に誤差が生じ、制御精度が低下します。この誤差を低減するために電圧誤差補償を行います。</p>
 <p>電圧誤差は、電流（方向と大きさ）、デッドタイム、使用するパワー素子のスイッチング特性に依存し、下図のような特性を持ちます。電流に応じて、電圧指令値に電圧誤差と逆のパターンを適用することで補償します。</p>
-<p><img alt="電流による電圧誤差の変化例" src="../../../_images/pwm_deadtime_comp.png" /></p>
-<p><em>図1 電流による電圧誤差の変化例</em></p>
+<figure class="align-center" id="id2">
+<img alt="電流による電圧誤差の変化例" src="../../../_images/pwm_deadtime_comp.png" />
+<figcaption>
+<p><span class="caption-text">図1 電流による電圧誤差の変化例</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 
 
@@ -163,7 +164,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="Algorithm_1shunt.html" class="btn btn-neutral float-left" title="1シャント電流検出" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Algorithm_PMSM_120degree_Hall.html" class="btn btn-neutral float-right" title="ホールセンサを使用した120度通電制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Algorithm_PMSM_120degree_Hall.html" class="btn btn-neutral float-right" title="ホールセンサ付き120度通電制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

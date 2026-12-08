@@ -29,8 +29,6 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="トラブルシューティングガイド" href="../../troubleshooting/index.html" />
-    <link rel="prev" title="サンプルプロジェクト共通アプリケーション層" href="application_common.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -79,29 +77,9 @@
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">MCK向けアプリケーション層</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a></li>
 </ul>
 
         </div>
@@ -118,8 +96,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
-          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
       <li class="breadcrumb-item active">MCK向けアプリケーション層</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -131,16 +107,105 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="mck">
 <h1>MCK向けアプリケーション層<a class="headerlink" href="#mck" title="Link to this heading"></a></h1>
-<p><a class="reference internal" href="application_common.html"><span class="std std-doc">サンプルプロジェクト共通アプリケーション層</span></a></p>
+<p>Motor Control Kit（MCK）のサンプルプロジェクトでは、起動処理、メインループ、ボードのユーザーインターフェース（スイッチ、ポテンショメータ、LED）、Motor Control Studio（MCS）との接続に共通のアプリケーション層を使用します。浮動小数点FOC、固定小数点FOC、120度通電Hallおよびセンサレスの各プロジェクトで共通して使用され、<a class="reference internal" href="application_common.html"><span class="std std-doc">サンプルプロジェクト共通アプリケーション層</span></a>の上で動作します。</p>
+<p>このページでは、ボードからサンプルプロジェクトを操作する方法と、リセット後に有効になるユーザーインターフェースを説明します。</p>
+<section id="id1">
+<h2>ユーザーインターフェースの選択<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>モータは、次のいずれかのユーザーインターフェースから操作できます。</p>
+<ul class="simple">
+<li><p><strong>MCSツール:</strong> ICS通信プロトコルを介してMCSからコマンドを送信します。</p></li>
+<li><p><strong>ボード:</strong> キットのスイッチとポテンショメータを使用します。</p></li>
+</ul>
+<p>どちらを有効にするかは変数<code class="docutils literal notranslate"><span class="pre">com_u1_sw_userif</span></code>で決まり、MCSから設定します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>値</p></th>
+<th class="head"><p>有効なユーザーインターフェース</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>MCSツール（ICS）</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>ボード（スイッチとポテンショメータ）</p></td>
+</tr>
+</tbody>
+</table>
+<p>選択を変更すると、<a class="reference internal" href="application_common.html"><span class="std std-doc">コマンド権限</span></a>も切り替わり、選択したインターフェースだけがモータを操作できます。</p>
+<p>すべてのプロジェクトで、リセット後に有効になるのはMCSツールです。ボードのユーザーインターフェースを選択するまでは、スイッチとポテンショメータは無視されます。</p>
+</section>
+<section id="id2">
+<h2>ボードのユーザーインターフェース<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>ボードのユーザーインターフェースが有効な場合、次の操作ができます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作部</p></th>
+<th class="head"><p>機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SW1</span></code></p></td>
+<td><p>トグルスイッチ。オンで起動、オフで停止します。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VR1</span></code></p></td>
+<td><p>可変抵抗。速度指令を設定します。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SW2</span></code></p></td>
+<td><p>プッシュスイッチ。エラーをリセットします。</p></td>
+</tr>
+</tbody>
+</table>
+<p>ピンの割り当てはMCUとキットによって異なります。各サンプルプロジェクトのページを参照してください。</p>
+<section id="id3">
+<h3>起動と停止<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SW1</span></code>がオンのとき、停止中のモータが起動します。<code class="docutils literal notranslate"><span class="pre">SW1</span></code>をオフにするとモータが停止します。</p></li>
+<li><p>速度指令の絶対値が400 rpm未満の場合も、モータは停止し、起動しません。起動するには、<code class="docutils literal notranslate"><span class="pre">VR1</span></code>を操作して指令をこのしきい値より大きくしてください。</p></li>
+<li><p>120度通電アルゴリズムでは、モータが停止してから<code class="docutils literal notranslate"><span class="pre">SW1</span></code>を再びオンにしてください。モータが惰性で回転している間の早期再起動は、アルゴリズムによって禁止されません。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>速度指令<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">VR1</span></code>で速度指令を設定します。設定範囲は±2500 rpmで、指令は±2400 rpmに制限されます。指令の符号で回転方向が決まります。</p>
+</section>
+<section id="id5">
+<h3>エラーリセット<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>モータがエラー状態のときに<code class="docutils literal notranslate"><span class="pre">SW2</span></code>を押して離すと、エラーがリセットされます。120度通電プロジェクトでは、<code class="docutils literal notranslate"><span class="pre">SW1</span></code>もオフにしてください。</p>
+</section>
+<section id="led">
+<h3>LED<a class="headerlink" href="#led" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状態</p></th>
+<th class="head"><p>LED1</p></th>
+<th class="head"><p>LED2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>停止</p></td>
+<td><p>消灯</p></td>
+<td><p>消灯</p></td>
+</tr>
+<tr class="row-odd"><td><p>運転</p></td>
+<td><p>点灯</p></td>
+<td><p>消灯</p></td>
+</tr>
+<tr class="row-even"><td><p>エラー</p></td>
+<td><p>消灯</p></td>
+<td><p>点灯</p></td>
+</tr>
+</tbody>
+</table>
+<p>LED3はRA2T1ボードにのみ搭載され、これらの状態では消灯します。LEDは、MCSが有効な操作インターフェースの場合もモータの状態を示します。</p>
+</section>
+</section>
 </section>
 
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="application_common.html" class="btn btn-neutral float-left" title="サンプルプロジェクト共通アプリケーション層" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../troubleshooting/index.html" class="btn btn-neutral float-right" title="トラブルシューティングガイド" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
+          <footer>
 
   <hr/>
 

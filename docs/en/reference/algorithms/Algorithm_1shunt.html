@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -277,12 +276,18 @@ phase current can be obtained from the Kirchhoff’s current law.</p>
 </tr>
 </tbody>
 </table>
-<br>
-<p><img alt="" src="../../../_images/1shunt_image5.png" /></p>
-<div style="text-align: center;">Figure 1 Carrier Comparison Method and Timing of Current Detection with the 1-Shunt and 3-Shunt Methods</div>
-<br>
-<p><img alt="" src="../../../_images/pmsm_inv_motor.png" /></p>
-<div style="text-align: center;">Figure 2 Inverter Bus Current in the $S_1$ Period</div>
+<figure class="align-center" id="id1">
+<img alt="Current-detection timing for the carrier-comparison, 1-shunt, and 3-shunt methods" src="../../../_images/1shunt_image5.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Carrier Comparison Method and Timing of Current Detection with the 1-Shunt and 3-Shunt Methods</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<img alt="Inverter bus current during the $S_1$ period" src="../../../_images/pmsm_inv_motor.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Inverter Bus Current in the <span class="math notranslate nohighlight">\(S_1\)</span> Period</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="pulse-shift-control">
 <h2>Pulse-Shift Control<a class="headerlink" href="#pulse-shift-control" title="Link to this heading"></a></h2>
@@ -296,8 +301,12 @@ Thus, the timing of A/D conversion can be secured while the desired voltage comm
 + \bigl(\text{A/D conversion delay} + \text{sampling time}\bigr) + \text{dead time}
 \]</div>
 <p>Figure 3 shows an example of correcting a compare-match value with the pulse-shift control method. Before pulse-shift control is applied (gate signals <span class="math notranslate nohighlight">\(G_{up}\)</span>, <span class="math notranslate nohighlight">\(G_{vp}\)</span>, and <span class="math notranslate nohighlight">\(G_{wp}\)</span>), the difference between the U and V compare-match values is smaller than the minimum pulse width <span class="math notranslate nohighlight">\(\Delta\)</span>. The non-zero voltage vector period <span class="math notranslate nohighlight">\(S_1\)</span> shown in the figure is small and the current cannot be correctly detected. Therefore, the compare-match value is corrected in the first half of the carrier cycle so that the difference between U and V is corrected to be equal to the minimum pulse width <span class="math notranslate nohighlight">\(\Delta\)</span> and the <span class="math notranslate nohighlight">\(S_1\)</span> period is extended (the resultant gate signals are <span class="math notranslate nohighlight">\(G_{up}\)</span>, <span class="math notranslate nohighlight">\(G_{vp}\)</span>, and <span class="math notranslate nohighlight">\(G_{wp}\)</span>). This satisfies the condition for the minimum pulse width <span class="math notranslate nohighlight">\(\Delta\)</span>, so the current can be correctly detected in the <span class="math notranslate nohighlight">\(S_1\)</span> period. In the second half of the carrier cycle, the gate signals are generated with the compare-match value being corrected again to compensate for the correction applied in the first half so that the average voltage is kept at a desired value.</p>
-<p><img alt="" src="../../../_images/1shunt_image7.png" /></p>
-<div style="text-align: center;">Figure 3 Example of Pulse-Shift Control</div>
+<figure class="align-center" id="id3">
+<img alt="Example of pulse-shift control" src="../../../_images/1shunt_image7.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3 Example of Pulse-Shift Control</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="procedures-for-1-shunt-current-detection">
 <h2>Procedures for 1-Shunt Current Detection<a class="headerlink" href="#procedures-for-1-shunt-current-detection" title="Link to this heading"></a></h2>
@@ -314,8 +323,12 @@ implemented in this sample software. The compare-match values for the
 individual phases are compared. The phase of the largest value is
 referred to as the maximum phase, that of the middle value the middle
 phase, and that of the smallest value the minimum phase.</p>
-<p><img alt="" src="../../../_images/1shunt_image8.png" /></p>
-<div style="text-align: center;">Figure 4 Procedure for Pulse-Shift Control</div>
+<figure class="align-center" id="id4">
+<img alt="Pulse-shift control procedure" src="../../../_images/1shunt_image8.png" />
+<figcaption>
+<p><span class="caption-text">Figure 4 Procedure for Pulse-Shift Control</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="calculating-temporary-compare-match-values-for-the-individual-phases">
 <h3>1. Calculating temporary compare-match values for the individual phases<a class="headerlink" href="#calculating-temporary-compare-match-values-for-the-individual-phases" title="Link to this heading"></a></h3>
@@ -338,8 +351,12 @@ C_{u,v,w} = C_{peak} \times \left( 1.0 - M_{u,v,w} \right) + 0.5 \times \left(C_
 <section id="correcting-the-difference-between-the-minimum-and-middle-phases">
 <h3>3. Correcting the difference between the minimum and middle phases<a class="headerlink" href="#correcting-the-difference-between-the-minimum-and-middle-phases" title="Link to this heading"></a></h3>
 <p>The pulse width (difference in compare-match values) between the minimum and middle phases is obtained. If the width is smaller than the minimum pulse width, correction is applied to the minimum phase. <span class="math notranslate nohighlight">\(C_{min1}\)</span> is the compare-match value corrected in the first half of the carrier cycle and <span class="math notranslate nohighlight">\(C_{min2}\)</span> is that in the second half of the cycle. Figure 5 shows the correction applied to the minimum phase. If the obtained width is not smaller than the minimum pulse width, that is, a sufficient voltage vector period for current detection is secured, <span class="math notranslate nohighlight">\(C_{min}\)</span> is assigned to <span class="math notranslate nohighlight">\(C_{min1}\)</span> and <span class="math notranslate nohighlight">\(C_{min2}\)</span>.</p>
-<p><img alt="" src="../../../_images/1shunt_image9.png" /></p>
-<div style="text-align: center;">Figure 5 Correcting the Difference between the Minimum and Middle Phases</div>
+<figure class="align-center" id="id5">
+<img alt="Correcting the difference between the minimum and middle phases" src="../../../_images/1shunt_image9.png" />
+<figcaption>
+<p><span class="caption-text">Figure 5 Correcting the Difference between the Minimum and Middle Phases</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="correcting-the-difference-between-the-middle-and-maximum-phases">
 <h3>4. Correcting the difference between the middle and maximum phases<a class="headerlink" href="#correcting-the-difference-between-the-middle-and-maximum-phases" title="Link to this heading"></a></h3>
@@ -352,8 +369,12 @@ shows correction applied to the maximum phase. If the obtained width is
 not smaller than the minimum pulse width, that is, a sufficient voltage
 vector period for current detection is secured, <span class="math notranslate nohighlight">\(C_{max}\)</span> is assigned
 to <span class="math notranslate nohighlight">\(C_{max1}\)</span> and <span class="math notranslate nohighlight">\(C_{max2}\)</span>.</p>
-<p><img alt="" src="../../../_images/1shunt_image10.png" /></p>
-<div style="text-align: center;">Figure 6 Correcting the Difference between the Middle and Maximum Phases</div>
+<figure class="align-center" id="id6">
+<img alt="Correcting the difference between the middle and maximum phases" src="../../../_images/1shunt_image10.png" />
+<figcaption>
+<p><span class="caption-text">Figure 6 Correcting the Difference between the Middle and Maximum Phases</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="assigning-to-phases">
 <h3>5. Assigning to phases<a class="headerlink" href="#assigning-to-phases" title="Link to this heading"></a></h3>
@@ -406,8 +427,12 @@ and the delay until the start of A/D conversion,<br />
 <span class="math notranslate nohighlight">\(C_{adjust}\)</span>: Value of counting corresponding to a sufficient time to wait for the current rise time<br />
 and ringing time,<br />
 <span class="math notranslate nohighlight">\(C_{dead}\)</span>: Value to count for dead time</p>
-<p><img alt="" src="../../../_images/1shunt_image11.png" /></p>
-<div style="text-align: center;">Figure 7 Setting Timing of A/D Conversion</div>
+<figure class="align-center" id="id7">
+<img alt="A/D conversion timing" src="../../../_images/1shunt_image11.png" />
+<figcaption>
+<p><span class="caption-text">Figure 7 Setting Timing of A/D Conversion</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="setting-compare-match-values">
 <h3>7. Setting compare-match values<a class="headerlink" href="#setting-compare-match-values" title="Link to this heading"></a></h3>
@@ -472,10 +497,6 @@ peripheral function.</p>
 <td><p>GPT</p></td>
 <td><p>This handles the A/D conversion start request function in response to matches in comparison between the GTADTRA or GTADTRB register and the GTCNT counter in the GPT module.</p></td>
 </tr>
-<tr class="row-odd"><td><p>RX26T</p></td>
-<td><p>GPT</p></td>
-<td><p>This handles the A/D conversion start request function in response to matches in comparison between the GTADTRA or GTADTRB register and the GTCNT counter in the GPT module.</p></td>
-</tr>
 </tbody>
 </table>
 <ul class="simple">
@@ -498,10 +519,6 @@ peripheral function.</p>
 <td><p>ADC</p></td>
 <td><p>The extended double-trigger mode is used. In this mode, the result of the first A/D conversion through the selected channel is stored in the ADDBLDRA and ADDBLDRB registers.</p></td>
 </tr>
-<tr class="row-even"><td><p>RX26T</p></td>
-<td><p>S12ADHa</p></td>
-<td><p>The extended double-trigger mode is used. In this mode, the result of the first A/D conversion through the selected channel is stored in the ADDBLDRA and ADDBLDRB registers.</p></td>
-</tr>
 </tbody>
 </table>
 <ul class="simple">
@@ -521,10 +538,6 @@ following peripheral function.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>RA4T1, RA6T2, RA6T3, RA8T1, RA8T2</p></td>
-<td><p>GPT</p></td>
-<td><p>Triangle-wave PWM mode 3 in the GPT module is used. In this mode, the values of the GTCCRA and GTCCRB registers can be updated from temporary registers at the crests or troughs of a triangle-wave.<br>* The values output from pins change in response to matches in comparison between the GTCCRA or GTCCRB register and the GTCNT register.</p></td>
-</tr>
-<tr class="row-odd"><td><p>RX26T</p></td>
 <td><p>GPT</p></td>
 <td><p>Triangle-wave PWM mode 3 in the GPT module is used. In this mode, the values of the GTCCRA and GTCCRB registers can be updated from temporary registers at the crests or troughs of a triangle-wave.<br>* The values output from pins change in response to matches in comparison between the GTCCRA or GTCCRB register and the GTCNT register.</p></td>
 </tr>

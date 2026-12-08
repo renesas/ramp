@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -161,18 +160,34 @@
 <h2>Switching to and from the medium-to-high-speed range<a class="headerlink" href="#switching-to-and-from-the-medium-to-high-speed-range" title="Link to this heading"></a></h2>
 <p>After the motor is started, control is switched to the sensorless method (closed-loop speed control) when the speed has reached a high enough level for estimation of the inductive voltage. Note that hunting of the current and speed may occur due to a phase error when control is switched from the open-loop method to the sensorless method. Therefore, the load torque is estimated from the phase error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> and the processing for switching to sensorless control proceeds as shown in Table 1. When the sensorless control algorithm switches from the low-speed range to the medium-to-high-speed range, the state sequence is made to operate so that current fluctuations are reduced by adjusting the d-axis and q-axis current commands. On the other hand, when the speed at which the sensorless control algorithm switches from the medium-to-high-speed range to the low-speed range has been reached, operation is switched to open-loop control. The speeds for switching control during acceleration and deceleration need to be sufficiently separated so that switching does not occur frequently. These speeds can be adjusted by using parameters described later. Hunting of the current and speed at the time of switching of control can thus be reduced.</p>
 <p><strong>Table 1 Behavior of Physical Quantities in the Switching of Sensorless Control during Acceleration and Deceleration</strong></p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head text-center"><p><img alt="" src="../../../_images/pmsm_openloop_acceleration.png" /></p></th>
-<th class="head text-center"><p><img alt="" src="../../../_images/pmsm_openloop_deceleration.png" /></p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td class="text-center"><p>Acceleration</p></td>
-<td class="text-center"><p>Deceleration</p></td>
-</tr>
-</tbody>
-</table>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<figure class="align-center" id="id1">
+<img alt="Physical-quantity changes during acceleration" src="../../../_images/pmsm_openloop_acceleration.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Acceleration</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm docutils">
+<div class="sd-card-body docutils">
+<figure class="align-center" id="id2">
+<img alt="Physical-quantity changes during deceleration" src="../../../_images/pmsm_openloop_deceleration.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Deceleration</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="sensorless-control-algorithm-for-the-medium-to-high-speed-range">
 <h2>Sensorless Control Algorithm for the Medium-to-High-Speed Range<a class="headerlink" href="#sensorless-control-algorithm-for-the-medium-to-high-speed-range" title="Link to this heading"></a></h2>

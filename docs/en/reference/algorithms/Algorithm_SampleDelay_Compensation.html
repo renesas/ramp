@@ -84,7 +84,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -153,10 +152,12 @@
 <h1>Sample Delay Compensation<a class="headerlink" href="#sample-delay-compensation" title="Link to this heading"></a></h1>
 <p>To generate three-phase voltage commands for the U, V, and W phases, two-phase to three-phase conversion is performed with the angle advanced by any number of samples of the control interval from the estimated angle. This process improves the stability of control.</p>
 <p>During command calculation, the angle is continuously displaced as the motor rotation advances. This compensation function takes advantage of the fact that the command calculation time is constant to interpolate the advancing angle from the previous angular displacement.</p>
-<p><img alt="" src="../../../_images/inv_sampledelay_comp.png" /></p>
-<div align="center">
-Figure 1 Example of the Amount by which the Angle is Advanced in a PWM Carrier Cycle
-</div>
+<figure class="align-center" id="id1">
+<img alt="Example of the amount by which the angle is advanced in a PWM carrier cycle" src="../../../_images/inv_sampledelay_comp.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Example of the Amount by which the Angle is Advanced in a PWM Carrier Cycle</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 
 

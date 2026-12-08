@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -154,7 +151,7 @@
 <section id="api">
 <h2>統合と API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code> の統合方法や API の詳細については、外部の FSP API ドキュメントを参照してください。</p>
-<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___120_d_e_g___s_e_n_s_o_r_l_e_s_s___f_i_x_e_d.html">FSP ドキュメントの Motor 120-degree Sensorless ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>）</a></p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r__120_d_e_g___s_e_n_s_o_r_l_e_s_s___f_i_x_e_d.html">FSP ドキュメントの Motor 120-degree Sensorless ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code>）</a></p>
 <p>API 関数、公開データ構造、FSP Configurator のプロパティ、対応オプション、使用上の注意については、このページを正式なリファレンスとして使用してください。このページの以降のセクションでは、動作の流れと RAMP アーキテクチャ内での Motor Algorithm の役割を説明します。</p>
 </section>
 <section id="ramp">
@@ -183,7 +180,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -207,7 +204,7 @@
 <section id="id1">
 <h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>120 度通電では 3 相のうち 2 相が導通し、残る 1 相は開放されます。開放相に誘起される BEMF は、電気角 60 度ごとにモータの中性点電圧を横切ります。Motor Algorithm はこのゼロクロスを用いてローター位置を検出します。中性点電圧は、測定した 3 相の相電圧の平均として計算されます。ゼロクロスの後、測定速度から求めた時間だけ待って次の相に転流します。また、転流間の時間からモータ速度を求めます。</p>
-<p>停止中は BEMF が発生せず、低速時も小さいため、オープンループでモータを起動します。BEMF を検出できる速度に達するまで、通電パターンを強制的に順次切り替えながら、速度と電圧を上昇させます。その後、速度 PI コントローラーが速度指令値と測定速度との差に基づいて電圧を生成します。</p>
+<p>停止中は BEMF が発生せず、低速時も小さいため、オープンループでモータを起動します。BEMF を検出できる速度に達するまで、通電パターンを強制的に順次切り替えながら、速度と電圧を上昇させます。その後、速度 PI コントローラが速度指令値と測定速度との差に基づいて電圧を生成します。</p>
 </section>
 <section id="id2">
 <h2>動作状態<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -239,15 +236,15 @@
 </section>
 <section id="pi">
 <h3>速度 PI 制御と電圧制御<a class="headerlink" href="#pi" title="Link to this heading"></a></h3>
-<p>速度 PI コントローラーは電圧の大きさを生成し、最小値と最大値の範囲に制限します。HAL Driver は、通電方式として first-60-degree PWM または complementary PWM を使用し、この電圧を PWM に変換します。</p>
-<p>コントローラーと PWM による電圧制御については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_120degree_Sensorless.html"><span class="std std-doc">Sensorless 120-Degree Conduction Control</span></a>を参照してください。</p>
+<p>速度 PI コントローラは電圧の大きさを生成し、最小値と最大値の範囲に制限します。HAL Driver は、通電方式として first-60-degree PWM または complementary PWM を使用し、この電圧を PWM に変換します。</p>
+<p>コントローラと PWM による電圧制御については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_120degree_Sensorless.html"><span class="std std-doc">Sensorless 120-Degree Conduction Control</span></a>を参照してください。</p>
 </section>
 </section>
 <section id="id5">
 <h2>コマンドとモニタリング<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <section id="id6">
 <h3>停止と再起動<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>モータが停止すると、Motor Algorithm は HAL Driver を無効にし、中性点電圧が設定された停止 BEMF しきい値を下回るとクリアされる内部停止待ちフラグを設定します。このフラグは Control インスタンスから確認できません。</p>
+<p>モータが停止すると、Motor Algorithm は HAL Driver を無効にし、中性点電圧が設定された停止 BEMF しきい値を下回るとクリアされる内部停止待ちフラグを設定します。このフラグは Control インスタンスから確認できません。また、このフラグによって再起動が遅延されることはないため、モータが停止するまで新しい実行指令を出さないでください。</p>
 </section>
 <section id="id7">
 <h3>モニタリング<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
@@ -260,7 +257,7 @@
 <ul class="simple">
 <li><p>ソフトウェア過電流</p></li>
 <li><p>DC バスの過電圧および低電圧</p></li>
-<li><p>PI 速度コントローラーの動作中に検出する過速度</p></li>
+<li><p>PI 速度コントローラの動作中に検出する過速度</p></li>
 <li><p>BEMF タイムアウト: 設定時間内に BEMF の遷移が検出されない</p></li>
 <li><p>BEMF パターン異常: 検出された状態が有効な BEMF パターン遷移として認められない</p></li>
 </ul>
@@ -271,6 +268,8 @@
 <ul class="simple">
 <li><p>停止中および低速時には BEMF を検出できません。そのため、起動時には必ずローター整列と強制転流によるオープンループ動作が必要です。</p></li>
 <li><p>モータ速度は電圧で制御され、電流ループ制御はありません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CCAL_QINT</span></code> を定義してビルドするため、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code> などの浮動小数点モジュールとは同じプロジェクトで組み合わせられません。</p></li>
+<li><p>速度制御タイマーとADC割り込みは状態を共有するため、同じコアで実行し、PWMキャリア周期内にサンプリングを完了できる割り込み優先度に設定してください。</p></li>
 </ul>
 </section>
 <section id="id10">
