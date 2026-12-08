@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -154,7 +151,7 @@
 <section id="api">
 <h2>統合と API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code> の統合方法や API の詳細については、外部の FSP API ドキュメントを参照してください。</p>
-<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___120_d_e_g___h_a_l_l___f_i_x_e_d.html">FSP ドキュメントの Motor 120-degree Hall ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>）</a></p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r__120_d_e_g___h_a_l_l___f_i_x_e_d.html">FSP ドキュメントの Motor 120-degree Hall ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code>）</a></p>
 <p>API 関数、公開データ構造、FSP Configurator のプロパティ、対応オプション、使用上の注意については、このページを正式なリファレンスとして使用してください。このページの以降のセクションでは、動作の流れと RAMP アーキテクチャ内での Motor Algorithm の役割を説明します。</p>
 </section>
 <section id="ramp">
@@ -183,7 +180,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -207,7 +204,7 @@
 <section id="id1">
 <h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>Hall センサは、電気角 1 回転を 60 度ずつの 6 つのセクターに分割します。Hall エッジごとに、Motor Algorithm は回転方向に応じて新しいセクターの通電パターンを選択します。各パターンでは 3 相のうち 2 相が導通し、残る 1 相は開放されます。回転方向は速度指令の符号に従います。</p>
-<p>通電相に印加する電圧でモータ速度を制御します。起動後は、Hall エッジから測定した速度と速度指令値との差に基づき、速度 PI コントローラーが電圧を生成します。速度測定には電気角 1 回転分のデータが必要なため、起動時には一定電圧を使用します。</p>
+<p>通電相に印加する電圧でモータ速度を制御します。起動後は、Hall エッジから測定した速度と速度指令値との差に基づき、速度 PI コントローラが電圧を生成します。速度測定には電気角 1 回転分のデータが必要なため、起動時には一定電圧を使用します。</p>
 </section>
 <section id="id2">
 <h2>動作状態<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -222,7 +219,7 @@
 </section>
 <section id="drive">
 <h3>DRIVE<a class="headerlink" href="#drive" title="Link to this heading"></a></h3>
-<p>速度指令値は変化率を制限しながら指令速度に追従し、速度 PI コントローラーがモータに印加する電圧を生成します。この状態では過速度保護が有効です。</p>
+<p>速度指令値は変化率を制限しながら指令速度に追従し、速度 PI コントローラがモータに印加する電圧を生成します。この状態では過速度保護が有効です。</p>
 </section>
 </section>
 <section id="id3">
@@ -235,8 +232,8 @@
 </section>
 <section id="pi">
 <h3>速度 PI 制御と電圧制御<a class="headerlink" href="#pi" title="Link to this heading"></a></h3>
-<p>速度 PI コントローラーは電圧の大きさを生成し、最小値と最大値の範囲に制限します。HAL Driver は、通電方式として first-60-degree PWM または complementary PWM を使用し、この電圧を PWM に変換します。</p>
-<p>コントローラー、PWM による電圧制御、および一定電圧での起動については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_120degree_Hall.html"><span class="std std-doc">120-Degree Hall-Sensor Commutation Control</span></a>を参照してください。</p>
+<p>速度 PI コントローラは電圧の大きさを生成し、最小値と最大値の範囲に制限します。HAL Driver は、通電方式として first-60-degree PWM または complementary PWM を使用し、この電圧を PWM に変換します。</p>
+<p>コントローラ、PWM による電圧制御、および一定電圧での起動については、<a class="reference internal" href="../algorithms/Algorithm_PMSM_120degree_Hall.html"><span class="std std-doc">120-Degree Hall-Sensor Commutation Control</span></a>を参照してください。</p>
 </section>
 </section>
 <section id="id4">
@@ -256,7 +253,7 @@
 <ul class="simple">
 <li><p>ソフトウェア過電流</p></li>
 <li><p>DC バスの過電圧および低電圧</p></li>
-<li><p>PI 速度コントローラーの動作中に検出する過速度</p></li>
+<li><p>PI 速度コントローラの動作中に検出する過速度</p></li>
 <li><p>Hall タイムアウト: モータ動作中、設定時間内に Hall エッジが検出されない</p></li>
 <li><p>Hall パターン異常: Hall 信号を有効な通電パターンに変換できない</p></li>
 </ul>
@@ -267,6 +264,8 @@
 <ul class="simple">
 <li><p>この Motor Algorithm には 3 つの Hall センサが必要です。また、Hall 信号はモータの相配線と整合している必要があります。</p></li>
 <li><p>モータ速度は電圧で制御され、電流ループ制御はありません。</p></li>
+<li><p>3 つの Hall 外部割り込みに加えて、速度制御周期用の周期タイマーと Hall エッジ計測用のフリーランニングタイマーが必要です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CCAL_QINT</span></code> を定義してビルドするため、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code> などの浮動小数点モジュールとは同じプロジェクトで組み合わせられません。</p></li>
 </ul>
 </section>
 <section id="id9">

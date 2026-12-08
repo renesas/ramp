@@ -31,8 +31,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="弱め界磁制御" href="Algorithm_PMSM_FluxWeakening.html" />
-    <link rel="prev" title="Current Control (Inner-loop)" href="Algorithm_PMSM_CurrentControl.html" />
+    <link rel="next" title="弱め磁束制御" href="Algorithm_PMSM_FluxWeakening.html" />
+    <link rel="prev" title="電流制御 (Innerループ)" href="Algorithm_PMSM_CurrentControl.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -165,16 +162,21 @@
 \]</div>
 <p><span class="math notranslate nohighlight">\(I_d^{*}\)</span>、<span class="math notranslate nohighlight">\(I_q^{*}\)</span>: 電流指令値 (A)、<span class="math notranslate nohighlight">\(\omega\)</span>: 回転速度（電気角速度、rad/s)、<span class="math notranslate nohighlight">\(R\)</span>: モータの一次抵抗 (Ω)、<span class="math notranslate nohighlight">\(L_d\)</span>、<span class="math notranslate nohighlight">\(L_q\)</span>: モータのインダクタンス (H)、<span class="math notranslate nohighlight">\(\Psi\)</span>: モータの鎖交磁束 (Wb)</p>
 <p>算出した電圧指令値 <span class="math notranslate nohighlight">\({V_{d\_dec}}^{*}\)</span>、<span class="math notranslate nohighlight">\({V_{q\_dec}}^{*}\)</span> は、PI調節器が出力する電圧指令値 <span class="math notranslate nohighlight">\({V_d}^{*}\)</span>、<span class="math notranslate nohighlight">\({V_q}^{*}\)</span> に加算します。</p>
-<p><img alt="デカップリング制御の機能ブロック図" src="../../../_images/pmsm_foc_decoupling.png" /></p>
-<p><em>図1 デカップリング制御の機能ブロック図</em></p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../../_images/pmsm_foc_decoupling.png"><img alt="デカップリング制御の機能ブロック図" src="../../../_images/pmsm_foc_decoupling.png" style="width: 800px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">図1 デカップリング制御の機能ブロック図</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Algorithm_PMSM_CurrentControl.html" class="btn btn-neutral float-left" title="Current Control (Inner-loop)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="Algorithm_PMSM_FluxWeakening.html" class="btn btn-neutral float-right" title="弱め界磁制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="Algorithm_PMSM_CurrentControl.html" class="btn btn-neutral float-left" title="電流制御 (Innerループ)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_FluxWeakening.html" class="btn btn-neutral float-right" title="弱め磁束制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

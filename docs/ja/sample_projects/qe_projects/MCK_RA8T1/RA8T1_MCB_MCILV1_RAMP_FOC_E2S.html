@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCK_RA8T1: PMSM向けベクトル制御 &mdash; RAMP Documentation</title>
+  <title>MCK_RA8T1: 永久磁石同期モータのベクトル制御 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -29,8 +29,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="MCK_RA8T2: PMSM向けベクトル制御" href="../MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" />
-    <link rel="prev" title="MCK_RA6T3: PMSM向けベクトル制御" href="../MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html" />
+    <link rel="next" title="MCK_RA8T2: 永久磁石同期モータのベクトル制御" href="../MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" />
+    <link rel="prev" title="MCK_RA6T3: 永久磁石同期モータのベクトル制御" href="../MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -90,13 +90,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra6t2">MCK_RA6T2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra6t3">MCK_RA6T3</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#mck-ra8t1">MCK_RA8T1</a><ul class="current">
-<li class="toctree-l4 current"><a class="current reference internal" href="#">MCK_RA8T1: PMSM向けベクトル制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">MCK_RA8T1: 永久磁石同期モータのベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra8t2">MCK_RA8T2</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html">RAMPリファレンス</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../external/index.html">外部リファレンス</a></li>
@@ -120,7 +119,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../../index.html">RAMPサンプルプロジェクト</a></li>
-      <li class="breadcrumb-item active">MCK_RA8T1: PMSM向けベクトル制御</li>
+      <li class="breadcrumb-item active">MCK_RA8T1: 永久磁石同期モータのベクトル制御</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -129,10 +128,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="mck-ra8t1-pmsm">
-<h1>MCK_RA8T1: PMSM向けベクトル制御<a class="headerlink" href="#mck-ra8t1-pmsm" title="Link to this heading"></a></h1>
-<p>このサンプルプロジェクトは、RAMP (Rapidly Adaptable Motor Control Platform) を使用し、永久磁石同期モータ向けに設定可能なベクトル制御のベースラインを提供します。
-デフォルトのバリエーションは、BEMFオブザーバを使用する2シャントのセンサレス制御です。QE for Motorでインポートした後、その他の対応バリエーションやオプションを選択できます。</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="mck-ra8t1">
+<h1>MCK_RA8T1: 永久磁石同期モータのベクトル制御<a class="headerlink" href="#mck-ra8t1" title="Link to this heading"></a></h1>
+<p>このサンプルプロジェクトは、RAMP（Rapidly Adaptable Motor Control Platform）を使用して、永久磁石同期モータ向けの設定可能なベクトル制御ベースラインを提供します。デフォルトのバリアントは、BEMFオブザーバを使用する2シャントのセンサレス制御です。QE for Motorでインポートした後、その他の対応バリアントやオプションを選択できます。</p>
+<p>QE for Motorは、選択した電流検出方式（シャント）とセンサの種類に応じて、関連するRAMPインスタンスを追加、削除、または再構成し、このベースラインプロジェクトから各バリアントを生成します。詳細は<a class="reference internal" href="#id9">対応バリアントとオプション</a>を参照してください。</p>
 <section id="id1">
 <h2>プロジェクト識別情報<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
@@ -142,245 +141,314 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>代表として記載する参照構成</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCILV1_BEMF_3SHUNT_RAMP</span></code></p></td>
+<tr class="row-even"><td><p>プロジェクト名</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCB_MCILV1_RAMP_FOC_E2S</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>最小対応FSPバージョン</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">6.7.0</span></code></p></td>
+<td><p>6.7.0</p></td>
 </tr>
-<tr class="row-even"><td><p>FSPのボード選択</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">board.ra8t1mck</span></code></p></td>
+<tr class="row-even"><td><p>対象ハードウェア: MCK-RA8T1<br>(<code class="docutils literal notranslate"><span class="pre">RTK0EMA5K0S00020BJ</span></code>)</p></td>
+<td><p><strong>CPUボード:</strong> MCB-RA8T1 (<code class="docutils literal notranslate"><span class="pre">RTK0EMA5K0C00000BJ</span></code>)<br><strong>インバータボード:</strong> MCI-LV-1 (<code class="docutils literal notranslate"><span class="pre">RTK0EM0000S04020BJ</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>対象ハードウェア</p></td>
-<td><p><strong>キット:</strong> <code class="docutils literal notranslate"><span class="pre">MCK-RA8T1(RTK0EMA5K0S00020BJ)</span></code><br><strong>CPUボード:</strong> <code class="docutils literal notranslate"><span class="pre">MCB-RA8T1(RTK0EMA5K0C00000BJ)</span></code><br><strong>インバータボード:</strong> <code class="docutils literal notranslate"><span class="pre">MCI-LV-1</span> <span class="pre">(RTK0EM0000S04020BJ)</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>対象モータ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MOONS'</span> <span class="pre">R42BLD30L3</span></code><br><code class="docutils literal notranslate"><span class="pre">Mabuchi</span> <span class="pre">Motor</span> <span class="pre">IS-94BZC</span></code></p></td>
+<tr class="row-odd"><td><p>対象モータ</p></td>
+<td><p>R42BLD30L3</p></td>
 </tr>
 </tbody>
 </table>
-<p><a class="reference external" href="https://www.renesas.com/ja/design-resources/boards-kits/mck-ra8t1">MCK-RA8T1製品ページ</a></p>
 </section>
 <section id="id2">
 <h2>ハードウェア仕様<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="id3">
-<h3>ボードのユーザーインターフェース<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<h3>ハードウェアとセットアップ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>キットの機器を準備し、初めて電源を投入するまでの手順については、以下を参照してください。</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../get_started/prepare_hardware.html"><span class="std std-doc">ハードウェアの準備</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_01_common_hardware.html"><span class="std std-doc">共通ハードウェア機器</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_02_target_cpu_ra8t1.html"><span class="std std-doc">RA8T1ターゲットCPUボード</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_04_configuring_hw_environment.html"><span class="std std-doc">ハードウェア環境の構成</span></a>: 電源、モータ、負荷、インバータ</p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_05_ra8t1_cpu_board_setup.html"><span class="std std-doc">RA8T1 CPUボードのセットアップ</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_06_connection_example.html"><span class="std std-doc">キットの接続例</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_07_on_board_debugger_wiring_measuring.html"><span class="std std-doc">オンボードデバッガ、配線、測定</span></a></p></li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">必要なジャンパ設定</p>
+<p>以下の表のとおりにジャンパを設定してください。ボードを異なる制御構成で使用したことがある場合、ジャンパ設定が異なる可能性があります。目的の制御バリアントに合わせて設定してください。
+詳細は<a class="reference external" href="https://www.renesas.com/en/document/mat/mck-ra8t1-users-manual">MCK-RA8T1ユーザーズマニュアル</a>を参照してください。</p>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>シャント構成</p></th>
+<th class="head"><p>インバータボード JP8</p></th>
+<th class="head"><p>インバータボード JP11</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1シャント</p></td>
+<td><p>2-3を接続</p></td>
+<td><p>2-3を接続</p></td>
+</tr>
+<tr class="row-odd"><td><p>2シャントまたは3シャント</p></td>
+<td><p>1-2を接続</p></td>
+<td><p>1-2を接続</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>ボードのユーザーインターフェース<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以下の表に、プロジェクトが使用するボードインターフェースと、その機能割り当てを示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>項目</p></th>
-<th class="head"><p>MCU端子／入力</p></th>
+<th class="head"><p>インターフェース</p></th>
 <th class="head"><p>機能</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>VR1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P014</span> <span class="pre">/</span> <span class="pre">AN007</span></code></p></td>
-<td><p>速度指令</p></td>
+<tr class="row-even"><td><p>回転速度</p></td>
+<td><p>可変抵抗 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></td>
+<td><p>速度指令入力を設定</p></td>
 </tr>
-<tr class="row-odd"><td><p>SW1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PA15</span></code></p></td>
-<td><p>始動／停止、アクティブHigh</p></td>
+<tr class="row-odd"><td><p>START/STOP</p></td>
+<td><p>トグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>)</p></td>
+<td><p>モータの回転を開始または停止</p></td>
 </tr>
-<tr class="row-even"><td><p>SW2</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PA13</span></code></p></td>
-<td><p>エラーリセット、アクティブLow</p></td>
+<tr class="row-even"><td><p>ERROR RESET</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">SW2</span></code>)</p></td>
+<td><p>モータのエラー状態をリセット</p></td>
 </tr>
 <tr class="row-odd"><td><p>LED1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PA12</span></code></p></td>
-<td><p>動作状態表示、アクティブLow</p></td>
+<td><p>LED (<code class="docutils literal notranslate"><span class="pre">LED1</span></code>)</p></td>
+<td><p>点灯: モータ駆動中<br>消灯: モータ停止中</p></td>
 </tr>
 <tr class="row-even"><td><p>LED2</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PA14</span></code></p></td>
-<td><p>エラー表示、アクティブLow</p></td>
+<td><p>LED (<code class="docutils literal notranslate"><span class="pre">LED2</span></code>)</p></td>
+<td><p>点灯: エラー検出<br>消灯: エラーなし</p></td>
+</tr>
+<tr class="row-odd"><td><p>RESET</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">RESET1</span></code>)</p></td>
+<td><p>システムをリセット</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="mcu">
 <h3>ソフトウェア機能とMCU端子の対応<a class="headerlink" href="#mcu" title="Link to this heading"></a></h3>
-<p>基準BEMF構成の割り当てです。1-shunt構成ではADCトリガ相と遅延設定も構成固有です。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>ソフトウェア機能</p></th>
-<th class="head"><p>MCU端子／周辺機能</p></th>
+<th class="head"><p>端子</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>U/V/W相電流チャネル設定</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P004</span> <span class="pre">/</span> <span class="pre">AN000</span></code>, <code class="docutils literal notranslate"><span class="pre">P005</span> <span class="pre">/</span> <span class="pre">AN001</span></code>, <code class="docutils literal notranslate"><span class="pre">P006</span> <span class="pre">/</span> <span class="pre">AN002</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>インバータ母線電圧</p></td>
+<tr class="row-even"><td><p>インバータ母線電圧の測定</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P008</span> <span class="pre">/</span> <span class="pre">AN008</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>U相上／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P115</span> <span class="pre">/</span> <span class="pre">GTIOC5A</span></code>, <code class="docutils literal notranslate"><span class="pre">P609</span> <span class="pre">/</span> <span class="pre">GTIOC5B</span></code></p></td>
+<tr class="row-odd"><td><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P014</span> <span class="pre">/</span> <span class="pre">AN007</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>V相上／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P113</span> <span class="pre">/</span> <span class="pre">GTIOC2A</span></code>, <code class="docutils literal notranslate"><span class="pre">P114</span> <span class="pre">/</span> <span class="pre">GTIOC2B</span></code></p></td>
+<tr class="row-even"><td><p>START/STOPトグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA15</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>W相上／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P300</span> <span class="pre">/</span> <span class="pre">GTIOC3A</span></code>, <code class="docutils literal notranslate"><span class="pre">P112</span> <span class="pre">/</span> <span class="pre">GTIOC3B</span></code></p></td>
+<tr class="row-odd"><td><p>エラーリセットプッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">SW2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA13</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Hall U/V/W GPIO入力（Hall構成）</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P907</span></code>, <code class="docutils literal notranslate"><span class="pre">P905</span></code>, <code class="docutils literal notranslate"><span class="pre">P906</span></code></p></td>
+<tr class="row-even"><td><p>LED1制御</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA12</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>外部過電流遮断</p></td>
+<tr class="row-odd"><td><p>LED2制御</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PA14</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>U相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P004</span> <span class="pre">/</span> <span class="pre">AN000</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>V相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P005</span> <span class="pre">/</span> <span class="pre">AN001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>W相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P006</span> <span class="pre">/</span> <span class="pre">AN002</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力 (Up)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P115</span> <span class="pre">/</span> <span class="pre">GTIOC5A</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力 (Vp)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P113</span> <span class="pre">/</span> <span class="pre">GTIOC2A</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力 (Wp)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P300</span> <span class="pre">/</span> <span class="pre">GTIOC3A</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力 (Un)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P609</span> <span class="pre">/</span> <span class="pre">GTIOC5B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力 (Vn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P114</span> <span class="pre">/</span> <span class="pre">GTIOC2B</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力 (Wn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P112</span> <span class="pre">/</span> <span class="pre">GTIOC3B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>過電流時の緊急PWM停止入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P613</span> <span class="pre">/</span> <span class="pre">GTETRGA</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ホールセンサU入力（<strong>ホールセンサ使用時のみ</strong>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P907</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ホールセンサV入力（<strong>ホールセンサ使用時のみ</strong>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P905</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ホールセンサW入力（<strong>ホールセンサ使用時のみ</strong>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P906</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>W相チャネルの割り当てがあっても、基準構成の電流検出は2-shuntです。チャネル割り当てだけから3相独立測定を推定しないでください。</p>
 </section>
-<section id="id4">
-<h3>周辺機能<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id5">
+<h3>周辺機能<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>以下の表に、サンプルプロジェクトが使用する周辺リソースとその用途を示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>周辺機能</p></th>
-<th class="head"><p>資源</p></th>
 <th class="head"><p>用途</p></th>
+<th class="head"><p>リソース</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>ADC</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">g_adc0</span></code></p></td>
-<td><p>電流、DCバス電圧、VR1の取得</p></td>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>U相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN000</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>V相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>W相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN002</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>インバータ母線電圧の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN008</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>) の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN007</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>AGTW</p></td>
+<td><p>速度制御周期の生成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AGT0</span></code><sup>1</sup></p></td>
+</tr>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>U相相補PWMの生成</p></td>
+<td><p>チャネル5</p></td>
 </tr>
 <tr class="row-odd"><td><p>GPT</p></td>
-<td><p>チャネル5、2、3</p></td>
-<td><p>U/V/W相の相補PWM</p></td>
+<td><p>V相相補PWMの生成</p></td>
+<td><p>チャネル2</p></td>
 </tr>
-<tr class="row-even"><td><p>AGT</p></td>
-<td><p>チャネル0、500 us</p></td>
-<td><p>Outerループ</p></td>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>W相相補PWMの生成</p></td>
+<td><p>チャネル3</p></td>
 </tr>
 <tr class="row-odd"><td><p>POEG</p></td>
-<td><p>チャネル0／グループA</p></td>
-<td><p>アクティブLow外部過電流によるPWM遮断</p></td>
+<td><p>過電流検出時にPWM出力を無効化</p></td>
+<td><p>チャネル0 グループA</p></td>
+</tr>
+<tr class="row-even"><td><p>GPIO</p></td>
+<td><p>ホールセンサU/V/W入力の読み取り（<strong>ホールセンサ使用時のみ</strong>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P907</span></code>、<code class="docutils literal notranslate"><span class="pre">P905</span></code>、<code class="docutils literal notranslate"><span class="pre">P906</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>以下は基準BEMF構成についての説明です。個別の構成の周期やADC設定の違いは<a class="reference internal" href="#id8">参照構成の差分</a>を参照してください。</p>
-<section id="a-d">
-<h4>A/Dコンバータ<a class="headerlink" href="#a-d" title="Link to this heading"></a></h4>
-<p>ADCの<code class="docutils literal notranslate"><span class="pre">g_adc0</span></code>は電流、DCバス電圧、速度指令入力（VR1）の取得に使用します。基準構成の電流検出方式は2-shuntです。測定チャネルの設定と配線については、上記のソフトウェア機能とMCU端子の対応を参照してください。</p>
-<p>モータHALのInnerループのコールバックは<code class="docutils literal notranslate"><span class="pre">rm_motor_inner_cyclic</span></code>です。制御処理は<a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">PM FOCインスタンス</span></a>、<a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">BEMFセンサインスタンス</span></a>、<a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">ホールセンサインスタンス</span></a>を参照してください。</p>
+<p><sup>1</sup> 1シャント構成では<code class="docutils literal notranslate"><span class="pre">AGT1</span></code>を使用します。</p>
+<p><strong>A/Dコンバータ</strong></p>
+<p>A/Dコンバータは次の信号を測定します。</p>
+<ul class="simple">
+<li><p>U相電流 (<code class="docutils literal notranslate"><span class="pre">Iu</span></code>)</p></li>
+<li><p>V相電流 (<code class="docutils literal notranslate"><span class="pre">Iv</span></code>)</p></li>
+<li><p>W相電流 (<code class="docutils literal notranslate"><span class="pre">Iw</span></code>)</p></li>
+<li><p>インバータ母線電圧 (<code class="docutils literal notranslate"><span class="pre">Vdc</span></code>)</p></li>
+<li><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></li>
+</ul>
+<p>A/Dコンバータはハードウェアトリガによるシングルスキャンモードで動作します。A/D変換はGPTのアンダーフローに同期し、PWM周期の谷に対応します。A/D変換完了割り込みを電流制御周期の割り込みとして使用します。1シャント構成では電流再構成に2つのADCユニット（<code class="docutils literal notranslate"><span class="pre">g_adc0</span></code>および<code class="docutils literal notranslate"><span class="pre">g_adc1</span></code>）を使用するため、U/V/Wチャネルの各フィールドは独立した三相電流の測定値を表しません。</p>
+<p><strong>非同期汎用タイマ</strong></p>
+<p>非同期汎用タイマ (<code class="docutils literal notranslate"><span class="pre">AGTW</span></code>) は周期タイマとして動作し、速度制御周期割り込みを生成します。</p>
+<p><strong>汎用PWMタイマ</strong></p>
+<p>汎用PWMタイマ (<code class="docutils literal notranslate"><span class="pre">GPT</span></code>) は、モータの三相に対する相補PWM出力を生成します。上アームと下アームの相補出力間にはデッドタイムが挿入されます。</p>
+<p><strong>汎用I/O（ホールセンサ使用時のみ）</strong></p>
+<p>ホールセンサを選択した場合、ホールセンサインスタンスはU、V、W信号をGPIO入力として読み取ります。割り込みまたはタイマキャプチャのリソースは使用しません。</p>
+<p><strong>GPT用ポート出力イネーブル</strong></p>
+<p>GPT用ポート出力イネーブル (<code class="docutils literal notranslate"><span class="pre">POEG</span></code>) は過電流時のシャットダウン機能を提供します。該当する<code class="docutils literal notranslate"><span class="pre">GTETRGx</span></code>入力でLowレベルの過電流信号が検出されると、設定されたPWM出力ポートはハイインピーダンス状態になります。</p>
 </section>
-<section id="id5">
-<h4>非同期汎用タイマ<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
-<p>AGTのチャネル0は500 usのOuterループ制御周期に使用します。</p>
-</section>
-<section id="pwm">
-<h4>汎用PWMタイマ<a class="headerlink" href="#pwm" title="Link to this heading"></a></h4>
-<p>GPTのチャネル5、2、3はそれぞれU、V、W相の相補PWMを生成します。基準構成のPWMキャリア周波数は20 kHz、デッドタイムは0.5 usです。</p>
 </section>
 <section id="id6">
-<h4>出力許可制御<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
-<p>POEGのチャネル0／グループAは、アクティブLowの外部過電流信号を検出するとPWM出力を無効化します。無効時の出力はハイインピーダンスです。</p>
-</section>
-</section>
-</section>
-<section id="id7">
-<h2>ソフトウェア仕様<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<h2>ソフトウェア仕様<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>プロジェクトの基本的なソフトウェア仕様を以下に示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>項目</p></th>
-<th class="head"><p>基準BEMF 3SHUNT構成</p></th>
+<th class="head"><p>仕様</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>モータ制御方式</p></td>
-<td><p>速度モードFOC</p></td>
+<td><p>速度モードのベクトル制御（Field Oriented Control: <code class="docutils literal notranslate"><span class="pre">FOC</span></code>）</p></td>
 </tr>
 <tr class="row-odd"><td><p>モータ制御の始動と停止</p></td>
-<td><p>ボードスイッチSW1</p></td>
+<td><p>トグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>) またはRenesas Motor Control Studioからの指令</p></td>
 </tr>
-<tr class="row-even"><td><p>回転子位置・速度フィードバック</p></td>
-<td><p>BEMFセンサレス</p></td>
+<tr class="row-even"><td><p>回転子の磁極位置検出</p></td>
+<td><p>センサ方式（ホール）またはセンサレス（BEMFオブザーバ）</p></td>
 </tr>
 <tr class="row-odd"><td><p>入力電圧</p></td>
-<td><p>24 V</p></td>
+<td><p>24 VDC</p></td>
 </tr>
-<tr class="row-even"><td><p>メインクロック／ICLK</p></td>
-<td><p>480 MHz / 240 MHz</p></td>
+<tr class="row-even"><td><p>メインクロック周波数</p></td>
+<td><p>CPU: 480 MHz、ICLK: 240 MHz</p></td>
 </tr>
-<tr class="row-odd"><td><p>PWMキャリア／Innerループ周期</p></td>
-<td><p>20 kHz / 50 us</p></td>
+<tr class="row-odd"><td><p>PWMキャリア周波数</p></td>
+<td><p>20 kHz<sup>2</sup></p></td>
 </tr>
-<tr class="row-even"><td><p>PWMモード／デッドタイム</p></td>
-<td><p>空間ベクトルPWM / 0.5 us</p></td>
+<tr class="row-even"><td><p>PWM方式</p></td>
+<td><p>空間ベクトル変調</p></td>
 </tr>
-<tr class="row-odd"><td><p>実際のHAL電流検出方式</p></td>
-<td><p>2-shunt</p></td>
+<tr class="row-odd"><td><p>シャント</p></td>
+<td><p>2シャント（デフォルト）、3シャント、1シャント</p></td>
 </tr>
-<tr class="row-even"><td><p>Outerループ／軌道生成周期</p></td>
-<td><p>500 us / 500 us</p></td>
+<tr class="row-even"><td><p>デッドタイム</p></td>
+<td><p>0.5 µs</p></td>
 </tr>
-<tr class="row-odd"><td><p>速度指令上限</p></td>
-<td><p>2400 rpm（アプリケーション）、2650 rpm（アルゴリズム）</p></td>
+<tr class="row-odd"><td><p>電流制御周波数</p></td>
+<td><p>20 kHz<sup>2</sup></p></td>
 </tr>
-<tr class="row-even"><td><p>速度指令入力</p></td>
-<td><p>VR1、2400 rpm（絶対値上限）</p></td>
+<tr class="row-even"><td><p>速度制御周波数</p></td>
+<td><p>2 kHz<sup>3</sup></p></td>
 </tr>
-<tr class="row-odd"><td><p>停止速度設定</p></td>
-<td><p>400 rpm</p></td>
+<tr class="row-odd"><td><p>速度指令範囲</p></td>
+<td><p>時計回り: 0～2400 rpm<br>反時計回り: 0～−2400 rpm</p></td>
 </tr>
 <tr class="row-even"><td><p>コンパイラ最適化</p></td>
-<td><p>提供された設定から未確認</p></td>
+<td><p>Optimize more (<code class="docutils literal notranslate"><span class="pre">-O2</span></code>)、デフォルト設定</p></td>
 </tr>
 <tr class="row-odd"><td><p>オプションモジュール</p></td>
-<td><p>PMチューナ、線形軌道生成</p></td>
+<td><p>PM Tuner、Linear Trajectory</p></td>
+</tr>
+<tr class="row-even"><td><p>数値演算方式</p></td>
+<td><p>物理単位、単精度浮動小数点</p></td>
 </tr>
 </tbody>
 </table>
-<section id="id8">
-<h3>参照構成の差分<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><sup>2</sup> 1シャント構成では10 kHzです。</p>
+<p><sup>3</sup> 1シャント構成では1 kHzです。</p>
+<section id="id7">
+<h3>保護停止処理<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>次のいずれかの条件が検出されると、6つのモータ制御信号出力が無効になります。相電流、母線電圧、および速度は電流制御周期ごとに監視されます。</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>構成</p></th>
-<th class="head"><p>プロジェクト名</p></th>
-<th class="head"><p>生成コードの電流検出／Innerループ周期</p></th>
-<th class="head"><p>Outerループ周期</p></th>
-<th class="head"><p>備考</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>BEMF 3SHUNT</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCILV1_BEMF_3SHUNT_RAMP</span></code></p></td>
-<td><p>2-shunt、20 kHz / 50 us</p></td>
-<td><p>500 us</p></td>
-<td><p>名前と選択されたHAL設定が一致しません</p></td>
-</tr>
-<tr class="row-odd"><td><p>Hall 3SHUNT</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCILV1_HALL_3SHUNT_RAMP</span></code></p></td>
-<td><p>2-shunt、20 kHz / 50 us</p></td>
-<td><p>500 us</p></td>
-<td><p>FOCのHall入力はGPIOフィードバック</p></td>
-</tr>
-<tr class="row-even"><td><p>BEMF 1SHUNT</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCILV1_BEMF_1SHUNT_RAMP</span></code></p></td>
-<td><p>1-shunt、10 kHz / 100 us</p></td>
-<td><p>1 ms</p></td>
-<td><p>トリガ相V、ADC遅延250カウント</p></td>
-</tr>
-<tr class="row-odd"><td><p>Hall 1SHUNT</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA8T1_MCILV1_HALL_1SHUNT_RAMP</span></code></p></td>
-<td><p>1-shunt、10 kHz / 100 us</p></td>
-<td><p>1 ms</p></td>
-<td><p>トリガ相V、ADC遅延250カウント</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="id9">
-<h3>保護停止処理<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>検出項目</p></th>
+<tr class="row-odd"><th class="head"><p>検出条件</p></th>
 <th class="head"><p>設定値</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>過電流</p></td>
+<tr class="row-even"><td><p>過電流（いずれかの相のピーク電流）</p></td>
 <td><p>3.2 A</p></td>
 </tr>
 <tr class="row-odd"><td><p>母線過電圧／低電圧</p></td>
@@ -389,80 +457,87 @@
 <tr class="row-even"><td><p>過速度</p></td>
 <td><p>3000 rpm</p></td>
 </tr>
-<tr class="row-odd"><td><p>外部過電流</p></td>
-<td><p>アクティブLowのPOEG。PWM無効時はハイインピーダンス</p></td>
+<tr class="row-odd"><td><p>外部過電流（POEG）</p></td>
+<td><p>アクティブLow入力。PWM出力ポートはハイインピーダンス状態になります</p></td>
 </tr>
 </tbody>
 </table>
-<p>これらは設定値であり、ハードウェア定格ではありません。</p>
 </section>
 </section>
-<section id="id10">
-<h2>ソフトウェア構成<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
-<section id="id11">
-<h3>アプリケーション層<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
-<p><a class="reference internal" href="../../../reference/application_layer/application_mck_lv.html"><span class="std std-doc">アプリケーション層</span></a></p>
+<section id="id8">
+<h2>ソフトウェア構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>以下の図に、このプロジェクトのRAMPレイヤを示します。太枠のレイヤはすべてのバリアントに含まれます。破線のレイヤは有効／無効を選択でき、センサモジュールは1つだけ選択します。各ボックスから対応するミドルウェアインスタンスのページに移動できます。</p>
+<div class="ramp-hide-bemfhfi ramp-hide-afo docutils container">
+<div class="ramp-mini ramp-mini-variants docutils container">
+<div class="ramp-mini-box ramp-mini-app ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/application_layer/application_mck_lv.html"><span class="std std-doc">MCK向けアプリケーション層</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-control ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motor Control</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj ramp-mini-optional docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Trajectory</span></a> <span class="ramp-mini-note">オプション</span></p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">Motor PM FOC</span></a> <span class="ramp-mini-note">速度モード</span></p>
+</div>
+<div class="ramp-mini-box ramp-mini-tuner ramp-mini-optional docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_pmtuner.html"><span class="std std-doc">Tuner</span></a> <span class="ramp-mini-note">オプション</span></p>
+</div>
+<div class="ramp-mini-box ramp-mini-hal ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driver</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-sensor ramp-mini-on docutils container">
+<p>速度・位置センサ <span class="ramp-mini-note">いずれか1つを選択</span></p>
+<div class="ramp-mini-cols docutils container">
+<div class="ramp-mini-col ramp-mini-col-physical docutils container">
+<p><span class="ramp-mini-note">物理センサ</span></p>
+<div class="ramp-mini-sub ramp-mini-sub-hall docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">ホール</span></a></p>
+</div>
+</div>
+<div class="ramp-mini-col ramp-mini-col-sensorless docutils container">
+<p><span class="ramp-mini-note">センサレス</span></p>
+<div class="ramp-mini-sub ramp-mini-sub-bemf docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">BEMF</span></a></p>
+</div>
+<div class="ramp-mini-sub ramp-mini-sub-bemfhfi docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">BEMF + HFI</span></a></p>
+</div>
+<div class="ramp-mini-sub ramp-mini-sub-afo docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_afo.html"><span class="std std-doc">AFO</span></a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp ramp-mini-on docutils container">
+<p>FSPドライバ</p>
+</div>
+</div>
+</div>
 </section>
-<section id="ramp">
-<h3>RAMPモータ制御層<a class="headerlink" href="#ramp" title="Link to this heading"></a></h3>
+<section id="id9">
+<h2>対応バリアントとオプション<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>QE for Motorを使用して、このベースラインプロジェクトを設定できます。専用の設定画面では、主に次の制御オプションを選択できます。</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motorインスタンス</span></a></p></li>
+<li><p><strong>位置フィードバック</strong></p>
+<ul>
+<li><p>ホールセンサによるセンサ方式制御</p></li>
+<li><p>センサレス制御（BEMFオブザーバ）</p></li>
 </ul>
-</section>
-<section id="id12">
-<h3>RAMPアルゴリズム層<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_alg_pmfoc.html"><span class="std std-doc">Motor PM FOCインスタンス</span></a></p></li>
-</ul>
-</section>
-<section id="id13">
-<h3>RAMPセンサ層<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf.html"><span class="std std-doc">Motor Sensor BEMFインスタンス</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_hall.html"><span class="std std-doc">Motor Sensor Hallインスタンス</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_bemf_hfi.html"><span class="std std-doc">Motor Sensor HFIインスタンス</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_sensor_afo.html"><span class="std std-doc">Motor Sensor AFOインスタンス</span></a></p></li>
-</ul>
-</section>
-<section id="ramp-hal">
-<h3>RAMP HALドライバ層<a class="headerlink" href="#ramp-hal" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driverインスタンス</span></a></p></li>
-</ul>
-</section>
-<section id="id14">
-<h3>RAMPオプションモジュール<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_pmtuner.html"><span class="std std-doc">PM Tunerインスタンス</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Trajectory Linearインスタンス</span></a></p></li>
-</ul>
-</section>
-</section>
-<section id="id15">
-<h2>対応バリアントとオプション<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
-<p>QE for Motorでは、このサンプルプロジェクトに対して次のオプションを選択できます。</p>
-<ul class="simple">
-<li><p><strong>電流検出:</strong> 対応するシャント構成</p>
+</li>
+<li><p><strong>電流検出</strong></p>
 <ul>
 <li><p>3シャント</p></li>
 <li><p>2シャント</p></li>
-<li><p>1シャント (HFIオプションは使用不可)</p></li>
+<li><p>1シャント</p></li>
 </ul>
 </li>
-<li><p><strong>速度/位置フィードバック:</strong></p>
-<ul>
-<li><p>センサレスBEMFオブザーバ (HFIオプションの有無を選択可能)</p></li>
-<li><p>センサレスAdaptive Flux Observer (AFO)</p></li>
-<li><p>Hallセンサ</p></li>
 </ul>
-</li>
-<li><p><strong>Trajectory:</strong> 有効/無効</p></li>
-<li><p><strong>Tuner:</strong> 有効/無効</p></li>
-<li><p><strong>演算方式:</strong> 固定小数点/単精度浮動小数点</p></li>
-</ul>
+<p>生成されたプロジェクトの設定とパラメータ値は<code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code>に保存されます。確認または変更するには、e² studioでプロジェクトを開き、FSP ConfigurationパースペクティブでQE for Motorを起動してください。</p>
 </section>
-<section id="id16">
-<h2>性能指標<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<section id="id10">
+<h2>性能指標<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <section id="cpu">
 <h3>CPU使用率<a class="headerlink" href="#cpu" title="Link to this heading"></a></h3>
 <p><em>今後追加予定です。</em></p>
@@ -472,23 +547,14 @@
 <p><em>今後追加予定です。</em></p>
 </section>
 </section>
-<section id="id17">
-<h2>関連文書<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_02_target_cpu_ra8t1.html"><span class="std std-doc">RA8T1ボード情報</span></a></p></li>
-<li><p><a class="reference internal" href="../../../get_started/configure_build_program.html"><span class="std std-doc">設定・ビルド・書き込み</span></a></p></li>
-<li><p><a class="reference internal" href="../../../get_started/verify_motor_operation.html"><span class="std std-doc">モータ動作の確認</span></a></p></li>
-<li><p><a class="reference internal" href="../../../troubleshooting/index.html"><span class="std std-doc">トラブルシューティング</span></a></p></li>
-</ul>
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-left" title="MCK_RA6T3: PMSM向けベクトル制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-right" title="MCK_RA8T2: PMSM向けベクトル制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../MCK_RA6T3/RA6T3_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-left" title="MCK_RA6T3: 永久磁石同期モータのベクトル制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../MCK_RA8T2/RA8T2_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-right" title="MCK_RA8T2: 永久磁石同期モータのベクトル制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

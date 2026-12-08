@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -156,10 +153,16 @@
 <p>このページでは、次のMotor Sensorミドルウェアインスタンスに適用するオープンループパラメータを説明します。</p>
 <ul class="simple">
 <li><p>Motor Sensor BEMFミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
-<li><p>Motor Sensor AFOミドルウェア (<code class="docutils literal notranslate"><span class="pre">xxx</span></code>)</p></li>
+<li><p>Motor Sensor AFOミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>) (<strong>Slow Mode</strong>を<strong>Open Loop</strong>に設定した場合)</p></li>
 </ul>
-<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">FSPドキュメントのMotor Sensor BEMFミドルウェア</a>を参照してください。</p>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、FSPドキュメントを参照してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">Motor Sensor BEMFミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</a></p></li>
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">Motor Sensor AFOミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>)</a></p></li>
+</ul>
 <p>対象モータとインバータに合わせる際は、該当するRAMPサンプルプロジェクトに含まれる設定を出発点として使用してください。</p>
+<p><strong>Transition Time to FOC</strong>、<strong>Phase Error Threshold to FOC</strong>、<strong>Soft Switch</strong>はBEMF Sensorインスタンスにのみ適用されます。AFO Sensorインスタンスでは、専用の切り替え期間を設けずにオブザーバがフィードバックを引き継ぐため、これらのパラメータは使用されません。それ以外のパラメータは両方のインスタンスに適用されます。</p>
+<p>どちらのインスタンスでも、オープンループを終了する速度しきい値はSensorインスタンスに与えられる速度指令と比較されます。オープンループに戻る際、AFOインスタンスは低速側のしきい値を速度指令と比較し、BEMFインスタンスは推定速度と比較します。</p>
 <section id="id2">
 <h2>オープンループ動作<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>BEMFオブザーバで回転子位置を推定するには、十分な逆起電力が必要です。そのため停止時と低速時には、Sensorインスタンスがオープンループ動作でモータを回転させ、BEMF推定に適さない速度域を加速して通過します。</p>

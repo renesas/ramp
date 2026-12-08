@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -155,7 +152,7 @@
 <h1>Motor Tuner PMパラメータ設定ガイダンス<a class="headerlink" href="#motor-tuner-pm" title="Link to this heading"></a></h1>
 <p>このページでは、Motor Tuner PMミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_tuner_pm</span></code>) の設定パラメータと、各パラメータがモータ同定に与える影響を説明します。</p>
 <p>設定プロパティの全項目、選択肢、初期値については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___t_u_n_e_r___p_m.html">FSPドキュメントのMotor Tuner PMミドルウェア</a>を参照してください。</p>
-<p>対象のMCUボードとインバータに合わせる際は、該当するRAMPサンプルプロジェクトの設定を出発点として使用してください。このページの経験則は、旧Tuner草稿から引き継いだ一般的な設計指針であり、コードによる検証は行われていません。Motor Tuner PMのパラメータはハードウェアと同定シーケンスを定義します。モータの電気的・機械的パラメータは設定プロパティではありません。定格電流や極対数などの既知の値は、同定開始時にアプリケーションから渡され、同定値はTunerから返されます。</p>
+<p>対象のMCUボードとインバータに合わせる際は、該当するRAMPサンプルプロジェクトの設定を出発点として使用してください。このページの経験則は一般的な設計指針であり、コードによる検証は行われていません。Motor Tuner PMのパラメータはハードウェアと同定シーケンスを定義します。モータの電気的・機械的パラメータは設定プロパティではありません。定格電流や極対数などの既知の値は、同定開始時にアプリケーションから渡され、同定値はTunerから返されます。</p>
 <section id="general">
 <h2>General<a class="headerlink" href="#general" title="Link to this heading"></a></h2>
 <section id="pwm-timer-clock-frequency-hz">
@@ -181,34 +178,34 @@
 <section id="adc-resolution">
 <h3>ADC Resolution<a class="headerlink" href="#adc-resolution" title="Link to this heading"></a></h3>
 <p>A/Dコンバーターのフルスケールカウントを指定します。例えば、12ビットでは4096、14ビットでは16384です。</p>
-<p>電流はA/Dカウント値と電流フルレンジから計算されるため、電流測定に使用するA/Dコンバーターの分解能に合わせて設定してください。</p>
+<p>電流はA/Dカウント値と電流ピーク値(フルレンジ)から計算されるため、電流測定に使用するA/Dコンバーターの分解能に合わせて設定してください。</p>
 </section>
 </section>
 <section id="inverter-setting">
 <h2>Inverter setting<a class="headerlink" href="#inverter-setting" title="Link to this heading"></a></h2>
 <section id="current-full-range-a">
 <h3>Current Full Range [A]<a class="headerlink" href="#current-full-range-a" title="Link to this heading"></a></h3>
-<p>電流測定で測定可能な相電流の最大値を指定します。</p>
-<p>HAL Driverの設定と同様に、インバータボードの電流検出回路に合わせてください。A/Dコンバーターのフルスケールに対応する電流値です。</p>
-<p>目安として、フルレンジはモータの定格電流の1.2倍以上にします。例えば、定格電流が12 Aのモータでは、少なくとも14.4 Aが必要です。16.5 Aのレンジが適しています。</p>
+<p>電流測定で使用する相電流のピーク値(フルレンジ)を指定します。</p>
+<p>HAL Driverの<strong>Current Range</strong>と同様に、インバータボードの電流検出回路に合わせてください。この値は測定可能な電流のpeak-to-peak幅であり、測定可能な瞬時相電流の最大値はその半分です。</p>
+<p>目安として、測定可能な最大電流（フルレンジの半分）はモータの定格電流ピーク値の1.2倍以上にします。つまり、<span class="math notranslate nohighlight">\(I_{full\ range} \geq 2 \times 1.2 \times \sqrt{2}\, I_{rated,rms}\)</span> です。例えば、定格電流3 A rms（ピーク値4.2 A）のモータでは、少なくとも10.2 Aのフルレンジが必要で、16.5 Aのレンジが適しています。</p>
 </section>
 <section id="current-limit-a">
 <h3>Current Limit [A]<a class="headerlink" href="#current-limit-a" title="Link to this heading"></a></h3>
 <p>同定中に適用するインバータの過電流制限値を指定します。</p>
 <p>インバータと電流検出経路の最大電流以下に設定してください。また、同定時に入力できる定格電流の上限も制限します。Tunerは、定格電流がこの制限値を<span class="math notranslate nohighlight">\(\sqrt{2}\)</span>とTunerの過電流制限倍率で割った値を超えると受け付けません。同定時の電流注入レベルは定格電流に比例するため、制限値が低いと注入レベルも制限されます。</p>
-<p>目安として、制限値は電流フルレンジ以下とし、通常はインバータ定格電流の70～90%にします。例えば、フルレンジが16.5 Aの場合、制限値12 Aが適しています。</p>
+<p>目安として、制限値は電流フルレンジ以下とし、通常はインバータ定格電流の70～90%にします。例えば、peak-to-peakのフルレンジが16.5 Aの場合、ピーク値6 Aの制限が適しています。</p>
 </section>
 <section id="overvoltage-threshold-v-undervoltage-threshold-v">
 <h3>Overvoltage Threshold [V]、Undervoltage Threshold [V]<a class="headerlink" href="#overvoltage-threshold-v-undervoltage-threshold-v" title="Link to this heading"></a></h3>
-<p>過電圧および低電圧エラーを通知して同定を停止するDCバス電圧のしきい値を指定します。</p>
+<p>過電圧および低電圧エラーを通知して同定を停止する母線電圧のしきい値を指定します。</p>
 <p>過電圧しきい値は、回生による電圧上昇の余裕を確保し、インバータの許容最大電圧より低く設定してください。低電圧しきい値は、インバータと制御回路が正常に動作するために必要な最低電圧より高く設定してください。</p>
-<p>目安として、過電圧しきい値はDCバスの許容最大電圧の0.9倍以下にします。低電圧しきい値は、ゲートドライバーの低電圧ロックアウトしきい値と制御ロジックの最低電源電圧より高くします。例えば、12 Vシステムでは8 Vが適切な低電圧しきい値です。</p>
+<p>目安として、過電圧しきい値は母線電圧の許容最大電圧値の0.9倍以下にします。低電圧しきい値は、ゲートドライバの低電圧ロックアウトしきい値と制御ロジックの最低電源電圧より高くします。例えば、12 Vシステムでは8 Vが適切な低電圧しきい値です。</p>
 </section>
 <section id="pwm-cycle-time-s-pwm-dead-time-s">
 <h3>PWM Cycle Time [s]、PWM Dead Time [s]<a class="headerlink" href="#pwm-cycle-time-s-pwm-dead-time-s" title="Link to this heading"></a></h3>
 <p>インバータのPWMキャリア周期とデッドタイムを指定します。</p>
 <p>HAL Driverの設定と同じ値を使用してください。TunerはPWM分解能の計算と電圧補正にこれらの値を使用します。</p>
-<p>目安として、PMSMのPWM周波数は20～40 kHz（周期25～50 µs）が一般的です。周期を短くすると電流リップルが減少し、長くするとスイッチング損失が減少します。デッドタイムはスイッチング素子とゲートドライバーの遅延およびターンオフ時間の合計より長くしてください。一般的な値は1～3 µsです。</p>
+<p>目安として、PMSMのPWM周波数は20～40 kHz（周期25～50 µs）が一般的です。周期を短くすると電流リップルが減少し、長くするとスイッチング損失が減少します。デッドタイムはスイッチング素子とゲートドライバの遅延およびターンオフ時間の合計より長くしてください。一般的な値は1～3 µsです。</p>
 </section>
 <section id="minimum-duty-cyclemaximum-duty-cycle">
 <h3>Minimum Duty Cycle、Maximum Duty Cycle<a class="headerlink" href="#minimum-duty-cyclemaximum-duty-cycle" title="Link to this heading"></a></h3>

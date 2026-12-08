@@ -85,14 +85,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -111,10 +110,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -163,7 +160,7 @@
 </section>
 <section id="shared-adc-supportsupported-motor-number">
 <h3>Shared ADC Support、Supported Motor Number<a class="headerlink" href="#shared-adc-supportsupported-motor-number" title="Link to this heading"></a></h3>
-<p>同じA/Dコンバーターユニットを2つのモータ制御で共有するか、およびHAL Driverが駆動するモータ数（1または2）を指定します。</p>
+<p>同じA/Dコンバーターユニットを複数のモータ制御で共有するか、およびHAL Driverが駆動するモータ数（整数、初期値は1）を指定します。</p>
 <p>デュアルモータプロジェクトでのみ使用してください。この場合、ADC変換が両モータの時間基準になります。必要なADCとタイマーの設定についてはFSPドキュメントを参照してください。</p>
 </section>
 <section id="saturation-checking-for-pwm">
@@ -174,6 +171,11 @@
 </section>
 <section id="id2">
 <h2>一般パラメータ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="control-type">
+<h3>Control Type<a class="headerlink" href="#control-type" title="Link to this heading"></a></h3>
+<p>HAL Driverが対応するMotor Algorithmを<strong>180 Degree Sine</strong>、<strong>120 Degree Sensorless</strong>、<strong>120 Degree Hall</strong>から選択します。</p>
+<p>接続するMotor Algorithmに一致するタイプを選択してください。変調方式を適用するか、相電圧を測定するかはこの設定によって決まります。詳細は<a class="reference internal" href="../middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">Motor HAL Driverミドルウェア</span></a>を参照してください。</p>
+</section>
 <section id="resolution-of-a-d-conversion">
 <h3>Resolution of A/D Conversion<a class="headerlink" href="#resolution-of-a-d-conversion" title="Link to this heading"></a></h3>
 <p>A/Dコンバーターのフルスケールカウントを指定します。12ビットの場合は<code class="docutils literal notranslate"><span class="pre">0x0FFF</span></code>、14ビットの場合は<code class="docutils literal notranslate"><span class="pre">0x3FFF</span></code>、16ビットの場合は<code class="docutils literal notranslate"><span class="pre">0xFFFF</span></code>です。</p>
@@ -195,7 +197,7 @@
 <section id="dead-time-microsecond">
 <h3>Dead Time [microsecond]<a class="headerlink" href="#dead-time-microsecond" title="Link to this heading"></a></h3>
 <p>短絡を防ぐため、上側と下側のスイッチング素子を同時にオフにする時間を指定します。</p>
-<p>インバータの設計に基づいて設定してください。スイッチング素子のターンオフ時間とゲートドライバーの遅延より長くする必要があります。短すぎると上下アームが同時に導通するおそれがあり、長すぎると電圧ひずみが増加します。</p>
+<p>インバータの設計に基づいて設定してください。スイッチング素子のターンオフ時間とゲートドライバの遅延より長くする必要があります。短すぎると上下アームが同時に導通するおそれがあり、長すぎると電圧ひずみが増加します。</p>
 </section>
 <section id="gtioca-stop-levelgtiocb-stop-level">
 <h3>GTIOCA Stop Level、GTIOCB Stop Level<a class="headerlink" href="#gtioca-stop-levelgtiocb-stop-level" title="Link to this heading"></a></h3>
@@ -205,7 +207,7 @@
 <section id="pwm-output-port-upunvpvnwpwn">
 <h3>PWM Output Port UP、UN、VP、VN、WP、WN<a class="headerlink" href="#pwm-output-port-upunvpvnwpwn" title="Link to this heading"></a></h3>
 <p>6つのPWM出力に使用するピンを指定します。</p>
-<p>対象ボード上で各スイッチのゲートドライバーに接続されているピンを指定してください。ピン名はMCUのBSP定義に従います。誤った割り当ては別のスイッチを駆動するため、インバータに通電する前に確認してください。</p>
+<p>対象ボード上で各スイッチのゲートドライバに接続されているピンを指定してください。ピン名はMCUのBSP定義に従います。誤った割り当ては別のスイッチを駆動するため、インバータに通電する前に確認してください。</p>
 </section>
 </section>
 <section id="id3">
@@ -224,7 +226,7 @@
 <section id="input-voltage-v">
 <h3>Input Voltage [V]<a class="headerlink" href="#input-voltage-v" title="Link to this heading"></a></h3>
 <p>変調設定におけるインバータ母線電圧の公称値を指定します。</p>
-<p>HAL Driverのデューティ比計算にはこの値は使われません。母線電圧チャネルで測定したDCバス電圧が使用されます。サンプルプロジェクトと整合するインバータの公称母線電圧を設定してください。</p>
+<p>HAL Driverのデューティ比計算にはこの値は使われません。母線電圧チャネルで測定した母線電圧が使用されます。サンプルプロジェクトと整合するインバータの公称母線電圧を設定してください。</p>
 </section>
 </section>
 <section id="id4">
@@ -232,7 +234,7 @@
 <section id="current-range-a">
 <h3>Current Range [A]<a class="headerlink" href="#current-range-a" title="Link to this heading"></a></h3>
 <p>相電流の測定範囲を指定します。</p>
-<p>インバータボードの電流検出回路（シャント抵抗とアンプゲイン）に合わせて設定してください。A/Dコンバーターのフルスケールに対応する電流値です。</p>
+<p>インバータボードの電流検出回路（シャント抵抗とアンプゲイン）に合わせて設定してください。この値は測定可能な電流のpeak-to-peak幅であり、A/Dコンバーターの負側から正側のフルスケールに対応します。したがって、測定可能な瞬時相電流の最大値はこの値の半分です。</p>
 </section>
 <section id="offset-of-a-d-conversion-for-current">
 <h3>Offset of A/D Conversion for Current<a class="headerlink" href="#offset-of-a-d-conversion-for-current" title="Link to this heading"></a></h3>
@@ -249,12 +251,12 @@
 <h2>電圧測定<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <section id="vdc-range-v-voltage-range-v">
 <h3>VDC Range [V]、Voltage Range [V]<a class="headerlink" href="#vdc-range-v-voltage-range-v" title="Link to this heading"></a></h3>
-<p>DCバス電圧と相電圧の測定範囲を指定します。</p>
+<p>母線電圧と相電圧の測定範囲を指定します。</p>
 <p>それぞれ、A/Dコンバーターのフルスケールに対応する電圧をインバータボードの検出回路に合わせて設定してください。相電圧の測定値は、120度Sensorless Motor AlgorithmのBEMF検出に使用されます。</p>
 </section>
 <section id="offset-of-a-d-conversion-for-vdcoffset-of-a-d-conversion-for-voltage">
 <h3>Offset of A/D Conversion for VDC、Offset of A/D Conversion for Voltage<a class="headerlink" href="#offset-of-a-d-conversion-for-vdcoffset-of-a-d-conversion-for-voltage" title="Link to this heading"></a></h3>
-<p>DCバス電圧および相電圧のA/D結果から減算するカウント値を指定します。</p>
+<p>母線電圧および相電圧のA/D結果から減算するカウント値を指定します。</p>
 <p>インバータボードの検出回路に合わせて設定し、回路のオフセット誤差を補正します。</p>
 </section>
 <section id="conversion-level-of-a-d-conversion-for-voltage">
@@ -268,7 +270,7 @@
 <section id="counts-for-bootstrap-charge">
 <h3>Counts for Bootstrap Charge<a class="headerlink" href="#counts-for-bootstrap-charge" title="Link to this heading"></a></h3>
 <p>モータ駆動前にブートストラップコンデンサーを充電する時間を、制御周期数で指定します。</p>
-<p>Motor PM FOCミドルウェアは起動前にこの時間だけ待機します。ブートストラップコンデンサーとゲートドライバーに基づいて設定してください。短すぎると起動時に上側スイッチへの電源供給が不十分になります。</p>
+<p>Motor PM FOCミドルウェアは起動前にこの時間だけ待機します。ブートストラップコンデンサーとゲートドライバに基づいて設定してください。短すぎると起動時に上側スイッチへの電源供給が不十分になります。</p>
 </section>
 </section>
 <section id="id7">

@@ -84,7 +84,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -93,12 +92,12 @@
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">Signal Conventions</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="index.html">MCK Hardware Environment</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">Common Hardware Devices</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">Target CPU Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">Target CPU Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">Target CPU Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">Target CPU Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">Target CPU Board</a></li>
-<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">Target CPU Board</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">Target CPU Board RA2T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">Target CPU Board RA4T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">Target CPU Board RA6T2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">Target CPU Board RA6T3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">Target CPU Board RA8T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">Target CPU Board RA8T2</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">Configuring a Hardware Environment</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">Setting Up RA2T1 CPU Board</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">Setting Up RA4T1 CPU Board</a></li>
@@ -159,13 +158,19 @@
 <h1>Wiring and Connection<a class="headerlink" href="#wiring-and-connection" title="Link to this heading"></a></h1>
 <p>This section describes how to do the wiring between the power supply, inverter, and motor. Terminal names vary depending on the devices used, so be sure to refer to the instruction manuals of the devices to check the contents and specifications before doing the wiring.</p>
 <p>Figure below shows an example of wiring between the power supply and the inverter. Here, the output terminals of the regulated DC power supply are connected to the P and GND terminals of the inverter. Be careful not to connect with the wrong polarity.</p>
-<p><img alt="" src="../../../_images/image_hw_wiring_power_to_inverter.png" /></p>
-<div style="text-align: center;">Figure 1 Connection of Power Source and Inverter</div>
-<br>
+<figure class="align-center" id="id1">
+<img alt="Connection of Power Source and Inverter" src="../../../_images/image_hw_wiring_power_to_inverter.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Connection of Power Source and Inverter</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>Figure below shows an example of wiring between the inverter and the motor.</p>
-<p><img alt="" src="../../../_images/image_connection_inverter_to_motor.png" /></p>
-<div style="text-align: center;">Figure 2 Connection of Inverter and Motor</div>
-<br>
+<figure class="align-center" id="id2">
+<img alt="Connection of Inverter and Motor" src="../../../_images/image_connection_inverter_to_motor.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Connection of Inverter and Motor</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section class="tex2jax_ignore mathjax_ignore" id="using-measuring-instruments">
 <h1>Using Measuring Instruments<a class="headerlink" href="#using-measuring-instruments" title="Link to this heading"></a></h1>
@@ -177,8 +182,12 @@
 <li><p>External encoder</p></li>
 </ul>
 <p>Depending on user’s environment, required measurement accuracy and target performance specifications, the appropriate measuring instrument should be used.</p>
-<p><img alt="" src="../../../_images/image_measuring_instrument.png" /></p>
-<div style="text-align: center;">Figure 3 Example of an Evaluation Environment Setup</div>
+<figure class="align-center" id="id3">
+<img alt="Example of an Evaluation Environment Setup" src="../../../_images/image_measuring_instrument.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3 Example of an Evaluation Environment Setup</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 
 

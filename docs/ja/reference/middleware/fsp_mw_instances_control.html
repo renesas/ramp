@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -178,7 +175,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -297,7 +294,7 @@
 </tr>
 <tr class="row-odd"><td><p>Overvoltage Fault</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0002</span></code></p></td>
-<td><p>DCバス電圧が設定された上限を超えました。</p></td>
+<td><p>母線電圧が設定された上限を超えました。</p></td>
 </tr>
 <tr class="row-even"><td><p>Overspeed Fault</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0004</span></code></p></td>
@@ -321,7 +318,7 @@
 </tr>
 <tr class="row-odd"><td><p>Undervoltage Fault</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0080</span></code></p></td>
-<td><p>DCバス電圧が設定された下限を下回りました。</p></td>
+<td><p>母線電圧が設定された下限を下回りました。</p></td>
 </tr>
 <tr class="row-even"><td><p>Software Overcurrent Fault</p></td>
 <td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">0x0100</span></code></p></td>

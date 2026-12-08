@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -159,16 +158,23 @@
 This detection method uses software to detect pulses without using hardware and includes the detection error for the sampling cycle in the speed. Therefore, a parameter is provided so that you can select the method of correction by using a moving average based on the results of multiple detections in the past.<br />
 One of the unique starting characteristics of Hall sensor vector control is the phenomenon of sudden speed change at start-up. Since no speed signal can be obtained for a certain period of time between a standstill and the first input of Hall sensor output pulse, the integrator of the speed regulator may be saturated, and the speed may fluctuate due to excessive torque current commands.<br />
 To reduce speed fluctuations, use the static friction compensation described later and make adjustments according to the motor and load. Please note that even if it is compensated, it will be difficult in principle to eliminate speed fluctuations completely.</p>
-<p><img alt="" src="../../../_images/image_hallfoc_startup.png" /></p>
-<div style="text-align: center;"> Figure 1 Speed fluctuation during startup </div>
+<figure class="align-center" id="id1">
+<img alt="Speed fluctuation during startup" src="../../../_images/image_hallfoc_startup.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Speed fluctuation during startup</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="hall-sensor-signals-and-hall-pattern-numbers">
 <h2>Hall Sensor Signals and Hall Pattern Numbers<a class="headerlink" href="#hall-sensor-signals-and-hall-pattern-numbers" title="Link to this heading"></a></h2>
 <p>The Hall sensor consists of three sensors as shown in Figure 2, and they are placed every 120 degrees to correspond to the UVW windings. These Hall sensors are defined as HU, HV, and HW, respectively.<br />
 The Hall sensor signals consist of three signals: HU, HV, and HW. By using the difference between High/Low of these signals, one rotation of 360 degrees can be represented by the six magnetic pole positions. In other words, it can be regarded as an encoder with six pulses in one rotation of the electric angle.</p>
-<p><img alt="" src="../../../_images/image_hallfoc_hallpattern.png" /></p>
-<div style="text-align: center;"> Figure 2 Hall Sensor Placement and Hall Sensor Signal </div>
-<br>
+<figure class="align-center" id="id2">
+<img alt="Hall sensor placement and signals" src="../../../_images/image_hallfoc_hallpattern.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Hall Sensor Placement and Hall Sensor Signal</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The unique Hall signal value is expressed from the 1-bit signal of HU, HV, and HW by the equation as follows.</p>
 <p><strong>Hall signal value</strong> = <span class="math notranslate nohighlight">\(\mathrm{HW} + 2\,\mathrm{HV} + 4\,\mathrm{HU}\)</span></p>
 <p>The relation between HU, HV, and HW signals and the Hall signal values is shown in the table as follows.</p>
@@ -266,20 +272,30 @@ For example, if using a moving average of the last 6 periods, the electric angul
 \[\text{Electrical angle change in 1 carrier cycle [rad]} = 2\pi\,[\mathrm{rad}] \div \text{number of carrier interrupts (}2\pi\text{period)}\]</div>
 <div class="math notranslate nohighlight">
 \[\text{Electrical angular speed [rad/sec]} = \text{electrical angle change in 1 carrier cycle [rad]} \times \text{carrier frequency [Hz]}\]</div>
-<p><img alt="" src="../../../_images/image_hallfoc_speed_estimation_diagram.png" /></p>
-<div style="text-align: center;"> Figure 3 Conceptual diagram of speed estimation </div>
+<figure class="align-center" id="id3">
+<img alt="Conceptual diagram of speed estimation" src="../../../_images/image_hallfoc_speed_estimation_diagram.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3 Conceptual diagram of speed estimation</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="angle-detection-methods">
 <h2>Angle Detection Methods<a class="headerlink" href="#angle-detection-methods" title="Link to this heading"></a></h2>
 <p>In angle detection, the electric angle is estimated from two pieces of information: the direction of rotation and the estimated rotation speed.
 The direction of rotation is detected by the Hall sensor signal pattern. The Hall sensor signal pattern is determined by the motor used, therefore, when the signal changes, the direction of rotation can be detected by comparison between the current and last Hall signal pattern.</p>
-<p><img alt="" src="../../../_images/image_hallfoc_electrical_angle_estimation_cw.png" /></p>
-<div style="text-align: center;"> Figure 4 Electrical angle estimation (CW rotation) </div>
-<br>
-<p><img alt="" src="../../../_images/image_hallfoc_electrical_angle_estimation_ccw.png" /></p>
-<div style="text-align: center;"> Figure 5 Electrical angle estimation (CCW rotation) </div>
-<br>
-At point A in Figure 5, the Hall signal changes from 1 to 5. Therefore, the direction of rotation of the motor can be judged as clockwise. At this point A, the electric angle is set as below.
+<figure class="align-center" id="id4">
+<img alt="Electrical angle estimation (CW rotation)" src="../../../_images/image_hallfoc_electrical_angle_estimation_cw.png" />
+<figcaption>
+<p><span class="caption-text">Figure 4 Electrical angle estimation (CW rotation)</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id5">
+<img alt="Electrical angle estimation (CCW rotation)" src="../../../_images/image_hallfoc_electrical_angle_estimation_ccw.png" />
+<figcaption>
+<p><span class="caption-text">Figure 5 Electrical angle estimation (CCW rotation)</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>At point A in Figure 5, the Hall signal changes from 1 to 5. Therefore, the direction of rotation of the motor can be judged as clockwise. At this point A, the electric angle is set as below.</p>
 <p>Point A (at clockwise rotation)</p>
 <div class="math notranslate nohighlight">
 \[\text{Electrical angle [rad]} = 2\pi\,[\mathrm{rad}] \times \text{reference angle adjustment value (1/6)} + \text{internal angle in same Hall signal [rad]} + \text{offset value [rad]}\]</div>
@@ -315,10 +331,13 @@ Table 3 Reference Angle Adjustment Values List
 </table>
 </div>
 <p>At point A in Figure 4, the Hall signal changes from 1 to 5, so the reference angle adjustment value is set to 1/6, which corresponds to the Hall signal 5.</p>
-<p><img alt="" src="../../../_images/image_hallfoc_internal_angle_estimation.png" /></p>
-<div style="text-align: center;"> Figure 6 Conceptual diagram of Hall sensor internal angle estimation (at CW rotation) </div>
-<br>
-At the boundary of Hall signal change, the internal angle is set to $-2\pi/12$ [rad] at clockwise rotation and $2\pi/12$ [rad] at counterclockwise rotation as the initial value. At each carrier interrupt, the difference is added based on the estimated speed information. However, the difference is limited between $-2\pi/12$ and $2\pi/12$ [rad] with consideration about signal errors and speed fluctuations. Any calculated angle is rounded if it exceeds the range of $-2\pi/12$ to $2\pi/12$.
+<figure class="align-center" id="id6">
+<img alt="Conceptual diagram of Hall sensor internal angle estimation during CW rotation" src="../../../_images/image_hallfoc_internal_angle_estimation.png" />
+<figcaption>
+<p><span class="caption-text">Figure 6 Conceptual diagram of Hall sensor internal angle estimation (at CW rotation)</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>At the boundary of Hall signal change, the internal angle is set to <span class="math notranslate nohighlight">\(-2\pi/12\)</span> [rad] at clockwise rotation and <span class="math notranslate nohighlight">\(2\pi/12\)</span> [rad] at counterclockwise rotation as the initial value. At each carrier interrupt, the difference is added based on the estimated speed information. However, the difference is limited between <span class="math notranslate nohighlight">\(-2\pi/12\)</span> and <span class="math notranslate nohighlight">\(2\pi/12\)</span> [rad] with consideration about signal errors and speed fluctuations. Any calculated angle is rounded if it exceeds the range of <span class="math notranslate nohighlight">\(-2\pi/12\)</span> to <span class="math notranslate nohighlight">\(2\pi/12\)</span>.</p>
 <div align="center">
 Table 4 Calculation formula for directional angles within the Hall signal
 <table class="docutils align-default">
@@ -359,9 +378,12 @@ The static friction velocity threshold <span class="math notranslate nohighlight
 The viscous friction coefficient <span class="math notranslate nohighlight">\(F_v\)</span> is a parameter that compensates for the friction that increases according to speed. If you are unsure, set it to 0. If 0 is set, the integrator of the speed regulator performs control instead of this parameter.
 The Coulomb friction compensation value is a parameter that compensates for the friction that is always applied to the axis of the motor during rotation. For example, it compensates for frictions caused by bearings or some contact objects.<br />
 If the direction of rotation is reversed, the software automatically processes these compensations by reversing positive and negative.</p>
-<p><img alt="" src="../../../_images/image_hallfoc_friction_compensation.png" /></p>
-<div style="text-align: center;"> Figure 7 Conceptual diagram of friction compensation </div>
-<br>
+<figure class="align-center" id="id7">
+<img alt="Conceptual diagram of friction compensation" src="../../../_images/image_hallfoc_friction_compensation.png" />
+<figcaption>
+<p><span class="caption-text">Figure 7 Conceptual diagram of friction compensation</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The compensation current value <span class="math notranslate nohighlight">\(I_{comp}\)</span> that is output by the friction compensation process can be expressed as follows. The input is the speed command value <span class="math notranslate nohighlight">\(\omega_{ref}\)</span>[rad/s] and the speed detection value <span class="math notranslate nohighlight">\(\omega\)</span> [rad/s], and the output is the current compensation value [A].</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}

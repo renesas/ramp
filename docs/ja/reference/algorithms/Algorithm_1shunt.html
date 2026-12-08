@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4 current"><a class="current reference internal" href="#">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -157,14 +154,17 @@
 <section id="id2">
 <h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>ベクトル制御の電流検出には、CTやΔΣ変調器で三相出力電流を検出するインライン方式と、インバータ下アームのシャント抵抗で電流を検出するローサイド方式があります。回路の簡素化、低コスト化、小型化のため、家電製品ではシャント抵抗方式が広く使用されています。</p>
-<p>1シャント方式では抵抗を1つだけ使用し、PWMパターンに応じてインバータ母線電流を検出します。検出した母線電流から三相電流を再構成します。このセクションでは、本サンプルプログラムの1シャント電流検出アルゴリズムを説明します。</p>
+<p>場合によっては、1シャント方式を使用します。この方式では抵抗を1つだけ使用し、PWMパターンに応じてインバータ母線電流を検出します。検出した母線電流から三相電流を再構成します。このセクションでは、本サンプルプログラムの1シャント電流検出アルゴリズムを説明します。</p>
 </section>
 <section id="id3">
 <h2>検出原理<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>MCUで制御するモータ駆動システムでは、ベクトル制御で計算した相電圧指令値をモータに印加する際、一般にキャリア比較方式を使用します。MCU周辺タイマーが出力する三角波キャリアと相電圧指令値から計算した比較一致値との関係に応じて、各相の上下アームにゲート信号を生成します。下アームには、デッドタイムを考慮して上アーム信号の論理反転を適用します。</p>
-<p>図1の <span class="math notranslate nohighlight">\(C_u\)</span>、<span class="math notranslate nohighlight">\(C_v\)</span>、<span class="math notranslate nohighlight">\(C_w\)</span> は各相の比較一致値、<span class="math notranslate nohighlight">\(G_{up}\)</span>、<span class="math notranslate nohighlight">\(G_{vp}\)</span>、<span class="math notranslate nohighlight">\(G_{wp}\)</span> は上アームのゲート信号、<span class="math notranslate nohighlight">\(S_0\)</span>～<span class="math notranslate nohighlight">\(S_7\)</span> はスイッチングパターン（電圧ベクトル）です。各キャリア周期ではパターンとその継続時間に応じてモータへ電圧を出力します。</p>
-<p>3シャント方式では、三相の下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span> 期間に電流を検出します。1シャント方式では、三相の上アームまたは下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span>、<span class="math notranslate nohighlight">\(S_7\)</span> 期間（ゼロ電圧ベクトル）には母線電流が流れず、検出できません。そのため、母線電流が流れる <span class="math notranslate nohighlight">\(S_1\)</span>～<span class="math notranslate nohighlight">\(S_6\)</span> 期間（非ゼロ電圧ベクトル）で検出します。たとえば <span class="math notranslate nohighlight">\(S_1\)</span> 期間はU相上アームのみがオンになるため、母線電流からU相電流を求められます。1キャリア周期に異なる2つの非ゼロ電圧ベクトルがある場合、2相の電流を検出し、残る1相をキルヒホッフの電流則で求めます。</p>
-<p><strong>表1 スイッチングパターンと母線電流から検出できる相電流</strong>（1: オン、0: オフ。上アームのみ表示）</p>
+<p>MCUで制御するモータ駆動システムでは、ベクトル制御で計算した相電圧指令値をモータに印加する際、一般にキャリア比較方式を使用します。MCU周辺タイマーが出力する三角波キャリアと相電圧指令値から計算した比較一致値との関係に応じて、各相の上下アームにゲート信号を生成します。インバータのパワー素子はこのゲート信号でスイッチングされ、PWM波形がモータに印加されます。下アームには、デッドタイムを考慮して上アーム信号の論理反転を適用します。</p>
+<p>図1は、キャリア比較方式における各相のゲート信号の変化と電流検出タイミングを示します。<span class="math notranslate nohighlight">\(C_u\)</span>、<span class="math notranslate nohighlight">\(C_v\)</span>、<span class="math notranslate nohighlight">\(C_w\)</span> は各相の比較一致値、<span class="math notranslate nohighlight">\(G_{up}\)</span>、<span class="math notranslate nohighlight">\(G_{vp}\)</span>、<span class="math notranslate nohighlight">\(G_{wp}\)</span> は上アームのゲート信号、<span class="math notranslate nohighlight">\(S_0\)</span>～<span class="math notranslate nohighlight">\(S_7\)</span> はスイッチング素子のパターン（電圧ベクトル）です。表1は、各スイッチングパターンとその期間に応じた相電圧指令値の出力例を示します。各パターンとその継続時間は、各相の電圧指令値の関係によって決まります。各キャリア周期ではパターンとその継続時間に応じてモータへ電圧を出力します。</p>
+<p>3シャント方式（ローサイド方式）では、インバータの各相下アームの下にシャント抵抗があるため、三相の下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span> 期間に電流を検出します。1シャント方式では、三相の上アームまたは下アームがすべてオンになる <span class="math notranslate nohighlight">\(S_0\)</span>、<span class="math notranslate nohighlight">\(S_7\)</span> 期間（ゼロ電圧ベクトル）には母線電流が流れず、検出できません。そのため、母線電流が流れる <span class="math notranslate nohighlight">\(S_1\)</span>～<span class="math notranslate nohighlight">\(S_6\)</span> 期間（非ゼロ電圧ベクトル）で検出します。たとえば <span class="math notranslate nohighlight">\(S_1\)</span> 期間はU相上アームのみがオンになるため、母線電流からU相電流を求められます。表1の最終行は、各スイッチングパターンの期間に母線電流から検出できる相電流を示します。1キャリア周期に異なる2つの非ゼロ電圧ベクトルがある場合、適切なタイミングで2相の電流を検出し、残る1相をキルヒホッフの電流則で求めます。</p>
+<div style="text-align: center;">
+ <p><strong>表1 スイッチングパターンと母線電流から検出できる相電流</strong><br>
+ （1: オン、0: オフ。上アームのみ表示）</p>
+</div>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head text-center"><p>パターン</p></th>
@@ -221,67 +221,91 @@
 </tr>
 </tbody>
 </table>
-<p><img alt="1シャント・3シャント方式の電流検出タイミング" src="../../../_images/1shunt_image5.png" /></p>
-<p><em>図1 キャリア比較方式と1シャント・3シャント方式の電流検出タイミング</em></p>
-<p><img alt="S1期間のインバータ母線電流" src="../../../_images/pmsm_inv_motor.png" /></p>
-<p><em>図2 S1期間のインバータ母線電流</em></p>
+<figure class="align-center" id="id19">
+<img alt="1シャント・3シャント方式の電流検出タイミング" src="../../../_images/1shunt_image5.png" />
+<figcaption>
+<p><span class="caption-text">図1 キャリア比較方式と1シャント・3シャント方式の電流検出タイミング</span><a class="headerlink" href="#id19" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id20">
+<img alt="S1期間のインバータ母線電流" src="../../../_images/pmsm_inv_motor.png" />
+<figcaption>
+<p><span class="caption-text">図2 S1期間のインバータ母線電流</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id4">
 <h2>パルスシフト制御<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
-<p>1シャント方式では、2つの非ゼロ電圧ベクトル期間にA/D変換を完了できる時間を確保する必要があります。2相の電圧指令値（比較一致値）が近いと期間が不足し、電流を正しく検出できないため、このサンプルプログラムではパルスシフト制御を使用します。</p>
-<p>キャリア周期前半のカウントアップ中に3相の比較一致値の差を補正して非ゼロ電圧ベクトル期間を延ばし、A/D変換時間を確保します。後半のカウントダウン中には、前半の補正を相殺するよう再補正し、平均電圧を目標値に保ちます。A/D変換に必要な2相間の比較一致値の最小差を最小パルス幅 <span class="math notranslate nohighlight">\(\Delta\)</span> とし、次式で定義します。</p>
+<p>1シャント方式では、1キャリア周期内の異なる2つの非ゼロ電圧ベクトル（<span class="math notranslate nohighlight">\(S_1\)</span>～<span class="math notranslate nohighlight">\(S_6\)</span>）の期間に電流を検出します。各期間にはA/D変換を完了できる十分な時間が必要です。十分な期間を確保できないと電流を正しく検出できません。これは、2相の電圧指令値（比較一致値）が近い場合に発生します。この問題を避けるため、このサンプルプログラムでは1シャント方式で一般的に使用されるパルスシフト制御を採用しています。</p>
+<p>キャリア周期前半のカウントアップ中に3相の比較一致値の差を補正して非ゼロ電圧ベクトル期間を延ばし、A/D変換時間を確保します。後半のカウントダウン中には、前半の補正を相殺するよう比較一致値を再補正します。これにより、目標の電圧指令値（電圧ベクトル）を出力しながらA/D変換のタイミングを確保できます。A/D変換に必要な2相間の比較一致値の最小差を最小パルス幅 <span class="math notranslate nohighlight">\(\Delta\)</span> とし、次式で定義します。</p>
 <div class="math notranslate nohighlight">
 \[
 \Delta = (\text{電流立ち上がり時間} + \text{リンギング時間}) + (\text{A/D変換遅延} + \text{サンプリング時間}) + \text{デッドタイム}
 \]</div>
-<p><img alt="パルスシフト制御の例" src="../../../_images/1shunt_image7.png" /></p>
-<p><em>図3 パルスシフト制御の例</em></p>
+<p>図3は、パルスシフト制御による比較一致値の補正例です。制御前はU相とV相の比較一致値の差が最小パルス幅 <span class="math notranslate nohighlight">\(\Delta\)</span> より小さく、図の非ゼロ電圧ベクトル <span class="math notranslate nohighlight">\(S_1\)</span> の期間が短いため、電流を正しく検出できません。キャリア周期前半では比較一致値を補正し、U相とV相の差を最小パルス幅 <span class="math notranslate nohighlight">\(\Delta\)</span> まで広げて <span class="math notranslate nohighlight">\(S_1\)</span> の期間を延長します。これにより最小パルス幅の条件を満たし、<span class="math notranslate nohighlight">\(S_1\)</span> 期間に電流を正しく検出できます。後半では前半の補正を相殺するように比較一致値を再補正し、平均電圧を目標値に保ちます。</p>
+<figure class="align-center" id="id21">
+<img alt="パルスシフト制御の例" src="../../../_images/1shunt_image7.png" />
+<figcaption>
+<p><span class="caption-text">図3 パルスシフト制御の例</span><a class="headerlink" href="#id21" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id5">
 <h2>1シャント電流検出の手順<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
-<p>処理は、A/D変換トリガ時刻と補正後の比較一致値を計算するパルスシフト制御と、母線電流から相電流を再構成する処理に分かれます。</p>
+<p>この節では、サンプルソフトウェアに実装されているパルスシフト制御を用いた1シャント電流検出の手順を説明します。手順は、A/D変換トリガ時刻と補正後の比較一致値を計算するパルスシフト制御と、インバータ母線電流から相電流を再構成する処理に分かれます。</p>
 <section id="id6">
 <h3>パルスシフト制御<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
-<p>図4に処理の流れを示します。各相の比較一致値を比較し、最大値の相を最大相、中間値の相を中間相、最小値の相を最小相とします。</p>
-<p><img alt="パルスシフト制御の処理" src="../../../_images/1shunt_image8.png" /></p>
-<p><em>図4 パルスシフト制御の処理</em></p>
+<p>図4は、サンプルソフトウェアに実装されているパルスシフト制御の処理手順を示します。各相の比較一致値を比較し、最大値を持つ相を最大相、中間値を持つ相を中間相、最小値を持つ相を最小相とします。</p>
+<figure class="align-center" id="id22">
+<img alt="パルスシフト制御の処理" src="../../../_images/1shunt_image8.png" />
+<figcaption>
+<p><span class="caption-text">図4 パルスシフト制御の処理</span><a class="headerlink" href="#id22" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
 <section id="id7">
-<h4>1. 各相の仮比較一致値を計算する<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
-<p>電流制御演算のデューティ比 <span class="math notranslate nohighlight">\(M_u\)</span>、<span class="math notranslate nohighlight">\(M_v\)</span>、<span class="math notranslate nohighlight">\(M_w\)</span> から、次式で比較一致値を計算します。</p>
+<h3>1. 各相の仮比較一致値を計算する<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>電流制御演算で得られたデューティ比 <span class="math notranslate nohighlight">\(M_u\)</span>、<span class="math notranslate nohighlight">\(M_v\)</span>、<span class="math notranslate nohighlight">\(M_w\)</span> から、キャリア比較方式で使用する各相の比較一致値を次式で計算します。</p>
 <div class="math notranslate nohighlight">
 \[C_{u,v,w} = C_{peak} \times (1.0 - M_{u,v,w}) + 0.5 \times C_{dead}\]</div>
 <p><span class="math notranslate nohighlight">\(C_{u,v,w}\)</span>: 各相の比較一致値、<span class="math notranslate nohighlight">\(C_{peak}\)</span>: 三角波カウントのピーク値、<span class="math notranslate nohighlight">\(C_{dead}\)</span>: デッドタイムに相当するカウント値</p>
 </section>
 <section id="id8">
-<h4>2. 最大相、中間相、最小相を決定する<a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<h3>2. 最大相、中間相、最小相を決定する<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
 <p>各相の比較一致値を比較して、最大相、中間相、最小相を決定します。</p>
 </section>
 <section id="id9">
-<h4>3. 最小相と中間相の差を補正する<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
-<p>最小相と中間相の比較一致値の差を求めます。差が最小パルス幅より小さい場合は最小相を補正します。<span class="math notranslate nohighlight">\(C_{min1}\)</span> はキャリア周期前半、<span class="math notranslate nohighlight">\(C_{min2}\)</span> は後半の補正値です。必要な期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{min}\)</span> を両方に設定します。</p>
-<p><img alt="最小相と中間相の差の補正" src="../../../_images/1shunt_image9.png" /></p>
-<p><em>図5 最小相と中間相の差の補正</em></p>
+<h3>3. 最小相と中間相の差を補正する<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>最小相と中間相の比較一致値の差（パルス幅）を求めます。差が最小パルス幅より小さい場合は、最小相の比較一致値を補正します。図5に最小相の補正を示します。<span class="math notranslate nohighlight">\(C_{min1}\)</span> はキャリア周期前半に補正した比較一致値、<span class="math notranslate nohighlight">\(C_{min2}\)</span> は後半に補正した比較一致値です。差が最小パルス幅以上で、電流検出に必要な電圧ベクトル期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{min}\)</span> を <span class="math notranslate nohighlight">\(C_{min1}\)</span> と <span class="math notranslate nohighlight">\(C_{min2}\)</span> の両方に設定します。</p>
+<figure class="align-center" id="id23">
+<img alt="最小相と中間相の差の補正" src="../../../_images/1shunt_image9.png" />
+<figcaption>
+<p><span class="caption-text">図5 最小相と中間相の差の補正</span><a class="headerlink" href="#id23" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id10">
-<h4>4. 中間相と最大相の差を補正する<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
-<p>中間相と最大相の比較一致値の差を求めます。差が最小パルス幅より小さい場合は最大相を補正します。<span class="math notranslate nohighlight">\(C_{max1}\)</span> は周期前半、<span class="math notranslate nohighlight">\(C_{max2}\)</span> は後半の補正値です。必要な期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{max}\)</span> を両方に設定します。</p>
-<p><img alt="中間相と最大相の差の補正" src="../../../_images/1shunt_image10.png" /></p>
-<p><em>図6 中間相と最大相の差の補正</em></p>
+<h3>4. 中間相と最大相の差を補正する<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>中間相と最大相の比較一致値の差（パルス幅）を求めます。差が最小パルス幅より小さい場合は、最大相の比較一致値を補正します。図6に最大相の補正を示します。<span class="math notranslate nohighlight">\(C_{max1}\)</span> はキャリア周期前半に補正した比較一致値、<span class="math notranslate nohighlight">\(C_{max2}\)</span> は後半に補正した比較一致値です。差が最小パルス幅以上で、電流検出に必要な電圧ベクトル期間が確保されている場合は、<span class="math notranslate nohighlight">\(C_{max}\)</span> を <span class="math notranslate nohighlight">\(C_{max1}\)</span> と <span class="math notranslate nohighlight">\(C_{max2}\)</span> の両方に設定します。</p>
+<figure class="align-center" id="id24">
+<img alt="中間相と最大相の差の補正" src="../../../_images/1shunt_image10.png" />
+<figcaption>
+<p><span class="caption-text">図6 中間相と最大相の差の補正</span><a class="headerlink" href="#id24" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id11">
-<h4>5. 各相に割り当てる<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
-<p>MCUに比較一致値を設定するため、最大相、中間相、最小相に対応する補正値をU相、V相、W相に割り当てます。</p>
+<h3>5. 各相に割り当てる<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>MCUに比較一致値を設定するには、相の情報が必要です。最大相、中間相、最小相に対応する補正後の比較一致値を、それぞれU相、V相、W相に割り当てます。</p>
 </section>
 <section id="a-d">
-<h4>6. A/D変換トリガ時刻を計算する<a class="headerlink" href="#a-d" title="Link to this heading"></a></h4>
-<p>A/D変換は、電流を検出できる2つの非ゼロ電圧ベクトル期間に行います。三角波カウント値とトリガ値の比較一致で変換開始要求を生成します。手順3、4により、キャリア周期前半の2つのベクトル期間は最小パルス幅以上です。</p>
-<p>電流検出タイミングは、非ゼロ電圧ベクトル期間内で次の条件を満たす必要があります。</p>
-<ul class="simple">
-<li><p>スイッチング後に電流が立ち上がり、リンギングが収束している。</p></li>
-<li><p>変換開始からサンプリング中まで電流が安定している。A/D変換はデッドタイム開始より少なくともサンプリング時間分早く開始する。</p></li>
-<li><p>デッドタイム中ではない。</p></li>
-</ul>
-<p>図7にゲート信号、母線電流、A/D変換のタイミングを示します。<span class="math notranslate nohighlight">\(C_{max}\)</span>、<span class="math notranslate nohighlight">\(C_{mid}\)</span>、<span class="math notranslate nohighlight">\(C_{min}\)</span> は最大相、中間相、最小相の比較一致値です。<span class="math notranslate nohighlight">\(G_{maxp}\)</span>、<span class="math notranslate nohighlight">\(G_{midp}\)</span>、<span class="math notranslate nohighlight">\(G_{minp}\)</span> は各相の上アームゲート信号、<span class="math notranslate nohighlight">\(G_{midn}\)</span> はデッドタイムを考慮した <span class="math notranslate nohighlight">\(G_{midp}\)</span> の論理反転、<span class="math notranslate nohighlight">\(i_{bus}\)</span> は母線電流です。<span class="math notranslate nohighlight">\(C_{AD\_A}\)</span> は周期前半の最初のトリガ、<span class="math notranslate nohighlight">\(C_{AD\_B}\)</span> は次のトリガで、<span class="math notranslate nohighlight">\(C_{AD\_A}&lt;C_{AD\_B}\)</span> です。</p>
+<h3>6. A/D変換トリガ時刻を計算する<a class="headerlink" href="#a-d" title="Link to this heading"></a></h3>
+<p>A/D変換は、相電流を検出できる、互いに異なる2つの非ゼロ電圧ベクトル期間に行います。三角波のカウント値とA/D変換トリガ値との比較一致により、A/D変換開始要求を生成できます。そのため、検出電流に適したタイミングとなるよう、A/D変換トリガ時刻を設定します。なお、手順3、4の処理により、キャリア周期前半にある2つの非ゼロ電圧ベクトル期間は、最小パルス幅以上となるよう設定されています。</p>
+<p>電流を検出できる適切なタイミングとは、非ゼロ電圧ベクトル期間内で次の条件をすべて満たす状態です。</p>
+<p>(a) スイッチング後に電流が立ち上がり、信号のリンギングが収束している。</p>
+<p>(b) A/D変換の開始後からサンプリング中まで、電流が安定しています。このため、A/D変換はデッドタイム開始より少なくともサンプリング時間分早く開始します。</p>
+<p>(c) デッドタイム期間中ではない。</p>
+<p>図7にキャリア比較方式におけるゲート信号、母線電流、A/D変換の動作を示します。<span class="math notranslate nohighlight">\(C_{max}\)</span>、<span class="math notranslate nohighlight">\(C_{mid}\)</span>、<span class="math notranslate nohighlight">\(C_{min}\)</span> はキャリア周期内の最大相、中間相、最小相の比較一致値です。<span class="math notranslate nohighlight">\(G_{maxp}\)</span>、<span class="math notranslate nohighlight">\(G_{midp}\)</span>、<span class="math notranslate nohighlight">\(G_{minp}\)</span> は各相の上アームゲート信号、<span class="math notranslate nohighlight">\(G_{midn}\)</span> はデッドタイムを考慮した <span class="math notranslate nohighlight">\(G_{midp}\)</span> の論理反転、<span class="math notranslate nohighlight">\(i_{bus}\)</span> は母線電流です。<span class="math notranslate nohighlight">\(C_{AD\_A}\)</span> は周期前半の最初のA/D変換トリガ、<span class="math notranslate nohighlight">\(C_{AD\_B}\)</span> は次のトリガで、<span class="math notranslate nohighlight">\(C_{AD\_A}&lt;C_{AD\_B}\)</span> です。スイッチングパターンが変化すると母線電流も変化するため、前述の条件 (a)～(c) を満たす適切なタイミングにトリガを設定します。</p>
 <p>第3相の電流はキルヒホッフの電流則で求めるため、2つの電流検出時刻をできるだけ近づけることが望まれます。図7のように中間相を基準にトリガを設定します。電流立ち上がり時間とリンギング時間は回路条件によって異なるため、電流が安定するまで待てるよう <span class="math notranslate nohighlight">\(C_{adjust}\)</span> を設定してください。これはA/D変換開始遅延を調整する<code class="docutils literal notranslate"><span class="pre">DRIVER_CFG_AD_TRIGGER_DELAY_TIME</span></code>マクロで変更できます（µs）。</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -292,21 +316,24 @@ C_{AD\_B} &amp;= C_{mid} + C_{adjust}
 \end{aligned}
 \end{split}\]</div>
 <p><span class="math notranslate nohighlight">\(C_{AD\_A}\)</span>、<span class="math notranslate nohighlight">\(C_{AD\_B}\)</span>: A/D変換開始トリガ、<span class="math notranslate nohighlight">\(C_{mid}\)</span>: 中間相のカウント値、<span class="math notranslate nohighlight">\(C_{ADsample}\)</span>: サンプリング時間と変換開始遅延に相当するカウント値、<span class="math notranslate nohighlight">\(C_{adjust}\)</span>: 電流立ち上がりとリンギング収束を待つカウント値、<span class="math notranslate nohighlight">\(C_{dead}\)</span>: デッドタイムに相当するカウント値</p>
-<p><img alt="A/D変換タイミングの設定" src="../../../_images/1shunt_image11.png" /></p>
-<p><em>図7 A/D変換タイミングの設定</em></p>
+<figure class="align-center" id="id25">
+<img alt="A/D変換タイミングの設定" src="../../../_images/1shunt_image11.png" />
+<figcaption>
+<p><span class="caption-text">図7 A/D変換タイミングの設定</span><a class="headerlink" href="#id25" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id12">
-<h4>7. 比較一致値を設定する<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<h3>7. 比較一致値を設定する<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <p>キャリア周期の前半・後半に使用する各相の補正後比較一致値をMCUレジスターに設定します。周期の前半と後半で比較一致値を更新できるPWMタイマーを使用してください。</p>
 </section>
 <section id="id13">
-<h4>8. A/D変換トリガを設定する<a class="headerlink" href="#id13" title="Link to this heading"></a></h4>
+<h3>8. A/D変換トリガを設定する<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
 <p>A/D変換トリガ値をMCUレジスターに設定します。2つのトリガを設定でき、各変換結果を個別に取得できるA/DコンバーターとPWMタイマーを使用してください。</p>
-</section>
 </section>
 <section id="id14">
 <h3>相電流の再構成<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
-<p>サンプルソフトウェアは三角波のカウントアップ中に電流を検出し、三角波の各ピークで電流制御割り込みを生成します。割り込みで計算したA/D変換トリガ時刻は、次の三角波の谷で有効になります。前回のキャリア周期に取得した比較一致値、スイッチングパターン、母線電流から相電流を再構成します。最小相はトリガA、最大相はトリガBで検出します。</p>
+<p>1シャント方式では、検出した母線電流から相電流を再構成します。サンプルソフトウェアは、三角波の最初の半周期のカウントアップ中に電流を検出し、三角波の各ピークで電流制御割り込みを生成します。電流検出と電流制御のタイミングをできるだけ近づけるためです。この割り込みに応じて計算したA/D変換トリガ時刻は、次の三角波の谷で有効になります。相電流は、前回のキャリア周期に電流制御割り込みで取得した比較一致値を基に、スイッチングパターンと母線電流から求めます。表1から、最小相の電流はトリガ <span class="math notranslate nohighlight">\(C_{AD\_A}\)</span> のタイミングで、最大相の電流はトリガ <span class="math notranslate nohighlight">\(C_{AD\_B}\)</span> のタイミングで検出できます。そのため、前回のキャリア周期の割り込みで取得した最大相・最小相の情報を使って相電流を再構成します。</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
 \begin{aligned}
@@ -334,10 +361,6 @@ i[ph_{\max}] &amp;= i_{busB}
 <td><p>GPT</p></td>
 <td><p>GPTの<code class="docutils literal notranslate"><span class="pre">GTADTRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTADTRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致でA/D変換開始要求を処理します。</p></td>
 </tr>
-<tr class="row-odd"><td><p>RX26T</p></td>
-<td><p>GPT</p></td>
-<td><p>GPTの<code class="docutils literal notranslate"><span class="pre">GTADTRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTADTRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致でA/D変換開始要求を処理します。</p></td>
-</tr>
 </tbody>
 </table>
 </section>
@@ -360,10 +383,6 @@ i[ph_{\max}] &amp;= i_{busB}
 <td><p>ADC</p></td>
 <td><p>拡張ダブルトリガモードを使用します。選択チャネルで最初に実行した変換結果は<code class="docutils literal notranslate"><span class="pre">ADDBLDRA</span></code>、<code class="docutils literal notranslate"><span class="pre">ADDBLDRB</span></code>に格納されます。</p></td>
 </tr>
-<tr class="row-even"><td><p>RX26T</p></td>
-<td><p>S12ADHa</p></td>
-<td><p>拡張ダブルトリガモードを使用します。選択チャネルで最初に実行した変換結果は<code class="docutils literal notranslate"><span class="pre">ADDBLDRA</span></code>、<code class="docutils literal notranslate"><span class="pre">ADDBLDRB</span></code>に格納されます。</p></td>
-</tr>
 </tbody>
 </table>
 </section>
@@ -379,10 +398,6 @@ i[ph_{\max}] &amp;= i_{busB}
 </thead>
 <tbody>
 <tr class="row-even"><td><p>RA4T1、RA6T2、RA6T3、RA8T1、RA8T2</p></td>
-<td><p>GPT</p></td>
-<td><p>GPTの三角波PWMモード3を使用します。三角波のピークまたは谷で、一時レジスターから<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>、<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>を更新できます。ピン出力は<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致に応じて変化します。</p></td>
-</tr>
-<tr class="row-odd"><td><p>RX26T</p></td>
 <td><p>GPT</p></td>
 <td><p>GPTの三角波PWMモード3を使用します。三角波のピークまたは谷で、一時レジスターから<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>、<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>を更新できます。ピン出力は<code class="docutils literal notranslate"><span class="pre">GTCCRA</span></code>または<code class="docutils literal notranslate"><span class="pre">GTCCRB</span></code>と<code class="docutils literal notranslate"><span class="pre">GTCNT</span></code>の比較一致に応じて変化します。</p></td>
 </tr>

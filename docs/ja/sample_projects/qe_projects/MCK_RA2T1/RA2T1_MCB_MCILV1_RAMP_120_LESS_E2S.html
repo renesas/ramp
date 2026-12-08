@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCK_RA2T1: PMSM向けセンサレス120度通電制御 &mdash; RAMP Documentation</title>
+  <title>MCK_RA2T1: 永久磁石同期モータのセンサレス120度通電制御 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -29,8 +29,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="MCK_RA2T1: PMSM向けベクトル制御" href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html" />
-    <link rel="prev" title="MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御" href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" />
+    <link rel="next" title="MCK_RA2T1: 永久磁石同期モータのベクトル制御" href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html" />
+    <link rel="prev" title="MCK_RA2T1: 永久磁石同期モータのホールセンサ付き120度通電制御" href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -86,9 +86,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../index.html">RAMPサンプルプロジェクト</a><ul class="current">
 <li class="toctree-l3 current"><a class="reference internal" href="../../index.html#mck-ra2t1">MCK_RA2T1</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">MCK_RA2T1: PMSM向けセンサレス120度通電制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA2T1: PMSM向けベクトル制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html">MCK_RA2T1: 永久磁石同期モータのホールセンサ付き120度通電制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">MCK_RA2T1: 永久磁石同期モータのセンサレス120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html">MCK_RA2T1: 永久磁石同期モータのベクトル制御</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra4t1">MCK_RA4T1</a></li>
@@ -98,7 +98,6 @@
 <li class="toctree-l3"><a class="reference internal" href="../../index.html#mck-ra8t2">MCK_RA8T2</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/index.html">RAMPリファレンス</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../external/index.html">外部リファレンス</a></li>
@@ -122,7 +121,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../../index.html">RAMPサンプルプロジェクト</a></li>
-      <li class="breadcrumb-item active">MCK_RA2T1: PMSM向けセンサレス120度通電制御</li>
+      <li class="breadcrumb-item active">MCK_RA2T1: 永久磁石同期モータのセンサレス120度通電制御</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -131,9 +130,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="mck-ra2t1-pmsm120">
-<h1>MCK_RA2T1: PMSM向けセンサレス120度通電制御<a class="headerlink" href="#mck-ra2t1-pmsm120" title="Link to this heading"></a></h1>
-<p>このページでは、RAMP（Rapidly Adaptable Motor Control Platform）を使用するRA2T1向けのセンサレス120度通電プロジェクトをまとめて説明します。固定小数点アルゴリズムと2-shunt電流検出を使用し、FOCではありません。</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="mck-ra2t1-120">
+<h1>MCK_RA2T1: 永久磁石同期モータのセンサレス120度通電制御<a class="headerlink" href="#mck-ra2t1-120" title="Link to this heading"></a></h1>
+<p>このサンプルプロジェクトは、相電圧フィードバックに基づく永久磁石同期モータ向けセンサレス120度通電（6ステップ）制御を、RAMP（Rapidly Adaptable Motor Control Platform）を使用して提供します。制御には単位系の固定小数点演算を使用し、フィールド指向制御（FOC）は行いません。</p>
 <section id="id1">
 <h2>プロジェクト識別情報<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
@@ -144,28 +143,57 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>プロジェクト名</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RA2T1_MCILV1_LESS_120_E2S</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RA2T1_MCB_MCILV1_RAMP_120_LESS_E2S</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>最低対応FSPバージョン</p></td>
+<tr class="row-odd"><td><p>最小対応FSPバージョン</p></td>
 <td><p>6.7.0</p></td>
 </tr>
-<tr class="row-even"><td><p>FSPのボード選択</p></td>
-<td><p>カスタムボード (<code class="docutils literal notranslate"><span class="pre">board.custom</span></code>)</p></td>
+<tr class="row-even"><td><p>対象ハードウェア: MCK-RA2T1 (<code class="docutils literal notranslate"><span class="pre">RTK0EMA810S00020BJ</span></code>)</p></td>
+<td><p><strong>CPUボード:</strong> MCB-RA2T1 (<code class="docutils literal notranslate"><span class="pre">RTK0EMA810C00000BJ</span></code>)<br><strong>インバータボード:</strong> MCI-LV-1 (<code class="docutils literal notranslate"><span class="pre">RTK0EM0000S04020BJ</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>対象ハードウェア</p></td>
-<td><p><strong>キット:</strong> <code class="docutils literal notranslate"><span class="pre">MCK-RA2T1(RTK0EMA810S00020BJ)</span></code><br><strong>CPUボード:</strong> RA2T1 CPUボード <code class="docutils literal notranslate"><span class="pre">MCB-RA2T1(RTK0EMA810C00000BJ)</span></code><br><strong>インバータボード:</strong> <code class="docutils literal notranslate"><span class="pre">MCI-LV-1</span> <span class="pre">(RTK0EM0000S04020BJ)</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>対象モータ</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MOONS'</span> <span class="pre">R42BLD30L3</span></code></p></td>
+<tr class="row-odd"><td><p>対象モータ</p></td>
+<td><p>R42BLD30L3</p></td>
 </tr>
 </tbody>
 </table>
-<p><a class="reference external" href="https://www.renesas.com/ja/design-resources/boards-kits/mck-ra2t1">MCK-RA2T1製品ページ</a></p>
 </section>
 <section id="id2">
 <h2>ハードウェア仕様<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="id3">
-<h3>ボードのユーザーインターフェース<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<h3>ハードウェアとセットアップ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>キットの機器を準備し、初めて電源を投入するまでの手順については、以下を参照してください。</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../get_started/prepare_hardware.html"><span class="std std-doc">ハードウェアの準備</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_01_common_hardware.html"><span class="std std-doc">共通ハードウェア機器</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_02_target_cpu_ra2t1.html"><span class="std std-doc">RA2T1ターゲットCPUボード</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_04_configuring_hw_environment.html"><span class="std std-doc">ハードウェア環境の構成</span></a>: 電源、モータ、負荷、インバータ</p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_05_ra2t1_cpu_board_setup.html"><span class="std std-doc">RA2T1 CPUボードのセットアップ</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_06_connection_example.html"><span class="std std-doc">キットの接続例</span></a></p></li>
+<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_07_on_board_debugger_wiring_measuring.html"><span class="std std-doc">オンボードデバッガ、配線、測定</span></a></p></li>
+</ul>
+<div class="tip admonition">
+<p class="admonition-title">必要なジャンパ設定</p>
+<p>以下の表のとおりにジャンパを設定してください。ボードを異なる制御構成で使用したことがある場合、ジャンパ設定が異なる可能性があります。目的の制御バリアントに合わせて設定してください。
+詳細は<a class="reference external" href="https://www.renesas.com/en/document/mat/mck-ra2t1-users-manual">MCK-RA2T1ユーザーズマニュアル</a>を参照してください。</p>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>シャント構成</p></th>
+<th class="head"><p>インバータボード JP8</p></th>
+<th class="head"><p>インバータボード JP11</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2シャント</p></td>
+<td><p>1-2を接続</p></td>
+<td><p>1-2を接続</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>ボードのユーザーインターフェース<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>以下の表に、プロジェクトが使用するボードインターフェースと、その機能割り当てを示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>項目</p></th>
@@ -175,259 +203,315 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>回転速度</p></td>
-<td><p>可変抵抗VR1</p></td>
-<td><p>速度指令</p></td>
+<td><p>可変抵抗 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></td>
+<td><p>速度指令入力を設定</p></td>
 </tr>
 <tr class="row-odd"><td><p>START/STOP</p></td>
-<td><p>ボードスイッチ（<code class="docutils literal notranslate"><span class="pre">P402</span></code>）</p></td>
-<td><p>始動／停止、アクティブHigh</p></td>
+<td><p>トグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>)</p></td>
+<td><p>モータの回転を開始または停止</p></td>
 </tr>
 <tr class="row-even"><td><p>ERROR RESET</p></td>
-<td><p>ボードスイッチ（<code class="docutils literal notranslate"><span class="pre">P104</span></code>）</p></td>
-<td><p>エラーリセット、アクティブLow</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">SW2</span></code>)</p></td>
+<td><p>モータのエラー状態をリセット</p></td>
 </tr>
 <tr class="row-odd"><td><p>LED1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P913</span></code></p></td>
-<td><p>モータ動作状態表示、アクティブLow</p></td>
+<td><p>LED (<code class="docutils literal notranslate"><span class="pre">LED1</span></code>)</p></td>
+<td><p>点灯: モータ駆動中<br>消灯: モータ停止中</p></td>
 </tr>
 <tr class="row-even"><td><p>LED2</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P914</span></code></p></td>
-<td><p>エラー表示、アクティブLow</p></td>
+<td><p>LED (<code class="docutils literal notranslate"><span class="pre">LED2</span></code>)</p></td>
+<td><p>点灯: エラー検出<br>消灯: エラーなし</p></td>
 </tr>
 <tr class="row-odd"><td><p>LED3</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P915</span></code></p></td>
-<td><p>アプリケーションで定義。運転時の機能割り当ては未確認</p></td>
+<td><p>LED (<code class="docutils literal notranslate"><span class="pre">LED3</span></code>)</p></td>
+<td><p>未使用</p></td>
+</tr>
+<tr class="row-even"><td><p>RESET</p></td>
+<td><p>プッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">RESET1</span></code>)</p></td>
+<td><p>システムをリセット</p></td>
 </tr>
 </tbody>
 </table>
-<p>VR1はアプリケーションでADCチャネル5に割り当てられています。確認した生成端子設定では対応するアナログ端子が有効になっていないため、ボードから速度指令を入力する前にFSPのADCスキャン選択と端子設定を確認してください。</p>
 </section>
 <section id="mcu">
 <h3>ソフトウェア機能とMCU端子の対応<a class="headerlink" href="#mcu" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>ソフトウェア機能</p></th>
-<th class="head"><p>MCU端子／周辺機能</p></th>
+<th class="head"><p>端子</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>U相電流入力</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P013</span> <span class="pre">/</span> <span class="pre">AN000</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>V相電流入力</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P014</span> <span class="pre">/</span> <span class="pre">AN001</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>W相電流チャネル設定</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P015</span> <span class="pre">/</span> <span class="pre">AN002</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>インバータ母線電圧</p></td>
+<tr class="row-even"><td><p>インバータ母線電圧の測定</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P000</span> <span class="pre">/</span> <span class="pre">AN008</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>U相電圧（センサレス構成）</p></td>
+<tr class="row-odd"><td><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P010</span> <span class="pre">/</span> <span class="pre">AN005</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>START/STOPトグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P402</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>エラーリセットプッシュスイッチ (<code class="docutils literal notranslate"><span class="pre">SW2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P104</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>LED1制御</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P913</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>LED2制御</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P914</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>U相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P013</span> <span class="pre">/</span> <span class="pre">AN000</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>V相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P014</span> <span class="pre">/</span> <span class="pre">AN001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>W相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P015</span> <span class="pre">/</span> <span class="pre">AN002</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>U相電圧の測定</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P102</span> <span class="pre">/</span> <span class="pre">AN020</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>V相電圧（センサレス構成）</p></td>
+<tr class="row-even"><td><p>V相電圧の測定</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P012</span> <span class="pre">/</span> <span class="pre">AN007</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>W相電圧（センサレス構成）</p></td>
+<tr class="row-odd"><td><p>W相電圧の測定</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P011</span> <span class="pre">/</span> <span class="pre">AN006</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>U相上アーム／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P208</span> <span class="pre">/</span> <span class="pre">GTIOC0A</span></code>, <code class="docutils literal notranslate"><span class="pre">P407</span> <span class="pre">/</span> <span class="pre">GTIOC0B</span></code></p></td>
+<tr class="row-even"><td><p>PWM出力 (Up)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P208</span> <span class="pre">/</span> <span class="pre">GTIOC0A</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>V相上アーム／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P109</span> <span class="pre">/</span> <span class="pre">GTIOC2A</span></code>, <code class="docutils literal notranslate"><span class="pre">P110</span> <span class="pre">/</span> <span class="pre">GTIOC2B</span></code></p></td>
+<tr class="row-odd"><td><p>PWM出力 (Vp)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P109</span> <span class="pre">/</span> <span class="pre">GTIOC2A</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>W相上アーム／下アームPWM</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P111</span> <span class="pre">/</span> <span class="pre">GTIOC1A</span></code>, <code class="docutils literal notranslate"><span class="pre">P112</span> <span class="pre">/</span> <span class="pre">GTIOC1B</span></code></p></td>
+<tr class="row-even"><td><p>PWM出力 (Wp)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P111</span> <span class="pre">/</span> <span class="pre">GTIOC1A</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>外部過電流による遮断</p></td>
+<tr class="row-odd"><td><p>PWM出力 (Un)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P407</span> <span class="pre">/</span> <span class="pre">GTIOC0B</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PWM出力 (Vn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P110</span> <span class="pre">/</span> <span class="pre">GTIOC2B</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM出力 (Wn)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">P112</span> <span class="pre">/</span> <span class="pre">GTIOC1B</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>過電流時の緊急PWM停止入力</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P302</span> <span class="pre">/</span> <span class="pre">GTETRGA</span></code></p></td>
 </tr>
 </tbody>
 </table>
-<p>HALは2-shuntを選択しています。センサレス構成のXMLにはHall IRQ端子割り当てが残っていますが、同構成でHallフィードバックは使用しません。</p>
 </section>
-<section id="id4">
-<h3>周辺機能<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<section id="id5">
+<h3>周辺機能<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>以下の表に、サンプルプロジェクトが使用する周辺リソースとその用途を示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>周辺機能</p></th>
 <th class="head"><p>用途</p></th>
-<th class="head"><p>資源</p></th>
+<th class="head"><p>リソース</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>ADC</p></td>
-<td><p>相電流、母線電圧、相電圧、速度指令の取得</p></td>
-<td><p>ADC0</p></td>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>U相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN000</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>GPT</p></td>
-<td><p>三相相補PWM生成</p></td>
-<td><p>チャネル0、1、2</p></td>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>V相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN001</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>W相電流の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN002</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>インバータ母線電圧の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN008</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>) の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN005</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>U相電圧の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN020</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A/Dコンバータ</p></td>
+<td><p>V相電圧の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN007</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>A/Dコンバータ</p></td>
+<td><p>W相電圧の測定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AN006</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>GPT</p></td>
-<td><p>アルゴリズム周期</p></td>
-<td><p>チャネル3、1 ms</p></td>
+<td><p>制御周期（1 ms）の生成</p></td>
+<td><p>チャネル3</p></td>
 </tr>
-<tr class="row-odd"><td><p>AGT</p></td>
-<td><p>速度計測用フリーランタイマ</p></td>
-<td><p>チャネル0、32ビット</p></td>
+<tr class="row-odd"><td><p>AGTW</p></td>
+<td><p>速度測定用フリーランタイマ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AGT0</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>ICU</p></td>
-<td><p>Hallセクタ遷移の検出</p></td>
-<td><p>IRQ0、IRQ6、IRQ7（Hall構成のみ）</p></td>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>U相相補PWMの生成</p></td>
+<td><p>チャネル0</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPT</p></td>
+<td><p>V相相補PWMの生成</p></td>
+<td><p>チャネル2</p></td>
+</tr>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>W相相補PWMの生成</p></td>
+<td><p>チャネル1</p></td>
 </tr>
 <tr class="row-odd"><td><p>POEG</p></td>
-<td><p>外部過電流によるPWM停止</p></td>
-<td><p>チャネル0／グループA</p></td>
+<td><p>過電流検出時にPWM出力を無効化</p></td>
+<td><p>チャネル0 グループA</p></td>
 </tr>
 </tbody>
 </table>
-<p>ADCは電流、母線電圧および相電圧を取得します。センサレス構成では相電圧フィードバックを転流に使用します。FOCのBEMFオブザーバ設定で置き換えないでください。</p>
-</section>
-<section id="id5">
-<h3>設定上の注意<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>センサレス構成では、相電圧フィードバックの設定とHall IRQ端子の残存割り当てを区別してください。ビルドまたは電源投入の前に、使用する構成のFSP設定とボード配線を確認してください。</p>
+<p><strong>A/Dコンバータ</strong></p>
+<p>A/Dコンバータは次の信号を測定します。</p>
+<ul class="simple">
+<li><p>U相電流 (<code class="docutils literal notranslate"><span class="pre">Iu</span></code>)</p></li>
+<li><p>V相電流 (<code class="docutils literal notranslate"><span class="pre">Iv</span></code>)</p></li>
+<li><p>W相電流 (<code class="docutils literal notranslate"><span class="pre">Iw</span></code>)</p></li>
+<li><p>インバータ母線電圧 (<code class="docutils literal notranslate"><span class="pre">Vdc</span></code>)</p></li>
+<li><p>相電圧 (<code class="docutils literal notranslate"><span class="pre">Vu</span></code>、<code class="docutils literal notranslate"><span class="pre">Vv</span></code>、<code class="docutils literal notranslate"><span class="pre">Vw</span></code>)</p></li>
+<li><p>速度指令入力 (<code class="docutils literal notranslate"><span class="pre">VR1</span></code>)</p></li>
+</ul>
+<p>生成されるA/D変換コールバックは<code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_driver_callback</span></code>です。</p>
+<p><strong>非同期汎用タイマ</strong></p>
+<p>非同期汎用タイマ (<code class="docutils literal notranslate"><span class="pre">AGTW</span></code>) のチャネル0はフリーラン（32ビット）で動作し、速度計算用のタイミングリソースとして使用されます。</p>
+<p><strong>汎用PWMタイマ</strong></p>
+<p>汎用PWMタイマ (<code class="docutils literal notranslate"><span class="pre">GPT</span></code>) は、モータの三相に対する相補PWM出力を生成します。上アームと下アームの相補出力間にはデッドタイムが挿入されます。GPTチャネル3は周期タイマ（1 ms）として動作し、制御周期割り込みを生成します。</p>
+<p><strong>GPT用ポート出力イネーブル</strong></p>
+<p>GPT用ポート出力イネーブル (<code class="docutils literal notranslate"><span class="pre">POEG</span></code>) は過電流時のシャットダウン機能を提供します。該当する<code class="docutils literal notranslate"><span class="pre">GTETRGx</span></code>入力でLowレベルの過電流信号が検出されると、設定されたPWM出力ポートはハイインピーダンス状態になります。</p>
 </section>
 </section>
 <section id="id6">
 <h2>ソフトウェア仕様<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>プロジェクトの基本的なソフトウェア仕様を以下に示します。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>項目</p></th>
-<th class="head"><p>Hall構成</p></th>
-<th class="head"><p>センサレス構成</p></th>
+<th class="head"><p>仕様</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>モータ制御方式</p></td>
-<td><p>速度モードHall 120度通電</p></td>
-<td><p>速度モードセンサレス120度通電</p></td>
+<td><p>速度モードのセンサレス120度通電制御</p></td>
 </tr>
-<tr class="row-odd"><td><p>アルゴリズム</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_hall_fixed</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rm_motor_120deg_sensorless_fixed</span></code></p></td>
+<tr class="row-odd"><td><p>モータ制御の始動と停止</p></td>
+<td><p>トグルスイッチ (<code class="docutils literal notranslate"><span class="pre">SW1</span></code>) またはRenesas Motor Control Studioからの指令</p></td>
 </tr>
-<tr class="row-even"><td><p>数値演算方式</p></td>
-<td><p>固定小数点</p></td>
-<td><p>固定小数点</p></td>
+<tr class="row-even"><td><p>回転子の磁極位置検出</p></td>
+<td><p>センサレス（相電圧フィードバック）</p></td>
 </tr>
-<tr class="row-odd"><td><p>公称DCバス電圧</p></td>
-<td><p>24 V</p></td>
-<td><p>24 V</p></td>
+<tr class="row-odd"><td><p>入力電圧</p></td>
+<td><p>24 VDC</p></td>
 </tr>
 <tr class="row-even"><td><p>メインクロック周波数</p></td>
-<td><p>64 MHz、HOCO</p></td>
-<td><p>64 MHz、HOCO</p></td>
+<td><p>64 MHz（HOCO）</p></td>
 </tr>
 <tr class="row-odd"><td><p>PWMキャリア周波数</p></td>
 <td><p>10 kHz</p></td>
-<td><p>10 kHz</p></td>
 </tr>
-<tr class="row-even"><td><p>PWMモード</p></td>
-<td><p>相補PWM</p></td>
+<tr class="row-even"><td><p>PWM方式</p></td>
 <td><p>相補PWM</p></td>
 </tr>
-<tr class="row-odd"><td><p>電流検出方式</p></td>
-<td><p>2-shunt</p></td>
-<td><p>2-shunt</p></td>
+<tr class="row-odd"><td><p>シャント</p></td>
+<td><p>2シャント</p></td>
 </tr>
 <tr class="row-even"><td><p>デッドタイム</p></td>
 <td><p>0.5 µs</p></td>
-<td><p>0.5 µs</p></td>
 </tr>
-<tr class="row-odd"><td><p>アプリケーション速度指令上限</p></td>
-<td><p>2400 rpm（絶対値）</p></td>
-<td><p>2400 rpm（絶対値）</p></td>
-</tr>
-<tr class="row-even"><td><p>アルゴリズム速度設定</p></td>
-<td><p>最大3000 rpm、最小550 rpm</p></td>
-<td><p>最大速度設定3000 rpm</p></td>
-</tr>
-<tr class="row-odd"><td><p>停止速度設定</p></td>
-<td><p>400 rpm</p></td>
-<td><p>400 rpm</p></td>
-</tr>
-<tr class="row-even"><td><p>Outerループ／軌道生成周期</p></td>
+<tr class="row-odd"><td><p>制御周期</p></td>
 <td><p>1 ms</p></td>
-<td><p>1 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>速度指令範囲</p></td>
+<td><p>時計回り: 0～2400 rpm<br>反時計回り: 0～−2400 rpm</p></td>
+</tr>
+<tr class="row-odd"><td><p>最大速度（アルゴリズム設定）</p></td>
+<td><p>3000 rpm</p></td>
+</tr>
+<tr class="row-even"><td><p>コンパイラ最適化</p></td>
+<td><p>Optimize more (<code class="docutils literal notranslate"><span class="pre">-O2</span></code>)、デフォルト設定</p></td>
 </tr>
 <tr class="row-odd"><td><p>オプションモジュール</p></td>
-<td><p>線形軌道生成</p></td>
-<td><p>線形軌道生成</p></td>
+<td><p>Linear Trajectory</p></td>
+</tr>
+<tr class="row-even"><td><p>数値演算方式</p></td>
+<td><p>単位系、固定小数点</p></td>
 </tr>
 </tbody>
 </table>
-<p>アプリケーションの速度指令範囲、アルゴリズムの速度設定、保護用過速度しきい値は異なる設定です。これらの値からゼロ速度まで連続してセンサレス動作できるとは限りません。</p>
 <section id="id7">
 <h3>保護停止処理<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>次のいずれかの条件が検出されると、6つのモータ制御信号出力が無効になります。</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>検出項目</p></th>
-<th class="head"><p>設定されたしきい値／動作</p></th>
+<tr class="row-odd"><th class="head"><p>検出条件</p></th>
+<th class="head"><p>設定値</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>過電流</p></td>
+<tr class="row-even"><td><p>過電流（いずれかの相のピーク電流）</p></td>
 <td><p>3.54 A</p></td>
 </tr>
-<tr class="row-odd"><td><p>母線過電圧</p></td>
-<td><p>28 V</p></td>
+<tr class="row-odd"><td><p>母線過電圧／低電圧</p></td>
+<td><p>28 V / 8 V</p></td>
 </tr>
-<tr class="row-even"><td><p>母線低電圧</p></td>
-<td><p>8 V</p></td>
-</tr>
-<tr class="row-odd"><td><p>過速度</p></td>
+<tr class="row-even"><td><p>過速度</p></td>
 <td><p>4500 rpm</p></td>
 </tr>
-<tr class="row-even"><td><p>外部過電流</p></td>
-<td><p>アクティブLowのPOEG入力。PWM無効時はハイインピーダンスに設定</p></td>
+<tr class="row-odd"><td><p>外部過電流（POEG）</p></td>
+<td><p>アクティブLow入力。PWM出力ポートはハイインピーダンス状態になります</p></td>
 </tr>
 </tbody>
 </table>
-<p>これらはソフトウェア設定値であり、モータまたはインバータの安全定格ではありません。エラーをリセットする前に故障原因を解消してください。</p>
 </section>
 </section>
 <section id="id8">
 <h2>ソフトウェア構成<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>以下の図に、このプロジェクトのRAMPレイヤを示します。太枠のレイヤは常に含まれ、破線のレイヤはオプションです。位置または速度の検出は120度通電アルゴリズムインスタンスに含まれます。各ボックスから対応するミドルウェアインスタンスのページに移動できます。</p>
+<div class="ramp-hide-hall120 docutils container">
+<div class="ramp-mini ramp-mini-variants ramp-mini-120 docutils container">
+<div class="ramp-mini-box ramp-mini-app ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/application_layer/application_mck_lv.html"><span class="std std-doc">MCK向けアプリケーション層</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-control ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motor Control</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-traj ramp-mini-optional docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Trajectory</span></a> <span class="ramp-mini-note">オプション</span></p>
+</div>
+<div class="ramp-mini-box ramp-mini-algo ramp-mini-on docutils container">
+<p>120度通電アルゴリズム <span class="ramp-mini-note">センサ内包</span></p>
+<div class="ramp-mini-sub ramp-mini-sub-hall120 docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_motor_120deg_hall_fixed.html"><span class="std std-doc">120° ホール</span></a></p>
+</div>
+<div class="ramp-mini-sub ramp-mini-sub-sensorless120 docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html"><span class="std std-doc">120° センサレス</span></a></p>
+</div>
+</div>
+<div class="ramp-mini-box ramp-mini-hal ramp-mini-on docutils container">
+<p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driver</span></a></p>
+</div>
+<div class="ramp-mini-box ramp-mini-fsp ramp-mini-on docutils container">
+<p>FSPドライバ</p>
+</div>
+</div>
+</div>
+</section>
 <section id="id9">
-<h3>アプリケーション層<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/application_layer/application_mck_lv.html"><span class="std std-doc">アプリケーション層</span></a></p></li>
-</ul>
-</section>
-<section id="ramp-control">
-<h3>RAMP Control層<a class="headerlink" href="#ramp-control" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_control.html"><span class="std std-doc">Motor Controlインスタンス</span></a></p></li>
-</ul>
-</section>
-<section id="ramp-trajectory">
-<h3>RAMP Trajectory層<a class="headerlink" href="#ramp-trajectory" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_trajectory_linear.html"><span class="std std-doc">Linear Trajectoryインスタンス</span></a></p></li>
-</ul>
-</section>
-<section id="ramp-motor-algorithm">
-<h3>RAMP Motor Algorithm層<a class="headerlink" href="#ramp-motor-algorithm" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html"><span class="std std-doc">ホール120deg</span></a></p></li>
-</ul>
-</section>
-<section id="ramp-hal-driver">
-<h3>RAMP HAL Driver層<a class="headerlink" href="#ramp-hal-driver" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_haldriver.html"><span class="std std-doc">HAL Driverインスタンス</span></a>、2-shunt電流検出</p></li>
-</ul>
-</section>
+<h2>対応バリアントとオプション<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>このプロジェクトは、2シャント電流検出を使用する120度通電センサレス固定小数点アルゴリズムを実装します。ホールセンサ付き120度通電制御は、別の<a class="reference internal" href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html"><span class="std std-doc">RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S</span></a>プロジェクトで提供されます。アルゴリズム設定については、<a class="reference internal" href="../../../reference/parameters/param_setting_120deg_sensorless.html"><span class="std std-doc">120度通電センサレスパラメータ</span></a>を参照してください。</p>
+<p>生成されたプロジェクトの設定とパラメータ値は<code class="docutils literal notranslate"><span class="pre">configuration.xml</span></code>に保存されます。確認または変更するには、e² studioでプロジェクトを開き、FSP ConfigurationパースペクティブでQE for Motorを起動してください。</p>
 </section>
 <section id="id10">
-<h2>対応バリアントとオプション<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
-<p>バリアント・オプションはありません。</p>
-</section>
-<section id="id11">
-<h2>性能指標<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<h2>性能指標<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
 <section id="cpu">
 <h3>CPU使用率<a class="headerlink" href="#cpu" title="Link to this heading"></a></h3>
 <p><em>今後追加予定です。</em></p>
@@ -437,26 +521,14 @@
 <p><em>今後追加予定です。</em></p>
 </section>
 </section>
-<section id="id12">
-<h2>関連文書<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="../../../reference/hardware/hw_env_02_target_cpu_ra2t1.html"><span class="std std-doc">RA2T1ボード情報</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/parameters/param_setting_120deg_hall.html"><span class="std std-doc">120度通電Hall方式のパラメータ</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/parameters/param_setting_120deg_sensorless.html"><span class="std std-doc">120度通電センサレス方式のパラメータ</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_motor_120deg_hall_fixed.html"><span class="std std-doc">Hall 120度通電ミドルウェア</span></a></p></li>
-<li><p><a class="reference internal" href="../../../reference/middleware/fsp_mw_instances_motor_120deg_sensorless_fixed.html"><span class="std std-doc">センサレス120度通電ミドルウェア</span></a></p></li>
-<li><p><a class="reference internal" href="../../../get_started/verify_motor_operation.html"><span class="std std-doc">モータ動作の確認</span></a></p></li>
-<li><p><a class="reference internal" href="../../../troubleshooting/index.html"><span class="std std-doc">トラブルシューティング</span></a></p></li>
-</ul>
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" class="btn btn-neutral float-left" title="MCK_RA2T1: PMSM向けHALLセンサ付120度通電制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-right" title="MCK_RA2T1: PMSM向けベクトル制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="RA2T1_MCB_MCILV1_RAMP_120_HALL_E2S.html" class="btn btn-neutral float-left" title="MCK_RA2T1: 永久磁石同期モータのホールセンサ付き120度通電制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="RA2T1_MCB_MCILV1_RAMP_FOC_E2S.html" class="btn btn-neutral float-right" title="MCK_RA2T1: 永久磁石同期モータのベクトル制御" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

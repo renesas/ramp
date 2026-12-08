@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -153,8 +150,12 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="motor-pm-foc">
 <h1>Motor PM FOCのパラメータ設定指針<a class="headerlink" href="#motor-pm-foc" title="Link to this heading"></a></h1>
-<p>このページでは、Motor PM FOCミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) の設定パラメータと、各パラメータがモータ制御に与える影響を説明します。</p>
-<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">FSPドキュメントのMotor PM FOCミドルウェア</a>を参照してください。</p>
+<p>このページでは、Motor PM FOCミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>) と固定小数点実装 (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>) の設定パラメータ、および各パラメータがモータ制御に与える影響を説明します。</p>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、FSPドキュメントを参照してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c.html">Motor PM FOCミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>)</a></p></li>
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___p_m___f_o_c___f_i_x_e_d.html">Motor PM FOC固定小数点ミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>)</a></p></li>
+</ul>
 <p>対象システムの設定には、該当するRAMPサンプルプロジェクトに含まれる構成を出発点として使用してください。</p>
 <section id="id1">
 <h2>インバータパラメータ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
@@ -237,11 +238,6 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 <section id="id3">
 <h2>一般パラメータ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<section id="inner-control-period-microsecond">
-<h3>Inner Control Period [microsecond]<a class="headerlink" href="#inner-control-period-microsecond" title="Link to this heading"></a></h3>
-<p>PM FOCInnerループの実行周期を定義します。</p>
-<p>該当するサンプルプロジェクトの値を使用してください。適切な値はPWMキャリア周期、電流検出方式、対象デバイス、実行方式によって異なります。</p>
-</section>
 <section id="speed-control-period-sec">
 <h3>Speed Control Period [sec]<a class="headerlink" href="#speed-control-period-sec" title="Link to this heading"></a></h3>
 <p>PM FOCOuterループの実行周期を定義します。この値を変更する場合は、Outerループ周期を生成するタイマーも同じ周期に設定してください。</p>
@@ -254,9 +250,10 @@ f_{current} &lt; 0.1 f_{inner}
 <h3>Current PI Output Limit [V]<a class="headerlink" href="#current-pi-output-limit-v" title="Link to this heading"></a></h3>
 <p>電流PI制御器が生成する電圧指令を制限します。通常は基準母線電圧と同じ値に設定します。値を低くすると早期に電圧飽和し、加速や高速運転が制限される場合があります。</p>
 </section>
-<section id="limit-of-q-axis-current-a">
-<h3>Limit of Q-axis Current [A]<a class="headerlink" href="#limit-of-q-axis-current-a" title="Link to this heading"></a></h3>
+<section id="limit-of-q-axis-current-arms">
+<h3>Limit of Q-axis Current [Arms]<a class="headerlink" href="#limit-of-q-axis-current-arms" title="Link to this heading"></a></h3>
 <p>トルクを発生するq軸電流指令の上限を定義します。値は0より大きく、ソフトウェア過電流しきい値未満にしてください。</p>
+<p>設定値はArmsで表され、内部では <span class="math notranslate nohighlight">\(\sqrt{3}\)</span> を掛けて相当するq相電流制限値に変換されます。</p>
 </section>
 <section id="decimation-for-inner-loop-control">
 <h3>Decimation for Inner Loop Control<a class="headerlink" href="#decimation-for-inner-loop-control" title="Link to this heading"></a></h3>
@@ -287,14 +284,15 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 </section>
 <section id="id5">
-<h2>サンプル遅延補償<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<h2>サンプルディレイ補償<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <section id="status">
 <h3>Status<a class="headerlink" href="#status" title="Link to this heading"></a></h3>
-<p>サンプル遅延補償の有効/無効を設定します。</p>
+<p>サンプルディレイ補償の有効/無効を設定します。</p>
 </section>
 <section id="period-magnification-value">
 <h3>Period Magnification Value<a class="headerlink" href="#period-magnification-value" title="Link to this heading"></a></h3>
-<p>電流サンプリングからPWM出力までの遅延を補償する角度進み量を定義します。</p>
+<p>電流サンプリングからPWM出力までの遅延を補償する角度進み量を定義します。値はInner制御周期の倍数（無次元）で、指定した制御周期数の間に進む電気角だけ回転子角度を進めます。サンプリングからPWM更新までの遅延が1制御周期より長い場合は、値を増やしてください。</p>
+<p>補償の原理については<a class="reference internal" href="../algorithms/Algorithm_SampleDelay_Compensation.html"><span class="std std-doc">サンプルディレイ補償</span></a>を参照してください。</p>
 </section>
 </section>
 <section id="id6">
@@ -328,7 +326,7 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 <section id="inductance-of-d-axis-h">
 <h3>Inductance of D-axis [H]<a class="headerlink" href="#inductance-of-d-axis-h" title="Link to this heading"></a></h3>
-<p>1相分のd軸インダクタンスを定義します。LCRメーターで線間インダクタンスを測定しながらシャフトをゆっくり回し、測定最小値の1/2を <span class="math notranslate nohighlight">\(L_d\)</span> とします。</p>
+<p>1相分のd軸インダクタンスを定義します。LCRメータで線間インダクタンスを測定しながらシャフトをゆっくり回し、測定最小値の1/2を <span class="math notranslate nohighlight">\(L_d\)</span> とします。</p>
 </section>
 <section id="inductance-of-q-axis-h">
 <h3>Inductance of Q-axis [H]<a class="headerlink" href="#inductance-of-q-axis-h" title="Link to this heading"></a></h3>
@@ -355,7 +353,7 @@ f_{current} &lt; 0.1 f_{inner}
 </section>
 <section id="flux-weakening">
 <h3>Flux-Weakening<a class="headerlink" href="#flux-weakening" title="Link to this heading"></a></h3>
-<p>弱め界磁制御の有効/無効を設定します。電圧制限に達する速度域を超えて運転する必要がある場合に有効にします。動作条件に応じて、PM FOCが負のd軸電流を自動的に適用して電圧余裕を確保します。</p>
+<p>弱め磁束制御の有効/無効を設定します。電圧制限に達する速度域を超えて運転する必要がある場合に有効にします。動作条件に応じて、PM FOCが負のd軸電流を自動的に適用して電圧余裕を確保します。</p>
 </section>
 <section id="speed-feedback-process">
 <h3>Speed Feedback Process<a class="headerlink" href="#speed-feedback-process" title="Link to this heading"></a></h3>
@@ -366,6 +364,16 @@ f_{current} &lt; 0.1 f_{inner}
 <li><p><strong>Speed Observer</strong>: モータモデルに基づくオブザーバで速度を推定・補間します。必要なパラメータが有効で、対象システムで動作を検証済みの場合のみ使用してください。</p></li>
 </ul>
 </section>
+</section>
+<section id="id10">
+<h2>固定小数点設定<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>上記のパラメータは <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> にも適用されます。モータ、設計、一般、保護の各パラメータは物理単位で入力し、コード生成時にper-unitのQ形式値へ変換されます。</p>
+<p>固定小数点実装には、次の2つの設定グループからなる<strong>Fixed-point Configuration</strong>カテゴリが追加されます。</p>
+<ul class="simple">
+<li><p><strong>PU base quantities</strong>: 電流、電圧、機械周波数、電気周波数のスケール係数です。すべての値を正規化するper-unit基準を定義し、HAL DriverおよびSensorと共有します。</p></li>
+<li><p><strong>Q-format settings</strong>: 電流ループ (ACR) と速度ループ (ASR) のPIゲイン <code class="docutils literal notranslate"><span class="pre">Kp</span></code>、<code class="docutils literal notranslate"><span class="pre">Ki·dt</span></code> のQ形式です。SensorインスタンスにはPLLゲイン用の個別のQ形式設定もあります。</p></li>
+</ul>
+<p>ゲインが飽和せず、十分な分解能を保つよう、モータと調整したループ帯域に応じてQ形式を選択してください。変更が必要な場合や設定値の選び方、FSPプロパティから生成コードへの反映については、<a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">固定小数点Q形式設定</span></a>を参照してください。初期値にはFSPドキュメントまたは該当するRAMPサンプルプロジェクトの値を使用してください。</p>
 </section>
 </section>
 

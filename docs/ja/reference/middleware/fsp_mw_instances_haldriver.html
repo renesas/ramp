@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -183,7 +180,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -204,14 +201,14 @@
 </section>
 <section id="fsp-hal-driver">
 <h3>FSP HAL Driver<a class="headerlink" href="#fsp-hal-driver" title="Link to this heading"></a></h3>
-<p>HAL Driver は、電流および電圧の測定に FSP ADC ドライバーを、PWM 出力に FSP three-phase PWM ドライバーを使用し、6 つの PWM 出力には BSP I/O ポートピンを使用します。ADC 変換完了イベントが制御ループの時間基準となります。HAL Driver は ADC 結果を読み取り、その後 Motor Algorithm のコールバックを呼び出します。</p>
+<p>HAL Driver は、電流および電圧の測定に FSP ADC ドライバを、PWM 出力に FSP three-phase PWM ドライバを使用し、6 つの PWM 出力には BSP I/O ポートピンを使用します。ADC 変換完了イベントが制御ループの時間基準となります。HAL Driver は ADC 結果を読み取り、その後 Motor Algorithm のコールバックを呼び出します。</p>
 </section>
 </section>
 <section id="id1">
 <h2>全体の動作<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>HAL Driver は、各 PWM キャリア周期の ADC 変換によって駆動されます。どちらの制御方式でも、ADC の結果を読み取り、相電流と DC バス電圧に変換してから、Motor Algorithm のコールバックを呼び出します。</p>
 <p>FOC（180 度正弦波制御）では、コールバックは Motor PM FOC ミドルウェアの電流制御ループです。電流制御を実行し、新しい相電圧指令を出力します。HAL Driver は選択された変調方式で指令を PWM デューティサイクルに変換し、PWM 出力を更新します。</p>
-<p>120 度通電アルゴリズムでは、選択された 120 度アルゴリズムのドライバーコールバックが呼び出されます。コールバックは HAL Driver の測定値を読み取り、保護チェックを含む独自の処理を行います。アルゴリズムは電圧を設定して通電パターンを選択し、HAL Driver は変調方式を適用しません（<a class="reference internal" href="#id2">制御方式</a>を参照）。</p>
+<p>120 度通電アルゴリズムでは、選択された 120 度アルゴリズムのドライバコールバックが呼び出されます。コールバックは HAL Driver の測定値を読み取り、保護チェックを含む独自の処理を行います。アルゴリズムは電圧を設定して通電パターンを選択し、HAL Driver は変調方式を適用しません（<a class="reference internal" href="#id2">制御方式</a>を参照）。</p>
 <p>モータを駆動する最初のサイクルより前に、PWM 出力を無効にした状態で HAL Driver が電流センサのオフセットを測定します。</p>
 </section>
 <section id="id2">

@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -157,8 +154,12 @@
 <section id="id1">
 <h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>適応磁束オブザーバ（AFO）は、PMSMの磁極位置センサレス制御のために回転子磁束を推定する。電圧方程式から回転子磁束を推定する磁束オブザーバと、正しい推定回転子磁束が得られるようにオブザーバモデルに含まれる速度を調節する適応機構とで構成される。</p>
-<p><img alt="制御全体のブロック図" src="../../../_images/AFO_block_overall.png" /></p>
-<p><em>制御全体のブロック図</em></p>
+<figure class="align-center" id="id4">
+<img alt="制御全体のブロック図" src="../../../_images/AFO_block_overall.png" />
+<figcaption>
+<p><span class="caption-text">図1 制御全体のブロック図</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id2">
 <h2>磁束オブザーバ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
@@ -171,10 +172,18 @@
 <p><span class="math notranslate nohighlight">\(\hat{\lambda}\)</span> は推定回転子磁束、<span class="math notranslate nohighlight">\(\hat{i}\)</span> は推定電流、<span class="math notranslate nohighlight">\(\hat{\omega}\)</span> は推定（適応）速度、<span class="math notranslate nohighlight">\(K\)</span> はオブザーバゲインである。<span class="math notranslate nohighlight">\(A(\hat{\omega})\)</span> が推定速度を含むため、オブザーバを安定化するために <span class="math notranslate nohighlight">\(K\)</span> を <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> に応じて可変とする。磁極位置は推定回転子磁束ベクトルから求める。</p>
 <div class="math notranslate nohighlight">
 \[\hat{\theta} = \operatorname{atan2}\!\left(\hat{\lambda}_\beta,\ \hat{\lambda}_\alpha\right)\]</div>
-<p><img alt="磁束オブザーバ" src="../../../_images/AFO_block_fluxobs_detail.png" /></p>
-<p><em>磁束オブザーバ</em></p>
-<p><img alt="角度推定とモデル化誤差の算出" src="../../../_images/AFO_block_fluxobs.png" /></p>
-<p><em>角度推定とモデル化誤差（<span class="math notranslate nohighlight">\(\Delta m\)</span>）の算出</em></p>
+<figure class="align-center" id="id5">
+<img alt="磁束オブザーバ" src="../../../_images/AFO_block_fluxobs_detail.png" />
+<figcaption>
+<p><span class="caption-text">図2 磁束オブザーバ</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<img alt="角度推定とモデル化誤差の算出" src="../../../_images/AFO_block_fluxobs.png" />
+<figcaption>
+<p><span class="caption-text">図3 角度推定とモデル化誤差の算出</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id3">
 <h2>適応機構<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -187,8 +196,12 @@
 <div class="math notranslate nohighlight">
 \[\hat{\omega} = K_p\,\varepsilon + K_i \int \varepsilon \, dt\]</div>
 <p>適応調節器にはPI制御＋積分器を用いる。オーバシュート対策として、比例制御を優先したアンチリセットワインドアップ法を適用する。適応速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> は磁束オブザーバへフィードバックされ、オブザーバモデルが実速度へ継続的に調整される。</p>
-<p><img alt="適応機構" src="../../../_images/AFO_block_adaptive.png" /></p>
-<p><em>適応機構</em></p>
+<figure class="align-center" id="id7">
+<img alt="適応機構" src="../../../_images/AFO_block_adaptive.png" />
+<figcaption>
+<p><span class="caption-text">図4 適応機構</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 

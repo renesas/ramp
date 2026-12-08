@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -155,7 +152,7 @@
 <h2>組み込みと API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code> の組み込み方法や API レベルの詳細については、外部の FSP API ドキュメントを参照してください。</p>
 <p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___a_f_o.html">FSP ドキュメントの Motor Sensor AFO ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_afo</span></code>）</a></p>
-<p>API 関数、公開データ構造、FSP Configurator のプロパティ、使用上の注意については、このページを正式なリファレンスとして使用してください。このページの以降の内容では、Sensor インスタンスの動作フローと RAMP アーキテクチャ内での役割を説明します。</p>
+<p>API 関数、公開データ構造、FSP Configurator のプロパティ、使用上の注意については、このページを正式なリファレンスとして使用してください。このSensorは浮動小数点実装のみで、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc</span></code>と組み合わせて使用します。<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code>とは組み合わせられません。このページの以降の内容では、Sensor インスタンスの動作フローと RAMP アーキテクチャ内での役割を説明します。</p>
 </section>
 <section id="ramp">
 <h2>他の RAMP ミドルウェアとの連携<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
@@ -183,7 +180,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>
@@ -239,7 +236,7 @@
 <section id="id4">
 <h3>低速モード：オープンループ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <p>Sensor インスタンスは、オープンループパラメータで定義された強制電気角と d 軸・q 軸電流指令によってモータを加速します。この速度域での振動を抑えるため、オプションのオープンループダンピングを有効にできます。</p>
-<p>速度指令が設定されたオープンループ速度しきい値を超えると、d 軸電流をランプダウンし、速度コントローラーからの q 軸電流指令を使用して、AFO から角度と速度のフィードバックを取得します。速度指令が低い方のオープンループ速度しきい値を下回ると、q 軸電流指令をランプダウンし、オープンループ動作に戻ります。</p>
+<p>速度指令が設定されたオープンループ速度しきい値を超えると、d 軸電流をランプダウンし、速度コントローラからの q 軸電流指令を使用して、AFO から角度と速度のフィードバックを取得します。速度指令が低い方のオープンループ速度しきい値を下回ると、q 軸電流指令をランプダウンし、オープンループ動作に戻ります。</p>
 </section>
 <section id="hfi">
 <h3>低速モード：HFI<a class="headerlink" href="#hfi" title="Link to this heading"></a></h3>

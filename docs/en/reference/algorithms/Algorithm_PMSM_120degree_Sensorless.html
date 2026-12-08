@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -174,19 +173,31 @@ e_v=\frac{d\psi_v}{dt}=-\omega\psi_m\sin\left(\theta-\frac{2\pi}{3}\right), \qqu
 e_w=\frac{d\psi_w}{dt}=-\omega\psi_m\sin\left(\theta+\frac{2\pi}{3}\right)
 \]</div>
 <p>During 120-degree conduction, the induced voltage is detected only in the non-conducting phase. The zero-crossing is detected by comparing that phase voltage with the pseudo motor center point voltage. There are six zero-crossings in one electrical revolution, providing rotor position information at 60-degree intervals.</p>
-<p><img alt="Phase relationship between induced voltage and flux linkage, and zero-crossings" src="../../../_images/sensorless120_bemf_zero_cross.png" /></p>
-<p>Figure 1. Zero-crossing of the induced voltage.</p>
+<figure class="align-center" id="id1">
+<img alt="Phase relationship between induced voltage and flux linkage, and zero-crossings" src="../../../_images/sensorless120_bemf_zero_cross.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1. Zero-crossing of the induced voltage.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The controller compares each phase voltage with the pseudo motor center point voltage and creates a binary pattern based on their relative levels. The phase of this pattern is shifted by <span class="math notranslate nohighlight">\(\pi/6\)</span> to create a virtual (pseudo) Hall effect sensor pattern. This phase correction is calculated from the estimated rotational speed. The virtual Hall pattern determines which phases conduct.</p>
-<p><img alt="Virtual Hall sensor pattern generated from induced voltage" src="../../../_images/sensorless120_virtual_hall.png" /></p>
-<p>Figure 2. Virtual Hall patterns and 120-degree conduction intervals.</p>
+<figure class="align-center" id="id2">
+<img alt="Virtual Hall sensor pattern generated from induced voltage" src="../../../_images/sensorless120_virtual_hall.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2. Virtual Hall patterns and 120-degree conduction intervals.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="speed-detection">
 <h2>Speed Detection<a class="headerlink" href="#speed-detection" title="Link to this heading"></a></h2>
 <p>The timer runs freely, and its counter value is captured at each induced-voltage zero-crossing. The interval between zero-crossings one electrical revolution (<span class="math notranslate nohighlight">\(2\pi\)</span> radians) apart is used to calculate speed. Let <span class="math notranslate nohighlight">\(f_{cnt}\)</span> be the timer count frequency and <span class="math notranslate nohighlight">\(\Delta C\)</span> the counter difference over one electrical revolution. The rotational speed <span class="math notranslate nohighlight">\(\omega\)</span> is calculated as follows.</p>
 <div class="math notranslate nohighlight">
 \[\omega = \frac{2\pi f_{cnt}}{\Delta C}\]</div>
-<p><img alt="Timer capture at zero-crossings and counter difference" src="../../../_images/sensorless120_speed_measurement.png" /></p>
-<p>Figure 3. Rotational speed calculation from the counter difference between zero-crossings.</p>
+<figure class="align-center" id="id3">
+<img alt="Timer capture at zero-crossings and counter difference" src="../../../_images/sensorless120_speed_measurement.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3. Rotational speed calculation from the counter difference between zero-crossings.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="speed-pi-control">
 <h2>Speed PI Control<a class="headerlink" href="#speed-pi-control" title="Link to this heading"></a></h2>
@@ -200,23 +211,39 @@ e_w=\frac{d\psi_w}{dt}=-\omega\psi_m\sin\left(\theta+\frac{2\pi}{3}\right)
 <p>PWM adjusts the average voltage applied to the motor by varying the duty ratio. For an ON time <span class="math notranslate nohighlight">\(T_{ON}\)</span> and an OFF time <span class="math notranslate nohighlight">\(T_{OFF}\)</span>, the duty ratio is:</p>
 <div class="math notranslate nohighlight">
 \[\mathrm{Duty}=\frac{T_{ON}}{T_{ON}+T_{OFF}}\times100\%\]</div>
-<p><img alt="Average voltage adjustment by PWM duty" src="../../../_images/sensorless120_pwm_control.png" /></p>
-<p>Figure 4. PWM duty and average voltage.</p>
+<figure class="align-center" id="id4">
+<img alt="Average voltage adjustment by PWM duty" src="../../../_images/sensorless120_pwm_control.png" />
+<figcaption>
+<p><span class="caption-text">Figure 4. PWM duty and average voltage.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>The modulation factor <span class="math notranslate nohighlight">\(m\)</span> is defined using the voltage command <span class="math notranslate nohighlight">\(V^*\)</span> and the inverter bus voltage <span class="math notranslate nohighlight">\(E\)</span>. It is applied to the PWM duty setting.</p>
 <div class="math notranslate nohighlight">
 \[m=\frac{V^*}{E}\]</div>
 <p>The sample software uses first 60-degree chopping to control the output voltage and speed. PWM is applied during the first 60 degrees of each conduction interval. The output waveforms below show the non-complementary and complementary methods.</p>
-<p><img alt="Non-complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_non_complementary.png" /></p>
-<p>Figure 5. Output waveform for non-complementary first 60-degree chopping.</p>
-<p><img alt="Complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_complementary.png" /></p>
-<p>Figure 6. Output waveform for complementary first 60-degree chopping.</p>
+<figure class="align-center" id="id5">
+<img alt="Non-complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_non_complementary.png" />
+<figcaption>
+<p><span class="caption-text">Figure 5. Output waveform for non-complementary first 60-degree chopping.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id6">
+<img alt="Complementary first 60-degree chopping waveform" src="../../../_images/sensorless120_pwm_complementary.png" />
+<figcaption>
+<p><span class="caption-text">Figure 6. Output waveform for complementary first 60-degree chopping.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="start-up-method-for-sensorless-control">
 <h2>Start-Up Method for Sensorless Control<a class="headerlink" href="#start-up-method-for-sensorless-control" title="Link to this heading"></a></h2>
 <p>At standstill, rotation does not generate induced voltage, so rotor position cannot be estimated from zero-crossings. During start-up, the conduction pattern is forcibly switched regardless of rotor position to generate a rotating magnetic field and pull the motor into synchronism. This is an open-loop start-up method.</p>
 <p>In the sample software, the motor is first driven with the start-up voltage, then the open-loop speed reference is ramped up. When the motor reaches a speed at which induced voltage can be detected, control transitions to speed PI control.</p>
-<p><img alt="Transition from open-loop start-up to speed PI control" src="../../../_images/sensorless120_startup.png" /></p>
-<p>Figure 7. Example sensorless start-up sequence.</p>
+<figure class="align-center" id="id7">
+<img alt="Transition from open-loop start-up to speed PI control" src="../../../_images/sensorless120_startup.png" />
+<figcaption>
+<p><span class="caption-text">Figure 7. Example sensorless start-up sequence.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 

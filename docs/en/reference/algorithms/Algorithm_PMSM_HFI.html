@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -156,14 +155,22 @@
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>In the zero-to-low-speed range (500 r/min or lower), the induced voltage is not generated, so the magnetic pole position is estimated by applying a high-frequency pulse voltage (HFI) that uses the saliency of the motor. The high-frequency pulse voltage is superimposed on the d-axis voltage command, which has little effect on the torque of the motor. Because an SPM motor has the same value for <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> and produces no current change related to the angle, this algorithm is applicable only to IPM motors.</p>
-<p><img alt="Overview of the low-speed sensorless algorithm" src="../../../_images/HFI_block.png" /></p>
-<p><em>Overview of the low-speed sensorless algorithm (HFI)</em></p>
+<figure class="align-center" id="id1">
+<img alt="Overview of the low-speed sensorless algorithm" src="../../../_images/HFI_block.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Overview of the low-speed sensorless algorithm (HFI)</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="pulse-and-response-current">
 <h2>Pulse and Response Current<a class="headerlink" href="#pulse-and-response-current" title="Link to this heading"></a></h2>
 <p>A high-frequency pulse voltage that forms a positive/negative pair is superimposed on the d-axis voltage command. Since <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span> of an IPM motor differ, the response currents <span class="math notranslate nohighlight">\(I_d\)</span> and <span class="math notranslate nohighlight">\(I_q\)</span> change according to the magnetic pole position in accordance with the ratio of <span class="math notranslate nohighlight">\(L_d\)</span> to <span class="math notranslate nohighlight">\(L_q\)</span>. The magnetic pole position is estimated from the detected currents <span class="math notranslate nohighlight">\(I_d\)</span> and <span class="math notranslate nohighlight">\(I_q\)</span>, the inductances <span class="math notranslate nohighlight">\(L_d\)</span> and <span class="math notranslate nohighlight">\(L_q\)</span>, and the pulse voltage value.</p>
-<p><img alt="Example of the pulse and the response current" src="../../../_images/HFI_example_current_pulse.png" /></p>
-<p><em>Example of the pulse and the response current</em></p>
+<figure class="align-center" id="id2">
+<img alt="Example of the pulse and the response current" src="../../../_images/HFI_example_current_pulse.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Example of the pulse and the response current</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="angle-estimation">
 <h2>Angle Estimation<a class="headerlink" href="#angle-estimation" title="Link to this heading"></a></h2>
@@ -187,8 +194,12 @@ L_{qc} + (L_{qc}-L_{dc})\sin 2\Delta\theta &amp; (L_{dc}-L_{qc})\sin\Delta\theta
 <p>The angle error <span class="math notranslate nohighlight">\(\Delta\theta\)</span> is driven to zero by a PLL (PI controller), which yields the estimated angular velocity <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> and, by integration, the estimated angle <span class="math notranslate nohighlight">\(\hat{\theta}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
-<p><img alt="Example of the estimated angle and the high-frequency pulse application" src="../../../_images/HFI_example_angle_pulse.png" /></p>
-<p><em>Example of the estimated angle and the high-frequency pulse application</em></p>
+<figure class="align-center" id="id3">
+<img alt="Example of the estimated angle and the high-frequency pulse application" src="../../../_images/HFI_example_angle_pulse.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3 Example of the estimated angle and the high-frequency pulse application</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="polarity-discrimination-at-startup">
 <h2>Polarity Discrimination at Startup<a class="headerlink" href="#polarity-discrimination-at-startup" title="Link to this heading"></a></h2>

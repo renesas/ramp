@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ホールセンサを使用した120度通電制御 &mdash; RAMP Documentation</title>
+  <title>ホールセンサ付き120度通電制御 &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -143,7 +140,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-      <li class="breadcrumb-item active">ホールセンサを使用した120度通電制御</li>
+      <li class="breadcrumb-item active">ホールセンサ付き120度通電制御</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -153,7 +150,7 @@
            <div itemprop="articleBody">
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>ホールセンサを使用した120度通電制御<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<h1>ホールセンサ付き120度通電制御<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <section id="id2">
 <h2>概要<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>3つのホールセンサHU、HV、HWの信号から回転子位置を検出し、位置に対応する通電パターンで永久磁石同期モータを駆動する。電気角1周期あたり6つのHallパターンを使用し、Hall信号の切替に合わせて通電相を切り替える。速度制御はPI制御で電圧指令値を生成し、PWMデューティを調整して出力電圧を制御する。</p>
@@ -161,8 +158,12 @@
 <section id="hall">
 <h2>Hall信号による位置検出<a class="headerlink" href="#hall" title="Link to this heading"></a></h2>
 <p>ホールセンサは120度間隔で配置され、磁極位置に応じて各信号がHighまたはLowに切り替わる。HU、HV、HWの組み合わせにより、1周を6分割した60度ごとの位置を識別できる。Hall信号が切り替わるたびに通電パターンを更新する。</p>
-<p><img alt="ホールセンサの配置と信号例" src="../../../_images/hall120_hall_pattern.png" /></p>
-<p><em>図1 ホールセンサの配置と出力信号例</em></p>
+<figure class="align-center" id="id5">
+<img alt="ホールセンサの配置と信号例" src="../../../_images/hall120_hall_pattern.png" />
+<figcaption>
+<p><span class="caption-text">図1 ホールセンサの配置と出力信号例</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>次表は資料に示されたCW回転時の対応例である。各パターンでは正相1相と負相1相を通電し、Hallパターン1から6の順に切り替える。</p>
 <table class="docutils align-default">
 <thead>
@@ -220,16 +221,25 @@
 </tbody>
 </table>
 <p>Hall信号と相通電の対応は、対象モータの配線・センサ配置に合わせる。上表は資料に示されたCW回転の例である。</p>
-<p><img alt="CW回転時のHall信号と通電パターン" src="../../../_images/hall120_commutation_cw.png" /></p>
-<p><em>図2 CW回転時のHall信号と相通電パターン</em></p>
+<figure class="align-center" id="id6">
+<img alt="CW回転時のHall信号と通電パターン" src="../../../_images/hall120_commutation_cw.png" />
+<figcaption>
+<p><span class="caption-text">図2 CW回転時のHall信号と相通電パターン</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id3">
 <h2>速度検出<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
-<p>タイマをフリーランニングさせ、Hall信号割込みごとにカウンタ値を取り込む。同じHall信号パターンが再び現れるまでの間隔は電気角 <span class="math notranslate nohighlight">\(2\pi\)</span> に相当する。タイマカウンタ周波数を <span class="math notranslate nohighlight">\(f_{cnt}\)</span>、電気角 <span class="math notranslate nohighlight">\(2\pi\)</span> に対応するカウンタ値の差分を <span class="math notranslate nohighlight">\(\Delta C\)</span> とすると、資料に示される回転速度 <span class="math notranslate nohighlight">\(\omega\)</span> は次式で求められる。</p>
+<p>タイマをフリーランニングさせ、Hall信号割込みごとにカウンタ値を取り込みます。Hall信号の連続する6区間は電気角1回転（<span class="math notranslate nohighlight">\(2\pi\)</span> rad）に相当します。現在のタイマ取り込み値と6つのHall区間前の取り込み値との差分を <span class="math notranslate nohighlight">\(\Delta C\)</span>、タイマのカウント周波数を <span class="math notranslate nohighlight">\(f_{cnt}\)</span> とすると、電気角速度 <span class="math notranslate nohighlight">\(\omega\)</span> は次式で求められます。</p>
 <div class="math notranslate nohighlight">
 \[\omega = \frac{2\pi f_{cnt}}{\Delta C}\]</div>
-<p><img alt="Hall信号からの回転速度計測" src="../../../_images/hall120_speed_measurement.png" /></p>
-<p><em>図3 Hall信号の取り込みとタイマカウンタ差分による速度演算</em></p>
+<p>6区間を用いることで、電気角1回転分のタイマカウント差を測定できます。</p>
+<figure class="align-center" id="id7">
+<img alt="Hall信号からの回転速度計測" src="../../../_images/hall120_speed_measurement.png" />
+<figcaption>
+<p><span class="caption-text">図3 Hall信号の取り込みとタイマカウンタ差分による速度演算</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="pi">
 <h2>速度PI制御<a class="headerlink" href="#pi" title="Link to this heading"></a></h2>
@@ -247,20 +257,36 @@
 <div class="math notranslate nohighlight">
 \[m = \frac{V}{E}\]</div>
 <p>この変調率をPWMデューティ設定に反映する。資料のサンプルソフトウェアでは前半60度チョッピングを使用し、非相補方式と相補方式の出力波形例が示されている。</p>
-<p><img alt="PWMデューティと平均電圧" src="../../../_images/hall120_pwm_duty.png" /></p>
-<p><em>図4 PWMデューティによる平均電圧の調整</em></p>
+<figure class="align-center" id="id8">
+<img alt="PWMデューティと平均電圧" src="../../../_images/hall120_pwm_duty.png" />
+<figcaption>
+<p><span class="caption-text">図4 PWMデューティによる平均電圧の調整</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p>前半60度チョッピングでは、通電期間の前半60度をPWMでチョッピングする。資料には非相補方式と相補方式の波形例が示されている。</p>
-<p><img alt="非相補前半60度チョッピングの波形" src="../../../_images/hall120_pwm_non_complementary.png" /></p>
-<p><em>図5 非相補前半60度チョッピング時の出力波形</em></p>
-<p><img alt="相補前半60度チョッピングの波形" src="../../../_images/hall120_pwm_complementary.png" /></p>
-<p><em>図6 相補前半60度チョッピング時の出力波形</em></p>
+<figure class="align-center" id="id9">
+<img alt="非相補前半60度チョッピングの波形" src="../../../_images/hall120_pwm_non_complementary.png" />
+<figcaption>
+<p><span class="caption-text">図5 非相補前半60度チョッピング時の出力波形</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id10">
+<img alt="相補前半60度チョッピングの波形" src="../../../_images/hall120_pwm_complementary.png" />
+<figcaption>
+<p><span class="caption-text">図6 相補前半60度チョッピング時の出力波形</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id4">
 <h2>始動方法<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <p>停止中もHall信号から回転子位置を判別できるため、始動時の通電パターンはHall状態から決定できる。ただし、速度PI制御に必要な速度を得るには、電気角 <span class="math notranslate nohighlight">\(2\pi\)</span> 分のタイマ計測データが必要である。</p>
 <p>そのため始動時は一定電圧によるオープンループ駆動を行い、最初の <span class="math notranslate nohighlight">\(2\pi\)</span> 分の時間データを取得する。図に示すように、INITからBOOTへ移行して一定電圧で起動し、検出速度が最小速度に達した後、DRIVEへ移行して速度PI制御を開始する。資料のサンプルソフトウェアでは、一定電圧による始動を <code class="docutils literal notranslate"><span class="pre">MOTOR_120_CONTROL_RUN_MODE_BOOT</span></code> で実行する。</p>
-<p><img alt="Hallセンサ制御の始動シーケンス" src="../../../_images/hall120_startup_sequence.png" /></p>
-<p><em>図7 INIT、BOOT、DRIVEの状態と速度制御の開始</em></p>
+<figure class="align-center" id="id11">
+<img alt="ホールセンサ制御の始動シーケンス" src="../../../_images/hall120_startup_sequence.png" />
+<figcaption>
+<p><span class="caption-text">図7 INIT、BOOT、DRIVEの状態と速度制御の開始</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 

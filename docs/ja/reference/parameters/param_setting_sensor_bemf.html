@@ -87,14 +87,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">120度通電ホールセンサモジュールのパラメータ一覧</a></li>
-<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">120度通電センサレスモジュールのパラメータ一覧</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_hall.html">Motor 120-degree Hallパラメータ設定ガイド</a></li>
+<li class="toctree-l4"><a class="reference internal" href="param_setting_120deg_sensorless.html">Motor 120-degree Sensorlessパラメータ設定ガイド</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_control.html">Motor Controlパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_hal_driver.html">Motor HAL Driverパラメータ設定ガイダンス</a></li>
 <li class="toctree-l4"><a class="reference internal" href="param_setting_pm_foc.html">Motor PM FOCのパラメータ設定指針</a></li>
@@ -113,10 +112,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -156,9 +153,13 @@
 <p>このページでは、次のMotor Sensorミドルウェアインスタンスに適用するBEMFオブザーバとPLLのパラメータを説明します。</p>
 <ul class="simple">
 <li><p>Motor Sensor BEMFミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</p></li>
-<li><p>Motor Sensor BEMF+HFIミドルウェア (<code class="docutils literal notranslate"><span class="pre">xxx</span></code>)</p></li>
+<li><p>Motor Sensor BEMF+HFIミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_hfi</span></code>)</p></li>
 </ul>
-<p>設定プロパティの全項目、選択肢、デフォルト値については、<a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">FSPドキュメントのMotor Sensor BEMFミドルウェア</a>を参照してください。</p>
+<p>設定プロパティの全項目、選択肢、デフォルト値については、FSPドキュメントを参照してください。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">Motor Sensor BEMFミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>)</a></p></li>
+<li><p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___h_f_i.html">Motor Sensor BEMF+HFIミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_hfi</span></code>)</a></p></li>
+</ul>
 <p>対象のモータとインバータに合わせる際は、該当するRAMPサンプルプロジェクトに含まれる設定を出発点として使用してください。</p>
 <section id="bemf">
 <h2>BEMFオブザーバ<a class="headerlink" href="#bemf" title="Link to this heading"></a></h2>
@@ -194,10 +195,10 @@
 <h3>固有周波数 [Hz]<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <p>PLL速度推定ループの応答周波数を指定します。</p>
 <p>値を高くすると角度や速度の変化に速く追従しますが、ノイズやオブザーバリップルに敏感になります。値を低くすると推定値は滑らかになりますが、遅延が増えます。</p>
-<p>PLLの固有周波数は、BEMFオブザーバの固有周波数のおよそ10分の1に設定します。</p>
+<p>PLLの固有周波数は、BEMFオブザーバの固有周波数より十分に低く設定します。</p>
 <div class="math notranslate nohighlight">
 \[
-f_{PLL} \approx \frac{f_{BEMF}}{10}
+f_{PLL} \ll f_{BEMF}
 \]</div>
 <p>また、PLLの固有周波数は速度PIの固有周波数より高くします。</p>
 <div class="math notranslate nohighlight">
@@ -216,6 +217,12 @@ f_{speed} &lt; f_{PLL}
 \]</div>
 <p>値を低くすると応答は速くなりますが、オーバーシュートや振動が増える場合があります。1.0に近づけると、より安定した穏やかな推定になります。</p>
 </section>
+</section>
+<section id="id4">
+<h2>固定小数点設定<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>上記のパラメータは <code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> と組み合わせて使用する固定小数点実装 <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code> にも適用されます。</p>
+<p><a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___f_i_x_e_d.html">Motor Sensor BEMF固定小数点ミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code>) のFSPドキュメント</a></p>
+<p>固定小数点実装にはPLLゲイン <code class="docutils literal notranslate"><span class="pre">Kp</span></code>、<code class="docutils literal notranslate"><span class="pre">Ki·dt</span></code> のQ形式設定が追加されます。設定したPLL固有周波数と減衰比に対して、ゲインが飽和せず、十分な分解能を保つ値を選択してください。変更が必要な場合や値の選び方については、<a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">固定小数点Q形式設定</span></a>を参照してください。</p>
 </section>
 </section>
 

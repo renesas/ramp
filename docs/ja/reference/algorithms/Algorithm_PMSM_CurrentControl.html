@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Current Control (Inner-loop) &mdash; RAMP Documentation</title>
+  <title>電流制御 (Innerループ) &mdash; RAMP Documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -25,6 +25,8 @@
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
       <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../../_static/mathjax/tex-svg.js?v=50970ec6"></script>
       <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -85,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_HFI.html">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -106,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -141,7 +140,7 @@
           <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
           <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
           <li class="breadcrumb-item"><a href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-      <li class="breadcrumb-item active">Current Control (Inner-loop)</li>
+      <li class="breadcrumb-item active">電流制御 (Innerループ)</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -150,11 +149,11 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section class="tex2jax_ignore mathjax_ignore" id="current-control-inner-loop">
-<h1>Current Control (Inner-loop)<a class="headerlink" href="#current-control-inner-loop" title="Link to this heading"></a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="inner">
+<h1>電流制御 (Innerループ)<a class="headerlink" href="#inner" title="Link to this heading"></a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>電流制御（Inner Loop）は、モータ制御システムにおける最内層の制御ループであり、モータに流れる電流を高精度かつ高速に制御することを目的としています。この制御ループは、上位の速度制御ループ(outer-loop)からトルク指令（電流指令）を受け取り、インバータのスイッチング素子を制御して所望の電流をモータに流す役割を担っています。</p>
+<p>電流制御（Innerループ）は、モータ制御システムにおける最内層の制御ループであり、モータに流れる電流を高精度かつ高速に制御することを目的としています。この制御ループは、上位の速度制御ループ(outer-loop)からトルク指令（電流指令）を受け取り、インバータのスイッチング素子を制御して所望の電流をモータに流す役割を担っています。</p>
 <section id="id1">
 <h3>特徴<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <ul class="simple">
@@ -165,48 +164,65 @@
 </section>
 <section id="id2">
 <h3>入出力関係<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
-<p><strong>入力</strong>：d軸・q軸電流指令値と検出電流値の差（電流偏差）<br />
-<strong>出力</strong>：インバータへの電圧指令値（PWM変調信号）</p>
+<p><strong>入力:</strong></p>
+<ul class="simple">
+<li><p>d軸およびq軸の電流指令値</p></li>
+<li><p>電流偏差（電流指令値 − 検出電流値）</p></li>
+</ul>
+<p><strong>出力:</strong></p>
+<ul class="simple">
+<li><p>インバータへの電圧指令値（PWM変調信号）</p></li>
+</ul>
 </section>
 <section id="id3">
 <h3>周期<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
 <p>PWM制御周期に同期します。電流検出の方式によって、周期が異なる。シャント方式の場合にはキャリアの谷、インライン検出の場合にはキャリアの山谷の両方で制御をおこなうことができます。</p>
-<p>たとえば、20kHzの場合、谷割込みのみの場合、50us周期の電流制御となります。</p>
+<p>たとえば、PWMキャリア周波数が20 kHzで、谷割り込み時のみ電流制御を実行する場合、電流制御周期は50 µsとなります。</p>
 </section>
 </section>
 <section id="current-pi">
 <h2>Current PI<a class="headerlink" href="#current-pi" title="Link to this heading"></a></h2>
 <p>電流PI（比例・積分）制御は、モータ制御システムにおける電流制御ループの中核を成す制御手法です。この制御方式は、指令電流値と実測電流値の偏差を入力とし、モータに印加する電圧指令値を出力として生成します。特にモータ制御では、d軸（磁束）とq軸（トルク）の二つの直交する電流成分に対して、それぞれ独立したPI制御器が適用されます。</p>
-<p>電流PI制御器は以下の数式で表現されます：</p>
-<p>u(t) = Kp・e(t) + Ki・∫e(t)dt</p>
-<p>u(t)：制御出力（電圧指令値）
-e(t)：偏差信号（指令電流 - 検出電流）
-Kp：比例ゲイン
-Ki：積分ゲイン</p>
-<p>電流PI制御の構成要素は以下の通りです。
-永久磁石同期モータ（PMSM）などの交流モータ制御では、回転座標系（d-q軸）での電流制御が一般的です。</p>
+<p>電流PI制御器は次式で表されます。</p>
+<div class="math notranslate nohighlight">
+\[u(t) = K_p e(t) + K_i \int e(t)\,dt\]</div>
+<ul class="simple">
+<li><p><strong><span class="math notranslate nohighlight">\(u(t)\)</span></strong>: 制御出力（電圧指令値）</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(e(t)\)</span></strong>: 偏差信号（指令電流 − 検出電流）</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(K_p\)</span></strong>: 比例ゲイン</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(K_i\)</span></strong>: 積分ゲイン</p></li>
+</ul>
+<p>永久磁石同期モータ（PMSM）などの交流モータ制御では、回転座標系（d-q軸）で電流制御を行うのが一般的です。</p>
 <section id="p-i">
 <h3>比例（P）制御と積分(I)制御<a class="headerlink" href="#p-i" title="Link to this heading"></a></h3>
-<p>比例制御は、以下のような役割、特性を持ちます。</p>
-<p><strong>役割</strong>：現在の偏差に比例した制御出力を生成<br />
-<strong>特性</strong>：応答性の向上に寄与するが、定常偏差を完全には除去できない<br />
-<strong>ゲイン設定</strong>：高すぎると振動や不安定化、低すぎると応答性低下</p>
-<p>積分制御は、以下のような役割、特性を持ちます。</p>
-<p><strong>役割</strong>：偏差の累積値に比例した制御出力を生成し、定常偏差を除去<br />
-<strong>特性</strong>：システムの次数を上げるため、過渡応答特性に影響<br />
-<strong>ゲイン設定</strong>：高すぎるとオーバーシュートや振動増大、低すぎると定常偏差の収束が遅延</p>
+<p><strong>比例制御</strong></p>
+<ul class="simple">
+<li><p><strong>役割:</strong> 現在の偏差に比例する制御出力を生成します。</p></li>
+<li><p><strong>特性:</strong> 応答性を高めますが、定常偏差を完全には除去できません。</p></li>
+<li><p><strong>ゲイン調整:</strong> 高すぎると振動または不安定化につながり、低すぎると応答が遅くなります。</p></li>
+</ul>
+<p><strong>積分制御</strong></p>
+<ul class="simple">
+<li><p><strong>役割:</strong> 偏差の累積値に比例する制御出力を生成し、定常偏差を除去します。</p></li>
+<li><p><strong>特性:</strong> システムの次数が増加し、過渡応答に影響します。</p></li>
+<li><p><strong>ゲイン調整:</strong> 高すぎるとオーバーシュートや振動が増加し、低すぎると定常偏差の収束が遅くなります。</p></li>
+</ul>
 </section>
 <section id="d-q">
 <h3>d軸電流制御（磁束制御）とq軸電流制御（トルク制御）<a class="headerlink" href="#d-q" title="Link to this heading"></a></h3>
-<p>d軸（磁束）とq軸（トルク）に対して、電流制御を行います。以下に目的や特性を示す。</p>
-<p>d軸電流制御（磁束制御）<br />
-<strong>目的</strong>：磁束の制御（通常は0または弱め磁束制御時に負値）<br />
-<strong>特性</strong>：磁石の働きを強めたり弱めたりする。始動時の電流引き込み制御や、MTPA、弱め磁束制御等に使用される。<br />
-<strong>ゲイン設定</strong>：q軸と同じにする</p>
-<p>q軸電流制御（トルク制御）<br />
-<strong>目的</strong>：トルク生成の直接制御<br />
-<strong>特性</strong>：モータの応答性に直結するため高速応答が要求される<br />
-<strong>ゲイン設定</strong>：応答性重視で比較的高めに設定。なお、高すぎると発振する。</p>
+<p>電流制御はd軸（磁束）とq軸（トルク）に適用します。それぞれの目的と特性は次のとおりです。</p>
+<p><strong>d軸電流制御（磁束制御）</strong></p>
+<ul class="simple">
+<li><p><strong>目的:</strong> 磁束を制御します（通常は0、弱め磁束制御時は負の値）。</p></li>
+<li><p><strong>特性:</strong> 磁化作用を強めたり弱めたりします。始動時の電流引き込み制御、MTPA、弱め磁束制御に使用します。</p></li>
+<li><p><strong>ゲイン設定:</strong> 通常、q軸のゲインと同じ値に設定します。</p></li>
+</ul>
+<p><strong>q軸電流制御（トルク制御）</strong></p>
+<ul class="simple">
+<li><p><strong>目的:</strong> トルクを直接制御します。</p></li>
+<li><p><strong>特性:</strong> モータの応答性に大きく影響するため、高速応答が必要です。</p></li>
+<li><p><strong>ゲイン設定:</strong> 応答性を高めるため比較的高く設定します。ただし、ゲインが高すぎると振動が発生することがあります。</p></li>
+</ul>
 </section>
 </section>
 </section>

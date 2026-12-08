@@ -85,7 +85,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a><ul class="current">
@@ -105,10 +104,8 @@
 <li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -155,6 +152,7 @@
 <h2>組み込みと API リファレンス<a class="headerlink" href="#api" title="Link to this heading"></a></h2>
 <p>FSP プロジェクトへの <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code> の組み込み方法や API レベルの詳細については、外部の FSP API ドキュメントを参照してください。</p>
 <p><a class="reference external" href="https://renesas.github.io/fsp/group___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f.html">FSP ドキュメントの Motor Sensor BEMF ミドルウェア（<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf</span></code>）</a></p>
+<p>固定小数点実装 <code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code> は、<code class="docutils literal notranslate"><span class="pre">rm_motor_pm_foc_fixed</span></code> と組み合わせて使用します。<a class="reference external" href="https://renesas.github.io/fsp/group___r_m___m_o_t_o_r___s_e_n_s_o_r___b_e_m_f___f_i_x_e_d.html">Motor Sensor BEMF固定小数点ミドルウェア (<code class="docutils literal notranslate"><span class="pre">rm_motor_sensor_bemf_fixed</span></code>) のFSPドキュメント</a>を参照してください。この実装にはPLLゲインのQ形式設定が追加されます。詳細は<a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">固定小数点Q形式設定</span></a>を参照してください。</p>
 <p>API の正式なリファレンスとしてこのページを使用してください。このページの以降の内容では、センサレス動作の流れと関連する制御機能を説明します。</p>
 </section>
 <section id="ramp">
@@ -183,7 +181,7 @@
 <p>Sensor</p>
 </div>
 <div class="ramp-mini-box ramp-mini-fsp docutils container">
-<p>FSPドライバー</p>
+<p>FSPドライバ</p>
 </div>
 </div>
 </div>

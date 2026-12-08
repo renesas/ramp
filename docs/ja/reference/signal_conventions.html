@@ -31,7 +31,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="PMFOC固定小数点Q形式設定マニュアル" href="pmfoc_fixedpoint_q_format_manual.html" />
+    <link rel="next" title="MCKハードウェア環境" href="hardware/index.html" />
     <link rel="prev" title="Motor Tuner PMパラメータ設定ガイダンス" href="parameters/param_setting_tuner_pm.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -87,7 +87,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
@@ -98,10 +97,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#id3">変数名、記号、単位</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -178,22 +175,22 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech_ref</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\omega^*_{mech}\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>機械速度指令値</p></td>
+<td><p>機械角速度指令値</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_mech</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\omega_{mech}\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>実機械速度</p></td>
+<td><p>実機械角速度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speed_el</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\omega_{el}\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>実電気速度</p></td>
+<td><p>実電気角速度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speed_el_est</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\hat\omega_{el}\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>推定電気速度</p></td>
+<td><p>推定電気角速度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_mech_ref</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\theta^*_{mech}\)</span></p></td>
@@ -203,17 +200,17 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_mech</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\theta_{mech}\)</span></p></td>
 <td><p>rad</p></td>
-<td><p>実機械角度位置</p></td>
+<td><p>実機械角度・位置</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">angle_el</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\theta_{el}\)</span></p></td>
 <td><p>rad</p></td>
-<td><p>実電気角度位置</p></td>
+<td><p>実電気角度・位置</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">angle_el_est</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\hat\theta_{el}\)</span></p></td>
 <td><p>rad</p></td>
-<td><p>推定電気角度位置</p></td>
+<td><p>推定電気角度・位置</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_u</span></code>, <code class="docutils literal notranslate"><span class="pre">i_v</span></code>, <code class="docutils literal notranslate"><span class="pre">i_w</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(i_u, i_v, i_w\)</span></p></td>
@@ -233,17 +230,17 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i_d</span></code>, <code class="docutils literal notranslate"><span class="pre">i_q</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(i_d, i_q\)</span></p></td>
 <td><p>A</p></td>
-<td><p>回転子磁束位置に同期した回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流成分</p></td>
+<td><p>回転子磁束位置に同期した回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流検出値</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i_d_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">i_q_ref</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(i^*_d, i^*_q\)</span></p></td>
 <td><p>A</p></td>
-<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流指令成分</p></td>
+<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電流指令値</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_d_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">v_q_ref</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(v^*_d, v^*_q\)</span></p></td>
 <td><p>V</p></td>
-<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電圧指令成分</p></td>
+<td><p>回転座標系 <span class="math notranslate nohighlight">\((d,q)\)</span> の電圧指令値</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v_u</span></code>, <code class="docutils literal notranslate"><span class="pre">v_v</span></code>, <code class="docutils literal notranslate"><span class="pre">v_w</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(v_u, v_v, v_w\)</span></p></td>
@@ -252,23 +249,23 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">d_u</span></code>, <code class="docutils literal notranslate"><span class="pre">d_v</span></code>, <code class="docutils literal notranslate"><span class="pre">d_w</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(d_u, d_v, d_w\)</span></p></td>
-<td><p>p.u. (0 = 0%、1 = 100%)</p></td>
+<td><p>p.u. (0.0 = 0%<br>1.0 = 100%)</p></td>
 <td><p>インバータU/V/W相のデューティ比</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flux_pm</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\phi_{pm}\)</span></p></td>
 <td><p>Wb</p></td>
-<td><p>永久磁石磁束</p></td>
+<td><p>永久磁石の磁束</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slip_speed</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\omega_s\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>すべり速度</p></td>
+<td><p>すべり角速度</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slip_speed_est</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\hat\omega_s\)</span></p></td>
 <td><p>rad/s</p></td>
-<td><p>推定すべり速度</p></td>
+<td><p>推定すべり角速度</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i_delta</span></code>, <code class="docutils literal notranslate"><span class="pre">i_gamma</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(i_\delta, i_\gamma\)</span></p></td>
@@ -290,7 +287,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="parameters/param_setting_tuner_pm.html" class="btn btn-neutral float-left" title="Motor Tuner PMパラメータ設定ガイダンス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="pmfoc_fixedpoint_q_format_manual.html" class="btn btn-neutral float-right" title="PMFOC固定小数点Q形式設定マニュアル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="hardware/index.html" class="btn btn-neutral float-right" title="MCKハードウェア環境" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

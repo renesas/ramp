@@ -29,8 +29,6 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="MCK向けアプリケーション層" href="application_mck_lv.html" />
-    <link rel="prev" title="オンボードデバッガー、配線、測定" href="../hardware/hw_env_07_on_board_debugger_wiring_measuring.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -79,29 +77,9 @@
   </div>
 
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="application_mck_lv.html">MCK向けアプリケーション層</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a></li>
 </ul>
 
         </div>
@@ -118,8 +96,6 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
-          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
       <li class="breadcrumb-item active">サンプルプロジェクト共通アプリケーション層</li>
       <li class="wy-breadcrumbs-aside">
       </li>
@@ -131,15 +107,127 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>サンプルプロジェクト共通アプリケーション層<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>RAMPのサンプルプロジェクトでは、RAMPミドルウェアインスタンスとMotor Control Studio（MCS）の間に共通のアプリケーション層があります。すべてのサンプルプロジェクトで同じ層を使用するため、MCSに対して共通の動作をします。この層を編集する必要はありません。プロジェクトには、QE for Motorが設定から生成するファイルが追加されます。</p>
+<p>このページでは、MCSから送信できるコマンド、その応答、パラメータやMotor Tunerへのアクセス方法を説明します。</p>
+<p>ボード（スイッチ、ポテンショメータ、LED）については、<a class="reference internal" href="application_mck_lv.html"><span class="std std-doc">MCK向けアプリケーション層</span></a>を参照してください。</p>
+<section id="id2">
+<h2>提供する機能<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>機能</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>コマンド処理</p></td>
+<td><p>MCSからの要求を受け取り、RAMP Controlインスタンスで実行し、モータとボードの状態を通知します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>コマンド権限</p></td>
+<td><p>MCSまたはボードのどちらか一方だけが、その時点でモータを操作できるようにします。</p></td>
+</tr>
+<tr class="row-even"><td><p>パラメータインターフェース</p></td>
+<td><p>PM FOCプロジェクトの調整可能なパラメータをMCSに公開し、要求に応じて適用します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>軌道指令</p></td>
+<td><p>Trajectoryインスタンスを介して直線軌道指令を処理します。すべての指令経路に共通の速度制限を適用します。</p></td>
+</tr>
+<tr class="row-even"><td><p>チューナー接続</p></td>
+<td><p>Motor Tuner PMミドルウェアをMCSに接続します。</p></td>
+</tr>
+</tbody>
+</table>
+<p>この層にはモータ制御アルゴリズムは含まれず、プロジェクト内のミドルウェアインスタンスを呼び出します。</p>
+</section>
+<section id="id3">
+<h2>コマンド<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>MCSはICS通信プロトコルを使用し、MCUの変数を読み書きしてプロジェクトと通信します。プロジェクトはメインループでコマンド変数を読み取り、実行した後、応答と状態を書き戻します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>要求</p></th>
+<th class="head"><p>動作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Run、Stop</p></td>
+<td><p>モータを起動、停止します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reset</p></td>
+<td><p>エラー状態を解除します。</p></td>
+</tr>
+<tr class="row-even"><td><p>Set speed</p></td>
+<td><p>プロジェクトの速度上限内で速度指令を設定します。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Apply parameters</p></td>
+<td><p>MCSが書き込んだパラメータ値を適用します。</p></td>
+</tr>
+<tr class="row-even"><td><p>Set linear trajectory</p></td>
+<td><p>Trajectoryインスタンスを介して、指定した変化率で速度指令を目標値まで変化させます。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Re-initialize parameters</p></td>
+<td><p>パラメータ値を初期化します（制限事項を参照）。</p></td>
+</tr>
+</tbody>
+</table>
+<p>ボードには、すべてのモータの停止、すべてのモータのリセット、ボードのリセットという独自の要求があります。</p>
+<p>各要求には、成功、無効な要求、無効な対象、ビジー、エラーのいずれかの応答が返されます。</p>
+<section id="id4">
+<h3>コマンド権限<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="../../../_images/command_authority.png"><img alt="Motor Control Studioとボードがユーザーインターフェースの選択に指令を送り、選択された指令元だけがコマンド処理、RAMP Controlインスタンス、ミドルウェアインスタンスへ進みます。MCSからの状態、パラメータ、ボードに関する要求はコマンド処理へ直接送られます。" src="../../../_images/command_authority.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">指令元とコマンド権限</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>モータを操作できるのはMCSまたはボード（スイッチとポテンショメータ）のどちらか一方で、同時に両方から操作することはできません。指令元は、<a class="reference internal" href="application_mck_lv.html"><span class="std std-doc">MCK向けアプリケーション層</span></a>で選択したユーザーインターフェースに従います。ボードが操作権限を持つ場合、MCSからのRun、Stop、Reset、速度指令には<strong>ビジー</strong>が返されます。状態、パラメータ、ボードに関する要求は常に処理されるため、どちらが操作権限を持つ場合もMCSに正しい状態が表示されます。</p>
+</section>
+<section id="id5">
+<h3>状態<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>プロジェクトは、各モータの状態（停止、運転、エラー）、エラーコード、パラメータ更新の保留状態を通知します。ボードについては、準備完了、停止、運転中（少なくとも1台のモータが運転中）、異常（少なくとも1台のモータがエラー状態）をまとめて通知します。</p>
+</section>
+</section>
+<section id="id6">
+<h2>パラメータ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>浮動小数点版と固定小数点版のPM FOCプロジェクトでは、速度上限、電流上限、オープンループ設定などの調整可能なパラメータをMCSに公開します。MCSが新しい値を書き込んだ後、<strong>Apply parameters</strong>要求を送信すると値が適用されます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>プロジェクト</p></th>
+<th class="head"><p>パラメータインターフェース</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PM FOC、浮動小数点</p></td>
+<td><p>あり。物理単位で扱います。</p></td>
+</tr>
+<tr class="row-odd"><td><p>PM FOC、固定小数点</p></td>
+<td><p>あり。固定小数点モジュールの生のQ28値を扱い、極対数は読み取り専用です。<a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html"><span class="std std-doc">固定小数点Q形式の設定</span></a>を参照してください。</p></td>
+</tr>
+<tr class="row-even"><td><p>120度通電Hallおよびセンサレス</p></td>
+<td><p>なし。Run、Stop、Reset、速度指令、状態確認は引き続き使用できます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="motor-tuner">
+<h2>Motor Tuner<a class="headerlink" href="#motor-tuner" title="Link to this heading"></a></h2>
+<p>Motor Tuner PMミドルウェアがプロジェクトのスタックに含まれる場合、この層がMCSに接続します。MCSから同定を開始し、その結果を読み取れます。チューナーを含まないプロジェクト（120度通電プロジェクト、RA2T1、IPM RA6T3プロジェクト）では、MCSからチューナー機能を使用できません。</p>
+</section>
+<section id="id7">
+<h2>生成ファイル<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>MCSが読み取るプロジェクト情報は、QE for Motorがプロジェクト設定から生成するファイル（<code class="docutils literal notranslate"><span class="pre">QE_gen</span></code>）に含まれます。制御モード、センサ、電流検出方式、チューナー、または軌道のユーザーモードを変更した場合は、FSPコードとともにこれらのファイルも再生成してください。再生成しなくてもプロジェクトはビルドできますが、MCSが受け取る情報とファームウェアの内容が一致しなくなります。</p>
+</section>
+<section id="id8">
+<h2>制限事項<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>再初期化要求では、モータパラメータを除くすべてのパラメータが初期値に戻ります。モータパラメータを初期化するには、ボードをリセットしてください。</p></li>
+</ul>
+</section>
 </section>
 
 
            </div>
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../hardware/hw_env_07_on_board_debugger_wiring_measuring.html" class="btn btn-neutral float-left" title="オンボードデバッガー、配線、測定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="application_mck_lv.html" class="btn btn-neutral float-right" title="MCK向けアプリケーション層" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
+          <footer>
 
   <hr/>
 

@@ -32,7 +32,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="初期磁極位置検出（IPD）" href="Algorithm_PMSM_IPD.html" />
-    <link rel="prev" title="弱め界磁制御" href="Algorithm_PMSM_FluxWeakening.html" />
+    <link rel="prev" title="弱め磁束制御" href="Algorithm_PMSM_FluxWeakening.html" />
    
   <meta name="color-scheme" content="light dark">
   <script>
@@ -87,20 +87,19 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-toガイド</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_1shunt.html">1シャント電流検出</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_Deadtime_Compensation.html">電圧誤差補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサを使用した120度通電制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Hall.html">ホールセンサ付き120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_120degree_Sensorless.html">センサレス120度通電制御</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_AFO.html">適応磁束オブザーバ（AFO）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_BEMFObserver.html">BEMFオブザーバ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">Current Control (Inner-loop)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_CurrentControl.html">電流制御 (Innerループ)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_DecouplingControl.html">PMSM FOCデカップリング制御</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め界磁制御</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_FluxWeakening.html">弱め磁束制御</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">高周波パルス電圧印加（HFI）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_IPD.html">初期磁極位置検出（IPD）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_MTPA.html">最大トルク/電流 (MTPA) 制御</a></li>
@@ -108,16 +107,14 @@
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_OpenloopStartup.html">電流引き込み制御（オープンループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_SpeedControl.html">速度制御（Outerループ）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Algorithm_PMSM_Tuning.html">PMモータチューニング</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプル遅延補償</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">Hallセンサベクトル制御機能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_SampleDelay_Compensation.html">サンプルディレイ補償</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Algorithm_Sensor_HallFOC.html">ホールベクトル制御機能</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">PMFOC固定小数点Q形式設定マニュアル</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">ハードウェアリファレンス</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_common.html">サンプルプロジェクト共通アプリケーション層</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../application_layer/application_mck_lv.html">MCK向けアプリケーション層</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware/index.html">MCKハードウェア環境</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
@@ -156,15 +153,23 @@
 <h1>高周波パルス電圧印加（HFI）<a class="headerlink" href="#hfi" title="Link to this heading"></a></h1>
 <section id="id1">
 <h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
-<p>ゼロ速～低速域（数百 r/min以下）では誘起電圧が発生しないため、モータの突極性を利用した高周波パルス電圧印加（HFI）により磁極位置を推定する。高周波パルス電圧は、モータの回転力への影響が少ないd軸電圧指令に重畳される。SPMモータは <span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が同じ値であり、角度に関係する電流変化が発生しないため、本アルゴリズムはIPMモータにのみ適用できる。</p>
-<p><img alt="低速域センサレスアルゴリズムの概要" src="../../../_images/HFI_block.png" /></p>
-<p><em>低速域センサレスアルゴリズム（HFI）の概要</em></p>
+<p>ゼロ速～低速域（500 r/min以下）では誘起電圧が発生しないため、モータの突極性を利用した高周波パルス電圧印加（HFI）により磁極位置を推定する。高周波パルス電圧は、モータの回転力への影響が少ないd軸電圧指令に重畳される。SPMモータは <span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が同じ値であり、角度に関係する電流変化が発生しないため、本アルゴリズムはIPMモータにのみ適用できる。</p>
+<figure class="align-center" id="id7">
+<img alt="低速域センサレスアルゴリズムの概要" src="../../../_images/HFI_block.png" />
+<figcaption>
+<p><span class="caption-text">図1 低速域センサレスアルゴリズム（HFI）の概要</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id2">
 <h2>パルスと応答電流<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <p>正負で対となる高周波パルス電圧をd軸電圧指令に重畳する。IPMモータは <span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> が異なるため、<span class="math notranslate nohighlight">\(L_d\)</span> と <span class="math notranslate nohighlight">\(L_q\)</span> の比率に応じて、応答電流 <span class="math notranslate nohighlight">\(I_d\)</span>、<span class="math notranslate nohighlight">\(I_q\)</span> が磁極位置に応じて変化する。磁極位置は、検出電流 <span class="math notranslate nohighlight">\(I_d\)</span>、<span class="math notranslate nohighlight">\(I_q\)</span>、インダクタンス <span class="math notranslate nohighlight">\(L_d\)</span>、<span class="math notranslate nohighlight">\(L_q\)</span>、およびパルス電圧値から推定する。</p>
-<p><img alt="パルスと応答電流の例" src="../../../_images/HFI_example_current_pulse.png" /></p>
-<p><em>パルスと応答電流の例</em></p>
+<figure class="align-center" id="id8">
+<img alt="パルスと応答電流の例" src="../../../_images/HFI_example_current_pulse.png" />
+<figcaption>
+<p><span class="caption-text">図2 パルスと応答電流の例</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id3">
 <h2>角度推定<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -188,8 +193,12 @@ L_{qc} + (L_{qc}-L_{dc})\sin 2\Delta\theta &amp; (L_{dc}-L_{qc})\sin\Delta\theta
 <p>角度誤差 <span class="math notranslate nohighlight">\(\Delta\theta\)</span> をPLL（PI制御）で0になるよう制御することで、推定角速度 <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> が得られ、これを積分して推定角度 <span class="math notranslate nohighlight">\(\hat{\theta}\)</span> が得られる。</p>
 <div class="math notranslate nohighlight">
 \[\hat{\omega} = K_p\,\Delta\theta + K_i \int \Delta\theta \, dt, \qquad \hat{\theta} = \int \hat{\omega} \, dt\]</div>
-<p><img alt="推定角度と高周波パルス印加の例" src="../../../_images/HFI_example_angle_pulse.png" /></p>
-<p><em>推定角度と高周波パルス印加の例</em></p>
+<figure class="align-center" id="id9">
+<img alt="推定角度と高周波パルス印加の例" src="../../../_images/HFI_example_angle_pulse.png" />
+<figcaption>
+<p><span class="caption-text">図3 推定角度と高周波パルス印加の例</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="id4">
 <h2>始動時の極性判別<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
@@ -223,7 +232,7 @@ L_{qc} + (L_{qc}-L_{dc})\sin 2\Delta\theta &amp; (L_{dc}-L_{qc})\sin\Delta\theta
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="Algorithm_PMSM_FluxWeakening.html" class="btn btn-neutral float-left" title="弱め界磁制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Algorithm_PMSM_FluxWeakening.html" class="btn btn-neutral float-left" title="弱め磁束制御" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="Algorithm_PMSM_IPD.html" class="btn btn-neutral float-right" title="初期磁極位置検出（IPD）" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

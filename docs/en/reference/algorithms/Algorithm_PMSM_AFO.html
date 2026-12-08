@@ -86,7 +86,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">Overview and Introduction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMP Sample Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../how_to/index.html">How-to Guides</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMP Reference</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMP Concepts and Architecture</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMP Middleware Instances</a></li>
@@ -156,8 +155,12 @@
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
 <p>The Adaptive Flux Observer (AFO) estimates the rotor flux for magnetic-pole-position sensorless control of the PMSM. It consists of a flux observer, which estimates the rotor flux from the voltage equation, and an adaptive mechanism, which adjusts the speed contained in the observer model so that the correct estimated rotor flux is obtained.</p>
-<p><img alt="Overall control block diagram" src="../../../_images/AFO_block_overall.png" /></p>
-<p><em>Overall control block diagram</em></p>
+<figure class="align-center" id="id1">
+<img alt="Overall control block diagram" src="../../../_images/AFO_block_overall.png" />
+<figcaption>
+<p><span class="caption-text">Figure 1 Overall control block diagram</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="flux-observer">
 <h2>Flux Observer<a class="headerlink" href="#flux-observer" title="Link to this heading"></a></h2>
@@ -170,10 +173,18 @@
 <p>where <span class="math notranslate nohighlight">\(\hat{\lambda}\)</span> is the estimated rotor flux, <span class="math notranslate nohighlight">\(\hat{i}\)</span> is the estimated current, <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> is the estimated (adaptive) speed, and <span class="math notranslate nohighlight">\(K\)</span> is the observer gain. Because <span class="math notranslate nohighlight">\(A(\hat{\omega})\)</span> contains the estimated speed, <span class="math notranslate nohighlight">\(K\)</span> is made variable with <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> to stabilize the observer. The magnetic pole position is obtained from the estimated rotor flux vector:</p>
 <div class="math notranslate nohighlight">
 \[\hat{\theta} = \operatorname{atan2}\!\left(\hat{\lambda}_\beta,\ \hat{\lambda}_\alpha\right)\]</div>
-<p><img alt="Flux observer" src="../../../_images/AFO_block_fluxobs_detail.png" /></p>
-<p><em>Flux observer</em></p>
-<p><img alt="Angle estimation and modeling error computation" src="../../../_images/AFO_block_fluxobs.png" /></p>
-<p><em>Angle estimation and modeling error (<span class="math notranslate nohighlight">\(\Delta m\)</span>) computation</em></p>
+<figure class="align-center" id="id2">
+<img alt="Flux observer" src="../../../_images/AFO_block_fluxobs_detail.png" />
+<figcaption>
+<p><span class="caption-text">Figure 2 Flux observer</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id3">
+<img alt="Angle estimation and modeling error computation" src="../../../_images/AFO_block_fluxobs.png" />
+<figcaption>
+<p><span class="caption-text">Figure 3 Angle estimation and modeling error (<span class="math notranslate nohighlight">\(\Delta m\)</span>) computation</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 <section id="adaptive-mechanism">
 <h2>Adaptive Mechanism<a class="headerlink" href="#adaptive-mechanism" title="Link to this heading"></a></h2>
@@ -186,8 +197,12 @@
 <div class="math notranslate nohighlight">
 \[\hat{\omega} = K_p\,\varepsilon + K_i \int \varepsilon \, dt\]</div>
 <p>A PI regulator with an integrator is used. To suppress overshoot, an anti-reset windup method that prioritizes proportional control is applied. The adaptive speed <span class="math notranslate nohighlight">\(\hat{\omega}\)</span> is fed back to the flux observer, so that the observer model is continuously adjusted to the actual speed.</p>
-<p><img alt="Adaptive mechanism" src="../../../_images/AFO_block_adaptive.png" /></p>
-<p><em>Adaptive mechanism</em></p>
+<figure class="align-center" id="id4">
+<img alt="Adaptive mechanism" src="../../../_images/AFO_block_adaptive.png" />
+<figcaption>
+<p><span class="caption-text">Figure 4 Adaptive mechanism</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 </section>
 </section>
 
