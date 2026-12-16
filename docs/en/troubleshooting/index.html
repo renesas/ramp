@@ -85,7 +85,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">Get started</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMP Sample Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMP Reference</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Troubleshooting Guide</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Troubleshooting Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#motor-does-not-start-or-runs-unstably">Motor does not start or runs unstably</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">External Reference</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pdf_version.html">PDF Version</a></li>
 </ul>
@@ -119,10 +122,13 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="troubleshooting-guide">
 <h1>Troubleshooting Guide<a class="headerlink" href="#troubleshooting-guide" title="Link to this heading"></a></h1>
-<div class="ramp-soon admonition">
-<p class="admonition-title">Coming soon</p>
-<p>Documentation for this feature will be available in a future release.</p>
-</div>
+<p>This guide collects solutions to common problems when running a RAMP sample project. More topics will be added in future releases.</p>
+<section id="motor-does-not-start-or-runs-unstably">
+<h2>Motor does not start or runs unstably<a class="headerlink" href="#motor-does-not-start-or-runs-unstably" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Check your motor version.</strong> Two versions of the MOONS’ R42BLD30L3 motor exist with the same model number, and the RAMP baseline projects are configured for the new version (1.13 A label). If your motor label shows 1.67 A, update the motor and current-control parameters. See <a class="reference internal" href="../reference/hardware/hw_env_04a_moons_motor_versions.html"><span class="std std-doc">MOONS Motor Versions</span></a>.</p></li>
+</ul>
+</section>
 </section>
 
 
