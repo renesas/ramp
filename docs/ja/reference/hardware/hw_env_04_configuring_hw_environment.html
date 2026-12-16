@@ -31,7 +31,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="RA2T1 CPUボードの設定" href="hw_env_05_ra2t1_cpu_board_setup.html" />
+    <link rel="next" title="MOONSモータのバージョン" href="hw_env_04a_moons_motor_versions.html" />
     <link rel="prev" title="対象CPUボード RA8T2" href="hw_env_02_target_cpu_ra8t2.html" />
    
   <meta name="color-scheme" content="light dark">
@@ -102,6 +102,7 @@
 <li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード RA8T1</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード RA8T2</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">ハードウェア環境の設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_04a_moons_motor_versions.html">MOONSモータのバージョン</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">RA2T1 CPUボードの設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードの設定</a></li>
 <li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードの設定</a></li>
@@ -178,7 +179,11 @@
 <li><p>誘起電圧および鎖交磁束</p></li>
 <li><p>モータおよびモータ軸に接続する負荷システムの慣性モーメント</p></li>
 </ul>
-<p>以下の表に、調査したMOONS’製R42BLD30L3モータのパラメータを示します。一部は独自に測定した値であり、個体差や測定条件によって異なる場合があります。これらの値の精度やモータ性能を保証するものではありません。また、負荷電流による磁気飽和で運転中にモータパラメータが変化し、位置推定精度や動作性能に影響する場合があります。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MOONS’製R42BLD30L3モータには、型番が同じで仕様が異なる2つのバージョンがあります。モータのラベルに記載された定格電流を確認してください。<strong>1.13 A</strong>は新バージョン（RAMPの既定値）、<strong>1.67 A</strong>は旧バージョンです。仕様の比較と旧モータ向けのRAMP設定方法は<a class="reference internal" href="hw_env_04a_moons_motor_versions.html"><span class="std std-doc">MOONSモータのバージョン</span></a>を参照してください。</p>
+</div>
+<p>以下の表に、MOONS’製R42BLD30L3モータの新バージョン（ラベル電流1.13 A）の仕様を示します。値はモータ仕様書に基づいていますが、個体差や測定条件によって異なる場合があります。これらの値の精度やモータ性能を保証するものではありません。また、負荷電流による磁気飽和で運転中にモータパラメータが変化し、位置推定精度や動作性能に影響する場合があります。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>パラメータ</p></th>
@@ -186,47 +191,51 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>一次抵抗 <span class="math notranslate nohighlight">\(R\)</span></p></td>
-<td><p>1.3 Ω</p></td>
+<tr class="row-even"><td><p>相抵抗</p></td>
+<td><p>1.32 Ω</p></td>
 </tr>
-<tr class="row-odd"><td><p>d軸インダクタンス</p></td>
-<td><p>1.3 mH</p></td>
+<tr class="row-odd"><td><p>d軸相インダクタンス</p></td>
+<td><p>2.1 mH</p></td>
 </tr>
-<tr class="row-even"><td><p>q軸インダクタンス</p></td>
-<td><p>1.3 mH</p></td>
+<tr class="row-even"><td><p>q軸相インダクタンス</p></td>
+<td><p>2.1 mH</p></td>
 </tr>
 <tr class="row-odd"><td><p>慣性モーメント</p></td>
-<td><p>0.000003666 kgm<sup>2</sup></p></td>
+<td><p>3.2 × 10<sup>-6</sup> kgm<sup>2</sup></p></td>
 </tr>
 <tr class="row-even"><td><p>鎖交磁束 <span class="math notranslate nohighlight">\(\Psi\)</span></p></td>
-<td><p>0.01119 Wb (rms)</p></td>
+<td><p>0.0115 Wb (rms)</p></td>
 </tr>
-<tr class="row-odd"><td><p>極対数</p></td>
+<tr class="row-odd"><td><p>電圧定数</p></td>
+<td><p>4.75 Vrms/krpm</p></td>
+</tr>
+<tr class="row-even"><td><p>極対数</p></td>
 <td><p>4 (8極)</p></td>
 </tr>
-<tr class="row-even"><td><p>定格速度</p></td>
+<tr class="row-odd"><td><p>定格速度</p></td>
 <td><p>4000 rpm</p></td>
 </tr>
-<tr class="row-odd"><td><p>最大速度</p></td>
-<td><p>4500 rpm</p></td>
+<tr class="row-even"><td><p>最大速度</p></td>
+<td><p>5000 rpm</p></td>
 </tr>
-<tr class="row-even"><td><p>定格トルク、最大トルク</p></td>
-<td><p>0.08 Nm、0.16 Nm</p></td>
+<tr class="row-odd"><td><p>定格トルク</p></td>
+<td><p>0.08 Nm</p></td>
 </tr>
-<tr class="row-odd"><td><p>定格周波数</p></td>
+<tr class="row-even"><td><p>定格周波数</p></td>
 <td><p>266.67 Hz（電気角）<br>66.67 Hz（機械角）</p></td>
 </tr>
-<tr class="row-even"><td><p>定格電圧</p></td>
+<tr class="row-odd"><td><p>定格電圧</p></td>
 <td><p>36 V</p></td>
 </tr>
-<tr class="row-odd"><td><p>定格電流</p></td>
-<td><p>1.67 Arms</p></td>
+<tr class="row-even"><td><p>定格電流</p></td>
+<td><p>1.13 A</p></td>
 </tr>
-<tr class="row-even"><td><p>定格出力</p></td>
+<tr class="row-odd"><td><p>定格出力</p></td>
 <td><p>30 W</p></td>
 </tr>
 </tbody>
 </table>
+<p>上記の抵抗とインダクタンスは相ごとの値であり、RAMPのFSP設定で使用します。相間の値および旧モータの仕様については、<a class="reference internal" href="hw_env_04a_moons_motor_versions.html"><span class="std std-doc">MOONSモータのバージョン</span></a>を参照してください。</p>
 </section>
 <section id="id5">
 <h2>負荷システムの準備<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
@@ -287,7 +296,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="hw_env_02_target_cpu_ra8t2.html" class="btn btn-neutral float-left" title="対象CPUボード RA8T2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="hw_env_05_ra2t1_cpu_board_setup.html" class="btn btn-neutral float-right" title="RA2T1 CPUボードの設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="hw_env_04a_moons_motor_versions.html" class="btn btn-neutral float-right" title="MOONSモータのバージョン" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOONSモータのバージョン &mdash; RAMP Documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/tokens.css?v=2f3c2c15" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/theme.css?v=01a2b61e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/pygments-dark.css?v=cc922f59" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/ramp/components.css?v=5287ca2f" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5d6c7d63"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../../_static/ramp/theme-toggle.js?v=8d2a37b9"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="RA2T1 CPUボードの設定" href="hw_env_05_ra2t1_cpu_board_setup.html" />
+    <link rel="prev" title="ハードウェア環境の設定" href="hw_env_04_configuring_hw_environment.html" />
+   
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("ramp-theme");
+        if (m === "light" || m === "dark") {
+          document.documentElement.setAttribute("data-theme", m);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            RAMP
+              <img src="../../../_static/renesas_logomark_white.webp" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div><div class="version">FSP v6.7.0</div>
+  <div class="ramp-lang-switch">
+    
+      <a href="../../../en/index.html">English</a>
+      &nbsp;|&nbsp; <strong>日本語</strong>
+    
+  </div>
+  <div class="ramp-theme-toggle" role="group" aria-label="Appearance">
+    <button type="button" data-ramp-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"></path></svg></button>
+    <button type="button" data-ramp-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"></path></svg></button>
+    <button type="button" data-ramp-mode="system" aria-pressed="false" aria-label="System" title="System"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M14.25 1c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.752.752 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25v-7.5C0 1.784.784 1 1.75 1ZM1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM9.018 12H6.982a5.72 5.72 0 0 1-.765 2.5h3.566a5.72 5.72 0 0 1-.765-2.5Z"></path></svg></button>
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../en/index.html">RAMP Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RAMP ドキュメント (日本語)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview/index.html">概要とイントロダクション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started/index.html">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">RAMPリファレンス</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../concepts_architecture.html">RAMPの概念とアーキテクチャ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../middleware_instances.html">RAMPミドルウェアインスタンス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features_algorithms.html">RAMPの機能とアルゴリズム</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../parameter_reference.html">RAMPのパラメータと設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../signal_conventions.html">変数名規約</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">MCKハードウェア環境</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="hw_env_01_common_hardware.html">共通ハードウェア機器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra2t1.html">対象CPUボード RA2T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra4t1.html">対象CPUボード RA4T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t2.html">対象CPUボード RA6T2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra6t3.html">対象CPUボード RA6T3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t1.html">対象CPUボード RA8T1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_02_target_cpu_ra8t2.html">対象CPUボード RA8T2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_04_configuring_hw_environment.html">ハードウェア環境の設定</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">MOONSモータのバージョン</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra2t1_cpu_board_setup.html">RA2T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra4t1_cpu_board_setup.html">RA4T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t2_cpu_board_setup.html">RA6T2 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra6t3_cpu_board_setup.html">RA6T3 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t1_cpu_board_setup.html">RA8T1 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_05_ra8t2_cpu_board_setup.html">RA8T2 CPUボードの設定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_06_connection_example.html">キットの接続例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="hw_env_07_on_board_debugger_wiring_measuring.html">オンボードデバッガ、配線、測定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#id1">すべてのキットに共通</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#cpu">対象CPUボード</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../pmfoc_fixedpoint_q_format_manual.html">固定小数点Q形式の設定</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../troubleshooting/index.html">トラブルシューティングガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../external/index.html">外部リファレンス</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">RAMP</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RAMP ドキュメント (日本語)</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RAMPリファレンス</a></li>
+          <li class="breadcrumb-item"><a href="index.html">MCKハードウェア環境</a></li>
+      <li class="breadcrumb-item active">MOONSモータのバージョン</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="moons">
+<h1>MOONSモータのバージョン<a class="headerlink" href="#moons" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ルネサスのモータ制御評価キットでは、MOONS’製ブラシレスDCモータR42BLD30L3を使用します。このモータには型番が同じで電気的特性が異なる2つのバージョンがあります。</p>
+<p><strong>RAMPのベースラインプロジェクトは、既定で新バージョンのモータに設定されています。</strong></p>
+<p>以前の評価キットに付属していたモータを使用する場合は、Flexible Software Package (FSP) の設定でモータおよび制御パラメータの変更が必要になることがあります。</p>
+<p>このページでは、モータのバージョンの識別方法と、バージョンに応じたRAMPプロジェクトの設定方法を説明します。</p>
+</section>
+<section id="id2">
+<h2>モータのバージョンを識別する<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>どちらのバージョンも型番は <strong>R42BLD30L3</strong> のため、型番だけでは区別できません。</p>
+<p>最も簡単な識別方法は、モータラベルに記載された定格電流を確認することです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>旧モータ</p></th>
+<th class="head"><p>新モータ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>定格電流 <strong>1.67 A</strong></p></td>
+<td><p>定格電流 <strong>1.13 A</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>旧バージョン</p></td>
+<td><p>現行バージョン（RAMPの既定値）</p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../../../_images/image_moons_motor_old.jpg"><img alt="旧MOONS'製R42BLD30L3モータ、ラベルに1.67 Aと表示" src="../../../_images/image_moons_motor_old.jpg" style="width: 260px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">図1 旧モータ（ラベル：1.67 A）</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../../../_images/image_moons_motor_new.jpg"><img alt="新MOONS'製R42BLD30L3モータ、ラベルに1.13 Aと表示" src="../../../_images/image_moons_motor_new.jpg" style="width: 260px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">図2 新モータ（ラベル：1.13 A）</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="id3">
+<h2>モータパラメータの比較<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>以下の表に2つのバージョンの仕様を示します。「← 同じ」は旧モータの値が新モータと同じであることを示します。異なる値は太字で示します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>パラメータ</p></th>
+<th class="head text-right"><p>新モータ（既定値）</p></th>
+<th class="head text-right"><p>旧モータ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>型番</p></td>
+<td class="text-right"><p>R42BLD30L3</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-odd"><td><p>定格電源電圧</p></td>
+<td class="text-right"><p>36 VDC</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-even"><td><p>定格出力</p></td>
+<td class="text-right"><p>30 W</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-odd"><td><p>極数</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-even"><td><p>相数</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-odd"><td><p>定格速度</p></td>
+<td class="text-right"><p>4000 rpm</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>最高速度</strong></p></td>
+<td class="text-right"><p><strong>5000 rpm</strong></p></td>
+<td class="text-right"><p><strong>4500 rpm</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>定格トルク</p></td>
+<td class="text-right"><p>0.08 Nm</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>定格巻線電流</strong></p></td>
+<td class="text-right"><p><strong>1.13 A</strong></p></td>
+<td class="text-right"><p><strong>1.67 A</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>電圧定数</p></td>
+<td class="text-right"><p>4.75 Vrms/krpm</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>相間抵抗（20°C）</strong></p></td>
+<td class="text-right"><p><strong>2.65 Ω</strong></p></td>
+<td class="text-right"><p><strong>2.70 Ω</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>相間インダクタンス（1 kHz、20°C）</strong></p></td>
+<td class="text-right"><p><strong>4.1 mH</strong></p></td>
+<td class="text-right"><p><strong>2.3 mH</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>モータ質量</p></td>
+<td class="text-right"><p>0.38 kg</p></td>
+<td class="text-right"><p>← 同じ</p></td>
+</tr>
+</tbody>
+</table>
+<p>主な違いは次のとおりです。</p>
+<ul class="simple">
+<li><p><strong>定格電流:</strong> 旧モータの定格巻線電流は新モータより大きくなっています。</p></li>
+<li><p><strong>巻線インダクタンス:</strong> 旧モータの相間インダクタンスは大幅に小さくなっています。</p></li>
+<li><p><strong>最高速度:</strong> 新モータの仕様上の最高速度は旧モータより高くなっています。</p></li>
+</ul>
+<p>これらの違いは、電流制御、起動動作、センサレス制御アルゴリズムの性能に影響する場合があります。</p>
+</section>
+<section id="ramp">
+<h2>旧モータ用にRAMPを設定する<a class="headerlink" href="#ramp" title="Link to this heading"></a></h2>
+<p>RAMPのベースラインプロジェクトは既定で新モータのパラメータを使用します。旧モータを使用する場合は、アプリケーションを実行する前にFSP設定の該当パラメータを変更してください。</p>
+<section id="id4">
+<h3>手順1: モータ関連パラメータを変更する<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>e² studioでRAMPのベースラインプロジェクトを開きます。</p></li>
+<li><p><strong>FSP Configuration</strong>エディタを開きます。</p></li>
+</ol>
+<p>モータのプロパティは、プロジェクトのRAMPモータモジュールにあります。FSP Configurationエディタの<strong>Stacks</strong>タブで制御方式に対応するモジュールを選択し、<strong>Properties</strong>ビューで以下のプロパティを設定します。ベースラインプロジェクトは新モータの値を使用するため、以下には旧モータで変更が必要なプロパティのみを示します。</p>
+<section id="foc-fochall-foc">
+<h4>FOCプロジェクト（センサレスFOC、Hall FOC）<a class="headerlink" href="#foc-fochall-foc" title="Link to this heading"></a></h4>
+<p>モジュール: <strong>Motor PM FOC Module (rm_motor_pm_foc)</strong>。固定小数点プロジェクトでは**Motor PM FOC Fixed Module (rm_motor_pm_foc_fixed)**を使用します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>プロパティグループ</p></th>
+<th class="head"><p>プロパティ</p></th>
+<th class="head text-right"><p>旧モータの値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Motor Parameter</p></td>
+<td><p>Resistance (ohm)</p></td>
+<td class="text-right"><p>1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>Motor Parameter</p></td>
+<td><p>Inductance Of D-axis (H)</p></td>
+<td class="text-right"><p>0.0013</p></td>
+</tr>
+<tr class="row-even"><td><p>Motor Parameter</p></td>
+<td><p>Inductance Of Q-axis (H)</p></td>
+<td class="text-right"><p>0.0013</p></td>
+</tr>
+<tr class="row-odd"><td><p>Motor Parameter</p></td>
+<td><p>Rated Current (A)</p></td>
+<td class="text-right"><p>1.67</p></td>
+</tr>
+<tr class="row-even"><td><p>General</p></td>
+<td><p>Limit Of Q-axis Current (A)</p></td>
+<td class="text-right"><p>1.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protection</p></td>
+<td><p>Limit Of Over Current (A)</p></td>
+<td class="text-right"><p>3.2</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hall">
+<h4>120度通電プロジェクト（センサレス、Hall）<a class="headerlink" href="#hall" title="Link to this heading"></a></h4>
+<p>モジュール: <strong>Motor 120-deg conduction control sensorless (rm_motor_120deg_sensorless_fixed)</strong> または <strong>Motor 120-deg conduction control with Hall sensors (rm_motor_120deg_hall_fixed)</strong>。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>プロパティグループ</p></th>
+<th class="head"><p>プロパティ</p></th>
+<th class="head text-right"><p>旧モータの値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>General</p></td>
+<td><p>Current reference (A)</p></td>
+<td class="text-right"><p>1.67</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protection</p></td>
+<td><p>Limit of over current (A)</p></td>
+<td class="text-right"><p>3.54</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>FSPの抵抗とインダクタンスは相換算値です。そのため、上の比較表にある相間の値とは異なります。</p></li>
+<li><p>Maximum Speedプロパティはプロジェクトごとに異なります。プロジェクトの設定を確認し、モータの最高速度（旧モータでは4500 rpm）を超えないようにしてください。</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="id5">
+<h3>手順2: プロジェクトを生成してテストする<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>設定を変更した後、次の操作を行います。</p>
+<ol class="arabic simple">
+<li><p>FSPのプロジェクトコンテンツを生成します。</p></li>
+<li><p>アプリケーションをビルドし、ターゲットボードにダウンロードします。</p></li>
+<li><p>モータを動作させ、起動動作とオープンループからクローズドループへの切り替わりを確認します。</p></li>
+</ol>
+</section>
+</section>
+<section id="id6">
+<h2>関連ページ<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="hw_env_04_configuring_hw_environment.html"><span class="std std-doc">ハードウェア環境の設定</span></a>: 電源、モータ、負荷、インバータ</p></li>
+<li><p><a class="reference internal" href="hw_env_01_common_hardware.html"><span class="std std-doc">共通ハードウェア機器</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hw_env_04_configuring_hw_environment.html" class="btn btn-neutral float-left" title="ハードウェア環境の設定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hw_env_05_ra2t1_cpu_board_setup.html" class="btn btn-neutral float-right" title="RA2T1 CPUボードの設定" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright (2026) Renesas Electronics Corporation. All Rights Reserved..</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
