@@ -86,7 +86,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../get_started/index.html">はじめに</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../sample_projects/index.html">RAMPサンプルプロジェクト</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/index.html">RAMPリファレンス</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">トラブルシューティングガイド</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">トラブルシューティングガイド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">モータが起動しない、または動作が不安定になる</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../external/index.html">外部リファレンス</a></li>
 </ul>
 </li>
@@ -118,10 +121,13 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>トラブルシューティングガイド<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
-<div class="ramp-soon admonition">
-<p class="admonition-title">公開準備中</p>
-<p>この機能のドキュメントは今後のリリースで公開予定です。</p>
-</div>
+<p>このガイドでは、RAMPサンプルプロジェクトの実行時によくある問題の解決方法をまとめています。今後のリリースでトピックを追加していきます。</p>
+<section id="id2">
+<h2>モータが起動しない、または動作が不安定になる<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>モータのバージョンを確認してください。</strong> MOONS’製R42BLD30L3モータには、型番が同じ2つのバージョンがあり、RAMPのベースラインプロジェクトは新バージョン（ラベル1.13 A）向けに設定されています。モータのラベルが1.67 Aの場合は、モータパラメータと電流制御パラメータを更新してください。詳細は<a class="reference internal" href="../reference/hardware/hw_env_04a_moons_motor_versions.html"><span class="std std-doc">MOONS製モータのバージョン</span></a>を参照してください。</p></li>
+</ul>
+</section>
 </section>
 
 
